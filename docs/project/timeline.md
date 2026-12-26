@@ -261,3 +261,7 @@ enters it when the tool is run.
 
 *   **Decided.** [0050: An agent starts a story as a new file and changes one only by a proposal](../architecture/decisions/0050-an-agent-starts-a-story-as-a-new-file-and-changes-one-only-by-a-proposal.md)
 *   **Measured.** [An agent writes a story through the server, and the kit is validated](../verification/2026-12-24-an-agent-writes-a-story-through-the-server.md)
+
+## 2026-12-26
+
+*   **Measured.** [The two checks that failed on Linux](../verification/2026-12-26-the-two-checks-that-failed-on-linux.md)
