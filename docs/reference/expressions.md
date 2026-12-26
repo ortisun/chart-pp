@@ -102,6 +102,14 @@ numbers.
 | `sqrt` | `sqrt(value)` | The square root |
 | `tan` | `tan(angle)` | The tangent of an angle in radians |
 
+The arithmetic gives the same number on every machine. `sin`, `cos`, `tan`, `atan2`, `exp`,
+`ln` and `^` are computed by the library of the machine, or of the browser in the player, and
+two libraries may differ in the last digit: `tan(1)` is 1.557407724654902 on macOS and
+1.5574077246549023 on Linux
+([the note](../verification/2026-12-26-the-two-checks-that-failed-on-linux.md)). A plan holds
+the expression and not its value, so no plan holds a number that an expression gave on the
+machine that compiled it.
+
 ## The types
 
 | Type | What gives it | Where it goes |
@@ -187,6 +195,7 @@ among them.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | The functions that the library of the machine computes may differ in the last digit between two machines ([the note](../verification/2026-12-26-the-two-checks-that-failed-on-linux.md)). |
 | 2026-12-13 | "Where an expression is written" gives each place in XML, the primary spelling, and in YAML, with what each spelling asks of a comma, `<` and `&`. |
 | 2026-12-12 | The player evaluates bindings at every frame; an expression has at most 1,000 parts ([the note](../verification/2026-12-12-two-hundred-bindings-a-frame.md)). |
 | 2026-12-12 | First written, with the expressions the compiler reads, checks and writes into the plan. |
