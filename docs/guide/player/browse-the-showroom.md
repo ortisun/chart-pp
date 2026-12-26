@@ -87,8 +87,9 @@ still of "Down the sender", and does not answer the pointer. Go to it with
 ## See a story inside another page
 
 The next tile, A story inside another page, shows the player as a page of text frames it: waiting
-and exploring in a column of 720 pixels, and waiting and with its outline open on a phone of
-390, each in both themes. Each frame is the player itself, drawn at two thirds of its size, and
+and exploring in a column of 720 pixels, waiting and with its outline open on a phone of
+390, and waiting in 320 pixels with letters 1.5 pixels wider, where the controls take a second
+line, each in both themes. Each frame is the player itself, drawn at two thirds of its size, and
 does not answer the pointer. Go to it with `#story-embedded`; to do it in a page of your own,
 read [Put a story in a page](put-a-story-in-a-page.md).
 
@@ -325,6 +326,7 @@ a visible scope leave the showroom as it was.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | The tile A story inside another page has a fifth state, 320 pixels with wider letters ([the note](../../verification/2026-12-26-the-two-checks-that-failed-on-linux.md)). |
 | 2026-12-16 | The tile A story inside another page, in four states and both themes ([the note](../../verification/2026-12-16-the-player-inside-a-page.md)). |
 | 2026-12-14 | "See the hooks of a drawing": the section Hooks, its tile of hooks opened by hand with what the outline says, and a third golden presentation, the refund journey; the page has thirteen sections. |
 | 2026-12-13 | The states show the tools over the canvas; "Words aligned, Text chosen". |
