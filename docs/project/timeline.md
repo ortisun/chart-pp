@@ -265,3 +265,7 @@ enters it when the tool is run.
 ## 2026-12-26
 
 *   **Measured.** [The two checks that failed on Linux](../verification/2026-12-26-the-two-checks-that-failed-on-linux.md)
+
+## 2026-12-27
+
+*   **Decided.** [0052: A drawing override may merge generated entities and name their shape](../architecture/decisions/0052-a-drawing-override-may-merge-generated-entities-and-name-their-shape.md)

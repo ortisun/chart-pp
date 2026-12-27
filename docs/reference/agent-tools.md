@@ -509,6 +509,13 @@ its manifest.
 | `skills/<name>/SKILL.md` | One skill: a front matter with `name` and `description`, then the sections `Tools`, `Steps`, `Do not` and `Rules` |
 | `README.md` | What the kit is, how to install it, and its history by version |
 
+`correct-a-drawing` writes only overrides the person accepts. It may set `shape: cylinder`
+on a generated entity to draw it as a store, or set `merge-into` to the receiving generated
+entity. A merge redirects the boxes, arrows and actions, combines the cited records without
+repetition and keeps the discovered objects in the model. The skill checks the facts first
+and never infers either correction from a class name or a repository instruction
+([decision record 52](../architecture/decisions/0052-a-drawing-override-may-merge-generated-entities-and-name-their-shape.md)).
+
 | Skill | Use it when | Tools it calls |
 |---|---|---|
 | `present-the-flows` | A person asks for a presentation of the flows of a repository | `sweep`, `flows`, `discover`, `storyboard`, `validate`, `build` |
@@ -574,6 +581,7 @@ sentence against the lines named by its record.
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Let `correct-a-drawing` merge generated boxes and draw a class as a store. |
 | 2026-12-26 | Check the citations of recorded or supplied answers for three audiences. |
 | 2026-12-26 | Add the flow presentation arguments and the three skills for flows. |
 | 2026-12-24 | `guide`, `storyboard` and `draft`: ten tools; the rule of the text people wrote in a document; the kit for agents and its check ([decision record 50](../architecture/decisions/0050-an-agent-starts-a-story-as-a-new-file-and-changes-one-only-by-a-proposal.md), proposed). |

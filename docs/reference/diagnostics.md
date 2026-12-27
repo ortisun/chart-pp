@@ -1088,7 +1088,7 @@ views:
 
 ```text
 error LCL-S006 at 8:11: `size` takes a size `[width, height]`, and `1920` is not one.
-error LCL-S006 at 10:28: `shape` takes one of `rectangle`, `ellipse`, `diamond`, `text`, `line`, and `circle` is not one of them.
+error LCL-S006 at 10:28: `shape` takes one of `rectangle`, `ellipse`, `diamond`, `text`, `line`, `cylinder`, and `circle` is not one of them.
 ```
 
 A list of points names the form it expects. The `via` of a connector takes one bend or more,
@@ -2923,16 +2923,24 @@ error LCL-R049 at 6:17: The generated layer `generated/platform.lcl` holds `impo
 
 ### `LCL-R050` An override names nothing generated
 
-An override under `overrides` names an identifier that no generated layer has, or an appearance whose view does not show it, or an appearance that names both an entity and a relation, or neither.
+An override under `overrides` names an identifier that no generated layer has, or an
+appearance whose view does not show it, or an appearance that names both an entity and a
+relation, or neither. An entity also gets this error when `merge-into` names no generated
+entity, names itself, or forms a cycle of merges.
 
 | | |
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 49](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/49-override-names-nothing) |
+| **Fixture** | [fixture 49](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/49-override-names-nothing), [fixture 153](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/153-invalid-drawing-merges) |
 | **Since** | 2026-12-12 |
 
-**Why.** An override changes a generated object by its identifier, so one that names nothing would be ignored without a word. The usual cause is a renamed symbol in the repository, which gives the object a new identifier when discovery runs again ([decision record 34](../architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md)).
+**Why.** An override changes a generated object by its identifier, so one that names nothing
+would be ignored without a word. The usual cause is a renamed symbol in the repository,
+which gives the object a new identifier when discovery runs again. A merge needs a different,
+reachable receiving entity: otherwise no box owns the combined drawing ([decision record
+34](../architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md),
+[decision record 52](../architecture/decisions/0052-a-drawing-override-may-merge-generated-entities-and-name-their-shape.md)).
 
 ```yaml title="generated/platform.lcl"
 lcl: 1.0
@@ -2964,7 +2972,9 @@ overrides:
 error LCL-R050 at 10:14: No generated layer has the entity `capture`. Check the identifier in the generated layer, or remove this override.
 ```
 
-**What to do.** Find the identifier in the generated layer and write it in the override, or remove the override.
+**What to do.** Find the identifier in the generated layer and write it in the override, or
+remove the override. For `merge-into`, name a different generated entity and make every chain
+end at one entity that is not merged.
 
 ### `LCL-R051` An override names an object of the document's own
 
@@ -5264,6 +5274,7 @@ the layout, so giving boxes `at` helps only when every box has one: then nothing
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | `LCL-R050` covers a missing merge target, a merge into itself and a cycle ([decision record 52](../architecture/decisions/0052-a-drawing-override-may-merge-generated-entities-and-name-their-shape.md)). |
 | 2026-12-26 | Check the inputs of the two studies in fixtures 151 and 152. |
 | 2026-12-14 | `LCL-S014` names the twelve colors and the four prefixes of a shade, rather than every word. |
 | 2026-12-14 | A `via` with a bend that is not two numbers is `LCL-S006` (fixture 144); `LCL-S017` names `via`, `from-side` and `to-side` too, which an asset does not take (fixture 62). |

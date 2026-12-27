@@ -129,8 +129,9 @@ claude --plugin-dir /Users/you/lonely-chart/apps/agent-kit
 
 Its entry gives the server the folder Claude Code was started in as the root, so you write
 no path. Two of its skills work on a discovered story: `name-and-explain` writes titles and
-descriptions from the facts, and `correct-a-drawing` renames or hides a box, each as a
-proposal you accept ([the kit](../../reference/agent-tools.md#the-kit-for-agents)).
+descriptions from the facts, and `correct-a-drawing` renames, hides or merges boxes and
+draws a generated class as a store, each as a proposal you accept
+([the kit](../../reference/agent-tools.md#the-kit-for-agents)).
 
 ## Discover the repository
 
@@ -408,6 +409,7 @@ error: `other/document-6c9b98a08948.json` is not in a folder `proposals`: `apply
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Let the drawing skill merge generated boxes and draw a generated class as a store. |
 | 2026-12-26 | Explain the limits of gap review. |
 | 2026-12-24 | The server offers ten tools, and the kit starts it in Claude Code with the skills for a discovered story ([Write a story with an agent](../language/write-a-story-with-an-agent.md)). |
 | 2026-12-14 | A proposal that holds a secret is refused by `propose`, `apply` and **Accept** ([the note](../../verification/2026-12-14-the-traps-of-the-sample-reach-no-file.md)). |

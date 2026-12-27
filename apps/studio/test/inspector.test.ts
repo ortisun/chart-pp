@@ -110,7 +110,7 @@ describe("the fields of a part", () => {
     // Where the words stand: across, and up and down, as draw.io offers them.
     expect(field(basic, "text-align")).toMatchObject({ label: "Text align", choices: ["left", "center", "right"] });
     expect(field(basic, "vertical-align")).toMatchObject({ label: "Text position", choices: ["top", "middle", "bottom"] });
-    expect(field(basic, "shape").choices).toEqual(["rectangle", "ellipse", "diamond", "text", "line"]);
+    expect(field(basic, "shape").choices).toEqual(["rectangle", "ellipse", "diamond", "text", "line", "cylinder"]);
     expect(advanced.map((each) => each.key)).toEqual(["entity", "relation", "id", "members", "asset", "from", "to", "points", "font-family", "font-size", "fill-style", "stroke-width", "rotate", "sloppiness", "edges", "opacity", "connector", "line", "head", "tail", "locked"]);
     expect(field(advanced, "members")).toMatchObject({ kind: "source", help: "The names of the boxes it frames, separated by spaces, such as web database." });
     expect(field(basic, "at").spelling).toBe("xml");

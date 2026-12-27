@@ -21,9 +21,10 @@
     </evidence>
     <model>
       <entities>
-        <entity id="capture-payment" title="Capture the payment">
+        <entity id="capture-payment" title="Capture the payment" shape="cylinder">
           <description>Takes at most the authorized amount, and only once.</description>
         </entity>
+        <entity id="get-payment" merge-into="capture-payment"/>
       </entities>
       <relations>
         <relation id="capture-payment-calls-authorize-payment" label="needs"/>

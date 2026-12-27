@@ -60,13 +60,15 @@ export const DIAGRAM_GALLERY = "libraries/diagrams";
 /**
  * The documents whose claims cite evidence in a repository, from the root of the repository,
  * which the section Repositories shows: the fixture of the language that holds every kind of
- * record, the walkthrough and overview of the sample payment platform kept beside
+ * record, the generated-layer correction that merges boxes and draws a store, the walkthrough
+ * and overview of the sample payment platform kept beside
  * the tests of discovery (design 29), and the fixture of a capture, whose
  * picture of the checkout page shows the button Pay outlined (decision record 48). Exploring
  * an entity of any lists what it rests on, with a link to the line or the picture.
  */
 export const REPOSITORY_DOCUMENTS: readonly string[] = [
   "tests/fixtures/valid/96-evidence/document.lcl.xml",
+  "tests/fixtures/valid/46-generated-layer/document.lcl.xml",
   "crates/lcl-discover/tests/payment-platform/document.lcl.xml",
   "crates/lcl-discover/tests/payment-overview/document.lcl.xml",
   "crates/lcl-discover/tests/parcel-overview/document.lcl.xml",

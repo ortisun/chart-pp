@@ -26,12 +26,12 @@ fixtures in XML but fixture 20, since their meaning would change (`LCL-P026`). T
 `fixtures` of `crates/lcl` holds the list, and the test `xml` refuses an invalid fixture kept
 in YAML that the converter could write in XML, fixture 20 apart.
 
-Every other fixture, 97 of them, is in XML, and the YAML reader still reads each one: the test
+Every other fixture, 120 of them, is in XML, and the YAML reader still reads each one: the test
 `xml` writes each in YAML, checks that it gives the same plan and the same errors, and that
 its XML written in YAML and in XML again is the same text.
 
-The files a document reads are in the spelling their fixture tests. Fixture 46 reads its
-generated layer in XML, fixture 105 its library in XML, and fixtures 106 and 107 refuse a
+The files a document reads are in the spelling their fixture tests. Fixtures 46 and 153 read
+their generated layer in XML, fixture 105 its library in XML, and fixtures 106 and 107 refuse a
 folder that holds a library or a layer in both. The libraries of fixtures 92, 94 and 95 and
 the layers of fixtures 48 to 50 are in YAML: their messages name the file of YAML, and fixture
 92 is the YAML of fixture 105.
