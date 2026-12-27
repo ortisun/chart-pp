@@ -141,7 +141,14 @@ const fn optional(name: &'static str, ty: Type) -> Field {
 }
 
 pub const EASINGS: &[&str] = &["linear", "ease-in", "ease-out", "ease-in-out"];
-pub const SHAPES: &[&str] = &["rectangle", "ellipse", "diamond", "text", "line"];
+pub const SHAPES: &[&str] = &[
+    "rectangle",
+    "ellipse",
+    "diamond",
+    "text",
+    "line",
+    "cylinder",
+];
 /// How a connector runs between its boxes: in a straight line, at right angles, or in a curve
 /// that leaves and enters as an elbow does.
 pub const CONNECTORS: &[&str] = &["straight", "elbow", "curved"];
@@ -286,6 +293,8 @@ pub static ENTITY_OVERRIDE: ObjectSchema = ObjectSchema {
         required("id", Type::Identifier),
         optional("title", Type::Text).basic(),
         optional("description", Type::Text).basic(),
+        optional("shape", Type::Choice(SHAPES)).basic(),
+        optional("merge-into", Type::Identifier),
     ],
 };
 

@@ -269,4 +269,5 @@ enters it when the tool is run.
 ## 2026-12-27
 
 *   **Decided.** [0051: Share stories as revisions](../architecture/decisions/0051-share-stories-as-revisions.md)
+*   **Decided.** [0052: A drawing override may merge generated entities and name their shape](../architecture/decisions/0052-a-drawing-override-may-merge-generated-entities-and-name-their-shape.md)
 *   **Measured.** [A team and a repository](../verification/2026-12-27-a-team-and-a-repository.md)

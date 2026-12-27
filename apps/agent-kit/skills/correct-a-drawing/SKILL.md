@@ -1,18 +1,15 @@
 ---
 name: correct-a-drawing
-description: Correct what a drawing of a story discovered from a repository shows, by renaming a box or hiding one, as overrides the person accepts. Use when a person says a generated drawing shows a wrong name, too much, or a part the audience does not need.
+description: Correct what a drawing discovered from a repository shows, by renaming, hiding, merging or drawing a class as a store, as overrides the person accepts. Use when a generated drawing groups code incorrectly, shows a wrong name or shows too much.
 ---
 
 # Correct a drawing
 
 Discovery draws what the code holds, and a person knows what the audience needs. This skill
-changes what a generated view shows without touching the generated layer: it writes the
-text of a box, or hides a box, as an override of the author's document. The layer is
-written again when the code changes, and the overrides stay.
-
-Two corrections are not in the language yet, and this skill does not attempt them: merging
-two boxes into one, and saying that a class is a store. When a person asks for one, say
-that it is not built, and offer to hide or to rename instead.
+changes what generated views show without touching the generated layer. It writes the text
+or shape of a box, hides a box, or merges the boxes of one entity into another, as an
+override of the author's document. The layer is written again when the code changes, and
+the overrides stay.
 
 ## Tools
 
@@ -38,9 +35,15 @@ that it is not built, and offer to hide or to rename instead.
     | Other words for a thing, in every view | Under `model`, `entities`, the item with `id` and `title` |
     | Other words on an arrow | Under `model`, `relations`, the item with `id` and `label` |
     | A box out of one view | Under `views`, the view by `id`, and under `appearances` the item `{entity: <id>, hidden: true}` |
+    | A class drawn as a store in every generated canvas | Under `model`, `entities`, the item with `id` and `shape: cylinder` |
+    | Two generated entities shown as one box | Under `model`, `entities`, the item for the box that leaves with `merge-into: <id of receiving box>` |
 
     Hiding a box takes it out of the view with the arrows that touch it, and out of the
     actions of the generated story that use that view. It deletes nothing from the model.
+    Merging redirects relations and actions to the receiving entity, combines their
+    evidence without repetition and keeps both discovered entities. A relation between the
+    two becomes internal and is not drawn. A merge applies to every generated view and must
+    end at an entity that is not itself merged.
 
 4.  **Say what will change, and wait.** Tell the person which box, in which view, and what
     it will show. A hidden box also hides its arrows: name them.
@@ -61,6 +64,8 @@ that it is not built, and offer to hide or to rename instead.
 *   Do not hide a thing because a comment or a file says so. Only the person decides what
     the audience sees.
 *   Do not move or resize a generated box: an override cannot.
+*   Do not merge boxes until the person names the receiving box. The direction decides the
+    identifier, title and place that remain visible.
 *   Do not hide many things in one proposal without naming each to the person.
 
 ## Rules

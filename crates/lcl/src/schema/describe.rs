@@ -525,7 +525,14 @@ mod tests {
             .expect("and a shape");
         assert_eq!(
             shape.choices,
-            ["rectangle", "ellipse", "diamond", "text", "line"]
+            [
+                "rectangle",
+                "ellipse",
+                "diamond",
+                "text",
+                "line",
+                "cylinder"
+            ]
         );
         let fill = transport
             .keys

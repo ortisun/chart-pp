@@ -24,7 +24,7 @@ flowchart TB
     page --> stories["Stories<br/>6 golden presentations"]
     page --> layout["Automatic layout<br/>6 views the compiler lays out,<br/>3 of them from Mermaid files"]
     page --> diagrams["Diagram gallery<br/>6 references"]
-    page --> repositories["Repositories<br/>5 stories whose claims cite evidence"]
+    page --> repositories["Repositories<br/>6 stories whose claims cite evidence"]
     page --> bindings["Signals and bindings<br/>1 view bound to signals"]
     page --> hooks["Hooks<br/>3 drawings whose hooks open views,<br/>and one opened by hand"]
     page --> edits["Edits<br/>the editor of a presentation,<br/>drags, before and after their patch"]
@@ -116,8 +116,10 @@ In Stories, [explore the studies](play-a-story.md#explore-the-two-studies). Move
 point of a quadratic to the first or compare a paused synthetic market with hindsight.
 The offline versions carry the same controls.
 
-The section Repositories shows five stories. Each entity and relation cites its evidence.
-Fixture 96 shows the kinds of evidence from a repository. The walkthrough and the overview
+The section Repositories shows six stories. Each entity and relation cites its evidence.
+Fixture 96 shows the kinds of evidence from a repository. Fixture 46 shows an author's
+corrections surviving beside its generated layer: one box becomes a store and another joins
+it. The walkthrough and the overview
 of the sample payment platform show [two ways to present its flows](../repository/present-the-flows.md).
 The parcel service follows two Python routes through the same discovery pipeline.
 Fixture 118, "What the button Pay sends", uses captures of the sample's checkout page.
@@ -342,6 +344,7 @@ a visible scope leave the showroom as it was.
 | Date | What changed |
 |---|---|
 | 2026-12-27 | Show the shared workspace with presence, follow the presenter and scene review. |
+| 2026-12-27 | Repositories shows fixture 46, with a generated box drawn as a store and another merged into it. |
 | 2026-12-26 | Add two interactive studies and the parcel service to the tour. Count the badges among the assets. |
 | 2026-12-26 | Add the nested layout and correct the count of repository stories. |
 | 2026-12-26 | Added Payment Lifecycle in Stories and the overview in Repositories. |
