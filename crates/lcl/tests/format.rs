@@ -309,3 +309,18 @@ fn any_text_the_parser_accepts_formats_to_the_same_meaning() {
     }
     assert!(accepted > 500, "only {accepted} random texts parsed");
 }
+
+#[test]
+fn formatting_an_unfinished_quoted_expression_keeps_its_diagnostic() {
+    let source =
+        include_str!("../../../tests/fixtures/invalid/43-expression-split-by-a-comma/document.lcl")
+            .replace("at: [=max(width,", "at: [\"=max(width\",");
+    let codes = |text: &str| {
+        lcl::check(text)
+            .into_iter()
+            .map(|d| d.code)
+            .collect::<Vec<_>>()
+    };
+    let formatted = assert_canonical(&source, "quoted expression");
+    assert_eq!(codes(&source), codes(&formatted));
+}
