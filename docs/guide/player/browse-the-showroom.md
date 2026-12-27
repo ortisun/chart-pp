@@ -21,21 +21,22 @@ first ([what a change shows](../../contributing/development.md#what-a-change-sho
 ```mermaid
 flowchart TB
     page["the showroom"]
-    page --> stories["Stories<br/>4 golden presentations"]
+    page --> stories["Stories<br/>6 golden presentations"]
     page --> layout["Automatic layout<br/>6 views the compiler lays out,<br/>3 of them from Mermaid files"]
     page --> diagrams["Diagram gallery<br/>6 references"]
-    page --> repositories["Repositories<br/>4 stories whose claims cite evidence"]
+    page --> repositories["Repositories<br/>5 stories whose claims cite evidence"]
     page --> bindings["Signals and bindings<br/>1 view bound to signals"]
     page --> hooks["Hooks<br/>3 drawings whose hooks open views,<br/>and one opened by hand"]
-    page --> edits["Edits<br/>the editor of a presentation,<br/>2 drags, before and after their patch"]
+    page --> edits["Edits<br/>the editor of a presentation,<br/>drags, before and after their patch"]
     page --> timelines["Timelines<br/>8 of the gallery"]
     page --> capabilities["Capabilities<br/>66 specimens in 16 areas"]
-    page --> components["Components<br/>3 components with their states"]
-    page --> studio["Studio controls<br/>the shell, the home page, 11 controls, both themes"]
-    page --> assets["Assets<br/>2 canvases drawn with assets,<br/>36 SVG files in 4 sets"]
+    page --> components["Components<br/>components with their states"]
+    page --> studio["Studio controls<br/>the shell, the home page, 20 controls, both themes"]
+    page --> assets["Assets<br/>5 canvases drawn with assets,<br/>12,188 assets in 11 sets"]
     page --> themes["Themes<br/>33 color tokens, light and dark"]
 ```
 
+The asset count includes both the SVG drawings and the text badges.
 The diagram lists the thirteen sections of the page with what they held when this page was
 written. The counts change by themselves when a golden presentation, a component, an asset
 or a token is added, and the line under the title of the page gives the counts of the day.
@@ -110,9 +111,14 @@ A reference added to the folder appears here by itself.
 
 ## Read what a claim rests on
 
-The section Repositories shows four stories. Each entity and relation cites its evidence.
+In Stories, [explore the studies](play-a-story.md#explore-the-two-studies). Move the second
+point of a quadratic to the first or compare a paused synthetic market with hindsight.
+The offline versions carry the same controls.
+
+The section Repositories shows five stories. Each entity and relation cites its evidence.
 Fixture 96 shows the kinds of evidence from a repository. The walkthrough and the overview
 of the sample payment platform show [two ways to present its flows](../repository/present-the-flows.md).
+The parcel service follows two Python routes through the same discovery pipeline.
 Fixture 118, "What the button Pay sends", uses captures of the sample's checkout page.
 In Stories, Payment Lifecycle combines the capture with the generated diagrams and a
 BPMN drawing of the checkout. Open one, select an entity, and the panel lists its evidence
@@ -304,7 +310,7 @@ a visible scope leave the showroom as it was.
 
 *   The golden presentations are compiled when the page is served or the file written, so
     both need cargo at that moment.
-*   The offline file is about 34 MiB, most of it the 12,188 drawings of the asset sets with
+*   The offline file is about 38 MiB, most of it the 8,651 SVG drawings and 3,537 badges with
     MathJax and its fonts, and shows the product as it was when it was written. The logos and
     the icons in color are images loaded as they come into view: with them loaded at once,
     Chrome took 117 seconds to finish loading the file on an Apple M3 Max; loaded as they
@@ -334,6 +340,7 @@ a visible scope leave the showroom as it was.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Add two interactive studies and the parcel service to the tour. Count the badges among the assets. |
 | 2026-12-26 | Add the nested layout and correct the count of repository stories. |
 | 2026-12-26 | Added Payment Lifecycle in Stories and the overview in Repositories. |
 | 2026-12-26 | The tile A story inside another page has a fifth state, 320 pixels with wider letters ([the note](../../verification/2026-12-26-the-two-checks-that-failed-on-linux.md)). |

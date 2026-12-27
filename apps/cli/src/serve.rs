@@ -650,7 +650,18 @@ mod tests {
             "<a href=\"play/golden/payment-lifecycle/document.lcl.xml\">Payment Lifecycle</a>"
         ));
         assert!(!body.contains("generated/payment-platform.lcl.xml"));
-        assert!(body.contains("4 documents. Choose one to play it, or open it in the studio."));
+        for (slug, title) in [
+            ("essence-of-derivatives", "Essence of Derivatives"),
+            (
+                "market-structure-and-trading",
+                "Market Structure and Trading",
+            ),
+        ] {
+            assert!(body.contains(&format!(
+                r#"<a href="play/golden/{slug}/document.lcl.xml">{title}</a>"#
+            )));
+        }
+        assert!(body.contains("6 documents. Choose one to play it, or open it in the studio."));
         assert!(body.contains("<a href=\"studio/\">Open the studio</a> to start a story"));
         assert!(reply.policy.contains("default-src 'none'"));
     }

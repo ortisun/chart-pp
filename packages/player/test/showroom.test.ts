@@ -266,6 +266,13 @@ describe("the stories of the showroom", () => {
     expect(storyFeatures(osi)).toEqual(["groups", "reveal", "spotlight", "move", "zoom", "pan", "states of a component", "morph", "checkpoints"]);
   });
 
+  test("identify each interactive study from its compiled view", () => {
+    const math = JSON.parse(inject("plans")["essence-of-derivatives"] ?? "null") as Plan;
+    const market = JSON.parse(inject("plans")["market-structure-and-trading"] ?? "null") as Plan;
+    expect(storyFeatures(math)[0]).toBe("a secant and its limit");
+    expect(storyFeatures(market)[0]).toBe("synthetic market replay");
+  });
+
   test("name automatic layout and routed connectors first when the compiler placed a box", () => {
     const laid = JSON.parse(inject("plans")["automatic-layout"] ?? "null") as Plan;
     expect(storyFeatures(laid)).toEqual(["automatic layout", "routed connectors", "reveal"]);

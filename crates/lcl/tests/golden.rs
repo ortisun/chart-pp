@@ -384,3 +384,12 @@ fn payment_lifecycle_composes_the_trace_with_the_checkout_and_process() {
     }
     assert!(plan.evidence.iter().any(|e| e.id == "pay-seen"));
 }
+
+#[test]
+fn the_derivative_and_the_market_play_from_signals() {
+    for name in ["essence-of-derivatives", "market-structure-and-trading"] {
+        let story = golden(name, &[]);
+        assert_eq!(story.stories[0].scenes.len(), 4);
+        assert!(story.stories[0].scenes.iter().all(|s| s.duration_ms > 0));
+    }
+}

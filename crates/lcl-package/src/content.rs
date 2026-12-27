@@ -107,6 +107,8 @@ pub enum Kind {
     Svg,
     /// A PNG image, `.png`.
     Png,
+    /// A JPEG or WebP picture checked by the image reader of LCL.
+    Picture,
 }
 
 impl Kind {
@@ -155,6 +157,7 @@ impl Kind {
             Some("bpmn" | "bpmn2") => Some(Self::Bpmn),
             Some("svg") => Some(Self::Svg),
             Some("png") => Some(Self::Png),
+            Some("jpg" | "jpeg" | "webp") => Some(Self::Picture),
             _ => None,
         }
     }
@@ -167,13 +170,18 @@ impl Kind {
             Self::Library => lcl::library::MAX_BYTES,
             Self::Manifest | Self::Mermaid | Self::Svg => 1024 * 1024,
             Self::Drawio | Self::Bpmn => 8 * 1024 * 1024,
+            Self::Picture => lcl::image::MAX_IMAGE_BYTES,
             Self::Excalidraw | Self::Png => 16 * 1024 * 1024,
         }
     }
 }
 
 /// Why the content of a file is refused for its kind, or None.
-pub(crate) fn refused_content(kind: Kind, bytes: &[u8]) -> Option<(&'static str, String)> {
+pub(crate) fn refused_content(
+    path: &str,
+    kind: Kind,
+    bytes: &[u8],
+) -> Option<(&'static str, String)> {
     match kind {
         // The compiler reports a document that is not UTF-8 with `LCL-P015`, where it is.
         Kind::Document => None,
@@ -184,6 +192,9 @@ pub(crate) fn refused_content(kind: Kind, bytes: &[u8]) -> Option<(&'static str,
         | Kind::Bpmn
         | Kind::Library
         | Kind::Layer => text(bytes).err().map(|problem| ("LCL-R027", problem)),
+        Kind::Picture => lcl::image::check(path, bytes)
+            .err()
+            .map(|problem| ("LCL-R027", problem)),
         Kind::Png => png(bytes).err().map(|problem| ("LCL-R027", problem)),
         Kind::Svg => match text(bytes) {
             Err(problem) => Some(("LCL-R027", problem)),

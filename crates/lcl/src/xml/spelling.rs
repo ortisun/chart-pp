@@ -92,6 +92,9 @@ pub(crate) fn field_spelling(schema: &ObjectSchema, name: &str) -> Option<Spelli
 /// Each part of a document: its schema, the name of its element in a list, and the name of
 /// its type in the XSD. A test checks that every part the schema can reach is here.
 pub(crate) static PARTS: &[(&ObjectSchema, &str, &str)] = &[
+    (&definition::DERIVATIVE, "derivative", "Derivative"),
+    (&definition::MARKET, "market", "Market"),
+    (&definition::CANDLE, "candle", "Candle"),
     (&definition::ROOT, "lcl", "File"),
     (&definition::DOCUMENT, "document", "Document"),
     (&definition::IMPORT, "import", "Import"),

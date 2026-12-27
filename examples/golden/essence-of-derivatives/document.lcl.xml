@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 ../../../packages/contracts/lcl-1.0.xsd"
+     version="1.0">
+  <document id="essence-of-derivatives" title="Essence of Derivatives" language="en"/>
+
+  <model>
+    <signals>
+      <signal id="h" initial="2" range="0, 2"/>
+      <signal id="step" initial="0" range="0, 2"/>
+    </signals>
+  </model>
+
+  <views>
+    <canvas id="chart" size="1920, 1080">
+      <derivative run="h" stage="step" coefficient="0.5" point="1"/>
+    </canvas>
+  </views>
+
+  <stories>
+    <story id="main" audience="student">
+      <scenes>
+        <scene id="secant" title="A line through two points" view="chart">
+          <description>The curve gives height at any horizontal position. From x = 1 to x = 3 the height rises by 4 over a run of 2. That makes the slope 2.</description>
+          <actions>
+            <wait duration="3s"/>
+          </actions>
+        </scene>
+        <scene id="expand" title="Expand the square" view="chart">
+          <description>Expand the square in the numerator. The constant terms cancel. Both descriptions give the same rise for every step h.</description>
+          <actions>
+            <set signal="step" to="1" duration="1500ms" easing="linear"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="divide" title="Cancel the common factor" view="chart">
+          <description>For h greater than zero, divide the rise by h. This gives 1 + h/2. At zero the original quotient has no value.</description>
+          <actions>
+            <set signal="step" to="2" duration="1500ms" easing="linear"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="limit" title="The tangent at one" view="chart">
+          <description>Move h toward zero. The second point approaches the first and the slope approaches 1. At zero we draw the limiting tangent. Try the slider to compare the lines.</description>
+          <actions>
+            <set signal="h" to="0" duration="6s" easing="linear"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+      </scenes>
+    </story>
+  </stories>
+</lcl>

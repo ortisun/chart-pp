@@ -23,6 +23,9 @@ export function outlineAt(index: PlanIndex, position: Position, options: StateOp
   const state = stateAt(index, position, options);
   const frame = compose(index, state);
   const shown: string[] = [];
+  const study = index.view(frame.view);
+  if (study?.derivative) shown.push("Quadratic curve, slope and difference quotient");
+  if (study?.market) shown.push("Synthetic candles and hypothetical trades");
   for (const node of frame.nodes) {
     // A node a spotlight dims is still shown; one that is still appearing is not yet.
     // A part of a Mermaid file's backdrop is shown from the first frame (design 23).

@@ -613,3 +613,40 @@ describe("the player", () => {
     player = new Player(root, plan("osi-model"), theme, { reducedMotion: false });
   });
 });
+
+describe("controls for a study", () => {
+  test("a zero run shows the limiting line, then restarting clears the override", () => {
+    player = new Player(root, plan("essence-of-derivatives"), theme, { reducedMotion: false });
+    const input = root.querySelector<HTMLInputElement>(".lc-study input")!;
+    input.value = "0";
+    input.dispatchEvent(new Event("input"));
+    expect(root.querySelector('[data-key="heading"]')?.getAttribute("text-anchor")).toBe("start");
+    expect(text("svg")).toContain("Tangent at x = 1");
+    expect(text(".lc-study output")).toContain("1.000");
+    player.restart();
+    expect(input.value).toBe("2");
+    expect(text("svg")).toContain("Slope between two points");
+  });
+
+  test("retrospective labels cannot persist after a seek", () => {
+    player = new Player(root, plan("market-structure-and-trading"), theme, { reducedMotion: false });
+    const toggle = root.querySelector<HTMLButtonElement>(".lc-study button")!;
+    const input = root.querySelector<HTMLInputElement>(".lc-study input")!;
+    input.value = "7";
+    input.dispatchEvent(new Event("input"));
+    const before = text(".lc-study output");
+    expect(text(".lc-study")).not.toContain("Target reached");
+    toggle.click();
+    expect(text(".lc-study")).toContain("Target reached");
+    expect(toggle.getAttribute("aria-pressed")).toBe("true");
+    expect(input.disabled).toBe(true);
+    toggle.click();
+    expect(input.value).toBe("7");
+    expect(input.disabled).toBe(false);
+    expect(text(".lc-study output")).toBe(before);
+    toggle.click();
+    player.seek(100);
+    expect(toggle.getAttribute("aria-pressed")).toBe("false");
+    expect(text(".lc-study")).not.toContain("Target reached");
+  });
+});
