@@ -1,6 +1,6 @@
 // A study and its controls always read the same clock. Geometry, text and the numbers
 // in the exported frame are produced by the same functions as the interactive view.
-import type { Derivative, Market, View } from "@lonely-chart/contracts";
+import type { Derivative, Math as MathStudy, MathFormula, Market, View } from "@lonely-chart/contracts";
 import type { Mark } from "./marks.ts";
 import { type Paint, ACCENT, BLUE, FOREGROUND, MUTED, ORANGE, TEAL, VERMILION } from "./paint.ts";
 
@@ -60,6 +60,21 @@ export function derivativeAt(d: Derivative, value: number) {
     ];
     const slope = 2 * d.coefficient * d.point + d.coefficient * h;
     return { steps, checker: "Polynomial coefficients", slope, quotient: h === 0 ? null : slope, h };
+}
+
+/** Evaluate a polynomial by Horner's method. */
+function polynomialAt(coefficients: readonly number[], x: number): number {
+    return coefficients.reduceRight((value, coefficient) => value * x + coefficient, 0);
+}
+
+/** The secant or limiting tangent of a declarative math study. */
+export function mathAt(study: MathStudy, value: number) {
+    const h = clamp(value, 0, Math.max(0, study.function.domain[1] - study.secant.at));
+    const p = study.secant.at;
+    const f = (x: number) => polynomialAt(study.function.coefficients, x);
+    const derivative = study.function.coefficients.slice(1).map((coefficient, power) => coefficient * (power + 1));
+    const slope = h === 0 ? polynomialAt(derivative, p) : (f(p + h) - f(p)) / h;
+    return { h, slope, quotient: h === 0 ? null : slope };
 }
 
 interface Trade {
@@ -139,37 +154,84 @@ const line = (key: string, x: number, y: number, X: number, Y: number, color = M
 const dot = (key: string, x: number, y: number, color: Paint) =>
     path(key, `M${x - 11} ${y}a11 11 0 1 0 22 0a11 11 0 1 0 -22 0`, color, 2, 1);
 
-function graph(d: Derivative, value: number, stage: number): Mark[] {
-    const { h, slope, steps, checker } = derivativeAt(d, value);
-    const a = d.coefficient;
-    const p = d.point;
+type MathLike =
+    | { readonly legacy: Derivative }
+    | { readonly study: MathStudy };
+
+function formulaMarks(formulas: readonly MathFormula[], stage: number, x: number): Mark[] {
+    if (!formulas.length) return [];
+    const from = formulas[Math.max(0, Math.min(formulas.length - 1, Math.floor(stage)))]!;
+    const to = formulas[Math.max(0, Math.min(formulas.length - 1, Math.ceil(stage)))]!;
+    const progress = stage - Math.floor(stage);
+    const positions = (formula: MathFormula) => new Map(formula.terms.map((term, index) => [term.id, { term, x: x + 45 + index * (500 / Math.max(1, formula.terms.length - 1)) }]));
+    const before = positions(from);
+    const after = positions(to);
+    const ids = [...new Set([...before.keys(), ...after.keys()])];
+    const marks = ids.map((id) => {
+        const a = before.get(id);
+        const b = after.get(id);
+        const opacity = a && b ? 1 : a ? 1 - progress : progress;
+        const at = a && b ? a.x + (b.x - a.x) * progress : (a ?? b)!.x;
+        const term = progress < 0.5 ? (a ?? b)!.term : (b ?? a)!.term;
+        return label(`formula-term:${id}`, term.text, at, 690, 42, id.includes("common") ? ORANGE : FOREGROUND, id === "linear" || id === "remainder", opacity);
+    });
+    marks.push(
+        label("proof", `${from.checker.replaceAll("-", " ")} · ${from.status}`, x, 847, 29, TEAL, true),
+        label("domain", from.condition ? `This step requires ${from.condition}.` : "The checker proves the polynomial identity.", x, 904, 30),
+    );
+    return marks;
+}
+
+function graph(source: MathLike, value: number, stage: number): Mark[] {
+    const study = "study" in source ? source.study : null;
+    const legacy = "legacy" in source ? source.legacy : null;
+    const analysis = study ? mathAt(study, value) : derivativeAt(legacy!, value);
+    const { h, slope } = analysis;
+    const coefficients = study?.function.coefficients ?? [0, 0, legacy!.coefficient];
+    const p = study?.secant.at ?? legacy!.point;
     const r = p + h;
-    const end = Math.max(3.4, p + 2.3);
-    const f = (x: number) => a * x * x;
-    const max = Math.max(0.2, Math.ceil(f(end) * 2) / 2);
-    const X = (x: number) => 140 + (940 * (1 + x)) / (1 + end);
-    const Y = (y: number) => 858 - (610 * y) / max;
+    const start = study?.function.domain[0] ?? -1;
+    const end = study?.function.domain[1] ?? Math.max(3.4, p + 2.3);
+    const f = (x: number) => polynomialAt(coefficients, x);
+    const yLow = study?.axes.y[0] ?? -Math.max(0.2, Math.ceil(f(end) * 2) / 2) * 0.16;
+    const yHigh = study?.axes.y[1] ?? Math.max(0.2, Math.ceil(f(end) * 2) / 2);
+    const xLow = study?.axes.x[0] ?? start;
+    const xHigh = study?.axes.x[1] ?? end;
+    const xTick = study?.axes.x[2] ?? 1;
+    const yTick = study?.axes.y[2] ?? (yHigh - yLow) / 4;
+    const left = study?.axes.at[0] ?? 140;
+    const top = study?.axes.at[1] ?? 248;
+    const width = study?.axes.size[0] ?? 940;
+    const height = study?.axes.size[1] ?? 610;
+    const X = (x: number) => left + (width * (x - xLow)) / (xHigh - xLow);
+    const Y = (y: number) => top + height - (height * (y - yLow)) / (yHigh - yLow);
+    const xAxisY = Y(clamp(0, yLow, yHigh));
+    const yAxisX = X(clamp(0, xLow, xHigh));
     const tangent = (x: number) => f(p) + slope * (x - p);
-    const from = Math.max(-1, slope ? p + (-max * 0.16 - f(p)) / slope : -1);
-    const to = Math.min(end, slope ? p + (max - f(p)) / slope : end);
-    const axis = Math.round(stage);
-    const factor = fmt(2 * a * p);
+    const from = Math.max(start, slope ? p + (yLow - f(p)) / slope : start);
+    const to = Math.min(end, slope ? p + (yHigh - f(p)) / slope : end);
+    const axis = Math.max(0, Math.min(2, Math.round(stage)));
+    const derivative = coefficients.slice(1).map((coefficient, power) => coefficient * (power + 1));
+    const factor = fmt(polynomialAt(derivative, p));
     const marks: Mark[] = [
         label("heading", h === 0 ? "Tangent at x = " + fmt(p) : "Slope between two points", 100, 110, 58, FOREGROUND, true),
-        label("function", a === 0.5 ? "f(x) = x² / 2" : `f(x) = ${fmt(a)}x²`, 100, 171, 38, BLUE, true),
-        line("x", X(-1), Y(0), X(end) + 30, Y(0)),
-        line("y", X(0), Y(-max * 0.16), X(0), Y(max) - 20),
-        label("x-name", "x", X(end) + 42, Y(0) + 10),
-        label("y-name", "y", X(0) - 10, Y(max) - 44),
+        label("function", study?.function.label ?? (legacy!.coefficient === 0.5 ? "f(x) = x² / 2" : `f(x) = ${fmt(legacy!.coefficient)}x²`), 100, 171, 38, BLUE, true),
+        line("x", X(xLow), xAxisY, X(xHigh), xAxisY),
+        line("y", yAxisX, Y(yLow), yAxisX, Y(yHigh)),
+        label("x-name", "x", X(xHigh) + 12, xAxisY + 10),
+        label("y-name", "y", yAxisX - 10, Y(yHigh) - 44),
     ];
-    for (let i = -1; i <= Math.floor(end); i++) {
-        marks.push(line("tick" + i, X(i), Y(0) - 8, X(i), Y(0) + 8), label("nx" + i, String(i), X(i) - 10, Y(0) + 48, 28, MUTED));
+    const values = (low: number, high: number, interval: number) =>
+        Array.from({ length: Math.floor((high - low) / interval + 1e-9) + 1 }, (_, index) => low + interval * index)
+            .filter((tick) => tick <= high + interval * 1e-9);
+    for (const [index, tick] of values(xLow, xHigh, xTick).entries()) {
+        marks.push(line("x-tick-" + index, X(tick), xAxisY - 8, X(tick), xAxisY + 8), label("x-number-" + index, fmt(tick), X(tick) - 10, xAxisY + 48, 28, MUTED));
     }
-    for (let i = 1; i <= 4; i++) {
-        const y = (max * i) / 4;
-        marks.push(line("ytick" + i, X(0) - 8, Y(y), X(0) + 8, Y(y)), label("ny" + i, fmt(y), X(0) - 119, Y(y) + 9, 26, MUTED));
+    for (const [index, tick] of values(yLow, yHigh, yTick).filter((tick) => Math.abs(tick) > 1e-12).entries()) {
+        marks.push(line("y-tick-" + index, yAxisX - 8, Y(tick), yAxisX + 8, Y(tick)), label("y-number-" + index, fmt(tick), yAxisX - 119, Y(tick) + 9, 26, MUTED));
     }
-    marks.push(path("parabola", `M${X(-1)} ${Y(f(-1))}Q${X((end - 1) / 2)} ${Y(-a * end)} ${X(end)} ${Y(f(end))}`, BLUE, 7));
+    const samples = Array.from({ length: 65 }, (_, index) => start + ((end - start) * index) / 64);
+    marks.push(path("parabola", samples.map((sample, index) => `${index ? "L" : "M"}${X(sample)} ${Y(f(sample))}`).join(""), BLUE, 7));
     if (h > 0) {
         marks.push(line("run", X(p), Y(f(p)), X(r), Y(f(p)), ORANGE, 4, true), line("rise", X(r), Y(f(p)), X(r), Y(f(r)), ORANGE, 4, true));
         if (h > 0.35) marks.push(label("h-label", "h", X((r + p) / 2) - 10, Y(f(p)) + 37, 30, ORANGE, true));
@@ -179,12 +241,18 @@ function graph(d: Derivative, value: number, stage: number): Mark[] {
     const x = 1210;
     marks.push(
         label("step", `0${axis + 1}   /   ${["RISE OVER RUN", "EXPAND", "CANCEL"][axis]}`, x, 243, 28, MUTED, true),
-        label("slope-label", h === 0 ? "Limiting slope" : "Secant slope", x, 340, 37),
-        label("slope", slope.toFixed(3), x, 440, 88, ACCENT, true),
+        label("slope-label", study?.number.prefix ?? (h === 0 ? "Limiting slope" : "Secant slope"), x, 340, 37),
+        label("slope", slope.toFixed(study?.number.decimals ?? 3), x, 440, 88, ACCENT, true),
         label("input", `h = ${h.toFixed(3)}`, x, 504, 40, ORANGE, true),
         line("divider", x, 555, 1810, 555, MUTED, 1),
     );
     // The same terms move into position as h cancels. Their keys survive seeking.
+    if (study) {
+        marks.push(...formulaMarks(study.formulas, stage, x), label("limit", `As h → 0, the slope → ${factor}.`, x, 958, 30, MUTED));
+        return marks;
+    }
+    const { steps, checker } = derivativeAt(legacy!, value);
+    const a = legacy!.coefficient;
     const expand = Math.min(1, stage);
     const cancel = Math.max(0, stage - 1);
     if (expand < 1)
@@ -218,6 +286,34 @@ function graph(d: Derivative, value: number, stage: number): Mark[] {
         label("limit", `As h → 0, the slope → ${factor}.`, x, 958, 30, MUTED),
     );
     return marks;
+}
+
+/** Marks of a declarative mathematics study at one sought input and formula stage. */
+export function mathMarks(study: MathStudy, value: number, stage: number): Mark[] {
+    const finite = (numbers: readonly number[]) => numbers.every(Number.isFinite);
+    const text = (value: string) => value.length > 0 && value.length <= 256;
+    const boundedTicks = (axis: readonly number[]) => (axis[1]! - axis[0]!) / axis[2]! <= 256;
+    const valid =
+        text(study.axes.id) && text(study.function.id) && text(study.secant.id) && text(study.number.id) &&
+        study.axes.x.length === 3 && finite(study.axes.x) && study.axes.x[0] < study.axes.x[1] && study.axes.x[2] > 0 && boundedTicks(study.axes.x) &&
+        study.axes.y.length === 3 && finite(study.axes.y) && study.axes.y[0] < study.axes.y[1] && study.axes.y[2] > 0 && boundedTicks(study.axes.y) &&
+        study.axes.at.length === 2 && finite(study.axes.at) && study.axes.size.length === 2 && finite(study.axes.size) && study.axes.size.every((size) => size >= 100 && size <= 1920) &&
+        study.function.on === study.axes.id && study.secant.on === study.axes.id && study.secant.curve === study.function.id && study.number.source === study.secant.id && text(study.function.variable) && text(study.secant.run) && text(study.secant.stage) && study.secant.run !== study.secant.stage &&
+        study.function.coefficients.length >= 1 && study.function.coefficients.length <= 9 && finite(study.function.coefficients) && study.function.coefficients.every((coefficient) => Math.abs(coefficient) <= 1e9) &&
+        finite(study.function.domain) && study.function.domain[0] < study.function.domain[1] && study.function.domain[0] >= study.axes.x[0] && study.function.domain[1] <= study.axes.x[1] &&
+        Number.isFinite(study.secant.at) && study.secant.at >= study.function.domain[0] && study.secant.at <= study.function.domain[1] &&
+        Number.isInteger(study.number.decimals) && study.number.decimals >= 0 && study.number.decimals <= 6 && text(study.function.label) && text(study.number.prefix) &&
+        study.formulas.length >= 1 && study.formulas.length <= 8 && study.formulas.every((formula, index) => {
+            const ids = formula.terms.map((term) => term.id);
+            const condition = Boolean(formula.condition && text(formula.condition));
+            const status =
+                (formula.status === "verified" && formula.equivalentTo === "rise" && !formula.condition) ||
+                (formula.status === "conditional" && formula.equivalentTo === "slope" && condition) ||
+                (formula.status === "numerical" && (formula.equivalentTo === "rise" ? !formula.condition : condition));
+            return formula.stage === index && text(formula.id) && formula.checker === "polynomial-coefficients" && (formula.equivalentTo === "rise" || formula.equivalentTo === "slope") && status && formula.terms.length >= 1 && formula.terms.length <= 24 && new Set(ids).size === ids.length && formula.terms.every((term) => text(term.id) && text(term.text));
+        });
+    if (!valid) throw new Error("Invalid mathematics study.");
+    return graph({ study }, value, clamp(stage, 0, study.formulas.length - 1));
 }
 
 function tape(m: Market, value: number, hindsight: boolean): Mark[] {
@@ -328,10 +424,14 @@ interface Controls {
 /** Render only the built-in studies. A downloaded plan is subject to the same bounds. */
 export function studyMarks(view: View | undefined, read: (name: string) => number, options: Controls): Mark[] {
     const d = view?.derivative;
+    const math = view?.math;
     const m = view?.market;
+    if (math) {
+        return mathMarks(math, options.studyValue ?? read(math.secant.run), read(math.secant.stage));
+    }
     if (d) {
         if (!(d.coefficient >= 0.01 && d.coefficient <= 10 && d.point >= 0 && d.point <= 2)) throw new Error("Invalid quadratic.");
-        return graph(d, options.studyValue ?? read(d.run), clamp(read(d.stage), 0, 2));
+        return graph({ legacy: d }, options.studyValue ?? read(d.run), clamp(read(d.stage), 0, 2));
     }
     if (m) {
         if (

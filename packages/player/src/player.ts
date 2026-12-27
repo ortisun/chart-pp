@@ -190,7 +190,7 @@ export class Player {
     this.elements = build(root, plan, story, this.embedded);
     this.theme = theme;
     this.renderer = createRenderer(this.elements.canvas, theme);
-    if (plan.views.some(view => view.derivative || view.market)) {
+    if (plan.views.some((view) => view.derivative || view.math || view.market)) {
       this.study = new StudyControls(this.elements.side, () => this.pause());
     }
     // Opening the menu pauses the story, so the frame chosen is the frame the viewer sees.

@@ -2008,7 +2008,7 @@ imports:
 ```
 
 ```text
-error LCL-R005 at 6:14: There is no library `databases`. The libraries are `lonely-chart/kubernetes` and `lonely-chart/networking`.
+error LCL-R005 at 6:14: There is no library `databases`. The libraries are `lonely-chart/kubernetes`, `lonely-chart/math` and `lonely-chart/networking`.
 ```
 
 A library of your own names the file it was looked for in ([fixture 93](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/93-own-library-missing)):
@@ -3974,15 +3974,16 @@ warning LCL-R096 at 15:32: The image `screens/form.png` was not read here: this 
 **What to do.** Nothing in the document. Play it from the offline file of
 `lonely-chart build --html` or from `lonely-chart serve`, which carry the picture.
 
-### `LCL-R097` A derivative has invalid inputs
+### `LCL-R097` A mathematics study has invalid inputs
 
-Changing the run must leave the expansion stage independent.
+Changing the run must leave the formula stage independent, and every displayed formula must
+be the polynomial identity it claims to be.
 
 | | |
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 151](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/151-derivative-input) |
+| **Fixtures** | [fixture 151](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/151-derivative-input), [fixture 154](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/154-false-mathematics) |
 | **Since** | 2026-12-26 |
 
 **Why.** See the [bounds of a study](plan.md#studies-on-a-canvas). The following
@@ -4015,7 +4016,12 @@ document breaks one of them.
 error LCL-R097 at 17:7: A derivative needs distinct input signals for run and stage, a coefficient from 0.01 to 10 and a point from 0 to 2. Give the market a separate canvas.
 ```
 
-**What to do.** Define two input signals with initial values and use one for each name.
+**What to do.** Define two input signals with initial values and use one for each name. For
+the official mathematics components, give one axes, function, secant and number, consecutive
+formula stages and one term identifier per term. Make every `rise` formula equal
+`f(at-x + h) - f(at-x)`; make every conditional `slope` formula equal that rise divided by
+`h`. The compiler compares their complete coefficient arrays and refuses fixture 154's
+`h + h^2/3` for the curve `x^2/2`.
 
 ### `LCL-R098` A market cannot replay its candles
 

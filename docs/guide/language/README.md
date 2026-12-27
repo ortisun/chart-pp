@@ -20,6 +20,7 @@ check it. They are in the order a writer needs them.
 | [Place an asset on a canvas](place-an-asset.md) | Import an asset set, draw a box with one of its drawings, color it with the theme, and correct a wrong name |
 | [Cite the evidence behind a story](cite-evidence.md) | Declare a repository, write records that point at its code, interface, tests and pages, cite them from the model, and choose the class each claim deserves |
 | [Bind a value to a signal](bind-a-value-to-a-signal.md) | Declare signals, derive others with expressions, bind a part's place to them, and correct what the compiler reports about an expression |
+| [Write a mathematics study](write-a-mathematics-study.md) | Plot a bounded polynomial with the official mathematics components, identify terms across formula stages, animate a secant and have the compiler prove each identity |
 | [Build a plan](build-a-plan.md) | Compile a document into the plan the player plays with `lonely-chart build`, and read the JSON it writes |
 | [Draw a view from a Mermaid file](draw-a-view-from-a-mermaid-file.md) | Make a view from a Mermaid flowchart or sequence diagram, bind its nodes and edges to the model, and correct what the compiler reports |
 | [Draw a view from an Excalidraw file](draw-a-view-from-an-excalidraw-file.md) | Make a view from an Excalidraw sketch, tag its shapes with a link `#tag`, bind them to the model by tag or by id, and correct what the compiler reports |

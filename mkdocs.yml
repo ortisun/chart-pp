@@ -37,6 +37,7 @@ nav:
           - "Place an asset on a canvas": guide/language/place-an-asset.md
           - "Cite the evidence behind a story": guide/language/cite-evidence.md
           - "Bind a value to a signal": guide/language/bind-a-value-to-a-signal.md
+          - "Write a mathematics study": guide/language/write-a-mathematics-study.md
           - "Build a plan": guide/language/build-a-plan.md
           - "Draw a view from a Mermaid file": guide/language/draw-a-view-from-a-mermaid-file.md
           - "Draw a view from a Draw.io file": guide/language/draw-a-view-from-a-drawio-file.md

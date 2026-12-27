@@ -41,24 +41,26 @@ export class StudyControls {
     update(index: PlanIndex, frame: Frame, position: Position, reducedMotion: boolean): void {
         const view = index.view(frame.view);
         const d = view?.derivative;
+        const math = view?.math;
         const market = view?.market;
-        this.root.hidden = !market && !d;
-        if (!market && !d) return;
+        this.root.hidden = !market && !d && !math;
+        if (!market && !d && !math) return;
         const read = signalReader(index.plan.model.signals ?? [], stateAt(index, position, { reducedMotion }).signals);
         const h = this.override.hindsight === true;
-        this.title.textContent = d ? "Horizontal step h" : "Completed candles";
-        this.input.min = d ? "0" : "1";
-        this.input.step = d ? "0.01" : "1";
-        this.input.max = String(market?.candles.length ?? 2);
-        this.input.value = String(h ? this.input.max : (this.override.studyValue ?? (d ? read(d.run) : Math.floor(read(market!.clock)))));
+        this.title.textContent = d || math ? "Horizontal step h" : "Completed candles";
+        this.input.min = d || math ? "0" : "1";
+        this.input.step = d || math ? "0.01" : "1";
+        const mathRange = math ? index.plan.model.signals.find((signal) => signal.id === math.secant.run)?.range : undefined;
+        this.input.max = String(market?.candles.length ?? mathRange?.[1] ?? 2);
+        this.input.value = String(h ? this.input.max : (this.override.studyValue ?? (d || math ? read(d?.run ?? math!.secant.run) : Math.floor(read(market!.clock)))));
         this.input.disabled = h;
         this.history.hidden = !market;
         this.history.setAttribute("aria-pressed", String(h));
-        const keys = d
+        const keys = d || math
             ? ["input", "slope-label", "slope", "proof", "domain"]
             : ["mode", "close", "resistance", "support", "outcome", "entry", "orders", "net"];
         const words = frame.marks.flatMap((m) => (m.kind === "text" && keys.includes(m.key) ? [m.text] : [])).join(" · ");
-        this.input.setAttribute("aria-valuetext", d ? "h = " + this.input.value : this.input.value + " completed");
+        this.input.setAttribute("aria-valuetext", d || math ? "h = " + this.input.value : this.input.value + " completed");
         if (this.output.textContent !== words) this.output.textContent = words;
     }
 }

@@ -143,6 +143,7 @@ The compiler checks how a record is written, never whether it still holds.
 | `kind` | string | `canvas`, `mermaid`, `drawio`, `excalidraw`, `bpmn` or `image` |
 | `size` | array of two whole numbers, absent for a view of 1920 by 1080 | The size of a Mermaid or a Draw.io view whose drawing does not fit 1920 by 1080 with a margin of 40: the drawing and its margins at 16:9, in scene units. The player reads it when `properties` has no `size` ([design 23](../architecture/designs/23-mermaid-views.md), decision 14). Example: `[2304, 1296]` |
 | `properties` | object of [values](#a-value) | The other keys of the view as written, such as `size`, `background`, `layout` or `source`, in the order of the schema, then the keys it does not know in the order written: the order of [the canonical form](../guide/language/format-a-document.md), so formatting a document never changes its plan. The view of a drill-down has the `source` of the view it comes from, the subprocess as its `diagram`, and the subprocess's name as its `title` |
+| `math` | object, absent | A declarative [mathematics study](#studies-on-a-canvas) lowered from the official `lonely-chart/math` components |
 | `derivative` | object, absent | A [quadratic study](#studies-on-a-canvas) |
 | `market` | object, absent | A [synthetic replay](#studies-on-a-canvas) |
 | `appearances` | array of [appearances](#an-appearance) | The appearances, in the order they are drawn |
@@ -223,8 +224,28 @@ The images of fixture 137:
 ### Studies on a canvas
 
 A canvas can carry one study. Use the default size of 1920 by 1080. Drawings use the
-theme and the same marks as the animation engine. In XML each study is a child element
-of `canvas`. In YAML it is an object at the same key.
+theme and the same marks as the animation engine. A current mathematics study is assembled
+from appearances of the five official components `math.axes`, `math.function`,
+`math.secant`, `math.number` and `math.formula`; the [guide](../guide/language/write-a-mathematics-study.md)
+shows its LCL.
+
+The plan's `math` object holds `axes` (`id`, three-number `x` and `y` ranges, `at`, `size`),
+`function` (`id`, `on`, `variable`, expression `value`, polynomial `coefficients`, `domain`,
+`label`), `secant` (`id`, `on`, `curve`, `at`, `run`, `stage`), `number` (`id`, `source`,
+`prefix`, `decimals`) and `formulas`. Each formula has `id`, consecutive `stage`, `checker`,
+`equivalentTo`, checked expression `value`, compiler-produced `status`, optional `condition`
+and `terms`; each term has stable `id` and displayed `text`.
+
+The compiler supports finite polynomials through degree 8 and compares all coefficients
+with the rise or, under a stated nonzero condition, its quotient by the run. Exact equality
+is `verified`, or `conditional` for the quotient. A difference within 64 floating-point
+epsilons at the coefficient's scale is `numerical`; it is not called an exact proof.
+`unverified` is refused, so it never occurs in a valid plan. The runtime independently keeps
+the same ranges, no more than 256 tick intervals on an axis, 1 to 8 formulas and 1 to 24
+terms a formula when it receives a plan directly.
+
+The older `derivative` object below remains readable for existing plans. New documents use
+the official components.
 
 ```xml
 <derivative run="h" stage="step" coefficient="0.5" point="1"/>
