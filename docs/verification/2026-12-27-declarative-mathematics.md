@@ -72,13 +72,13 @@ browser draws the formulas and zero-run limit without an error.
 
 On 2026-12-27 on an Apple M3 Max running macOS, Node.js 26.13.1 recorded the seven
 steps of the 18-second study. The first five runs warmed the runtime. Of 31 timed calls to
-`record` with `constructMathStudy` and the compiled study, the median took 7.307 ms and
-the 30th in ascending order took 8.241 ms. The same sampling of `frameAt(13000)` on the
-recording gave 0.848 and 0.940 ms. Other builds were running. These numbers exclude DOM
+`record` with `constructMathStudy` and the compiled study, the median took 7.586 ms and
+the 30th in ascending order took 8.547 ms. The same sampling of `frameAt(13000)` on the
+recording gave 0.856 and 0.991 ms. Other builds were running. These numbers exclude DOM
 layout, painting and the time to compile a document.
 
 The integrated template took 685,028 bytes. The editable HTML of Essence of Derivatives
-took 2,959,226 bytes including its source and WebAssembly compiler. Build it with
+took 2,959,202 bytes including its source and WebAssembly compiler. Build it with
 `lonely-chart build --html examples/golden/essence-of-derivatives/document.lcl.xml`.
 
 The tests in `packages/player/test/math-parity.test.ts` check the actual storyboard path,

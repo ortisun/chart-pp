@@ -12,7 +12,7 @@ export const derivativeOracle = (h: number): number => (h === 0 ? 1 : (0.5 * (1 
  * another hand-built animation.
  */
 export const derivativeStudy: MathStudy = {
-  axes: { id: "axes", at: [100, 110], size: [1040, 790], x: [-1, 4, 1], y: [-1, 6, 1] },
+  axes: { id: "axes", at: [160, 280], size: [930, 620], x: [-1, 4, 1], y: [-1, 6, 1] },
   function: {
     id: "parabola",
     on: "axes",
@@ -32,7 +32,7 @@ export const derivativeStudy: MathStudy = {
     label: "f(x) = x² / 2",
   },
   secant: { id: "secant-line", on: "axes", curve: "parabola", at: 1, run: "h", stage: "step" },
-  number: { id: "slope", source: "secant-line", prefix: "Secant slope", decimals: 3 },
+  number: { id: "slope", source: "secant-line", prefix: "Slope", decimals: 3 },
   formulas: [
     {
       id: "rise",

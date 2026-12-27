@@ -52,13 +52,13 @@ x range and the secant's `at-x` must stay inside the domain.
 <canvas id="chart" size="1920, 1080">
   <appearances>
     <appearance entity="axes" x-range="-1 4 1" y-range="-1 6 1"
-                at="100, 110" size="1040, 790"/>
+                at="160, 280" size="930, 620"/>
     <appearance entity="parabola" on="axes" variable="x"
                 curve="=x ^ 2 / 2" domain="-1, 3.4" label="f(x) = x² / 2"/>
     <appearance entity="secant-line" on="axes" curve-ref="parabola"
                 at-x="1" run="h" stage="step"/>
     <appearance entity="slope" source="secant-line"
-                prefix="Secant slope" decimals="3"/>
+                prefix="Slope" decimals="3"/>
     <appearance entity="rise" formula-stage="0"
                 checker="polynomial-coefficients" equivalent-to="rise"
                 terms="(1+h)^2/2 - 1/2" term-ids="after minus before"/>
