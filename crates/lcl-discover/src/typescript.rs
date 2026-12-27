@@ -106,30 +106,11 @@ pub fn read(text: &[u8], time: Duration) -> Result<File, Unread> {
 ///
 /// Never: the grammar is compiled into this crate, so setting it cannot fail.
 pub fn parse(text: &[u8], time: Duration) -> Result<(Tree, File), Unread> {
-    let mut parser = Parser::new();
-    parser
-        .set_language(&tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into())
-        .expect("the grammar of TypeScript is compiled in");
-    let start = Instant::now();
-    let mut slow = false;
-    let mut stop = |_: &tree_sitter::ParseState| {
-        if start.elapsed() > time {
-            slow = true;
-            ControlFlow::Break(())
-        } else {
-            ControlFlow::Continue(())
-        }
-    };
-    let length = text.len();
-    let tree = parser.parse_with_options(
-        &mut |at, _| if at < length { &text[at..] } else { &[] },
-        None,
-        Some(ParseOptions::new().progress_callback(&mut stop)),
-    );
-    if slow {
-        return Err(Unread::TooSlow);
-    }
-    let tree = tree.ok_or(Unread::NoTree)?;
+    let tree = parse_tree(
+        text,
+        time,
+        &tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into(),
+    )?;
     let file = {
         let root = tree.root_node();
         let mut file = File {
@@ -152,6 +133,38 @@ pub fn parse(text: &[u8], time: Duration) -> Result<(Tree, File), Unread> {
         file
     };
     Ok((tree, file))
+}
+
+/// Apply the same deadline to every compiled-in grammar.
+pub(crate) fn parse_tree(
+    text: &[u8],
+    time: Duration,
+    language: &tree_sitter::Language,
+) -> Result<Tree, Unread> {
+    let mut parser = Parser::new();
+    parser
+        .set_language(language)
+        .expect("the grammar is compiled in");
+    let start = Instant::now();
+    let mut slow = false;
+    let mut stop = |_: &tree_sitter::ParseState| {
+        if start.elapsed() > time {
+            slow = true;
+            ControlFlow::Break(())
+        } else {
+            ControlFlow::Continue(())
+        }
+    };
+    let length = text.len();
+    let tree = parser.parse_with_options(
+        &mut |at, _| if at < length { &text[at..] } else { &[] },
+        None,
+        Some(ParseOptions::new().progress_callback(&mut stop)),
+    );
+    if slow {
+        return Err(Unread::TooSlow);
+    }
+    tree.ok_or(Unread::NoTree)
 }
 
 fn line(node: Node<'_>) -> usize {

@@ -339,7 +339,7 @@ refreshes this example.
 
 ### `discover`
 
-Sweeps every file of a repository, reads its TypeScript, its OpenAPI description, its manifests and its documents in Markdown, and writes a document whose every entity and relation cites its evidence, with the views its six recipes draw (a map, a record, the states of a field, every request, and a sequence and a decision of a flow), with an inventory of every file beside it and, when asked, the facts the analyzers read.
+Sweeps every file of a repository, reads its TypeScript and [Python](../guide/repository/discover-a-repository.md#trace-a-parcel-in-python), its OpenAPI description, its manifests and its documents in Markdown, and writes a document whose every entity and relation cites its evidence, with the views its six recipes draw (a map, a record, the states of a field, every request, and a sequence and a decision of a flow), with an inventory of every file beside it and, when asked, the facts the analyzers read.
 
 | | |
 |---|---|
@@ -622,6 +622,7 @@ or the file from `build --html`) and choose **Export frame**
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Discover now reads Python through the same pipeline as TypeScript. |
 | 2026-12-26 | Add the pattern, form and slide budget of discovery. |
 | 2026-12-24 | `mcp` serves ten tools: `guide`, `storyboard` and `draft` take an agent from a subject to a new story ([Write a story with an agent](../guide/language/write-a-story-with-an-agent.md)). |
 | 2026-12-14 | `apply` refuses a proposal that holds a secret, with the status 1. |

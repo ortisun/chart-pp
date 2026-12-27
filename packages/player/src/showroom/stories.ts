@@ -69,6 +69,7 @@ export const REPOSITORY_DOCUMENTS: readonly string[] = [
   "tests/fixtures/valid/96-evidence/document.lcl.xml",
   "crates/lcl-discover/tests/payment-platform/document.lcl.xml",
   "crates/lcl-discover/tests/payment-overview/document.lcl.xml",
+  "crates/lcl-discover/tests/parcel-overview/document.lcl.xml",
   "tests/fixtures/valid/118-capture/document.lcl.xml",
 ];
 

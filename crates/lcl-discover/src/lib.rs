@@ -1,10 +1,10 @@
-//! Discovery: a repository of TypeScript read into a document of LCL whose every entity and
+//! Discovery: a repository of TypeScript or Python read into a document of LCL whose every entity and
 //! relation cites its evidence (design 26, Build step 3).
 //!
 //! [`discover`] sweeps every file of the repository first ([`sweep`]): in a working tree of
 //! Git the files the index tracks, each given a kind, and an [`sweep::Inventory`] that says
-//! which were read and why the others were not. It then reads each file of TypeScript with
-//! Tree-sitter ([`typescript`]) and the interface description `openapi.json`, and writes a
+//! which were read and why the others were not. It then reads each file of TypeScript or Python with
+//! Tree-sitter ([`analyzers`]) and the interface description `openapi.json`, and writes a
 //! document: one entity for each exported function and class, one relation for each direct
 //! call between them, and records of evidence that point at the source, the operations and
 //! the tests. Records read but not run are `unverified`, operations `documented`
@@ -119,7 +119,7 @@ pub struct Discovery {
     pub repository: String,
     /// The commit the claims were read at.
     pub revision: String,
-    /// The files of TypeScript read.
+    /// The source and test modules read.
     pub files: usize,
     /// The files read with a part the parser could not read.
     pub broken: Vec<String>,
@@ -359,8 +359,13 @@ fn run(
             ))
         },
     )?;
-    let files = analyzed.typescript.files;
-    let broken = analyzed.typescript.broken;
+    let mut files = analyzed.typescript.files;
+    files.extend(analyzed.python.files);
+    let broken = files
+        .iter()
+        .filter(|(_, f)| f.broken)
+        .map(|(path, _)| path.clone())
+        .collect();
     let facts = analyzed.facts;
     let operations = openapi(&swept.texts);
     inventory.finish();
@@ -527,7 +532,11 @@ struct Model {
 /// Whether a path is a file of tests.
 pub(crate) fn is_test(path: &str) -> bool {
     let name = path.rsplit('/').next().unwrap_or(path);
-    [".test.", ".spec."].iter().any(|part| name.contains(part))
+    (Path::new(name)
+        .extension()
+        .is_some_and(|ext| ext.eq_ignore_ascii_case("py"))
+        && (name.starts_with("test_") || name.ends_with("_test.py")))
+        || [".test.", ".spec."].iter().any(|part| name.contains(part))
         || path
             .split('/')
             .any(|part| matches!(part, "test" | "tests" | "__tests__"))

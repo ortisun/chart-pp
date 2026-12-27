@@ -49,7 +49,8 @@ Each box is a stage or what it writes; the arrows are the order they run in.
 *   **The analyzers** are plugins compiled into `crates/lcl-discover`, behind the trait
     `Analyzer`. Each claims files, reads one at a time into facts, then links the names of
     all its files. The analyzer of TypeScript reads with Tree-sitter, and resolves a call
-    through the imports and the types the code writes
+    through the imports and the types the code writes. Python uses the same parser with
+    its own grammar and resolves named imports and direct calls
     ([the facts](../reference/facts.md)).
 *   **The tracer**, `crates/lcl-discover/src/flows.rs`, reads facts alone. It finds the
     entry points, walks each flow from its entry point, and names its gaps
@@ -191,6 +192,7 @@ as **Continue**. More than five detours are paged under **More diagrams**. The b
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | The parcel service exercises a second grammar through the existing tracer and recipes. |
 | 2026-12-26 | Explain the main path and optional sequences. |
 | 2026-12-15 | Recipes: the six recipes that draw the views of a presentation, and how two views share an entity. |
 | 2026-12-13 | What it is not: `explore --capture` records `observed` evidence, not a trace of a flow. |

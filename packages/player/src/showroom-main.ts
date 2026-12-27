@@ -249,7 +249,7 @@ function build(): void {
   const repositories = section(
     "repositories",
     "Repositories",
-    "Follow a payment from the module map through the decisions to capture and refund. At the state diagram, choose a sequence or continue the walkthrough. Select a module to inspect its evidence. The other examples show the kinds of records and a capture of the Pay button.",
+    "Follow a payment from the module map through the decisions to capture and refund. At the state diagram, choose a sequence or continue the walkthrough. Follow a parcel from a Python route to its register and see why delivery can fail. Select a module to inspect its evidence. The other examples show the kinds of records and a capture of the Pay button.",
     grid(REPOSITORIES.map((story, at) => storyTile(story, "repository", (REPOSITORY_DOCUMENTS[at] ?? "").split("/").slice(0, -2).join("/")))),
   );
   const bindings = section(

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 https://raw.githubusercontent.com/ortisun/lonely-chart/main/packages/contracts/lcl-1.0.xsd"
+     version="1.0">
+  <document id="parcel-service-discovered" title="Overview of parcel-service"/>
+  <repositories>
+    <repository id="parcel-service" revision="781f349e50f73d613f7d0bcceb9edc22203ec875" root="examples/repositories/parcel-service"/>
+  </repositories>
+  <evidence>
+    <source id="parcels-api-py-router" claim="unverified" repository="parcel-service" path="parcels/api.py" symbol="Router" lines="6, 14"/>
+    <source id="parcels-api-py-router-init" claim="unverified" repository="parcel-service" path="parcels/api.py" symbol="Router.__init__" lines="7, 8"/>
+    <source id="parcels-api-py-router-post" claim="unverified" repository="parcel-service" path="parcels/api.py" symbol="Router.post" lines="10, 14"/>
+    <source id="parcels-api-py-create-parcel" claim="unverified" repository="parcel-service" path="parcels/api.py" symbol="create_parcel" lines="21, 23"/>
+    <source id="parcels-api-py-deliver-parcel" claim="unverified" repository="parcel-service" path="parcels/api.py" symbol="deliver_parcel" lines="27, 28"/>
+    <source id="parcels-service-py-parcel" claim="unverified" repository="parcel-service" path="parcels/service.py" symbol="Parcel" lines="6, 7"/>
+    <source id="parcels-service-py-register" claim="unverified" repository="parcel-service" path="parcels/service.py" symbol="register" lines="10, 16"/>
+    <source id="parcels-service-py-lookup" claim="unverified" repository="parcel-service" path="parcels/service.py" symbol="lookup" lines="19, 23"/>
+    <source id="parcels-service-py-deliver" claim="unverified" repository="parcel-service" path="parcels/service.py" symbol="deliver" lines="26, 31"/>
+    <source id="parcels-store-py-find" claim="unverified" repository="parcel-service" path="parcels/store.py" symbol="find" lines="6, 9"/>
+    <source id="parcels-store-py-save" claim="unverified" repository="parcel-service" path="parcels/store.py" symbol="save" lines="12, 13"/>
+    <test id="test-test-parcels-handover-test-handover" claim="unverified" repository="parcel-service" path="test_parcels.py">
+      <test>
+        <name>Handover.test_handover</name>
+      </test>
+    </test>
+    <test id="test-test-parcels-handover-test-duplicate" claim="unverified" repository="parcel-service" path="test_parcels.py">
+      <test>
+        <name>Handover.test_duplicate</name>
+      </test>
+    </test>
+    <test id="test-test-parcels-handover-test-unknown" claim="unverified" repository="parcel-service" path="test_parcels.py">
+      <test>
+        <name>Handover.test_unknown</name>
+      </test>
+    </test>
+  </evidence>
+  <model>
+    <entities>
+      <entity id="router" title="Router" evidence="parcels-api-py-router parcels-api-py-router-init parcels-api-py-router-post"/>
+      <entity id="create-parcel" title="create_parcel" evidence="parcels-api-py-create-parcel test-test-parcels-handover-test-handover test-test-parcels-handover-test-duplicate"/>
+      <entity id="deliver-parcel" title="deliver_parcel" evidence="parcels-api-py-deliver-parcel test-test-parcels-handover-test-handover test-test-parcels-handover-test-unknown"/>
+      <entity id="parcel" title="Parcel" evidence="parcels-service-py-parcel"/>
+      <entity id="register" title="register" evidence="parcels-service-py-register"/>
+      <entity id="lookup" title="lookup" evidence="parcels-service-py-lookup"/>
+      <entity id="deliver" title="deliver" evidence="parcels-service-py-deliver"/>
+      <entity id="find" title="find" evidence="parcels-store-py-find"/>
+      <entity id="save" title="save" evidence="parcels-store-py-save"/>
+      <entity id="module-parcels-api" title="parcels/api.py" evidence="parcels-api-py-router"/>
+      <entity id="module-parcels-service" title="parcels/service.py" evidence="parcels-service-py-parcel"/>
+      <entity id="module-parcels-store" title="parcels/store.py" evidence="parcels-store-py-find"/>
+    </entities>
+    <relations>
+      <relation id="create-parcel-calls-register" from="create-parcel" to="register" label="calls" evidence="parcels-api-py-create-parcel"/>
+      <relation id="deliver-parcel-calls-deliver" from="deliver-parcel" to="deliver" label="calls" evidence="parcels-api-py-deliver-parcel"/>
+      <relation id="deliver-calls-lookup" from="deliver" to="lookup" label="calls" evidence="parcels-service-py-deliver"/>
+      <relation id="lookup-calls-find" from="lookup" to="find" label="calls" evidence="parcels-service-py-lookup"/>
+      <relation id="register-calls-parcel" from="register" to="parcel" label="calls" evidence="parcels-service-py-register"/>
+      <relation id="register-calls-find" from="register" to="find" label="calls" evidence="parcels-service-py-register"/>
+      <relation id="register-calls-save" from="register" to="save" label="calls" evidence="parcels-service-py-register"/>
+      <relation id="parcels-api-calls-parcels-service" from="module-parcels-api" to="module-parcels-service" label="calls" evidence="parcels-api-py-create-parcel"/>
+      <relation id="parcels-service-calls-parcels-store" from="module-parcels-service" to="module-parcels-store" label="calls" evidence="parcels-service-py-register"/>
+    </relations>
+  </model>
+  <views>
+    <canvas id="code" size="1920, 1080" layout="right">
+      <appearances>
+        <appearance entity="router" shape="rectangle" text="Router"/>
+        <appearance entity="create-parcel" shape="rectangle" text="create_parcel"/>
+        <appearance entity="deliver-parcel" shape="rectangle" text="deliver_parcel"/>
+        <appearance entity="parcel" shape="rectangle" text="Parcel"/>
+        <appearance entity="register" shape="rectangle" text="register"/>
+        <appearance entity="lookup" shape="rectangle" text="lookup"/>
+        <appearance entity="deliver" shape="rectangle" text="deliver"/>
+        <appearance entity="find" shape="rectangle" text="find"/>
+        <appearance entity="save" shape="rectangle" text="save"/>
+        <appearance relation="create-parcel-calls-register"/>
+        <appearance relation="deliver-parcel-calls-deliver"/>
+        <appearance relation="deliver-calls-lookup"/>
+        <appearance relation="lookup-calls-find"/>
+        <appearance relation="register-calls-parcel"/>
+        <appearance relation="register-calls-find"/>
+        <appearance relation="register-calls-save"/>
+      </appearances>
+    </canvas>
+    <canvas id="map" size="1920, 1080" layout="right">
+      <appearances>
+        <appearance entity="module-parcels-api" shape="rectangle" text="parcels/api.py"/>
+        <appearance entity="module-parcels-service" shape="rectangle" text="parcels/service.py"/>
+        <appearance entity="module-parcels-store" shape="rectangle" text="parcels/store.py"/>
+        <appearance relation="parcels-api-calls-parcels-service"/>
+        <appearance relation="parcels-service-calls-parcels-store"/>
+      </appearances>
+    </canvas>
+    <mermaid id="sequence-create-parcel" source="generated/parcel-service/sequence-create-parcel.mmd">
+      <appearances>
+        <appearance entity="module-parcels-api" node="m_parcels_api_py"/>
+        <appearance entity="module-parcels-service" node="m_parcels_service_py"/>
+        <appearance entity="module-parcels-store" node="m_parcels_store_py"/>
+        <appearance relation="parcels-api-calls-parcels-service" edge="m_parcels_api_py>m_parcels_service_py"/>
+        <appearance relation="parcels-service-calls-parcels-store" edge="m_parcels_service_py>m_parcels_store_py"/>
+      </appearances>
+    </mermaid>
+    <mermaid id="sequence-deliver-parcel" source="generated/parcel-service/sequence-deliver-parcel.mmd">
+      <appearances>
+        <appearance entity="module-parcels-api" node="m_parcels_api_py"/>
+        <appearance entity="module-parcels-service" node="m_parcels_service_py"/>
+        <appearance entity="module-parcels-store" node="m_parcels_store_py"/>
+        <appearance relation="parcels-api-calls-parcels-service" edge="m_parcels_api_py>m_parcels_service_py"/>
+        <appearance relation="parcels-service-calls-parcels-store" edge="m_parcels_service_py>m_parcels_store_py"/>
+      </appearances>
+    </mermaid>
+    <mermaid id="decision-deliver-parcel" source="generated/parcel-service/decision-deliver-parcel.mmd"/>
+    <canvas id="card-opening" size="1920, 1080">
+      <appearances>
+        <appearance id="card-opening-line-0" shape="text" at="80, 285" size="1760, 120" text="parcel-service flows" font-size="54"/>
+        <appearance id="card-opening-line-1" shape="text" at="80, 415" size="1760, 120" text="Overview at revision 781f349" font-size="36"/>
+        <appearance id="card-opening-line-2" shape="text" at="80, 545" size="1760, 120" text="Analyzers read 5 of 5 files" font-size="36"/>
+        <appearance id="card-opening-line-3" shape="text" at="80, 675" size="1760, 120" text="parcels (1) / deliver (1)" font-size="36"/>
+      </appearances>
+    </canvas>
+    <canvas id="card-evidence" size="1920, 1080">
+      <appearances>
+        <appearance id="card-evidence-line-0" shape="text" at="80, 220" size="1760, 120" text="What the story rests on" font-size="54"/>
+        <appearance id="card-evidence-line-1" shape="text" at="80, 350" size="1760, 120" text="0 gaps in calls, 0 unmatched operations, 0 inferred matches" font-size="36"/>
+        <appearance id="card-evidence-line-2" shape="text" at="80, 480" size="1760, 120" text="0 embedded scripts outside the analysis" font-size="36"/>
+        <appearance id="card-evidence-line-3" shape="text" at="80, 610" size="1760, 120" text="Unread files (none)" font-size="36"/>
+        <appearance id="card-evidence-line-4" shape="text" at="80, 740" size="1760, 120" text="Select a module to inspect its source. Discovery does not run the code." font-size="30"/>
+      </appearances>
+    </canvas>
+  </views>
+  <stories>
+    <story id="flows" title="parcel-service flows">
+      <objectives>
+        <objective id="follow-group-1">
+          <statement>Follow the operations for parcels.</statement>
+        </objective>
+        <objective id="follow-group-2">
+          <statement>Follow the operations for deliver.</statement>
+        </objective>
+      </objectives>
+      <scenes>
+        <scene id="show-opening" title="parcel-service flows" view="card-opening" covers="follow-group-1 follow-group-2">
+          <actions>
+            <reveal target="card-opening-line-0 card-opening-line-1 card-opening-line-2 card-opening-line-3"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-map" title="Modules and calls" view="map" covers="follow-group-1 follow-group-2">
+          <actions>
+            <reveal target="module-parcels-api module-parcels-service module-parcels-store parcels-api-calls-parcels-service parcels-service-calls-parcels-store"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-sequence-create-parcel" title="Follow create_parcel" covers="follow-group-1">
+          <actions>
+            <transition to="sequence-create-parcel" effect="morph" duration="600ms"/>
+            <reveal target="module-parcels-api module-parcels-service module-parcels-store parcels-api-calls-parcels-service parcels-service-calls-parcels-store"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-decision-deliver-parcel" title="Decisions in deliver_parcel" view="decision-deliver-parcel" covers="follow-group-2">
+          <actions>
+            <wait duration="2s"/>
+          </actions>
+          <choices>
+            <choice label="Continue" scene="show-evidence"/>
+            <choice label="Follow deliver_parcel" scene="show-sequence-deliver-parcel"/>
+          </choices>
+        </scene>
+        <scene id="show-sequence-deliver-parcel" title="Follow deliver_parcel" view="sequence-deliver-parcel" covers="follow-group-2" next="show-evidence">
+          <actions>
+            <reveal target="module-parcels-api module-parcels-service module-parcels-store parcels-api-calls-parcels-service parcels-service-calls-parcels-store"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-evidence" title="What the story rests on" view="card-evidence" covers="follow-group-1 follow-group-2">
+          <actions>
+            <reveal target="card-evidence-line-0 card-evidence-line-1 card-evidence-line-2 card-evidence-line-3 card-evidence-line-4"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+      </scenes>
+    </story>
+  </stories>
+</lcl>
