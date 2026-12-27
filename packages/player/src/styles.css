@@ -1197,3 +1197,27 @@ button[aria-pressed="true"]:not(.lc-primary) {
     height: auto;
   }
 }
+
+.lc-study:not([hidden]) {
+  display: grid;
+  gap: 12px;
+  order: -2;
+  margin-block-end: 24px;
+  padding-block-end: 18px;
+  border-block-end: 1px solid var(--lc-border);
+}
+.lc-study label {
+  display: grid;
+  gap: 8px;
+}
+.lc-study input {
+  width: 100%;
+}
+.lc-study button[aria-pressed="true"] {
+  color: var(--lc-accent);
+  border-color: currentColor;
+}
+.lc-study output {
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}

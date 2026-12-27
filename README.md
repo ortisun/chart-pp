@@ -31,6 +31,7 @@ The compiler, the player, the studio and repository discovery are available. The
 | Play a story, pause it, go backward, change the speed, take a choice, explore an entity | The player, in a browser | [Play a story](docs/guide/player/play-a-story.md) |
 | See your documents play while you write them | `lonely-chart serve` | [Preview a folder with serve](docs/guide/player/preview-a-folder-with-serve.md) |
 | Give a story to someone who has only a browser | `lonely-chart build --html`, one offline file | [Share a story as one file](docs/guide/player/share-a-story-as-one-file.md) |
+| Move a secant to its tangent or replay synthetic candles | Two interactive studies with playback and export | [Explore the studies](docs/guide/player/play-a-story.md#explore-the-two-studies) |
 | Save a frame as SVG, PNG or PDF, or the main story as silent WebM | **Export** in the player | [Export a frame](docs/guide/player/export-a-frame.md) |
 | Move a story and its files to another machine, checked for anything missing or changed | `lonely-chart build --package`, then `unpack` | [Move a story to another machine](docs/guide/language/move-a-story-to-another-machine.md) |
 | Present a repository as a walkthrough or an overview | `lonely-chart discover --pattern flows` | [Present the flows](docs/guide/repository/present-the-flows.md) |

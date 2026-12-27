@@ -202,7 +202,7 @@ function build(): void {
     element(
       "p",
       { class: "sr-lead" },
-      `Everything lonely-chart can show today: ${count(STORIES.length, "golden presentation")}, ${count(LAYOUTS.length, "view")} the compiler lays out, ${count(DIAGRAMS.length, "reference")} of the diagram gallery, ${count(REPOSITORIES.length, "story", "stories")} whose claims cite their evidence, ${count(BOUND.length, "view")} bound to signals, ${count(HOOKED.length, "drawing")} whose hooks open views, ${count(GALLERY.length, "timeline")} of the gallery, ${count(SPECIMENS.length, "specimen")} of the animation engine in ${AREAS.length} areas, ${count(COMPONENTS.length, "component")} with their states, the studio's shell in ${count(SHELL.states.length, "state")}, its home page in ${count(HOME.states.length, "state")} and ${count(new Set(CONTROLS.map((control) => control.component)).size, "control")} of the studio in both themes, ${count(ASSETS.length, "asset")} and the colors of both themes. Each timeline plays in place; Open plays it with the full player.`,
+      `Everything lonely-chart can show today: ${count(STORIES.length, "golden presentation")}, ${count(LAYOUTS.length, "view")} the compiler lays out, ${count(DIAGRAMS.length, "reference")} of the diagram gallery, ${count(REPOSITORIES.length, "story", "stories")} whose claims cite their evidence, ${count(BOUND.length, "view")} bound to signals, ${count(HOOKED.length, "drawing")} whose hooks open views, ${count(GALLERY.length, "timeline")} of the gallery, ${count(SPECIMENS.length, "specimen")} of the animation engine in ${AREAS.length} areas, ${count(COMPONENTS.length, "component")} with their states, the studio's shell in ${count(SHELL.states.length, "state")}, its home page in ${count(HOME.states.length, "state")} and ${count(new Set(CONTROLS.map((control) => control.component)).size, "control")} of the studio in both themes, ${count(ASSETS.length + BADGES.length, "asset")} and the colors of both themes. Each timeline plays in place; Open plays it with the full player.`,
     ),
     element(
       "nav",
@@ -230,7 +230,7 @@ function build(): void {
   const stories = section(
     "stories",
     "Stories",
-    "Open a story to play it or use Present for a slide show. In Payment Lifecycle, choose Read to follow the text alongside the live checkout. Export saves the current frame as SVG, PNG or PDF, or the main path as a silent WebM video.",
+    "Open a story to play it or use Present for a slide show. Move h to zero in Essence of Derivatives. In Market Structure and Trading, compare a candle with Hindsight. In Payment Lifecycle, choose Read to follow the text alongside the live checkout. Export saves the current frame as SVG, PNG or PDF, or the main path as a silent WebM video.",
     grid(STORIES.map((story) => storyTile(story))),
     element("div", { class: "sr-controls-grid" }, slideShowTile(drawShowStill), embeddedTile(mountEmbedded)),
   );

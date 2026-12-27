@@ -40,6 +40,7 @@ import {
   viewTitle,
 } from "@lonely-chart/visual-runtime";
 
+import { StudyControls } from "./study-controls.ts";
 import { movie } from "./movie.ts";
 import { type ExportFormat, type ExportMenu, exportMenu, exportName, saveFile } from "./export-menu.ts";
 import { type ShowScreen, SlideShow, type SlideShowState } from "./presentation.ts";
@@ -92,6 +93,7 @@ const markKey = (hook: string) => `hook:${hook}`;
 export class Player {
   readonly index: PlanIndex;
   private state: PlayerState;
+  private readonly study?: StudyControls;
   private readonly renderer: Renderer;
   private readonly elements: Elements;
   private frameRequest = 0;
@@ -188,6 +190,9 @@ export class Player {
     this.elements = build(root, plan, story, this.embedded);
     this.theme = theme;
     this.renderer = createRenderer(this.elements.canvas, theme);
+    if (plan.views.some(view => view.derivative || view.market)) {
+      this.study = new StudyControls(this.elements.side, () => this.pause());
+    }
     // Opening the menu pauses the story, so the frame chosen is the frame the viewer sees.
     this.exporter = exportMenu(document, { open: () => this.pause(), choose: (format) => void this.exportFrame(format) });
     root.classList.remove("lc-reading");
@@ -637,6 +642,7 @@ export class Player {
     this.reverseBeforeShow = this.state.reverse;
     this.waiting = false;
     // A show plays forward, and each scene waits at its end for the next press.
+    this.study?.reset();
     this.state = { ...this.state, reverse: false, path: from === "start" ? [(this.story.scenes[0] as Scene).id] : this.state.path, timeMs: 0 };
     this.elements.canvas.setAttribute("aria-label", `The canvas of ${this.index.plan.document.title}, presented as a slide show.`);
     this.show.enter(this.index.plan.document.title);
@@ -905,6 +911,7 @@ export class Player {
 
   private set(change: Partial<PlayerState>): void {
     // The story moved: what is on screen is where it is.
+    if (change.path !== undefined || change.timeMs !== undefined || change.playing) this.study?.reset();
     if (change.path !== undefined || change.timeMs !== undefined) this.waiting = false;
     this.state = { ...this.state, ...change };
     this.draw();
@@ -917,7 +924,7 @@ export class Player {
   private frame(): Frame {
     const { width, height } = this.stageSize;
     const small = width > 0 && height > 0 && width < SMALL_STAGE;
-    const options: FrameOptions = { reducedMotion: this.state.reducedMotion, ...(small ? { sheet: width / height } : {}) };
+    const options: FrameOptions = { ...this.study?.options, reducedMotion: this.state.reducedMotion, ...(small ? { sheet: width / height } : {}) };
     return this.exploration
       ? exploreFrame(this.index, this.position, this.exploration, options, this.handMotion())
       : frameAt(this.index, this.position, options);
@@ -1011,6 +1018,7 @@ export class Player {
     const frame = this.frame();
     if (this.show.active) this.fit(frame.camera);
     this.renderer.render(frame);
+    this.study?.update(this.index, frame, this.position, this.state.reducedMotion);
     this.overlay(frame);
     this.controls();
     this.show.update();

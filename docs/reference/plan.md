@@ -143,6 +143,8 @@ The compiler checks how a record is written, never whether it still holds.
 | `kind` | string | `canvas`, `mermaid`, `drawio`, `excalidraw`, `bpmn` or `image` |
 | `size` | array of two whole numbers, absent for a view of 1920 by 1080 | The size of a Mermaid or a Draw.io view whose drawing does not fit 1920 by 1080 with a margin of 40: the drawing and its margins at 16:9, in scene units. The player reads it when `properties` has no `size` ([design 23](../architecture/designs/23-mermaid-views.md), decision 14). Example: `[2304, 1296]` |
 | `properties` | object of [values](#a-value) | The other keys of the view as written, such as `size`, `background`, `layout` or `source`, in the order of the schema, then the keys it does not know in the order written: the order of [the canonical form](../guide/language/format-a-document.md), so formatting a document never changes its plan. The view of a drill-down has the `source` of the view it comes from, the subprocess as its `diagram`, and the subprocess's name as its `title` |
+| `derivative` | object, absent | A [quadratic study](#studies-on-a-canvas) |
+| `market` | object, absent | A [synthetic replay](#studies-on-a-canvas) |
 | `appearances` | array of [appearances](#an-appearance) | The appearances, in the order they are drawn |
 | `hooks` | array of [hooks](#a-hook), absent when the view has none | The hooks of the view, in the order written, then its drill-downs: the places of the drawing that open another view |
 
@@ -217,6 +219,45 @@ The images of fixture 137:
   {"path": "screens/refund-form.png", "type": "image/png", "width": 800, "height": 520}
 ]
 ```
+
+### Studies on a canvas
+
+A canvas can carry one study. Use the default size of 1920 by 1080. Drawings use the
+theme and the same marks as the animation engine. In XML each study is a child element
+of `canvas`. In YAML it is an object at the same key.
+
+```xml
+<derivative run="h" stage="step" coefficient="0.5" point="1"/>
+```
+
+For a quadratic `f(x) = ax²`, `coefficient` gives a from 0.01 to 10 and `point` gives
+the fixed x from 0 to 2. The identifiers `run` and `stage` name distinct input signals
+with initial values. Both are clamped to the interval from 0 to 2. Stage 0 shows the
+rise over h, 1 expands the numerator and 2 cancels h. The runtime builds terms with
+identifiers from these parameters. The checker **Polynomial coefficients** expands
+addition and multiplication into coefficient arrays and compares each coefficient
+within 10⁻¹². After cancellation it multiplies by h before comparing. The result is
+conditional on h being nonzero. At zero the line uses the limit `2ax`.
+
+The [market example](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/market-structure-and-trading)
+writes `market` with the following fields. In XML each `candle` is inside `candles`.
+
+| Key | Meaning |
+|---|---|
+| `clock` | Input signal with an initial value. Its whole part counts completed bars, starting at one |
+| `instrument`, `venue`, `currency`, `calendar`, `license` | Nonempty text of up to 32 characters each |
+| `source`, `zone` | Only `synthetic` and `UTC` respectively |
+| `interval` | Whole seconds between closes, 1 to 86,400 |
+| `risk`, `reward` | Positive distances to the stop and target, up to one million |
+| `fee`, `slippage` | Costs of one fill, zero to one million |
+| `candles` | 4 to 120 bars. Each has `time` in whole UTC seconds since 1970 through year 9999 and `open`, `high`, `low`, `close` between the positive low and high of at most one billion |
+
+A close above the highest of the previous three highs when flat at the start of the
+bar signals entry at the next open. The lowest of the three lows is support. An open
+through the target fills at the target. A gap below the stop fills at the open. When
+both levels are touched within one candle, the stop takes precedence. A closed result
+is exit less entry less twice the fee and slippage. Only **Hindsight** reveals the
+entire series before the clock reaches its end.
 
 ### An appearance
 
@@ -439,6 +480,7 @@ with a migration of stored plans
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Describe a derivative and the inputs and fill rules of a market. |
 | 2026-12-26 | A scene can carry a description for reading beside the diagram. |
 | 2026-12-15 | A container, a group with `at`, `size` and `text` in its `properties`, and `locked` kept as the string `"true"`, with fixture 147. |
 | 2026-12-14 | The `via` of a connector, an array of bends in units of the scene, and its `from-side` and `to-side`, which replace the `route` of the layout, with fixture 143. |

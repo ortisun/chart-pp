@@ -2247,7 +2247,7 @@ error[LCL-R026]: The SHA-256 of `diagrams/payment.mmd` is not the one the manife
 
 ### `LCL-R027` A file of a bundle is of a kind or content a bundle refuses
 
-A file is not `manifest.yaml`, the document, `document.lcl.xml` or `document.lcl`, a `.mmd`, an `.svg`, a `.png`, a library: `library.lcl.xml` or `library.lcl`, or `libraries/<owner>/<name>/library.lcl.xml` or `library.lcl` beside a document, or a generated layer at `generated/<repository>.lcl.xml` or `.lcl`, or its content is not what its kind says: a PNG whose bytes are not a PNG or that declares more than 40 million pixels, or a text file that is not UTF-8 or holds a NUL.
+A file is not `manifest.yaml`, the document, `document.lcl.xml` or `document.lcl`, a `.mmd`, an `.svg`, a `.png`, a `.jpg`, a `.jpeg`, a `.webp`, a library: `library.lcl.xml` or `library.lcl`, or `libraries/<owner>/<name>/library.lcl.xml` or `library.lcl` beside a document, or a generated layer at `generated/<repository>.lcl.xml` or `.lcl`, or its content is not what its kind says: a PNG whose bytes are not a PNG or that declares more than 40 million pixels, or a text file that is not UTF-8 or holds a NUL.
 
 | | |
 |---|---|
@@ -2259,7 +2259,7 @@ A file is not `manifest.yaml`, the document, `document.lcl.xml` or `document.lcl
 **Why.** A bundle holds the files a story can show and nothing that could run. A file renamed to look like an image, such as an archive called `photo.png`, is refused by its bytes, and a small PNG that asks for gigabytes of pixels is refused by its header.
 
 ```text
-error[LCL-R027]: The entry `run.exe` is of a kind a bundle does not hold. A bundle holds `manifest.yaml`, its document, `document.lcl.xml` or `document.lcl`, `.mmd`, `.drawio`, `.svg` and `.png` files, libraries at `libraries/<owner>/<name>/library.lcl.xml` or `library.lcl`, and generated layers at `generated/<repository>.lcl.xml` or `.lcl`.
+error[LCL-R027]: The entry `run.exe` is of a kind a bundle does not hold. A bundle holds `manifest.yaml`, its document, `document.lcl.xml` or `document.lcl`, `.mmd`, `.drawio`, `.svg`, `.png`, `.jpg`, `.jpeg` and `.webp` files, libraries at `libraries/<owner>/<name>/library.lcl.xml` or `library.lcl`, and generated layers at `generated/<repository>.lcl.xml` or `.lcl`.
   --> r027.lcpkg: run.exe
 ```
 
@@ -3974,6 +3974,107 @@ warning LCL-R096 at 15:32: The image `screens/form.png` was not read here: this 
 **What to do.** Nothing in the document. Play it from the offline file of
 `lonely-chart build --html` or from `lonely-chart serve`, which carry the picture.
 
+### `LCL-R097` A derivative has invalid inputs
+
+Changing the run must leave the expansion stage independent.
+
+| | |
+|---|---|
+| **Severity** | error |
+| **Pass** | resolution |
+| **Fixture** | [fixture 151](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/151-derivative-input) |
+| **Since** | 2026-12-26 |
+
+**Why.** See the [bounds of a study](plan.md#studies-on-a-canvas). The following
+document breaks one of them.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 ../../../../packages/contracts/lcl-1.0.xsd"
+     version="1.0">
+  <document id="essence-of-derivatives" title="Essence of Derivatives" language="en"/>
+
+  <model>
+    <signals>
+      <signal id="h" initial="2" range="0, 2"/>
+      <signal id="step" initial="0" range="0, 2"/>
+    </signals>
+  </model>
+
+  <views>
+    <canvas id="chart" size="1920, 1080">
+      <derivative run="h" stage="h" coefficient="0.5" point="1"/>
+    </canvas>
+  </views>
+</lcl>
+```
+
+```text
+error LCL-R097 at 17:7: A derivative needs distinct input signals for run and stage, a coefficient from 0.01 to 10 and a point from 0 to 2. Give the market a separate canvas.
+```
+
+**What to do.** Define two input signals with initial values and use one for each name.
+
+### `LCL-R098` A market cannot replay its candles
+
+A close outside the range makes the simulated price path inconsistent.
+
+| | |
+|---|---|
+| **Severity** | error |
+| **Pass** | resolution |
+| **Fixture** | [fixture 152](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/152-impossible-candle) |
+| **Since** | 2026-12-26 |
+
+**Why.** See the [bounds of a study](plan.md#studies-on-a-canvas). The following
+document breaks one of them.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 ../../../../packages/contracts/lcl-1.0.xsd"
+     version="1.0">
+  <document id="market-structure-and-trading" title="Market Structure and Trading" language="en"/>
+
+  <model>
+    <signals>
+      <signal id="bar" initial="1" range="1, 13"/>
+    </signals>
+  </model>
+
+  <views>
+    <canvas id="chart" size="1920, 1080">
+      <market clock="bar" instrument="DEMO" venue="Sandbox" currency="USD" zone="UTC" calendar="continuous" interval="60" license="CC0-1.0" source="synthetic" risk="2" reward="4" fee="0.1" slippage="0.15">
+        <candles>
+          <candle time="1767225600" open="100" high="100" low="99" close="101"/>
+          <candle time="1767225660" open="101" high="103" low="100" close="102"/>
+          <candle time="1767225720" open="102" high="103" low="99" close="100"/>
+          <candle time="1767225780" open="100" high="102" low="98" close="101"/>
+          <candle time="1767225840" open="101" high="105" low="101" close="104"/>
+          <candle time="1767225900" open="104" high="105" low="103" close="104"/>
+          <candle time="1767225960" open="104" high="104" low="100" close="101"/>
+          <candle time="1767226020" open="101" high="103" low="100" close="102"/>
+          <candle time="1767226080" open="102" high="104" low="101" close="103"/>
+          <candle time="1767226140" open="103" high="107" low="102" close="106"/>
+          <candle time="1767226200" open="106" high="108" low="105" close="107"/>
+          <candle time="1767226260" open="107" high="111" low="106" close="110"/>
+          <candle time="1767226320" open="110" high="112" low="109" close="111"/>
+        </candles>
+      </market>
+    </canvas>
+  </views>
+</lcl>
+```
+
+```text
+error LCL-R098 at 16:7: Give the market an input clock, short provenance fields, positive risk and reward, nonnegative costs and 4 to 120 valid candles one interval apart.
+```
+
+**What to do.** Correct the high or close from the synthetic source. Check the clock, spacing, costs and provenance against the plan.
+
 ## Semantic: `LCL-V`
 
 The semantic pass checks what holds across the document once its references are bound:
@@ -5163,6 +5264,7 @@ the layout, so giving boxes `at` helps only when every box has one: then nothing
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Check the inputs of the two studies in fixtures 151 and 152. |
 | 2026-12-14 | `LCL-S014` names the twelve colors and the four prefixes of a shade, rather than every word. |
 | 2026-12-14 | A `via` with a bend that is not two numbers is `LCL-S006` (fixture 144); `LCL-S017` names `via`, `from-side` and `to-side` too, which an asset does not take (fixture 62). |
 | 2026-12-14 | The example of `LCL-S006` lists the shape `diamond`; a `points` of one point is `LCL-S006` too (fixture 142). |

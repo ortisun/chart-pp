@@ -567,6 +567,8 @@
       <xs:documentation>The fields of view; its kind is the name of its element.</xs:documentation>
     </xs:annotation>
     <xs:all>
+      <xs:element name="derivative" type="lcl:Derivative" minOccurs="0"/>
+      <xs:element name="market" type="lcl:Market" minOccurs="0"/>
       <xs:element name="appearances" minOccurs="0">
         <xs:complexType>
           <xs:sequence>
@@ -586,6 +588,55 @@
     <xs:attribute name="size" type="lcl:Size" use="optional"/>
     <xs:attribute name="background" type="lcl:Color" use="optional"/>
     <xs:attribute name="layout" type="lcl:LayoutChoice" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="Derivative">
+    <xs:annotation>
+      <xs:documentation>The fields of a derivative.</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="run" type="lcl:Identifier" use="required"/>
+    <xs:attribute name="stage" type="lcl:Identifier" use="required"/>
+    <xs:attribute name="coefficient" type="lcl:Number" use="required"/>
+    <xs:attribute name="point" type="lcl:Number" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="Market">
+    <xs:annotation>
+      <xs:documentation>The fields of a market.</xs:documentation>
+    </xs:annotation>
+    <xs:all>
+      <xs:element name="candles" minOccurs="1">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="candle" type="lcl:Candle" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:all>
+    <xs:attribute name="clock" type="lcl:Identifier" use="required"/>
+    <xs:attribute name="instrument" type="xs:string" use="required"/>
+    <xs:attribute name="venue" type="xs:string" use="required"/>
+    <xs:attribute name="currency" type="xs:string" use="required"/>
+    <xs:attribute name="zone" type="lcl:ZoneChoice" use="required"/>
+    <xs:attribute name="calendar" type="xs:string" use="required"/>
+    <xs:attribute name="interval" type="lcl:Number" use="required"/>
+    <xs:attribute name="license" type="xs:string" use="required"/>
+    <xs:attribute name="source" type="lcl:SourceChoice" use="required"/>
+    <xs:attribute name="risk" type="lcl:Number" use="required"/>
+    <xs:attribute name="reward" type="lcl:Number" use="required"/>
+    <xs:attribute name="fee" type="lcl:Number" use="required"/>
+    <xs:attribute name="slippage" type="lcl:Number" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="Candle">
+    <xs:annotation>
+      <xs:documentation>The fields of a candle.</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="time" type="lcl:Number" use="required"/>
+    <xs:attribute name="open" type="lcl:Number" use="required"/>
+    <xs:attribute name="high" type="lcl:Number" use="required"/>
+    <xs:attribute name="low" type="lcl:Number" use="required"/>
+    <xs:attribute name="close" type="lcl:Number" use="required"/>
   </xs:complexType>
 
   <xs:complexType name="CanvasAppearance">
@@ -1379,6 +1430,24 @@
       <xs:enumeration value="right"/>
       <xs:enumeration value="up"/>
       <xs:enumeration value="left"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ZoneChoice">
+    <xs:annotation>
+      <xs:documentation>One of `UTC`.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UTC"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SourceChoice">
+    <xs:annotation>
+      <xs:documentation>One of `synthetic`.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="synthetic"/>
     </xs:restriction>
   </xs:simpleType>
 

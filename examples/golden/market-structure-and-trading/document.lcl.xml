@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 ../../../packages/contracts/lcl-1.0.xsd"
+     version="1.0">
+  <document id="market-structure-and-trading" title="Market Structure and Trading" language="en"/>
+
+  <model>
+    <signals>
+      <signal id="bar" initial="1" range="1, 13"/>
+    </signals>
+  </model>
+
+  <views>
+    <canvas id="chart" size="1920, 1080">
+      <market clock="bar" instrument="DEMO" venue="Sandbox" currency="USD" zone="UTC" calendar="continuous" interval="60" license="CC0-1.0" source="synthetic" risk="2" reward="4" fee="0.1" slippage="0.15">
+        <candles>
+          <candle time="1767225600" open="100" high="102" low="99" close="101"/>
+          <candle time="1767225660" open="101" high="103" low="100" close="102"/>
+          <candle time="1767225720" open="102" high="103" low="99" close="100"/>
+          <candle time="1767225780" open="100" high="102" low="98" close="101"/>
+          <candle time="1767225840" open="101" high="105" low="101" close="104"/>
+          <candle time="1767225900" open="104" high="105" low="103" close="104"/>
+          <candle time="1767225960" open="104" high="104" low="100" close="101"/>
+          <candle time="1767226020" open="101" high="103" low="100" close="102"/>
+          <candle time="1767226080" open="102" high="104" low="101" close="103"/>
+          <candle time="1767226140" open="103" high="107" low="102" close="106"/>
+          <candle time="1767226200" open="106" high="108" low="105" close="107"/>
+          <candle time="1767226260" open="107" high="111" low="106" close="110"/>
+          <candle time="1767226320" open="110" high="112" low="109" close="111"/>
+        </candles>
+      </market>
+    </canvas>
+  </views>
+
+  <stories>
+    <story id="main" audience="student">
+      <scenes>
+        <scene id="range" title="A range takes shape" view="chart">
+          <description>Each synthetic candle spans one minute. After three closes, compare the next close with the highest high and lowest low of those three completed candles.</description>
+          <actions>
+            <set signal="bar" to="4" duration="3s" easing="linear"/>
+            <wait duration="1s"/>
+          </actions>
+        </scene>
+        <scene id="break" title="A close above resistance" view="chart">
+          <description>Candle five closes above the prior range. The hypothetical order must wait until the next open. Fees and slippage apply on each side.</description>
+          <actions>
+            <set signal="bar" to="6" duration="2s" easing="linear"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="failure" title="The first breakout fails" view="chart">
+          <description>The next candle reaches the stop. The round trip loses two points plus the cost of two fills. No later close changes that result.</description>
+          <actions>
+            <set signal="bar" to="9" duration="3s" easing="linear"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="second" title="A second attempt" view="chart">
+          <description>A later close breaks the range again. This time the target is reached. Compare both outcomes after costs. Hindsight shows the full synthetic series and is separate from replay.</description>
+          <actions>
+            <set signal="bar" to="13" duration="4s" easing="linear"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+      </scenes>
+    </story>
+  </stories>
+</lcl>

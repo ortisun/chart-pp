@@ -887,6 +887,10 @@ export interface View {
    */
   appearances: Appearance[];
   /**
+   * A quadratic study, when the canvas declares one.
+   */
+  derivative?: Derivative | null;
+  /**
    * The hooks of the view, in the order written (design 30, decision 11): what `open`
    * opens on it. Absent when it has none.
    */
@@ -899,6 +903,10 @@ export interface View {
    * `canvas`, `mermaid` or `image`.
    */
   kind: string;
+  /**
+   * A candle replay, when the canvas declares one.
+   */
+  market?: Market | null;
   /**
    * Its other fields, such as `size` or `background`, typed by the schema, in the order of
    * the schema, then the keys it does not know in the order written.
@@ -1079,6 +1087,30 @@ export interface Placed {
   size: [number, number];
 }
 /**
+ * A quadratic at one point, driven by the run and the derivation stage.
+ *
+ * This interface was referenced by `Plan`'s JSON-Schema
+ * via the `definition` "Derivative".
+ */
+export interface Derivative {
+  /**
+   * Coefficient of x squared.
+   */
+  coefficient: number;
+  /**
+   * Fixed abscissa of the secant.
+   */
+  point: number;
+  /**
+   * Input signal for the horizontal displacement.
+   */
+  run: string;
+  /**
+   * Signal for expansion and cancellation.
+   */
+  stage: string;
+}
+/**
  * A hook of a view: a region of it that opens another view, beside it in a callout or by a
  * dive into it (design 30, decisions 11 and 14).
  *
@@ -1119,6 +1151,98 @@ export interface Hook {
    * The view it opens, or for a hook of kind `image` the path of the image it shows.
    */
   target: string;
+}
+/**
+ * A synthetic market clock, provenance and execution assumptions.
+ *
+ * This interface was referenced by `Plan`'s JSON-Schema
+ * via the `definition` "Market".
+ */
+export interface Market {
+  /**
+   * Calendar.
+   */
+  calendar: string;
+  /**
+   * Candles in strictly increasing time order.
+   */
+  candles: Candle[];
+  /**
+   * Input signal counting completed candles.
+   */
+  clock: string;
+  /**
+   * Currency.
+   */
+  currency: string;
+  /**
+   * Fee per fill.
+   */
+  fee: number;
+  /**
+   * Instrument.
+   */
+  instrument: string;
+  /**
+   * Seconds per candle.
+   */
+  interval: number;
+  /**
+   * License.
+   */
+  license: string;
+  /**
+   * Distance to the target.
+   */
+  reward: number;
+  /**
+   * Distance to the stop.
+   */
+  risk: number;
+  /**
+   * Adverse price movement per fill.
+   */
+  slippage: number;
+  /**
+   * Only explicitly synthetic data is supported.
+   */
+  source: string;
+  /**
+   * Venue.
+   */
+  venue: string;
+  /**
+   * Zone.
+   */
+  zone: string;
+}
+/**
+ * A completed price interval, identified by its closing Unix second.
+ *
+ * This interface was referenced by `Plan`'s JSON-Schema
+ * via the `definition` "Candle".
+ */
+export interface Candle {
+  /**
+   * Close.
+   */
+  close: number;
+  /**
+   * High.
+   */
+  high: number;
+  /**
+   * Low.
+   */
+  low: number;
+  /**
+   * Open.
+   */
+  open: number;
+  /**
+   * UTC closing time in seconds.
+   */
+  time: number;
 }
 /**
  * What the document is: its identifier, its title and its language.

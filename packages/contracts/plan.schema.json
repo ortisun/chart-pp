@@ -323,6 +323,44 @@
         "tree"
       ]
     },
+    "Candle": {
+      "description": "A completed price interval, identified by its closing Unix second.",
+      "type": "object",
+      "properties": {
+        "close": {
+          "description": "Close.",
+          "type": "number",
+          "format": "double"
+        },
+        "high": {
+          "description": "High.",
+          "type": "number",
+          "format": "double"
+        },
+        "low": {
+          "description": "Low.",
+          "type": "number",
+          "format": "double"
+        },
+        "open": {
+          "description": "Open.",
+          "type": "number",
+          "format": "double"
+        },
+        "time": {
+          "description": "UTC closing time in seconds.",
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close"
+      ]
+    },
     "Checkpoint": {
       "description": "A checkpoint inside a scene: a state the player can restore exactly.",
       "type": "object",
@@ -449,6 +487,36 @@
       },
       "required": [
         "name"
+      ]
+    },
+    "Derivative": {
+      "description": "A quadratic at one point, driven by the run and the derivation stage.",
+      "type": "object",
+      "properties": {
+        "coefficient": {
+          "description": "Coefficient of x squared.",
+          "type": "number",
+          "format": "double"
+        },
+        "point": {
+          "description": "Fixed abscissa of the secant.",
+          "type": "number",
+          "format": "double"
+        },
+        "run": {
+          "description": "Input signal for the horizontal displacement.",
+          "type": "string"
+        },
+        "stage": {
+          "description": "Signal for expansion and cancellation.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run",
+        "stage",
+        "coefficient",
+        "point"
       ]
     },
     "DiagramPart": {
@@ -1079,6 +1147,92 @@
       },
       "required": [
         "color"
+      ]
+    },
+    "Market": {
+      "description": "A synthetic market clock, provenance and execution assumptions.",
+      "type": "object",
+      "properties": {
+        "calendar": {
+          "description": "Calendar.",
+          "type": "string"
+        },
+        "candles": {
+          "description": "Candles in strictly increasing time order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Candle"
+          }
+        },
+        "clock": {
+          "description": "Input signal counting completed candles.",
+          "type": "string"
+        },
+        "currency": {
+          "description": "Currency.",
+          "type": "string"
+        },
+        "fee": {
+          "description": "Fee per fill.",
+          "type": "number",
+          "format": "double"
+        },
+        "instrument": {
+          "description": "Instrument.",
+          "type": "string"
+        },
+        "interval": {
+          "description": "Seconds per candle.",
+          "type": "number",
+          "format": "double"
+        },
+        "license": {
+          "description": "License.",
+          "type": "string"
+        },
+        "reward": {
+          "description": "Distance to the target.",
+          "type": "number",
+          "format": "double"
+        },
+        "risk": {
+          "description": "Distance to the stop.",
+          "type": "number",
+          "format": "double"
+        },
+        "slippage": {
+          "description": "Adverse price movement per fill.",
+          "type": "number",
+          "format": "double"
+        },
+        "source": {
+          "description": "Only explicitly synthetic data is supported.",
+          "type": "string"
+        },
+        "venue": {
+          "description": "Venue.",
+          "type": "string"
+        },
+        "zone": {
+          "description": "Zone.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "clock",
+        "instrument",
+        "venue",
+        "currency",
+        "zone",
+        "calendar",
+        "interval",
+        "license",
+        "source",
+        "risk",
+        "reward",
+        "fee",
+        "slippage",
+        "candles"
       ]
     },
     "Model": {
@@ -1792,6 +1946,17 @@
             "$ref": "#/$defs/Appearance"
           }
         },
+        "derivative": {
+          "description": "A quadratic study, when the canvas declares one.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Derivative"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "hooks": {
           "description": "The hooks of the view, in the order written (design 30, decision 11): what `open`\nopens on it. Absent when it has none.",
           "type": "array",
@@ -1806,6 +1971,17 @@
         "kind": {
           "description": "`canvas`, `mermaid` or `image`.",
           "type": "string"
+        },
+        "market": {
+          "description": "A candle replay, when the canvas declares one.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Market"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "properties": {
           "description": "Its other fields, such as `size` or `background`, typed by the schema, in the order of\nthe schema, then the keys it does not know in the order written.",

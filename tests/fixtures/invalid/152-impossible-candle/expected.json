@@ -1,0 +1,22 @@
+{
+  "summary": "A close above the high is impossible.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-R098",
+      "severity": "error",
+      "message": "Give the market an input clock, short provenance fields, positive risk and reward, nonnegative costs and 4 to 120 valid candles one interval apart.",
+      "span": {
+        "start": {
+          "line": 16,
+          "column": 7
+        },
+        "end": {
+          "line": 32,
+          "column": 16
+        },
+        "text": "<market clock=\"bar\" instrument=\"DEMO\" venue=\"Sandbox\" currency=\"USD\" zone=\"UTC\" calendar=\"continuous\" interval=\"60\" license=\"CC0-1.0\" source=\"synthetic\" risk=\"2\" reward=\"4\" fee=\"0.1\" slippage=\"0.15\">\n        <candles>\n          <candle time=\"1767225600\" open=\"100\" high=\"100\" low=\"99\" close=\"101\"/>\n          <candle time=\"1767225660\" open=\"101\" high=\"103\" low=\"100\" close=\"102\"/>\n          <candle time=\"1767225720\" open=\"102\" high=\"103\" low=\"99\" close=\"100\"/>\n          <candle time=\"1767225780\" open=\"100\" high=\"102\" low=\"98\" close=\"101\"/>\n          <candle time=\"1767225840\" open=\"101\" high=\"105\" low=\"101\" close=\"104\"/>\n          <candle time=\"1767225900\" open=\"104\" high=\"105\" low=\"103\" close=\"104\"/>\n          <candle time=\"1767225960\" open=\"104\" high=\"104\" low=\"100\" close=\"101\"/>\n          <candle time=\"1767226020\" open=\"101\" high=\"103\" low=\"100\" close=\"102\"/>\n          <candle time=\"1767226080\" open=\"102\" high=\"104\" low=\"101\" close=\"103\"/>\n          <candle time=\"1767226140\" open=\"103\" high=\"107\" low=\"102\" close=\"106\"/>\n          <candle time=\"1767226200\" open=\"106\" high=\"108\" low=\"105\" close=\"107\"/>\n          <candle time=\"1767226260\" open=\"107\" high=\"111\" low=\"106\" close=\"110\"/>\n          <candle time=\"1767226320\" open=\"110\" high=\"112\" low=\"109\" close=\"111\"/>\n        </candles>\n      </market>"
+      }
+    }
+  ]
+}

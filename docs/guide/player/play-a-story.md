@@ -448,6 +448,37 @@ The equivalent in YAML is a `description` key beside `title`. The player treats 
 as plain text. A story with no descriptions has no **Read** button. A player embedded in
 another page uses that page's surrounding text instead.
 
+## Explore the two studies
+
+Build the examples from a checkout. The two folders below each receive a
+`document.html` beside their source. Open the files locally or choose the same stories
+in the showroom.
+
+```sh
+lonely-chart build --html examples/golden/essence-of-derivatives/document.lcl.xml
+lonely-chart build --html examples/golden/market-structure-and-trading/document.lcl.xml
+```
+
+In **Essence of Derivatives**, press **Play**. Watch the numerator expand and the two
+factors of h disappear. Move **Horizontal step h** to 1. The secant has slope 1.5.
+Move it to 0. The points coincide, the quotient is undefined and the limiting line has
+slope 1. The notice beside the equation names the check and the condition on cancellation.
+The checker compares the coefficients for a quadratic. It makes no claim about a
+different function.
+
+In **Market Structure and Trading**, move **Completed candles** to 5. A dot above the
+candle marks a close above the three preceding highs. No trade has opened. At 6 the
+hypothetical entry is 104, the stop is 102 and the target is 108. At 7 the stop has
+been reached. Two fills cost 0.50 in total, leaving a loss of 2.50. At 12 the next trade
+has reached its target. Its result after costs is 3.50. These are synthetic examples.
+
+Choose **Hindsight** for the whole series. The heading changes and the slider is disabled.
+Choose it again to return to the selected candle. Seeking restores the candle at the
+new playback time. The controls pause playback.
+**Restart** clears the inspection. **Export** saves the frame being inspected, including
+the hindsight label when present. Video follows the authored clock from the beginning.
+See [the plan](../../reference/plan.md#studies-on-a-canvas) for the fields and fill rules.
+
 ## Related pages
 
 *   [The player](../../reference/player.md): every control, key, message and public function.
@@ -464,6 +495,7 @@ another page uses that page's surrounding text instead.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Inspect a quadratic and replay a synthetic market from an offline story. |
 | 2026-12-26 | Read a scene description beside the live player. |
 | 2026-12-14 | Corrected: marks stood over an open callout, and a long caption ran past the sheet of a phone. The marks a callout covers are hidden until it closes, and a caption shrinks to the sheet's width; the golden presentation of a refund journey is the example to try ([the note](../../verification/2026-12-14-the-refund-journey.md)). |
 | 2026-12-14 | A viewer opens the hooks of a drawing by hand: the marks, the keyboard, Escape, the breadcrumb, **In this view**, **Opens**, the slide show, and the sheet of a small stage. Correction: on a screen narrower than 800 pixels the stage keeps 62% of the screen's height and the page scrolls; the stage used to shrink to nothing above the outline ([the note](../../verification/2026-12-14-hooks-by-hand.md)). |

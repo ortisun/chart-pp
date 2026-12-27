@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 ../../../../packages/contracts/lcl-1.0.xsd"
+     version="1.0">
+  <document id="market-structure-and-trading" title="Market Structure and Trading" language="en"/>
+
+  <model>
+    <signals>
+      <signal id="bar" initial="1" range="1, 13"/>
+    </signals>
+  </model>
+
+  <views>
+    <canvas id="chart" size="1920, 1080">
+      <market clock="bar" instrument="DEMO" venue="Sandbox" currency="USD" zone="UTC" calendar="continuous" interval="60" license="CC0-1.0" source="synthetic" risk="2" reward="4" fee="0.1" slippage="0.15">
+        <candles>
+          <candle time="1767225600" open="100" high="100" low="99" close="101"/>
+          <candle time="1767225660" open="101" high="103" low="100" close="102"/>
+          <candle time="1767225720" open="102" high="103" low="99" close="100"/>
+          <candle time="1767225780" open="100" high="102" low="98" close="101"/>
+          <candle time="1767225840" open="101" high="105" low="101" close="104"/>
+          <candle time="1767225900" open="104" high="105" low="103" close="104"/>
+          <candle time="1767225960" open="104" high="104" low="100" close="101"/>
+          <candle time="1767226020" open="101" high="103" low="100" close="102"/>
+          <candle time="1767226080" open="102" high="104" low="101" close="103"/>
+          <candle time="1767226140" open="103" high="107" low="102" close="106"/>
+          <candle time="1767226200" open="106" high="108" low="105" close="107"/>
+          <candle time="1767226260" open="107" high="111" low="106" close="110"/>
+          <candle time="1767226320" open="110" high="112" low="109" close="111"/>
+        </candles>
+      </market>
+    </canvas>
+  </views>
+</lcl>

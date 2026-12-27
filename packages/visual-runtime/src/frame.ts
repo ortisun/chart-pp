@@ -1,3 +1,4 @@
+import { studyMarks } from "./studies.ts";
 import type { Appearance, Badge, Drawing, Mark as ProductMark, PropertyValue } from "@lonely-chart/contracts";
 
 import { lerp } from "./easing.ts";
@@ -264,6 +265,10 @@ export interface NodeFrame {
 
 /** How {@link frameAt} composes a frame. */
 export interface FrameOptions extends StateOptions {
+  /** A paused study may choose a new value without editing its authored timeline. */
+  readonly studyValue?: number;
+  /** Explicit retrospective view of the complete synthetic series. */
+  readonly hindsight?: boolean;
   /**
    * The opacity at which a node of the view that the moment does not show is drawn, marked
    * {@link NodeFrame.ghost}; such a node is left out when absent, as the player leaves it.
@@ -338,7 +343,7 @@ export function compose(index: PlanIndex, state: WorldState, options: FrameOptio
         ...(ghost === undefined ? nodes.filter(visible) : nodes.map((node) => (visible(node) ? node : { ...node, opacity: ghost, ghost: true }))),
         ...callout.nodes.filter(visible),
       ],
-      marks: callout.marks,
+      marks: [...studyMarks(index.view(view), signalReader(index.plan.model.signals ?? [], state.signals), options), ...callout.marks],
     };
   }
   if ((transition.effect === "dive" || transition.effect === "rise") && transition.anchor) {

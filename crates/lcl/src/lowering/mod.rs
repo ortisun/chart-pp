@@ -58,6 +58,7 @@ pub use json::{PLAN_VERSION, plan_schema};
 mod compound;
 mod diagram;
 mod hooks;
+pub mod studies;
 
 pub use hooks::GAP as CALLOUT_GAP;
 
@@ -335,6 +336,12 @@ pub struct View {
     #[serde(serialize_with = "write_properties")]
     #[schemars(with = "std::collections::BTreeMap<String, PropertyValue>")]
     pub properties: Vec<(String, PropertyValue)>,
+    /// A quadratic study, when the canvas declares one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub derivative: Option<studies::Derivative>,
+    /// A candle replay, when the canvas declares one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub market: Option<studies::Market>,
     /// The appearances of the view, in the order written, which is the order they are drawn.
     /// A Mermaid view lists the parts of its file instead (design 23): its boxes, then its
     /// links, each either an appearance the document wrote or a part of the backdrop.
@@ -1436,6 +1443,8 @@ fn drill_downs(views: &mut Vec<View>, sources: &Sources) {
         views[parent].hooks.push(hook);
         views.push(View {
             id: drill.target.clone(),
+            derivative: None,
+            market: None,
             kind,
             properties: source
                 .into_iter()
@@ -1499,7 +1508,11 @@ impl<'a> Lowering<'a> {
                 })
             })
             .collect();
-        let properties = self.properties(view, schema, &["id", "kind", "appearances", "hooks"]);
+        let properties = self.properties(
+            view,
+            schema,
+            &["id", "kind", "appearances", "hooks", "derivative", "market"],
+        );
         let mut size = None;
         if kind == "canvas" {
             self.lay_out(view, &properties, &mut appearances);
@@ -1509,6 +1522,8 @@ impl<'a> Lowering<'a> {
             (appearances, size) = diagram::lower(view, appearances, source);
         }
         let mut lowered = View {
+            derivative: view.get("derivative").map(studies::derivative),
+            market: view.get("market").map(studies::market),
             id,
             kind,
             properties,

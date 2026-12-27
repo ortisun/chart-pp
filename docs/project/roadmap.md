@@ -22,8 +22,8 @@ when Phase 0 shows how long a build step takes from its fixture to its merge.
 | | 2. A story is edited on the canvas | Kubernetes Internals | The studio edits the canvas, code, properties and storyboard with one history. [Kubernetes Internals](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/kubernetes-internals) plays the control loop, scheduling and recovery. Nested layout is built. Usability sessions with people remain open |
 | | 3. Diagrams come in, packages go out | Both stories with imported diagrams, as packages | The compiler reads Mermaid, checks the story and imports bundles. The player exports frames and presents full screen. The studio imports a story from a bundle |
 | 2. From a repository to a story | 4. A story is generated and stays true | Payment Lifecycle | [Payment Lifecycle](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/payment-lifecycle) combines discovery, an observed checkout and an authored process. The [flow presentation](../guide/repository/present-the-flows.md) and the kit work on the TypeScript samples. The [Python analyzer](../guide/repository/discover-a-repository.md#trace-a-parcel-in-python) traces the two routes of the parcel service. Evaluations with a model remain open |
-| 3. Domains | 5. Mathematics | Essence of Derivatives | Not started as a milestone. Its drawing and motion are built ahead of it, at the owner's request: the animation engine records timelines of shapes, plots, formulas typeset by MathJax and solids, after Manim, played by the page of timelines ([Animate with a timeline](../guide/engine/animate-with-a-timeline.md), [decision record 13](../architecture/decisions/0013-one-engine-records-timelines-after-manim-in-the-runtime.md)). The language does not hold a timeline yet |
-| | 6. Markets | Market Structure and Trading | Not started |
+| 3. Domains | 5. Mathematics | Essence of Derivatives | [The quadratic example](../guide/player/play-a-story.md#explore-the-two-studies) plays from a typed study on a canvas. The general math library and gallery parity of design 9 remain open |
+| | 6. Markets | Market Structure and Trading | The [synthetic series](../reference/plan.md#studies-on-a-canvas) replays with separate hindsight, costs and a test of every prefix |
 | | 7. More notations and tools | BPMN, Excalidraw, Draw.io, documentation mode, video export | Its drawings opened on 2026-12-13, ahead of the rest, at the owner's request ([the brief](briefs/2026-12-13-the-owner-asks-for-drawings-with-hooks.md)): [design 30](../architecture/designs/30-drawings-with-hooks.md) plans Excalidraw, Draw.io and BPMN files as views, with tags that open hooks. Draw.io, Excalidraw and BPMN views are built ([Draw.io](../guide/language/draw-a-view-from-a-drawio-file.md), [Excalidraw](../guide/language/draw-a-view-from-an-excalidraw-file.md), [BPMN](../guide/language/draw-a-view-from-a-bpmn-file.md)), and a viewer can [open the hooks by hand](../guide/player/play-a-story.md#open-the-hooks-of-a-drawing). Read shows authored text beside live scenes and Export saves the main path as WebM |
 | 4. Teams | 8. A shared server | Collaboration, permissions, registries, traces | Not started |
 
@@ -627,6 +627,7 @@ reason for each is in
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Play the two domain stories from data on a canvas. |
 | 2026-12-26 | The Python sample follows the same tracer and recipes as the TypeScript samples. |
 | 2026-12-26 | Build reading mode and silent video export with Payment Lifecycle. |
 | 2026-12-26 | Complete step 3 of automatic layout. |

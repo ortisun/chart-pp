@@ -451,6 +451,47 @@ pub static SIGNAL: ObjectSchema = ObjectSchema {
     ],
 };
 
+pub static DERIVATIVE: ObjectSchema = ObjectSchema {
+    name: "derivative",
+    fields: &[
+        required("run", Type::Identifier),
+        required("stage", Type::Identifier),
+        required("coefficient", Type::Number),
+        required("point", Type::Number),
+    ],
+};
+
+pub static MARKET: ObjectSchema = ObjectSchema {
+    name: "market",
+    fields: &[
+        required("clock", Type::Identifier),
+        required("instrument", Type::Text),
+        required("venue", Type::Text),
+        required("currency", Type::Text),
+        required("zone", Type::Choice(&["UTC"])),
+        required("calendar", Type::Text),
+        required("interval", Type::Number),
+        required("license", Type::Text),
+        required("source", Type::Choice(&["synthetic"])),
+        required("risk", Type::Number),
+        required("reward", Type::Number),
+        required("fee", Type::Number),
+        required("slippage", Type::Number),
+        required("candles", Type::List(&Type::Object(&CANDLE))),
+    ],
+};
+
+pub static CANDLE: ObjectSchema = ObjectSchema {
+    name: "candle",
+    fields: &[
+        required("time", Type::Number),
+        required("open", Type::Number),
+        required("high", Type::Number),
+        required("low", Type::Number),
+        required("close", Type::Number),
+    ],
+};
+
 pub static CANVAS: ObjectSchema = ObjectSchema {
     name: "view",
     fields: &[
@@ -459,6 +500,8 @@ pub static CANVAS: ObjectSchema = ObjectSchema {
         optional("size", Type::Size).basic(),
         optional("background", Type::Color).basic(),
         optional("layout", Type::Choice(LAYOUT_DIRECTIONS)),
+        optional("derivative", Type::Object(&DERIVATIVE)),
+        optional("market", Type::Object(&MARKET)),
         optional("appearances", Type::List(&Type::Object(&CANVAS_APPEARANCE))),
         optional("hooks", Type::List(&Type::Object(&HOOK))),
     ],

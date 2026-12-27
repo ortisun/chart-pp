@@ -210,6 +210,7 @@ pub(crate) fn run_tree(
     let mut resolve = || {
         let mut found = shelved.clone();
         found.extend(resolution::check_with(checked, package, &shelf));
+        found.extend(lowering::studies::check(&checked.root));
         if !diagnostic::has_error(&found) {
             let (read, more) = resolution::mermaid::read(checked, package);
             let mut sources = sources.borrow_mut();
