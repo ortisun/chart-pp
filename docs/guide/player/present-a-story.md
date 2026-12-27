@@ -67,7 +67,7 @@ Wrote `examples/golden/osi-model/document.html`.
 Checked 1 file: no problems. Built 1 plan.
 ```
 
-The header of the player holds two buttons before **Export frame**, as the tab Slide Show of
+The header of the player holds two buttons before **Export**, as the tab Slide Show of
 PowerPoint does:
 
 | Control | Key | What it does |
@@ -229,6 +229,7 @@ itself, an iPhone and a real pager have not been tried.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | The export menu is called Export. |
 | 2026-12-14 | A click on a hook mark opens its hook during the show instead of going to the next slide ([the note](../../verification/2026-12-14-hooks-by-hand.md)). |
 | 2026-12-12 | The show measured in Firefox 162 and WebKit 27.2 ([the note](../../verification/2026-12-12-the-slide-show-in-firefox-and-webkit.md)). |
 | 2026-12-12 | First written, with the slide show of the player ([the note](../../verification/2026-12-12-the-slide-show.md)). |

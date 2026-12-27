@@ -789,6 +789,10 @@ export interface Scene {
    */
   choices: Choice[];
   /**
+   * Plain text a reader sees beside this scene in reading mode.
+   */
+  description?: string | null;
+  /**
    * The time from the start of the scene to its end, in milliseconds.
    */
   durationMs: number;

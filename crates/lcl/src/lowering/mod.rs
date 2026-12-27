@@ -645,6 +645,9 @@ pub struct Scene {
     /// What a viewer reads as the scene's name, when it names one. The player names a scene
     /// without a title after its identifier.
     pub title: Option<String>,
+    /// Plain text a reader sees beside this scene in reading mode.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
     /// The view the scene starts in: the one it names, otherwise the one every path into it
     /// leaves it in, when they agree.
     pub view: Option<String>,
@@ -1734,6 +1737,7 @@ impl<'a> Lowering<'a> {
                 Some(Scene {
                     id: text(scene, "id")?.to_owned(),
                     title: owned(scene, "title"),
+                    description: owned(scene, "description"),
                     view: start.view(),
                     duration_ms: timeline.end_ms,
                     steps: timeline.steps,

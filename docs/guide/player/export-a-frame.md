@@ -3,15 +3,35 @@ title: "Export a frame"
 type: guide
 area: player
 date: 2026-12-12
-summary: "Save the frame on screen as an SVG, a PNG or a PDF with Export frame, read the name of the file, and know what each format keeps and refuses."
+summary: "Save the frame on screen as an SVG, a PNG or a PDF or save a story as WebM, read the name of the file, and know what each format keeps and refuses."
 ---
 
 # Export a frame
 
-**Export frame** saves what the canvas shows now as a file: an SVG to edit or put on a web
+**Export** saves what the canvas shows now as a file: an SVG to edit or put on a web
 page, a PNG to paste into a slide or a chat, or a PDF to print. This page exports the last
 scene of the OSI Model in the three formats, explains the name each file gets, and says what
 each format keeps, what it refuses and why.
+
+## Save the story as a video
+
+Open **Payment Lifecycle** in the showroom or in its offline HTML file. Press **Export**
+and choose **WebM, main story without sound**. The player pauses. The percentage beside
+**Cancel video** advances as the browser encodes the file. Cancelling discards the video.
+On success the browser saves `payment-lifecycle.webm`, with `-dark` before the extension
+in the dark theme.
+
+The movie starts at the first scene, even when you export from a later one. At each choice
+it takes the first destination. In a generated overview this follows **Continue**. The
+file includes the animation and the current theme. Interactions, player controls, the
+reading panel and sound stay out of the video. Use the HTML file to share the choices.
+
+The player samples the story clock every 40 milliseconds at 1280 by 720 pixels. Changing
+the playback speed or switching to another tab does not change that clock. **Reduce motion**
+applies to the export. Each scene has at least one frame, and the last shows the final state.
+A cycle, a missing scene, more than ten minutes or more than 192 MiB of compressed video
+stops the export. If the browser has no VP8 encoder through WebCodecs, open the HTML file
+in a browser that offers it.
 
 ## What it does
 
@@ -54,7 +74,7 @@ Nothing leaves the browser: the file goes from the page to the browser's downloa
 2.  Choose **What TCP/IP implements** in the list of scenes and let it play to its end, or
     drag the time slider to the end.
 
-3.  Press **Export frame**. The menu opens on **SVG, vector**, and the story pauses if it
+3.  Press **Export**. The menu opens on **SVG, vector**, and the story pauses if it
     was playing. With the keyboard: Tab to the button, then Enter, Space or Down arrow.
 
 4.  Choose **PNG, image**: click it, or press Down arrow and Enter. The line beside the
@@ -138,8 +158,8 @@ So an SVG at 1.2 seconds into the first scene is
 *   **The browser chooses where the file goes.** The page cannot know whether it was saved,
     so the line says "Your browser saves it", never "Saved".
 *   **No command draws a picture.** The command line has no export: open the story in the
-    player, from `serve` or the offline file, and use **Export frame**.
-*   **One frame at a time.** A handout of every scene, and a video, are not built.
+    player, from `serve` or the offline file, and use **Export**.
+*   **One frame at a time.** For a sequence of moving frames, choose WebM. A handout of every scene is not built.
 *   **A PNG differs between systems.** The browser draws its text with the fonts of the
     machine, so two machines give different bytes.
 *   **An SVG names fonts, it does not carry them.** It asks for the families of the theme,
@@ -162,4 +182,5 @@ So an SVG at 1.2 seconds into the first scene is
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Export the main path as a silent WebM movie from the story clock. |
 | 2026-12-12 | First written, with **Export frame** ([design 22](../../architecture/designs/22-scene-export.md)). |

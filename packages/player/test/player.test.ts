@@ -447,6 +447,27 @@ describe("the player", () => {
     expect((root.querySelector(".lc-explore .lc-evidence") as HTMLElement).hidden).toBe(true);
   });
 
+  test("reads scene descriptions as plain text and replays the selected scene", () => {
+    const tour = plan("payment-lifecycle");
+    const sentence = "<img src=x> is plain text.";
+    tour.stories[0]!.scenes[1]!.description = sentence;
+    player = new Player(root, tour, theme, { reducedMotion: false });
+    const button = root.querySelector<HTMLButtonElement>(".lc-read")!;
+    expect(button.getAttribute("aria-pressed")).toBe("false");
+    button.click();
+    expect(root.classList.contains("lc-reading")).toBe(true);
+    const paragraphs = root.querySelectorAll(".lc-prose");
+    expect(paragraphs.length).toBe(6);
+    expect(paragraphs[1]!.textContent).toBe(sentence);
+    expect(paragraphs[1]!.querySelector("img")).toBeNull();
+    root.querySelector<HTMLButtonElement>("[data-scene=approval]")!.click();
+    expect(player.current.path.at(-1)).toBe("approval");
+    expect(player.current.playing).toBe(true);
+    button.click();
+    expect(root.classList.contains("lc-reading")).toBe(false);
+    expect(player.current.path.at(-1)).toBe("approval");
+  });
+
   test("exports the frame on screen from a menu that keeps its keys and pauses the story", async () => {
     const saved: Array<{ name: string; type: string; text: Promise<string> }> = [];
     URL.createObjectURL = (blob: Blob) => {
@@ -462,13 +483,14 @@ describe("the player", () => {
       player = new Player(root, plan("osi-model"), theme, { reducedMotion: false });
       const button = root.querySelector<HTMLButtonElement>("header button[aria-haspopup=menu]") as HTMLButtonElement;
       const menu = root.querySelector<HTMLElement>("[role=menu]") as HTMLElement;
-      expect(button.textContent).toBe("Export frame");
+      expect(button.textContent).toBe("Export");
       expect(button.getAttribute("aria-expanded")).toBe("false");
       expect(menu.hidden).toBe(true);
       expect([...menu.querySelectorAll("[role=menuitem]")].map((item) => item.textContent)).toEqual([
         "SVG, vector",
         "PNG, image",
         "PDF, light, for printing",
+        "WebM, main story without sound",
       ]);
 
       player.play();
@@ -481,7 +503,7 @@ describe("the player", () => {
       key("ArrowDown");
       expect(document.activeElement?.textContent).toBe("PNG, image");
       key("End");
-      expect(document.activeElement?.textContent).toBe("PDF, light, for printing");
+      expect(document.activeElement?.textContent).toBe("WebM, main story without sound");
       key("ArrowDown");
       expect(document.activeElement?.textContent).toBe("SVG, vector");
       key("ArrowRight");

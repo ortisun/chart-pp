@@ -70,6 +70,7 @@
       </objectives>
       <scenes>
         <scene id="pay" title="From checkout to the payment API" view="containers" covers="follow-payment">
+          <description>The checkout makes three requests when the customer presses Pay. Select Checkout to inspect the observed run. It shows one successful purchase.</description>
           <actions>
             <reveal target="boundary"/>
             <reveal target="checkout-client module-src-server submits"/>
@@ -78,6 +79,7 @@
           </actions>
         </scene>
         <scene id="approval" title="Only an approved payment reaches capture" view="process" covers="follow-payment">
+          <description>Creation records an amount. Authorization asks the issuer to hold it. Follow the two exits from the decision to see where a decline stops the purchase.</description>
           <actions>
             <reveal target="create-payment"/>
             <reveal target="authorize-payment payment-status-failed"/>
@@ -86,6 +88,7 @@
           </actions>
         </scene>
         <scene id="issuer" title="Authorization calls the issuer and saves the result" view="sequence-authorize" covers="follow-payment">
+          <description>The server looks up the payment and passes the card token and amount to the issuer. The store saves the result so the next request can check the status.</description>
           <actions>
             <reveal target="module-src-server module-src-store module-src-payments module-src-issuer module-src-config"/>
             <reveal target="src-server-calls-src-store src-server-calls-src-payments src-payments-calls-src-issuer src-issuer-calls-src-config"/>
@@ -93,18 +96,21 @@
           </actions>
         </scene>
         <scene id="outcome" title="A decline leaves the payment in the failed state" view="decision-authorize" covers="follow-payment">
+          <description>A refusal records the reason and leaves the payment in the failed state. Only the approved path sets the status to authorized.</description>
           <actions>
             <reveal target="payment-status-failed payment-status-authorized"/>
             <wait duration="3s"/>
           </actions>
         </scene>
         <scene id="limit" title="Capture is allowed once, up to the amount held" view="decision-capture" covers="follow-payment">
+          <description>The merchant can capture all or part of the amount held. A second capture fails because the first one already changed the status to captured.</description>
           <actions>
             <reveal target="payment-status-captured"/>
             <wait duration="3s"/>
           </actions>
         </scene>
         <scene id="returns" title="Only a full refund changes the status to refunded" view="decision-refund" covers="follow-payment">
+          <description>Refunds add up. The payment stays captured until the total returned equals the captured amount. A request above the remaining balance fails.</description>
           <actions>
             <reveal target="payment-status-captured payment-status-refunded"/>
             <wait duration="3s"/>
