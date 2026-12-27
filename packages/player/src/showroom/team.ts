@@ -44,7 +44,7 @@ export function teamWorkspaceTile(): HTMLElement {
   );
   return make(
     "article",
-    { class: "sr-tile sr-controls sr-controls-wide", id: "team-workspace" },
+    { class: "sr-tile sr-controls sr-controls-wide", id: "team-workspace", "aria-label": "Shared workspace preview" },
     make("h3", {}, "A shared workspace"),
     make("p", { class: "sr-muted" }, "The teams client with stories, presence, follow the presenter, revision-aware source editing and comments in one same-origin page."),
     screen,

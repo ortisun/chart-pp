@@ -69,6 +69,7 @@ button:focus-visible {
 }
 
 .sr-section {
+  overflow-wrap: anywhere;
   padding-top: 40px;
   scroll-margin-top: 16px;
 }
@@ -96,14 +97,38 @@ button:focus-visible {
 
 .sr-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.sr-grid > li {
+  min-width: 0;
+}
+
+#teams .sr-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#team-workspace .team-specimen {
+  min-width: 820px;
+}
+
+@media (max-width: 760px) {
+  #team-workspace .team-specimen {
+    min-width: 0;
+  }
+  #team-workspace .team-sidebar,
+  #team-workspace .team-details {
+    min-height: 0;
+  }
+}
+
 .sr-tile {
+  min-width: 0;
+  overflow-x: auto;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -272,9 +297,14 @@ button:focus-visible {
 
 .sr-themes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 32px;
   padding-bottom: 64px;
+}
+
+.sr-themes > * {
+  min-width: 0;
+  overflow-x: auto;
 }
 
 .sr-table {
@@ -362,7 +392,7 @@ button:focus-visible {
     padding: 0 16px;
   }
   .sr-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -413,7 +443,7 @@ button:focus-visible {
    and the dark theme. Each cell takes the panel of its theme from the design system's tokens. */
 .sr-controls-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(560px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr));
   gap: 24px;
 }
 
@@ -466,7 +496,9 @@ button:focus-visible {
 /* A state of the studio's shell: a window of 1440 by 900 shown at less than half its size, so
    that the tools and the panels over the canvas leave it in sight, as they do for an author.
    The table is fixed, so a long title is cut inside its frame instead of widening the row. */
+/* Two complete scaled windows and the row label stay in their own scrollable tile. */
 .sr-shell-table {
+  min-width: 1320px;
   table-layout: fixed;
 }
 

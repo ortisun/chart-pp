@@ -339,10 +339,16 @@ a visible scope leave the showroom as it was.
 *   [The brief](../../project/briefs/2026-12-11-the-owner-asks-for-a-showroom.md): the
     owner's request and the rule that came with it.
 
+## On a narrow screen
+
+The cards stack on small screens. Scroll inside a wide comparison to see both themes
+or the rest of a studio window. The rest of the page stays in place.
+
 ## History
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Fit the showroom to small screens and keep wide comparisons scrollable inside their tiles. |
 | 2026-12-27 | Show the shared workspace with presence, follow the presenter and scene review. |
 | 2026-12-27 | Repositories shows fixture 46, with a generated box drawn as a store and another merged into it. |
 | 2026-12-26 | Add two interactive studies and the parcel service to the tour. Count the badges among the assets. |
