@@ -32,12 +32,13 @@ flowchart TB
     page --> capabilities["Capabilities<br/>66 specimens in 16 areas"]
     page --> components["Components<br/>components with their states"]
     page --> studio["Studio controls<br/>the shell, the home page, 20 controls, both themes"]
+    page --> teams["Teams<br/>one shared workspace"]
     page --> assets["Assets<br/>5 canvases drawn with assets,<br/>12,188 assets in 11 sets"]
     page --> themes["Themes<br/>33 color tokens, light and dark"]
 ```
 
 The asset count includes both the SVG drawings and the text badges.
-The diagram lists the thirteen sections of the page with what they held when this page was
+The diagram lists the fourteen sections of the page with what they held when this page was
 written. The counts change by themselves when a golden presentation, a component, an asset
 or a token is added, and the line under the title of the page gives the counts of the day.
 
@@ -340,6 +341,7 @@ a visible scope leave the showroom as it was.
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Show the shared workspace with presence, follow the presenter and scene review. |
 | 2026-12-26 | Add two interactive studies and the parcel service to the tour. Count the badges among the assets. |
 | 2026-12-26 | Add the nested layout and correct the count of repository stories. |
 | 2026-12-26 | Added Payment Lifecycle in Stories and the overview in Repositories. |

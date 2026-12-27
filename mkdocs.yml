@@ -59,6 +59,7 @@ nav:
           - "Browse the showroom": guide/player/browse-the-showroom.md
       - Studio:
           - guide/studio/README.md
+          - "Work with a team": guide/studio/work-with-a-team.md
           - "Start a story from the home page": guide/studio/start-a-story-from-the-home-page.md
           - "Open a document in the studio": guide/studio/open-a-document-in-the-studio.md
           - "Edit a document in code": guide/studio/edit-a-document-in-code.md
@@ -91,6 +92,7 @@ nav:
       - "The editor's core": reference/editor.md
       - "The design system": reference/design-system.md
       - "The studio": reference/studio.md
+      - "Team workspaces": reference/team-workspaces.md
       - "The player": reference/player.md
       - "The animation engine": reference/engine.md
       - "Expressions": reference/expressions.md

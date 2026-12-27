@@ -41,6 +41,7 @@ import { EDITED_SCENE, type EditorState } from "./showroom/presentation-edit.ts"
 import { slideShowTile } from "./showroom/presentation.ts";
 import { DIAGRAM_GALLERY, REPOSITORY_DOCUMENTS, didacticLines, storyFeatures } from "./showroom/stories.ts";
 import { type ShellState, homeTile, shellTile, studioTiles } from "./showroom/studio.ts";
+import { teamWorkspaceTile } from "./showroom/team.ts";
 import { dimmedLabel, swatches } from "./showroom/swatches.ts";
 import { DARK_QUERY, type ThemeName, pageStyle, preferredTheme, rendererTheme, themeOfAddress } from "./theme.ts";
 import { TimelinePlayer } from "./timeline-player.ts";
@@ -51,6 +52,7 @@ import "@lonely-chart/studio/shell.css";
 import "@lonely-chart/studio/code.css";
 import "@lonely-chart/studio/home.css";
 import "./showroom.css";
+import "../../../apps/teams/public/team.css";
 
 const COMPONENTS = shownComponents(STORIES);
 const DRAGS = STORIES.flatMap((story) => {
@@ -220,6 +222,7 @@ function build(): void {
           ["capabilities", "Capabilities"],
           ["components", "Components"],
           ["studio", "Studio controls"],
+          ["teams", "Teams"],
           ["assets", "Assets"],
           ["themes", "Themes"],
         ].map(([id, title]) => element("li", {}, element("a", { href: `#${id}` }, title as string))),
@@ -305,6 +308,7 @@ function build(): void {
     "The shell of the studio and its home page in each of their states, and every control of its design system in each of its states, in both themes, rendered from apps/studio and packages/design-system when this page was built. A state a pointer or the keyboard brings, such as hovered or focused, is shown as React Aria would mark it.",
     element("div", { class: "sr-controls-grid" }, shellTile(SHELL.states, { scene: drawShellScene, code: drawShellCode, picture: drawShellPicture }), homeTile(HOME.states, drawHomePicture), ...studioTiles(CONTROLS)),
   );
+  const teams = section("teams", "Teams", "A shared workspace keeps the story, its review and the people following it in one place.", grid([teamWorkspaceTile()]));
   const assets = section(
     "assets",
     "Assets",
@@ -315,7 +319,7 @@ function build(): void {
   );
   const themes = section("themes", "Themes", "Every color token of the light and dark themes, with the word a document writes for it and its contrast against the canvas. A line or a shape needs 3:1, and text 4.5:1.", element("div", { class: "sr-themes" }, themeTable("light"), themeTable("dark")));
 
-  const main = element("main", { class: "sr-main" }, stories, layout, diagrams, repositories, bindings, hooks, edits, timelines, capabilities, components, studio, assets, themes);
+  const main = element("main", { class: "sr-main" }, stories, layout, diagrams, repositories, bindings, hooks, edits, timelines, capabilities, components, studio, teams, assets, themes);
   root.replaceChildren(header, main, dialog());
 }
 
