@@ -33,7 +33,15 @@ export function traceTree(spans) {
   const roots = [];
   for (const span of byId.values()) {
     const parent = span.parentSpanId ? byId.get(span.parentSpanId) : null;
-    if (parent && parent !== span) parent.children.push(span);
+    // A malformed loop must never hide its spans or exhaust the render stack.
+    let ancestor = parent;
+    let depth = 0;
+    while (ancestor && ancestor !== span && depth < 32) {
+      ancestor = byId.get(ancestor.parentSpanId);
+      depth++;
+    }
+    if (ancestor) span.partial = true;
+    if (parent && !ancestor) parent.children.push(span);
     else roots.push(span);
   }
   const order = (left, right) => left.start - right.start || String(left.name).localeCompare(String(right.name));
@@ -52,4 +60,11 @@ export function relativeTime(iso, now = Date.now()) {
   if (elapsed < 3_600_000) return `${Math.floor(elapsed / 60_000)}m ago`;
   if (elapsed < 86_400_000) return `${Math.floor(elapsed / 3_600_000)}h ago`;
   return `${Math.floor(elapsed / 86_400_000)}d ago`;
+}
+
+/** A replay reveals an outcome only when the observed span has ended. */
+export function spanPhase(span, time) {
+  if (time < span.start) return "pending";
+  if (time < span.start + span.duration) return "running";
+  return span.failed ? "failed" : "finished";
 }

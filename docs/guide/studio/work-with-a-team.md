@@ -91,7 +91,10 @@ Use the detail panels for the records shared by the workspace.
 
 The trace view orders spans by their relative start time and nests each child below its
 parent. A dashed amber mark means partial. A red mark means failed. Both also have text and
-do not depend on color alone.
+do not depend on color alone. Choose **Replay** or drag the time slider. Each span
+changes from pending to running at its start. Its outcome appears at the end. Playback
+takes between five and sixty seconds so even short traces are readable. The clock shows
+the observed milliseconds. Choose **Pause** to inspect a span.
 
 Owners can open **Recent workspace activity** under Team. It lists the latest 100 changes.
 The audit list is for accountability and does not replace the complete revision history of a

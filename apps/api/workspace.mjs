@@ -416,6 +416,7 @@ async function getLibrary(store, workspace, name, version, user) {
 }
 
 function serviceName(resource) {
+  if (resource?.attributes != null && !Array.isArray(resource.attributes)) failure(400, "Invalid resource attributes.");
   const attribute = resource?.attributes?.find(item => item?.key === "service.name");
   return typeof attribute?.value?.stringValue === "string" && attribute.value.stringValue.length <= 256
     ? attribute.value.stringValue
@@ -426,17 +427,19 @@ function parseTraces(data) {
   if (!Array.isArray(data.resourceSpans)) failure(400, "The trace payload is invalid.");
   const result = [];
   for (const resourceSpan of data.resourceSpans) {
-    const service = serviceName(resourceSpan.resource);
-    if (!Array.isArray(resourceSpan.scopeSpans)) failure(400, "The trace payload is invalid.");
+    const service = serviceName(resourceSpan?.resource);
+    if (!Array.isArray(resourceSpan?.scopeSpans)) failure(400, "The trace payload is invalid.");
     for (const scope of resourceSpan.scopeSpans) {
-      if (!Array.isArray(scope.spans)) failure(400, "The trace payload is invalid.");
+      if (!Array.isArray(scope?.spans)) failure(400, "The trace payload is invalid.");
       for (const span of scope.spans) {
         if (result.length >= MAX_TRACE_SPANS) failure(400, "A trace payload may contain at most 1000 spans.");
         const traceId = text(span?.traceId, "The trace identifier", 32, TRACE_ID).toLowerCase();
         const spanId = text(span?.spanId, "The span identifier", 16, SPAN_ID).toLowerCase();
         const parentSpanId = span?.parentSpanId ? text(span.parentSpanId, "The parent span identifier", 16, SPAN_ID).toLowerCase() : null;
         const name = text(span?.name, "The span name", 256);
-        if (!/^\d+$/.test(span?.startTimeUnixNano ?? "") || !/^\d+$/.test(span?.endTimeUnixNano ?? "")) {
+        const nanos = value => (typeof value === "string" && /^\d{1,20}$/.test(value)) ||
+          (Number.isSafeInteger(value) && value >= 0);
+        if (!nanos(span.startTimeUnixNano) || !nanos(span.endTimeUnixNano)) {
           failure(400, "Span times must be unsigned nanoseconds.");
         }
         const start = BigInt(span.startTimeUnixNano);

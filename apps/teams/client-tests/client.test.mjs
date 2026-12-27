@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { ApiError, TeamsApi, storyPath, workspacePath } from "../public/api.js";
-import { activePresenter, canEdit, canManageMembers, jsonObject, otlpBody, relativeTime, traceTree } from "../public/model.js";
+import { activePresenter, canEdit, canManageMembers, jsonObject, otlpBody, relativeTime, spanPhase, traceTree } from "../public/model.js";
 
 test("permissions match the three workspace roles", () => {
   assert.equal(canEdit("owner"), true);
@@ -71,4 +71,13 @@ test("the page is compatible with a strict policy", async () => {
   assert.doesNotMatch(html, /\son\w+=/i);
   assert.match(html, /sandbox="allow-scripts"/);
   assert.doesNotMatch(script, /localStorage|sessionStorage|innerHTML|eval\s*\(|new Function/);
+});
+
+test("replay hides a failure until the span ends and keeps cyclic records visible", () => {
+  const span = { start: 10, duration: 5, failed: true };
+  assert.deepEqual([9, 10, 14, 15].map(time => spanPhase(span, time)), ["pending", "running", "running", "failed"]);
+  assert.equal(spanPhase({ start: 0, duration: 0 }, 0), "finished");
+  const cycle = traceTree([{ spanId: "a", parentSpanId: "b", start: 0, name: "A" }, { spanId: "b", parentSpanId: "a", start: 1, name: "B" }]);
+  assert.equal(cycle.length, 2);
+  assert.ok(cycle.every(row => row.partial));
 });

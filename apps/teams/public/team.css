@@ -129,3 +129,11 @@
   .team-code-label textarea, #history-source { min-height: 40vh; }
 }
 @media (prefers-reduced-motion: reduce) { .teams-app, .teams-app *, .teams-app *::before, .teams-app *::after { scroll-behavior: auto !important; transition-duration: 0s !important; } }
+
+.team-replay { display: grid; grid-template-columns: auto minmax(4rem, 1fr) auto; gap: var(--lc-space-2); align-items: center; }
+.team-replay input { min-width: 0; width: 100%; }
+.team-replay output { font-variant-numeric: tabular-nums; font-size: var(--lc-font-size-xs); }
+.team-trace { overflow-wrap: anywhere; overflow: auto; }
+.team-span small { grid-column: 1 / -1; }
+.team-span[data-phase="pending"] { background: transparent; color: var(--lc-color-text-muted); }
+.team-span[data-phase="running"] { outline: 2px solid var(--lc-color-category-blue); }

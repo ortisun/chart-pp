@@ -72,6 +72,26 @@ try {
     assert.equal(status.comments[0].scene, story.scenes[2].id);
     await screenshot(a, "team");
     await screenshot(b, "mobile");
+    const span = {
+        name: "checkout",
+        traceId: "1".repeat(32),
+        spanId: "2".repeat(16),
+        startTimeUnixNano: "1000000",
+        endTimeUnixNano: "5000000",
+        status: { code: 2 },
+    };
+    await api(w + "/traces", { resourceSpans: [{ scopeSpans: [{ spans: [span] }] }] });
+    await a.evaluate('document.querySelector("[data-detail=traces]").click()');
+    await a.until('document.querySelector(".team-span")?.dataset.phase==="failed"', 15000);
+    await a.evaluate('document.querySelector(".team-replay button").click()');
+    await a.until('document.querySelector(".team-span").dataset.phase==="running"', 3000);
+    await a.evaluate('document.querySelector(".team-replay button").click()');
+    assert.equal(await a.evaluate('document.querySelector(".team-replay button").textContent'), "Play");
+    await a.evaluate(
+        'const cursor=document.querySelector(".team-replay input");cursor.value="1000";cursor.dispatchEvent(new Event("input"))',
+    );
+    assert.equal(await a.evaluate('document.querySelector(".team-span").dataset.phase'), "failed");
+    console.log("Trace playback, pause and seek passed.");
     for (const page of pages) {
         const errors = page.events.filter((e) => ["Runtime.exceptionThrown", "Log.entryAdded"].includes(e.method));
         console.log(

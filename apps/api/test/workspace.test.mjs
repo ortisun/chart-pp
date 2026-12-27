@@ -117,6 +117,14 @@ test("repositories, private and shared versions, and observed spans", async (t) 
             { resource: { attributes: [{ key: "service.name", value: { stringValue: "payments" } }] }, scopeSpans: [{ spans: [span] }] },
         ],
     };
+    for (const resource of [
+        null,
+        { scopeSpans: [null] },
+        { resource: { attributes: {} }, scopeSpans: [] },
+        { scopeSpans: [{ spans: [{ ...span, startTimeUnixNano: [100] }] }] },
+    ]) {
+        await call("alice", w + "/traces", { resourceSpans: [resource] }, 400);
+    }
     await call("alice", w + "/traces", payload);
     await call("alice", w + "/traces", payload);
     const other = await call("eve", "workspaces", { name: "Independent" });

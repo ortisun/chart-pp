@@ -1,5 +1,5 @@
 import { ApiError, TeamsApi, storyPath, workspacePath } from "./api.js";
-import { activePresenter, canEdit, canManageMembers, jsonObject, otlpBody, relativeTime, traceTree } from "./model.js";
+import { activePresenter, canEdit, canManageMembers, jsonObject, otlpBody, relativeTime, spanPhase, traceTree } from "./model.js";
 
 const api = new TeamsApi();
 const byId = (id) => document.getElementById(id);
@@ -109,6 +109,7 @@ function clearWorkspaceView(clearSession = false) {
   refs.audit.replaceChildren();
   refs.repositories.replaceChildren();
   refs.libraries.replaceChildren();
+  traceSnapshot = "";
   refs.traces.replaceChildren();
   refs["library-output"].textContent = "";
   refs["new-story"].disabled = true;
@@ -241,22 +242,78 @@ function renderLibraries() {
   }));
 }
 
-function spanList(spans) {
+function spanList(spans, rows) {
   const list = node("ul", { class: "team-spans" });
   for (const span of spans) {
     const row = node("div", { class: "team-span", "data-partial": String(Boolean(span.partial)), "data-failed": String(Boolean(span.failed)) },
       node("span", {}, node("strong", { text: span.name }), document.createTextNode(` · ${span.service}`)),
       node("span", { text: `${span.start}–${span.start + span.duration} ms` }),
     );
-    list.append(node("li", {}, row, span.children.length ? spanList(span.children) : null));
+    const phase = node("small");
+    row.append(phase);
+    rows.push({ row, span, phase });
+    list.append(node("li", {}, row, span.children.length ? spanList(span.children, rows) : null));
   }
   return list;
 }
 
+function traceReplay(trace) {
+  const rows = [];
+  const tree = spanList(traceTree(trace.spans), rows);
+  const end = trace.spans.reduce((last, span) => Math.max(last, span.start + span.duration), 0);
+  const play = node("button", { type: "button", text: "Replay", disabled: !end });
+  const seek = node("input", { type: "range", min: "0", max: "1000", value: "1000", disabled: !end,
+    "aria-label": "Time in trace " + trace.id });
+  const clock = node("output");
+  const controls = node("div", { class: "team-replay" }, play, seek, clock);
+  let frame;
+  let position = 1;
+  const stop = () => {
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frame = undefined;
+    play.textContent = position >= 1 ? "Replay" : "Play";
+  };
+  const draw = (fraction) => {
+    position = Math.min(1, fraction);
+    const time = position * end;
+    seek.value = String(Math.round(position * 1000));
+    clock.textContent = Number(time.toFixed(3)) + " ms";
+    seek.setAttribute("aria-valuetext", clock.textContent);
+    for (const { span, row, phase } of rows) {
+      const state = spanPhase(span, time);
+      if (row.dataset.phase === state) continue;
+      row.dataset.phase = state;
+      row.dataset.failed = String(state === "failed");
+      phase.textContent = (span.partial ? "partial · " : "") + state;
+    }
+  };
+  seek.addEventListener("input", () => { draw(Number(seek.value) / 1000); stop(); });
+  play.addEventListener("click", () => {
+    if (frame !== undefined) return stop();
+    if (position >= 1) draw(0);
+    const duration = Math.max(5000, Math.min(60000, end));
+    const origin = performance.now() - position * duration;
+    play.textContent = "Pause";
+    const tick = () => {
+      if (!controls.isConnected) return;
+      draw((performance.now() - origin) / duration);
+      if (position < 1) frame = requestAnimationFrame(tick);
+      else stop();
+    };
+    frame = requestAnimationFrame(tick);
+  });
+  draw(1);
+  return node("article", { class: "team-trace" }, node("h3", { text: "Trace " + trace.id }), controls, tree);
+}
+
+// Keep the playback clock and keyboard focus through unrelated presence refreshes.
+let traceSnapshot = "";
 function renderTraces() {
-  refs.traces.replaceChildren(...(state.workspace.traces ?? []).map((trace) => node("article", { class: "team-trace" },
-    node("h3", { text: `Trace ${trace.id}` }), spanList(traceTree(trace.spans ?? [])),
-  )));
+  const traces = state.workspace.traces ?? [];
+  const snapshot = JSON.stringify([state.workspace.id, traces]);
+  if (traceSnapshot === snapshot) return;
+  refs.traces.replaceChildren(...traces.map(traceReplay));
+  traceSnapshot = snapshot;
 }
 
 function applyPermissions() {
