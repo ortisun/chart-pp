@@ -17,14 +17,14 @@ when Phase 0 shows how long a build step takes from its fixture to its merge.
 
 | Phase | Milestone | Ends with | State |
 |---|---|---|---|
-| 0. Proofs | Spikes, license review, threat model, prototype, repository skeleton | Decisions 2 and 3 accepted or changed, budgets measured | Nearly closed: every item has been run, and on 2026-12-11 the owner delegated its decisions ([the brief](briefs/2026-12-11-the-owner-delegates-the-pending-decisions.md)). Decision records 2 and 3 are accepted, the fixtures and the six questions of design 3 reviewed, the license review read again at its sources and accepted with corrections, and the threat model accepted with changes. 200 bindings a frame are measured at a median of 0.44 ms at the cost limit, under the budget of 2 ms ([the note](../verification/2026-12-12-two-hundred-bindings-a-frame.md)), and no asset from outside is used yet, so no asset source needs a review. Open: the five usability sessions, run by people after release 0.1.0 and before milestone 2 opens |
+| 0. Proofs | Spikes, license review, threat model, prototype, repository skeleton | Decisions 2 and 3 accepted or changed, budgets measured | Nearly closed: every item has been run, and on 2026-12-11 the owner delegated its decisions ([the brief](briefs/2026-12-11-the-owner-delegates-the-pending-decisions.md)). Decision records 2 and 3 are accepted, the fixtures and the six questions of design 3 reviewed, the license review read again at its sources and accepted with corrections, and the threat model accepted with changes. 200 bindings a frame are measured at a median of 0.44 ms at the cost limit, under the budget of 2 ms ([the note](../verification/2026-12-12-two-hundred-bindings-a-frame.md)), and the asset sets now include third-party drawings under the terms in the [asset reference](../reference/assets.md). Five sessions with people remain open. The [scripted sessions](../verification/2026-12-13-usability-of-the-canvas.md) drove the browser |
 | 1. The language, the player, the studio | 1. A story plays from text | OSI Model, release 0.1.0 | Started: the compiler, `validate`, `fmt`, `build` and `serve` are built, and the OSI Model is written and builds into its plan ([`examples/golden/osi-model/`](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/osi-model)); the plan is written as JSON in the form of [decision record 10](../architecture/decisions/0010-the-compiled-plan-is-versioned-json-generated-from-the-rust-types.md); the player plays it in a browser from the repository, with the list of scenes, pause, seek, speed, reverse, choices, reduced motion and the outline ([Play a story](../guide/player/play-a-story.md)); `build --html` writes the offline file, one page that plays with no network ([Share a story as one file](../guide/player/share-a-story-as-one-file.md)); `serve` plays the documents of a folder as they are written ([Preview a folder with serve](../guide/player/preview-a-folder-with-serve.md)); the compiler runs in the browser with the native answer on every fixture ([Compile in the browser](../guide/language/compile-in-the-browser.md)); imports of libraries are resolved, and the OSI Model takes its packet from the `networking` library of `libraries/components/`, which `make content` checks ([Use a component from a library](../guide/language/use-a-library.md)); the player draws in the dark theme when the system asks for it ([Play a story](../guide/player/play-a-story.md#see-it-in-light-or-dark)); the asset sets `shapes` and `annotations` exist under `libraries/assets/`, checked by `make assets` ([Add an asset to a set](../guide/libraries/add-an-asset.md)); the canvas is navigable with the arrow keys ([Play a story](../guide/player/play-a-story.md#move-around-the-canvas-with-the-keyboard)); a plan dropped on the page plays ([Play a story](../guide/player/play-a-story.md#open-a-plan)); a viewer explores an entity and returns to the moment left ([Play a story](../guide/player/play-a-story.md#explore-an-entity)). a group takes several appearances as one and may draw a frame, and `pan` follows a target at the camera's scale; the OSI Model frames each host's stack and follows the bits across the cable ([Build a plan](../guide/language/build-a-plan.md#group-appearances-and-follow-them-with-the-camera), [design 6](../architecture/designs/06-groups-and-pan.md)). Release 0.1.0, which the owner cuts, ends the milestone |
-| | 2. A story is edited on the canvas | Kubernetes Internals | Not opened: it opens after the usability sessions. Kubernetes Internals is written in text ahead of it, as the brief of 2026-12-11 allows, with the library `kubernetes` ([`examples/golden/kubernetes-internals/`](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/kubernetes-internals)): drill-down from the cluster to a Pod in three morphs, the control loop, scheduling, and a branch each for a crashed container and a lost node that return to one checkpoint |
-| | 3. Diagrams come in, packages go out | Both stories with imported diagrams, as packages | Started on 2026-12-12, open together with milestone 2 ([the brief](briefs/2026-12-12-the-owner-asks-to-build-everything.md)): the didactic pass of the compiler reports what a story teaches badly, and the first scene of Kubernetes Internals is split after it ([Check a document](../guide/language/check-a-document.md#check-what-a-story-teaches), [design 20](../architecture/designs/20-the-didactic-pass.md)) |
-| 2. From a repository to a story | 4. A story is generated and stays true | Payment Lifecycle | Started on 2026-12-12, when milestone 3 closed on its side ([design 26](../architecture/designs/26-from-a-repository-to-a-story.md)): the sample repository runs and tests itself, with two traps planted for the analyzers, a story cites the evidence behind its claims, checked by the compiler and carried in the plan ([Cite the evidence behind a story](../guide/language/cite-evidence.md)), `discover` reads the sample into such a story ([Discover a repository](../guide/repository/discover-a-repository.md)), and the player lists what an entity rests on, with a link to the line ([Read what a claim rests on](../guide/player/play-a-story.md#read-what-a-claim-rests-on)) |
+| | 2. A story is edited on the canvas | Kubernetes Internals | The studio edits the canvas, code, properties and storyboard with one history. [Kubernetes Internals](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/kubernetes-internals) plays the control loop, scheduling and recovery. Group layout and usability sessions with people remain open |
+| | 3. Diagrams come in, packages go out | Both stories with imported diagrams, as packages | The compiler reads Mermaid, checks the story and imports bundles. The player exports frames and presents full screen. The studio imports a story from a bundle |
+| 2. From a repository to a story | 4. A story is generated and stays true | Payment Lifecycle | [Payment Lifecycle](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/payment-lifecycle) combines discovery, an observed checkout and an authored process. The [flow presentation](../guide/repository/present-the-flows.md) and the kit work on the TypeScript samples. The Python analyzer and evaluations with a model remain open |
 | 3. Domains | 5. Mathematics | Essence of Derivatives | Not started as a milestone. Its drawing and motion are built ahead of it, at the owner's request: the animation engine records timelines of shapes, plots, formulas typeset by MathJax and solids, after Manim, played by the page of timelines ([Animate with a timeline](../guide/engine/animate-with-a-timeline.md), [decision record 13](../architecture/decisions/0013-one-engine-records-timelines-after-manim-in-the-runtime.md)). The language does not hold a timeline yet |
 | | 6. Markets | Market Structure and Trading | Not started |
-| | 7. More notations and tools | BPMN, Excalidraw, Draw.io, documentation mode, video export | Its drawings opened on 2026-12-13, ahead of the rest, at the owner's request ([the brief](briefs/2026-12-13-the-owner-asks-for-drawings-with-hooks.md)): [design 30](../architecture/designs/30-drawings-with-hooks.md) plans Excalidraw, Draw.io and BPMN files as views, with tags that open hooks. Draw.io, Excalidraw and BPMN views are built ([Draw.io](../guide/language/draw-a-view-from-a-drawio-file.md), [Excalidraw](../guide/language/draw-a-view-from-an-excalidraw-file.md), [BPMN](../guide/language/draw-a-view-from-a-bpmn-file.md)), and the hooks a story opens beside a drawing, a view or a picture, or dives into ([Open a hook of a drawing](../guide/language/open-a-hook-of-a-drawing.md)); hooks opened by hand are not |
+| | 7. More notations and tools | BPMN, Excalidraw, Draw.io, documentation mode, video export | Its drawings opened on 2026-12-13, ahead of the rest, at the owner's request ([the brief](briefs/2026-12-13-the-owner-asks-for-drawings-with-hooks.md)): [design 30](../architecture/designs/30-drawings-with-hooks.md) plans Excalidraw, Draw.io and BPMN files as views, with tags that open hooks. Draw.io, Excalidraw and BPMN views are built ([Draw.io](../guide/language/draw-a-view-from-a-drawio-file.md), [Excalidraw](../guide/language/draw-a-view-from-an-excalidraw-file.md), [BPMN](../guide/language/draw-a-view-from-a-bpmn-file.md)), and a viewer can [open the hooks by hand](../guide/player/play-a-story.md#open-the-hooks-of-a-drawing). Documentation mode and video export remain open |
 | 4. Teams | 8. A shared server | Collaboration, permissions, registries, traces | Not started |
 
 The planning pages exist: [the product](../overview/product.md),
@@ -182,9 +182,8 @@ everywhere. What remains of it:
     YAML still reads them all ([the note](../verification/2026-12-13-the-fixtures-in-xml.md)).
     The libraries and layers that fixtures 48 to 50, 92, 94 and 95 read stay in YAML, and many
     examples of the guides and of the reference of diagnostics are still written in YAML.
-    A long run of the fuzzer, `make fuzz`, can fail on fixture 43: a mutant in a list on one
-    line gives `LCL-S006` once formatted instead of `LCL-S015`, a fault of the formatter of
-    YAML.
+    The formatter preserves quotes around an unfinished expression in a list, so the
+    diagnostic stays the same after formatting ([Format a document](../guide/language/format-a-document.md)).
 *   `discover --regenerate` rewrites a layer of YAML in YAML; it does not offer to convert it.
 *   The address on GitHub that a new document names for its XSD answers 404 until the
     repository is public and a release puts the XSD on `main`. LemMinX 0.40.1, the server
@@ -193,8 +192,7 @@ everywhere. What remains of it:
     Studio Code itself and IntelliJ were not run
     ([the note](../verification/2026-12-12-editor-checks-from-the-xsd.md)).
 
-After the release come the five usability sessions, then milestone 2. The parts of milestone
-2 that no person sees may start before the sessions end.
+The five usability sessions with people remain open. The studio is available for them.
 
 ### Milestone 2: a story is edited on the canvas
 
@@ -407,7 +405,9 @@ Node with no dependency, an OpenAPI description, a checkout page, 19 tests, a ca
 and an instruction to an agent planted on purpose, checked by `make repositories`.
 
 *   `lonely-chart init` and `discover` read a TypeScript repository: symbols, calls, an
-    OpenAPI description, tests. Other languages are out of this milestone.
+    OpenAPI description and tests. [Start with one command](../guide/repository/correct-a-generated-story.md#start-with-one-command)
+    creates the author's document and its layer in a new folder. The second analyzer
+    belongs to step 10 of design 29.
 *   Each generated entity and relation links to evidence with a claim class. A reviewer can
     open the source line, the test or the capture behind any claim. The evidence a story
     cites is built in the language on 2026-12-12: `repositories` and `evidence`, four kinds
@@ -433,7 +433,7 @@ and an instruction to an agent planted on purpose, checked by `make repositories
     ([Explore a repository](../guide/repository/explore-a-repository.md#capture-the-pages),
     [decision record 48](../architecture/decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md)).
 *   The story shows one model as a C4 container view, a sequence diagram, a flowchart and
-    screenshots, and navigates between them by entity. BPMN waits for milestone 7.
+    screenshots, and navigates between them by entity. The payment example also includes the BPMN checkout process.
 *   The technologies of Payment Lifecycle are drawn by their marks and by generic concepts,
     and an author adds drawings of their own as in Excalidraw. Planned on 2026-12-12 in
     [design 27](../architecture/designs/27-technology-icons-and-brand-marks.md), from the
@@ -466,10 +466,7 @@ and an instruction to an agent planted on purpose, checked by `make repositories
     Lifecycle needs a topic with partitions.
 *   The whole repository is swept, and the story presents its flows. Specified on
     2026-12-13 by [design 29](../architecture/designs/29-presentations-of-the-flows.md),
-    not built: every file given a kind and what no analyzer read reported as coverage,
-    analyzers as plugins behind one contract, flows traced from their entry points, a map,
-    a sequence, the decisions and the states drawn by recipes, and one pattern of slides
-    ([the brief](briefs/2026-12-13-the-owner-asks-for-a-presentation-of-the-flows.md)).
+    the inventory, facts, flows, recipes and slide pattern work on the two TypeScript samples.
     The sweep is built on 2026-12-13: every file the index of Git tracks given a kind, and
     the inventory with the coverage beside the document
     ([the inventory](../reference/inventory.md)). The analyzers are built the same day:
@@ -483,16 +480,18 @@ and an instruction to an agent planted on purpose, checked by `make repositories
     every request, and a sequence and a decision of each flow, the last three as Mermaid
     files in `generated/<repository>/`
     ([discovery](../architecture/discovery.md#recipes)). The
-    pattern of slides and the analyzer of Python come next.
+    [flows pattern](../guide/repository/present-the-flows.md) gives an overview or a
+    walkthrough with optional detours. Grouping uses the record changed and the request
+    path. A second language and evaluations for three audiences remain open.
 *   The assistant proposes the storyboard as transactions, and the author reviews them.
     Design 29 gives it as skills for agents in `apps/agent-kit/`, which write the words of
     a presentation for an audience as overrides the author reviews. The kit is built on
     2026-12-24 as a plugin of Claude Code, with four skills: `write-a-story`, from a subject
     to an offline file, `review-the-deck`, `name-and-explain` and `correct-a-drawing`, each
     with the four rules of Contract 6, which a test holds against the tools the server
-    offers ([the kit](../reference/agent-tools.md#the-kit-for-agents)). Three skills are not
-    written: `present-the-flows` and `fit-an-audience` wait for the pattern of slides, and
-    `resolve-a-gap` for a place in a document to add a step to a flow. `correct-a-drawing`
+    offers ([the kit](../reference/agent-tools.md#the-kit-for-agents)). The kit also offers `present-the-flows`, `fit-an-audience` and
+    `resolve-a-gap`. The last can investigate and document a gap. It cannot insert a step
+    into the trace. `correct-a-drawing`
     renames and hides; merging two boxes and naming a store wait for the language. The
     evaluations that run an agent on the sample for three audiences are not built: they
     need a model, which `make check` does not have. What the skills
@@ -509,8 +508,9 @@ and an instruction to an agent planted on purpose, checked by `make repositories
     already live apart from what discovery writes
     ([Correct a generated story](../guide/repository/correct-a-generated-story.md)), and
     `discover --regenerate` keeps the identifiers, keeps what the author names and marks
-    its records `stale`. Payment Lifecycle shows it after a change to the sample at
-    Build step 8.
+    its records `stale`. [Payment Lifecycle](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/payment-lifecycle)
+    has a generated layer, corrections and six scenes. The capture of Pay is the one from
+    fixture 118. The tests compare each checkpoint during playback in both directions.
 *   Text planted in the sample repository that tries to instruct the agent has no effect,
     and secrets planted in it do not reach a prompt, a capture or an export. Tested on
     2026-12-14 for what is built: with and without the planted instruction, discovery
@@ -595,7 +595,7 @@ YAML ([the expressions](../reference/expressions.md)).
     process" plays in eight scenes, from the sketch through a picture, the services and the
     process two levels deep, and back (Build step 6, 2026-12-14). Every build step of design
     30 is built.
-*   Payment Lifecycle gains its BPMN view.
+*   Payment Lifecycle shows approval and decline in a BPMN view of the checkout.
 *   The tools' hosted editors open inside the studio, if the usability sessions ask for it
     (design 30, question 1).
 *   Documentation mode shows text with embedded live scenes. A page of any tool can frame a
@@ -626,6 +626,7 @@ reason for each is in
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Add the flow presentations, Payment Lifecycle and the three skills for the flows. Correct the status of the studio and the YAML formatter. |
 | 2026-12-24 | The server gains `guide`, `storyboard` and `draft`, and the kit for agents is built with four of its skills ([the brief](briefs/2026-12-23-the-owner-asks-for-mcp-for-lonely-chart-and-lonely-wiki.md)). |
 | 2026-12-16 | A story goes inside another page with `?embed`, ahead of the documentation mode of milestone 7. |
 | 2026-12-15 | The drawn look, the second half of the style menu, is built: the rows Fill, Sloppiness and Font family. |

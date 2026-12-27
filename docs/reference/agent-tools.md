@@ -132,6 +132,9 @@ Writes the generated layer and its inventory, by running `lonely-chart discover 
 
 | Argument | Type | Meaning |
 |---|---|---|
+| `pattern` | string | `flows` for a repository with operations and a map, or `code` for the call graph. Without a choice the latter is the fallback. |
+| `form` | string | For flows, `overview` or the default `walkthrough` |
+| `slides` | integer | Main path budget for flows, 4 to 8 for an overview or 4 to 100 for a walkthrough, default 8 or 20 respectively |
 | `out` | string | The layer, from the root; by default `generated/<repository>.lcl.xml`. It ends in `.lcl.xml`, or `.lcl` for YAML |
 | `url` | string | The `https` address of the repository's home page |
 | `dry_run` | boolean | Write nothing. Default false |
@@ -508,15 +511,17 @@ its manifest.
 
 | Skill | Use it when | Tools it calls |
 |---|---|---|
+| `present-the-flows` | A person asks for a presentation of the flows of a repository | `sweep`, `flows`, `discover`, `storyboard`, `validate`, `build` |
+| `fit-an-audience` | A person needs a short overview or a walkthrough for a particular audience | `sweep`, `flows`, `discover` |
+| `resolve-a-gap` | A traced flow stops at an unresolved call, a cycle or a coverage limit | `flows`, `facts`, `sweep`, `propose` |
 | `write-a-story` | A person asks to explain or present a subject, and no document of it exists | `guide`, `draft`, `validate`, `storyboard`, `build`, `propose` |
 | `review-the-deck` | A story exists and must be checked for its audience | `validate`, `storyboard`, `guide`, `build`, `propose` |
 | `name-and-explain` | A discovered story shows names of the code where a person needs words | `flows`, `facts`, `storyboard`, `propose`, `validate`, `discover` |
 | `correct-a-drawing` | A generated drawing shows a wrong name, or a part the audience does not need | `storyboard`, `facts`, `propose`, `validate` |
 
 In Claude Code a skill is offered under the name of the plugin, such as
-`/lonely-chart:write-a-story`. The skills `present-the-flows`, `fit-an-audience` and
-`resolve-a-gap` of Contract 6 are not written
-([the roadmap](../project/roadmap.md)).
+`/lonely-chart:write-a-story`. The skill `resolve-a-gap` investigates the call and can propose
+a note. It cannot insert a step into a trace.
 
 Every skill carries four rules, in these words:
 
@@ -551,6 +556,7 @@ model, are not built.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Add the flow presentation arguments and the three skills for flows. |
 | 2026-12-24 | `guide`, `storyboard` and `draft`: ten tools; the rule of the text people wrote in a document; the kit for agents and its check ([decision record 50](../architecture/decisions/0050-an-agent-starts-a-story-as-a-new-file-and-changes-one-only-by-a-proposal.md), proposed). |
 | 2026-12-14 | `propose` refuses a summary or an operation that holds a secret, before it writes ([the note](../verification/2026-12-14-the-traps-of-the-sample-reach-no-file.md)). |
 | 2026-12-14 | **Accept** in the studio accepts a proposal by the same checks as `apply`. |

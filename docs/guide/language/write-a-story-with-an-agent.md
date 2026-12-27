@@ -89,7 +89,7 @@ server with `lonely-chart mcp --root <folder>` and reads a skill as a page of in
 ## Install the kit
 
 The kit is the folder `apps/agent-kit/` of the repository: a manifest, the file that starts
-the server, and four skills.
+the server, and seven skills.
 
 1.  Check the kit. The command reads the manifest, the file `.mcp.json` and every skill:
 
@@ -451,9 +451,8 @@ call `validate` for its diagnostics.
 
 ## Limits
 
-*   The kit holds four skills: `write-a-story`, `review-the-deck`, `name-and-explain` and
-    `correct-a-drawing`. `present-the-flows`, `fit-an-audience` and `resolve-a-gap` are not
-    written ([the roadmap](../../project/roadmap.md)).
+*   Three skills address [repository flows](../repository/present-the-flows.md).
+    They need a repository and a revision. Use `write-a-story` for a subject alone.
 *   No test runs an agent on a skill. A check holds what a machine can read of a skill: its
     front matter, its sections, the four rules and the tools it names
     ([the kit](../../reference/agent-tools.md#the-kit-for-agents)).
@@ -496,4 +495,5 @@ The first answer of `guide` has 12,399 characters
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Distinguish the skills for flows from writing a story on a subject. |
 | 2026-12-24 | First written, with the tools `guide`, `storyboard` and `draft` and the kit. |

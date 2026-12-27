@@ -15,7 +15,7 @@ synonyms for them. The entries are in alphabetical order.
 |---|---|
 | Action | One step of a scene: reveal, spotlight, transition, set a state. Actions run in sequence unless grouped to run together. |
 | Adapter | A plugin that brings a foreign diagram or drawing into a document. An ingested adapter turns it into scene nodes. A hosted adapter runs the foreign editor in an isolated frame. |
-| Agent kit | The folder `apps/agent-kit/`: the skills for agents and the manifests that install them with `lonely-chart mcp`, as a plugin of Claude Code. It holds four skills, `write-a-story`, `review-the-deck`, `name-and-explain` and `correct-a-drawing`, each with the same four rules, which a check holds; three skills of design 29 are not written ([the kit](agent-tools.md#the-kit-for-agents), [design 29](../architecture/designs/29-presentations-of-the-flows.md#decision-7-the-mcp-server-is-a-command-with-a-fixed-root-and-acceptance-stays-with-the-person)). |
+| Agent kit | The folder `apps/agent-kit/`: the skills for agents and the manifests that install them with `lonely-chart mcp`, as a plugin of Claude Code. Its seven skills cover writing, review, naming, correcting a drawing, presenting flows, choosing an audience and investigating a gap ([the kit](agent-tools.md#the-kit-for-agents), [design 29](../architecture/designs/29-presentations-of-the-flows.md#decision-7-the-mcp-server-is-a-command-with-a-fixed-root-and-acceptance-stays-with-the-person)). |
 | Alias | The name a document gives an import, with `as` or, without it, the part of the library's name after the last `/`. A component of the library is named with it, as `networking.packet`. An alias is an identifier of the document ([Use a component from a library](../guide/language/use-a-library.md)). |
 | Analyzer | A plugin of discovery that reads one or more kinds of file of a repository and turns them into facts, in two phases: one file at a time, then the names linked across files. TypeScript, OpenAPI, manifests and Markdown are read today, compiled in ([the facts](facts.md#the-analyzers), [design 29](../architecture/designs/29-presentations-of-the-flows.md#decision-2-analyzers-are-plugins-behind-one-contract-compiled-in)). |
 | Animation | In the animation engine, a change to objects over a time, as a function of a progress from 0 to 1 shaped by a rate function, such as `create`, `transform` or `fadeOut`. Not an action of a scene ([the animation engine](../architecture/animation-engine.md)). |
@@ -254,6 +254,7 @@ synonyms for them. The entries are in alphabetical order.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | List the tasks of the seven skills. |
 | 2026-12-24 | Draft; Agent kit, Skill, Storyboard, Template and Model Context Protocol say what the kit and the three new tools are. |
 | 2026-12-16 | Embedded player. |
 | 2026-12-15 | Fill style, Sloppiness and Font family. |
