@@ -59,7 +59,7 @@ synonyms for them. The entries are in alphabetical order.
 | Diamond | The shape of a box for a decision, as in a flowchart and BPMN, written `shape: diamond`; the tool **Diamond** of the studio draws one, and a connector stops at its outline ([build a plan](../guide/language/build-a-plan.md#draw-a-decision-and-a-line-by-hand)). |
 | Diagnostic | What the compiler reports about a document: a stable code such as `LCL-S004`, a severity, a message, the span in the source, related spans and, when it is certain, a fix. |
 | Didactic pass | The sixth pass of the compiler, which checks what a story teaches without a model: objectives covered, at most seven new things a scene, and nothing used before the viewer can see it. Its codes are `LCL-D`, and its findings are warnings and infos, never errors ([design 20](../architecture/designs/20-the-didactic-pass.md)). |
-| Discovery | What `lonely-chart discover` does: a repository of TypeScript read, without running it or reading its comments, into a document with an entity for each exported function and class, a relation for each direct call, and records of evidence for the source, the operations and the tests, each `unverified` or `documented` ([Discover a repository](../guide/repository/discover-a-repository.md)). |
+| Discovery | What `lonely-chart discover` does: a repository of TypeScript or Python read, without running it or reading its comments, into a document with an entity for each exported function and class, a relation for each direct call, and records of evidence for the source, the operations and the tests, each `unverified` or `documented` ([Discover a repository](../guide/repository/discover-a-repository.md)). |
 | Dispatcher | A function that decides which branch a request takes: it compares the method or the number of parts of the path with a literal, holds a `switch` with literal cases, or hands a request to the handler of its route. The tracer enters only the branches a request takes, as `route` and `change` of the sample payment platform ([discovery](../architecture/discovery.md#how-the-tracer-walks)). |
 | Dive | A change of view into a view a [hook](#hook) opens with `dive`: the camera zooms into the hook's region while the view grows out of it, and an entity both show moves from one place to the other. `close` rises back. A chain goes at most 3 dives down, and the dives of a document never go round ([Open a hook of a drawing](../guide/language/open-a-hook-of-a-drawing.md#dive-into-a-view-and-rise-back)). |
 | Digest of a document | The length of a document's text and its 64-bit hash, such as `43-13f8d794fd4f608f`, which `serve` gives when it reads the document and asks for when it saves it, so that a save never overwrites what changed on disk since it was read ([commands, `serve`](commands.md#serve)). |
@@ -254,6 +254,7 @@ synonyms for them. The entries are in alphabetical order.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Discovery reads Python modules and tests. |
 | 2026-12-26 | List the tasks of the seven skills. |
 | 2026-12-24 | Draft; Agent kit, Skill, Storyboard, Template and Model Context Protocol say what the kit and the three new tools are. |
 | 2026-12-16 | Embedded player. |

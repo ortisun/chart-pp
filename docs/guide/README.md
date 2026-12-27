@@ -30,7 +30,7 @@ its first page in the milestone of [the roadmap](../project/roadmap.md) that bui
 | [Animate with a timeline](engine/animate-with-a-timeline.md) | Write a timeline, read what it gives, make one object follow another, and add it to the gallery |
 | [Coming from Manim](engine/coming-from-manim.md) | What each name of Manim became here, and what is not built |
 | [The repository](repository/README.md) | Generating a story from a repository and keeping it true |
-| [Discover a repository](repository/discover-a-repository.md) | Run `lonely-chart discover` on a repository of TypeScript, read the document it writes, and correct what it refuses |
+| [Discover a repository](repository/discover-a-repository.md) | Run `lonely-chart discover` on a repository of TypeScript or Python, read the document it writes, and correct what it refuses |
 | [The libraries](libraries/README.md) | The content stories are made from |
 | [Add an asset to a set](libraries/add-an-asset.md) | Draw an SVG for a set, give it a manifest entry with its checksum, and pass `make assets` |
 

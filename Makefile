@@ -107,6 +107,7 @@ boundaries: ## Check that the compiler and its WebAssembly build depend on no cr
 	else echo "The compiler and its WebAssembly build depend on no crate of discovery."; fi
 
 repositories: ## Run the tests of the sample repositories under examples/repositories/ and check their types
+	cd examples/repositories/parcel-service && python3 -B -m unittest
 	cd examples/repositories/payment-platform && node --test
 	pnpm exec tsc -p examples/repositories/payment-platform/tsconfig.json
 	cd examples/repositories/lending-library && node --test

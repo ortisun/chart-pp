@@ -128,7 +128,7 @@ name is the top of the file.
 |---|---|---|
 | `path` | string | The path of the file |
 | `component` | string or null | The component whose folder holds it most closely |
-| `language` | string | `typescript` |
+| `language` | string | `typescript` or `python` |
 | `test` | boolean | Whether the sweep gave it the kind `test` |
 
 ### A symbol
@@ -269,9 +269,26 @@ Each file is read by the first analyzer that claims it, and the inventory names 
 | Analyzer | Reads | Facts it gives |
 |---|---|---|
 | `typescript` | `.ts`, `.mts`, `.cts` with Tree-sitter, not `.d.ts` and not `.tsx` | modules, symbols, calls, entry points, dispatches, guards, transitions, catches, stores, systems outside, tests |
+| `python` | Python source and tests in `.py` with Tree-sitter | modules, functions, classes, methods, named imports, calls, HTTP handlers, guards, transitions and tests |
 | `openapi` | `openapi.json` and `swagger.json` | an entry point for each operation |
 | `manifests` | `package.json`, `Cargo.toml`, `pyproject.toml`, `go.mod` | components and their dependencies |
 | `markdown` | `.md` | the headings that name a component |
+
+The Python analyzer treats top-level functions and classes outside tests as public
+unless their names start with an underscore. It links direct calls, `self` methods
+and named imports of the form `from .service import register as accept` or
+`from parcels.service import register`, relative to the package or the repository root.
+Dynamic attributes, star imports, package re-exports and computed dispatch have no
+general resolution. Nested definitions are separate from the enclosing body and skipped.
+The analyzer associates calls in `test_` functions and methods with the symbols they reach.
+
+A decorator on `app`, `router`, `api` or `blueprint` gives an HTTP entry for
+`get`, `post`, `put`, `patch`, `delete`, `head` or `options` with a literal path
+starting with a slash. Prefixes added at runtime are unknown. A condition that starts
+its body with `raise` gives an error outcome. A comparison with `None` by identity
+becomes an absence check. Literal assignments to `status`, `state` and `phase` on a
+named object give transitions. The same token filter and node budget apply to both
+grammars. See [the Python example](../guide/repository/discover-a-repository.md#trace-a-parcel-in-python).
 
 The analyzer of TypeScript reads each file in two phases. `read` walks its tree with an
 explicit stack, never by recursion, so a file nested deeply cannot overflow the stack.
@@ -324,6 +341,7 @@ fails when the schema differs from the types.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Describe the Python grammar, names, routes, guards and evidence. |
 | 2026-12-15 | `types`: each interface and each alias of an object type, with its fields, for the recipe `record`. |
 | 2026-12-13 | A call is identified by the place of the name it calls, so a chain of calls gives one identifier each, and carries the `order` it runs in; code written in a string is a fact, `embedded`. |
 | 2026-12-13 | A receiver is typed by the function that returns it and by the fields of a class or an interface, and a route registered on a router of the repository is an entry point. |

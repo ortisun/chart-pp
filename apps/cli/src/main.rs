@@ -146,7 +146,7 @@ enum Command {
         #[command(flatten)]
         source: RepositoryArgs,
     },
-    /// Read a repository of TypeScript and write a document whose every entity and relation
+    /// Read a repository of TypeScript or Python and write a document whose every entity and relation
     /// cites its evidence.
     ///
     /// Each exported function and class becomes an entity, each direct call between them a
