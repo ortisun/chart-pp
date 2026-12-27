@@ -22,8 +22,8 @@ A bundle, `<name>.lcpkg`, is a ZIP archive of one strict form. Its first file,
 changes when one byte changes, and the version and checksum of each library the document
 imports, and names the document. Then come the document, under the name of its spelling,
 `document.lcl.xml` for XML or `document.lcl` for YAML, and the files its views name with
-`source`, and nothing else: the bundle is made from what the document names, never from what
-lies in its folder ([decision record 43](../../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)). A bundle written before, which holds a document of XML
+`source`, the images named by hooks and captures, imported local libraries and generated
+layers. Unreferenced files stay in the folder ([decision record 43](../../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)). A bundle written before, which holds a document of XML
 under `document.lcl`, is still read, and `unpack` writes that document as
 `document.lcl.xml`.
 
@@ -133,6 +133,21 @@ Unpacking it a second time into the same folder writes nothing and ends with the
 `payment-flow` exists. Give the name of a new folder: `unpack` writes into nothing that exists.
 ```
 
+## Check an image after moving the story
+
+Build the refund story from the checkout and unpack its archive in a new folder.
+
+```sh
+lonely-chart build --package examples/golden/refund-journey/document.lcl.xml
+lonely-chart unpack examples/golden/refund-journey/document.lcpkg refund-copy
+lonely-chart build --html refund-copy/document.lcl.xml
+```
+
+Open `refund-copy/document.html`. The page hook on the sketch shows the refund form.
+It comes from `screens/refund-page.png` inside the archive. The writer checks hook
+images and removes metadata before recording the file sizes and checksums. Keep
+your original photo separately if you need its metadata.
+
 ## When it goes wrong
 
 A refused bundle prints each refusal with the entry it is about, ends with the status 1,
@@ -156,7 +171,8 @@ advice to unpack it first.
 
 ## Limits
 
-*   **A bundle holds a presentation**: one document, its `.mmd`, `.drawio`, `.svg` and `.png` files,
+*   **A bundle holds a presentation**: one document, its Mermaid, Draw.io, Excalidraw and BPMN files,
+    SVG and PNG graphics and the PNG, JPEG or WebP pictures of hooks,
     the libraries of your own it imports, at `libraries/<owner>/<name>/library.lcl.xml` or
     `library.lcl`, and the generated layers it reads, at `generated/<repository>.lcl.xml` or
     `.lcl`, each in the spelling the folder holds it in. A folder that holds one of them in
@@ -169,12 +185,13 @@ advice to unpack it first.
 *   **An SVG holds only shapes and text**: no style, gradient, link, embedded image or
     script.
 *   **A bundle is at most 64 MiB**, 1,024 files and 128 MiB once inflated, with a document
-    of at most 8 MiB, a `.mmd` or `.svg` of at most 1 MiB and a `.png` of at most 16 MiB
+    of at most 8 MiB, a `.mmd` or `.svg` of at most 1 MiB and a `.png` of at most 16 MiB.
+    Each hook image is limited to 2 MiB, including `.jpg`, `.jpeg` and `.webp`
     ([the reference of `LCL-R024`](../../reference/diagnostics.md#lcl-r024-a-bundle-passes-a-limit)).
 *   **The checksums prove that nothing changed by accident, not who wrote the bundle.**
     Someone who changes a file can write a new manifest too. A signed bundle is not built.
-*   **The studio and the browser do not open a bundle yet.** The reader needs no file
-    system, so they can; the command line is the only host today.
+*   The studio can [open a bundle](../studio/start-a-story-from-the-home-page.md#open-a-bundle-someone-sent-you)
+    through `serve`. To play directly in a browser, share the offline HTML file.
 
 ## Related pages
 
@@ -191,6 +208,7 @@ advice to unpack it first.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Include the pictures of drawing hooks and check the unpacked refund form. |
 | 2026-12-12 | A bundle keeps its document, its libraries and its layers under the names of their spelling, and its manifest names the document ([decision record 43](../../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)). |
 | 2026-12-12 | The studio's home page opens a bundle, as `unpack` does. |
 | 2026-12-12 | A bundle holds the generated layers its document reads. |

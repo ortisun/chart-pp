@@ -2634,3 +2634,43 @@ fn init_creates_an_editable_story_and_never_replaces_one() {
     assert!(built.status.success(), "{}", stderr(&built));
     assert!(story.join("document.plan.json").is_file());
 }
+
+#[test]
+fn a_bundle_plays_all_three_hook_images_without_the_original_folder_or_location() {
+    let folder = copy_fixture("valid/137-hook-opens-an-image", "bundle-hook-images");
+    std::fs::copy(
+        root().join("tests/fixtures/invalid/138-image-refused-or-cleaned/screens/located.jpg"),
+        folder.join("screens/receipt.jpg"),
+    )
+    .unwrap();
+    let file = folder.join("document.lcl.xml");
+    let build = run(&["build", "--package", file.to_str().unwrap()]);
+    assert!(build.status.success(), "{}", stdout(&build));
+    let bundle = folder.join("document.lcpkg");
+    let elsewhere = folder.join("elsewhere");
+    std::fs::create_dir_all(&elsewhere).unwrap();
+    let moved = elsewhere.join("alone.lcpkg");
+    std::fs::copy(&bundle, &moved).unwrap();
+    let validate = run(&["validate", moved.to_str().unwrap()]);
+    assert!(validate.status.success(), "{}", stdout(&validate));
+    let extracted = elsewhere.join("unpacked");
+    let result = run(&[
+        "unpack",
+        moved.to_str().unwrap(),
+        extracted.to_str().unwrap(),
+    ]);
+    assert!(
+        result.status.success(),
+        "{} {}",
+        stdout(&result),
+        stderr(&result)
+    );
+    for path in [
+        "screens/refund-form.png",
+        "screens/receipt.jpg",
+        "screens/ledger.webp",
+    ] {
+        let bytes = std::fs::read(extracted.join(path)).unwrap();
+        assert!(lcl::image::check(path, &bytes).unwrap().removed.is_empty());
+    }
+}

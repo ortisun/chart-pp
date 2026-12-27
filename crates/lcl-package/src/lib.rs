@@ -273,7 +273,7 @@ pub fn sha256(bytes: &[u8]) -> String {
         })
 }
 
-/// The paths a document names with `source` in its views and with `image` in its captures
+/// The paths a document names with `source` in its views and with `image` in its hooks and captures
 /// (decision record 48), in the order written: the files a bundle of it holds beside it.
 ///
 /// ```
@@ -292,7 +292,46 @@ pub fn sources(document: &str) -> Vec<String> {
     let images = list(&tree.root, "evidence")
         .iter()
         .filter_map(|record| text(record, "image"));
-    views.chain(images).map(str::to_owned).collect()
+    views
+        .chain(hook_paths(&tree.root))
+        .chain(images)
+        .map(str::to_owned)
+        .collect()
+}
+
+fn hook_paths(root: &Node) -> impl Iterator<Item = &str> {
+    list(root, "views")
+        .iter()
+        .flat_map(|view| list(view, "hooks"))
+        .filter_map(|hook| text(hook, "image"))
+}
+
+/// Use the image reader's cleaned bytes before computing the archive's lengths and hashes.
+/// Evidence captures keep their own size and content contract.
+fn clean_hooks(document: &str, files: &mut BTreeMap<String, Vec<u8>>) -> Result<(), Vec<Refusal>> {
+    let tree = lcl::parse(document);
+    let mut paths: BTreeSet<_> = hook_paths(&tree.root).map(str::to_owned).collect();
+    for layer in layers(document)
+        .into_iter()
+        .flatten()
+        .filter_map(|path| files.get(&path))
+    {
+        let tree = lcl::parse(&String::from_utf8_lossy(layer));
+        paths.extend(hook_paths(&tree.root).map(str::to_owned));
+    }
+    for path in paths {
+        if let Some(bytes) = files.get_mut(&path) {
+            let picture = lcl::image::check(&path, bytes).map_err(|problem| {
+                vec![Refusal::error(
+                    "LCL-R027",
+                    Some(&path),
+                    format!("The picture `{path}` is refused: {problem}."),
+                )]
+            })?;
+            *bytes = picture.bytes;
+        }
+    }
+    Ok(())
 }
 
 /// The paths of the libraries of the author's own that a document imports, in the order
@@ -447,7 +486,7 @@ fn check_file(path: &str, bytes: &[u8], refusals: &mut Vec<Refusal>) {
             "LCL-R027",
             Some(path),
             format!(
-                "The file `{path}` is of a kind a bundle does not hold. A bundle holds `{MANIFEST}`, its document, `document.lcl.xml` or `document.lcl`, `.mmd`, `.drawio`, `.excalidraw`, `.bpmn`, `.bpmn2`, `.bpmn20.xml`, `.svg` and `.png` files, libraries at `libraries/<owner>/<name>/library.lcl.xml` or `library.lcl`, and generated layers at `generated/<repository>.lcl.xml` or `.lcl`."
+                "The file `{path}` is of a kind a bundle does not hold. A bundle holds `{MANIFEST}`, its document, `document.lcl.xml` or `document.lcl`, `.mmd`, `.drawio`, `.excalidraw`, `.bpmn`, `.bpmn2`, `.bpmn20.xml`, `.svg`, `.png`, `.jpg`, `.jpeg` and `.webp` files, libraries at `libraries/<owner>/<name>/library.lcl.xml` or `library.lcl`, and generated layers at `generated/<repository>.lcl.xml` or `.lcl`."
             ),
         ));
         return;
@@ -464,7 +503,7 @@ fn check_file(path: &str, bytes: &[u8], refusals: &mut Vec<Refusal>) {
         ));
         return;
     }
-    if let Some((code, problem)) = refused_content(kind, bytes) {
+    if let Some((code, problem)) = refused_content(path, kind, bytes) {
         let message = if code == "LCL-R028" {
             format!(
                 "The SVG `{path}` is refused: {problem}. An SVG of a bundle holds only shapes and text, so that it cannot run or load anything."
@@ -537,6 +576,7 @@ pub fn write(
         return Err(refusals);
     }
     let mut all: BTreeMap<String, Vec<u8>> = files.clone();
+    clean_hooks(document, &mut all)?;
     all.insert(name.to_owned(), document.as_bytes().to_vec());
     let manifest = manifest(&all, &locks(document, files), written_by, name, None);
     let mut entries: Vec<(&str, &[u8])> = vec![(MANIFEST, manifest.as_bytes())];
@@ -785,7 +825,7 @@ fn names<'a>(raws: &[zip::Raw<'a>]) -> Result<Vec<&'a str>, Vec<Refusal>> {
             refusals.push(Refusal::error(
                 "LCL-R027",
                 Some(name),
-                format!("The entry `{name}` is of a kind a bundle does not hold. A bundle holds `{MANIFEST}`, its document, `document.lcl.xml` or `document.lcl`, `.mmd`, `.drawio`, `.excalidraw`, `.bpmn`, `.bpmn2`, `.bpmn20.xml`, `.svg` and `.png` files, libraries at `libraries/<owner>/<name>/library.lcl.xml` or `library.lcl`, and generated layers at `generated/<repository>.lcl.xml` or `.lcl`."),
+                format!("The entry `{name}` is of a kind a bundle does not hold. A bundle holds `{MANIFEST}`, its document, `document.lcl.xml` or `document.lcl`, `.mmd`, `.drawio`, `.excalidraw`, `.bpmn`, `.bpmn2`, `.bpmn20.xml`, `.svg`, `.png`, `.jpg`, `.jpeg` and `.webp` files, libraries at `libraries/<owner>/<name>/library.lcl.xml` or `library.lcl`, and generated layers at `generated/<repository>.lcl.xml` or `.lcl`."),
             ));
             continue;
         };
