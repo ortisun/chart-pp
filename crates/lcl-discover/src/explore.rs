@@ -539,9 +539,13 @@ impl Scratch {
     /// Make a new folder that no other run, of this process or another, has. A name already
     /// taken is never used, as `mkdtemp` does: the folder is made new or not at all.
     pub(crate) fn new() -> std::io::Result<Self> {
+        Self::with_names(|| scratch_path(RUNS.fetch_add(1, std::sync::atomic::Ordering::Relaxed)))
+    }
+
+    fn with_names(mut next: impl FnMut() -> PathBuf) -> std::io::Result<Self> {
         let mut taken = None;
         for _ in 0..Self::TRIES {
-            let path = scratch_path(RUNS.fetch_add(1, std::sync::atomic::Ordering::Relaxed));
+            let path = next();
             match fs::create_dir(&path) {
                 // Only a folder this run made is removed when it ends.
                 Ok(()) => return Ok(Self(path)),
@@ -949,14 +953,19 @@ mod tests {
     /// passed over and kept as it is.
     #[test]
     fn a_name_already_taken_is_passed_over_and_left_alone() {
-        let taken = scratch_path(RUNS.load(std::sync::atomic::Ordering::Relaxed));
-        fs::create_dir_all(&taken).unwrap();
+        // Predicting the next global run can race a concurrent test and delete
+        // its folder. Supply a collision inside a directory owned by this test.
+        let private = Scratch::new().unwrap();
+        let taken = private.path().join("taken");
+        let free = private.path().join("free");
+        fs::create_dir(&taken).unwrap();
         fs::write(taken.join("kept.txt"), "kept").unwrap();
-        let scratch = Scratch::new().unwrap();
-        assert_ne!(scratch.0, taken);
+        let mut names = [taken.clone(), free.clone()].into_iter();
+        let scratch = Scratch::with_names(|| names.next().unwrap()).unwrap();
+        assert_eq!(scratch.0, free);
         drop(scratch);
         assert_eq!(fs::read_to_string(taken.join("kept.txt")).unwrap(), "kept");
-        fs::remove_dir_all(&taken).unwrap();
+        assert!(!free.exists());
     }
 
     #[test]
