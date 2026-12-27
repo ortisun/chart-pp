@@ -16,6 +16,29 @@ The page builds such a document over the sample payment platform, regenerates th
 after a function is renamed, and shows what the compiler reports when a correction names
 nothing.
 
+## Start with one command
+
+From the repository root, choose a folder that does not exist.
+
+```bash
+lonely-chart init examples/repositories/payment-platform --out target/payments --form overview
+lonely-chart build --html target/payments/document.lcl.xml
+```
+
+Open `target/payments/document.html`. To change its title, edit the `document` element of
+`target/payments/document.lcl.xml` and build again. This file belongs to you. Its
+`generated` element names the layer where discovery wrote the model and the scenes.
+
+When the source changes, repeat the presentation options and update only that layer.
+
+```bash
+lonely-chart discover examples/repositories/payment-platform --form overview --regenerate --out target/payments/generated/payment-platform.lcl.xml
+lonely-chart validate target/payments
+```
+
+Validation reports `Checked 2 files: no problems.` The following sections show how to
+make the same arrangement by hand and add your own overrides and scenes.
+
 ## How the files are laid out
 
 A story's folder holds two kinds of file:
@@ -284,6 +307,7 @@ not written in your file: the studio does not edit it there.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Start an editable story with `init` and regenerate its layer. |
 | 2026-12-12 | Discovery writes the layer in XML, `generated/<repository>.lcl.xml`; a layer of YAML is still read and regenerated in YAML, and a folder that holds both is refused ([decision record 43](../../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)). The runs were made again on 2026-12-12. |
 | 2026-12-12 | A document is `.lcl.xml`, in XML, or `.lcl`, in YAML, and both are read ([decision record 39](../../architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md)). |
 | 2026-12-12 | Regenerate after the code changes, with `discover --regenerate`. |

@@ -18,9 +18,8 @@ has gone down to the transport layer of the sender and gained its TCP header.*
 
 ## What works today
 
-lonely-chart is in milestone 1 of [the roadmap](docs/project/roadmap.md), "a story plays
-from text". What is listed here is built and tested; the rest of the plan is not, and each
-page says so where it describes something that is not.
+The compiler, the player, the studio and repository discovery are available. The
+[roadmap](docs/project/roadmap.md) lists what remains in each milestone.
 
 | You want to | You use | Read |
 |---|---|---|
@@ -34,17 +33,16 @@ page says so where it describes something that is not.
 | Give a story to someone who has only a browser | `lonely-chart build --html`, one offline file | [Share a story as one file](docs/guide/player/share-a-story-as-one-file.md) |
 | Save what the player shows as an SVG, a PNG or a PDF | **Export frame** in the player | [Export a frame](docs/guide/player/export-a-frame.md) |
 | Move a story and its files to another machine, checked for anything missing or changed | `lonely-chart build --package`, then `unpack` | [Move a story to another machine](docs/guide/language/move-a-story-to-another-machine.md) |
+| Present a repository as a walkthrough or an overview | `lonely-chart discover --pattern flows` | [Present the flows](docs/guide/repository/present-the-flows.md) |
 | Have an agent write a story about a subject, review one, or name the parts of one discovered from code | The kit for agents, `apps/agent-kit/`, and `lonely-chart mcp` | [Write a story with an agent](docs/guide/language/write-a-story-with-an-agent.md) |
 | Run the compiler inside a web page | `@lonely-chart/compiler`, through WebAssembly | [Compile in the browser](docs/guide/language/compile-in-the-browser.md) |
 | Animate shapes, plots, formulas and solids from a program, as in Manim | The animation engine and the page of timelines | [Animate with a timeline](docs/guide/engine/animate-with-a-timeline.md) |
 | See every example and capability at once, and play any of them | The showroom of the player | [Browse the showroom](docs/guide/player/browse-the-showroom.md) |
 | Add a shape or an annotation to the asset bank | An asset set of `libraries/assets/` | [Add an asset to a set](docs/guide/libraries/add-an-asset.md) |
 
-The studio, where a story is made on a canvas without writing text, is milestone 2. Its
-shell is built: `lonely-chart serve` carries it, and it opens a document of the folder, draws
-its first scene, counts its problems and follows the file as you save
-([Open a document in the studio](docs/guide/studio/open-a-document-in-the-studio.md)). Editing
-in it is not built yet.
+[Open the studio](docs/guide/studio/open-a-document-in-the-studio.md) with
+`lonely-chart serve` to draw on the canvas, change properties, arrange scenes and edit
+the source. Both editors share one history.
 
 ## Try it
 

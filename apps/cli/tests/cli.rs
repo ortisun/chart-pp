@@ -2590,3 +2590,47 @@ fn validate_and_fmt_read_both_spellings_of_a_folder() {
     assert!(Path::new(&folder).join("b.plan.json").is_file());
     assert!(Path::new(&folder).join("a.plan.json").is_file());
 }
+
+#[test]
+fn init_creates_an_editable_story_and_never_replaces_one() {
+    let story = Path::new(env!("CARGO_TARGET_TMPDIR")).join("initialized-story");
+    let _ = std::fs::remove_dir_all(&story);
+    let args = [
+        "init",
+        "examples/repositories/payment-platform",
+        "--out",
+        story.to_str().unwrap(),
+        "--revision",
+        "076d833c88aebe2da6ed245dddd7b36daf2badcd",
+        "--form",
+        "overview",
+    ];
+    let output = run(&args);
+    assert!(output.status.success(), "{}", stderr(&output));
+    let author = story.join("document.lcl.xml");
+    let layer = story.join("generated/payment-platform.lcl.xml");
+    assert!(
+        story
+            .join("generated/payment-platform.inventory.json")
+            .is_file()
+    );
+    assert!(
+        story
+            .join("generated/payment-platform/sequence-capture.mmd")
+            .is_file()
+    );
+    assert!(
+        std::fs::read_to_string(&layer)
+            .unwrap()
+            .contains("Overview at revision")
+    );
+    let original = std::fs::read_to_string(&author).unwrap();
+    assert!(original.contains("<layer repository=\"payment-platform\"/>"));
+    let edited = original.replace("</lcl>", "  <!-- Keep this edit. -->\n</lcl>");
+    std::fs::write(&author, &edited).unwrap();
+    assert!(!run(&args).status.success());
+    assert_eq!(std::fs::read_to_string(&author).unwrap(), edited);
+    let built = run(&["build", author.to_str().unwrap()]);
+    assert!(built.status.success(), "{}", stderr(&built));
+    assert!(story.join("document.plan.json").is_file());
+}

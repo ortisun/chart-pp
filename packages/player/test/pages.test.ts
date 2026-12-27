@@ -58,6 +58,7 @@ describe("the golden documents the pages compile", () => {
     expect(ours.map((document) => document.split(/[\\/]/).slice(-2).join("/"))).toEqual([
       "kubernetes-internals/document.lcl.xml",
       "osi-model/document.lcl.xml",
+      "payment-lifecycle/document.lcl.xml",
       "refund-journey/document.lcl.xml",
     ]);
   });

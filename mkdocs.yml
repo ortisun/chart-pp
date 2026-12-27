@@ -73,6 +73,7 @@ nav:
       - Repository:
           - guide/repository/README.md
           - "Discover a repository": guide/repository/discover-a-repository.md
+          - "Present the flows of a repository": guide/repository/present-the-flows.md
           - "Correct a generated story": guide/repository/correct-a-generated-story.md
           - "Explore a repository": guide/repository/explore-a-repository.md
           - "Work with an agent": guide/repository/work-with-an-agent.md

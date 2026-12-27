@@ -17,17 +17,17 @@ summary: "The specification of milestone 4: a runnable sample repository, eviden
     in a terminal or in the studio, as Build step 8 of
     [design 29](29-presentations-of-the-flows.md) specifies them, and the question `explore`
     asks before it runs a repository's code; the storyboard the assistant proposes is not.
-    The later steps are named in order and are specified when they are built.
+    Build step 8, Payment Lifecycle, plays in the showroom since 2026-12-26.
 *   **What works:** the sample repository runs, tests itself and checks its types
     (`make repositories`). A document declares `repositories` and `evidence`, entities and
     relations cite records, the compiler checks their form and their classes with
     `LCL-S030` to `LCL-S035`, `LCL-V016` and `LCL-R046`, and the plan carries them
-    (fixtures 96 to 99). `lonely-chart discover` reads the sample into a document of 15
-    entities, 18 relations and 35 records, which compiles with no problem and plays
+    (fixtures 96 to 99). `lonely-chart discover` reads the sample into a document of 29
+    entities, 28 relations and 37 records, which compiles with no problem and plays
     ([decision record 33](../decisions/0033-discovery-reads-typescript-with-tree-sitter-in-a-crate-of-its-own.md)).
     Exploring an entity in the player lists its records, with a link to the line on GitHub,
-    GitLab or Codeberg, and the showroom's section Repositories plays both stories. An
-    author's document reads the layer discovery writes, `generated/<repository>.lcl`, and
+    GitLab or Codeberg, and the showroom plays the walkthrough and the overview. An
+    author's document reads the layer discovery writes, `generated/<repository>.lcl.xml`, and
     corrects it by identifier under `overrides`, with `LCL-R047` to `LCL-R051` (fixtures 46
     to 50, [decision record 34](../decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md)), and `discover --regenerate`
     replaces the layer, keeping its identifiers and what the author names.
@@ -361,3 +361,9 @@ describes and the checkout page.
     an application, reads a network or sends data to a model, so `explore` is the one that
     asks. The answer is never remembered: a stored permission is one more file that a
     repository could plant ([the note](../../verification/2026-12-14-explore-asks-first.md)).
+*   **Build step 8 on 2026-12-26.** Payment Lifecycle uses the captured checkout of fixture
+    118, an authored BPMN process and the generated sequences and decisions of the sample.
+    The author keeps overrides and the six scenes outside the layer. In a copy of the sample,
+    inserting a comment above `capturePayment` and regenerating moved the source record
+    from lines 58–65 to 59–66. The author's file stayed identical and built as an offline
+    presentation ([Present the flows](../../guide/repository/present-the-flows.md)).

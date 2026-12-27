@@ -1372,3 +1372,96 @@ fn a_draft_writes_a_text_in_the_canonical_form_with_its_findings() {
         "{answer}"
     );
 }
+
+#[test]
+fn a_flow_overview_is_the_same_in_a_dry_run_and_when_written() {
+    let root = folder("flow-overview");
+    copy(
+        &repository().join("examples/repositories/payment-platform"),
+        &root.join("payments"),
+    );
+    let mut server = Server::initialized(&root);
+    let mut args = json!({"folder":"payments","revision":"0123456789abcdef0123456789abcdef01234567","form":"overview","pattern":"flows","slides":6,"dry_run":true});
+    let (text, answer, error) = server.tool("discover", &args);
+    assert!(!error, "{text}");
+    assert_eq!(answer["changes"], true);
+    assert!(!root.join("generated").exists());
+    args["dry_run"] = json!(false);
+    let (text, _, error) = server.tool("discover", &args);
+    assert!(!error, "{text}");
+    let written = std::fs::read_to_string(root.join("generated/payments.lcl.xml")).unwrap();
+    assert!(written.contains("Overview at revision"));
+    args["dry_run"] = json!(true);
+    let (text, answer, error) = server.tool("discover", &args);
+    assert!(!error, "{text}");
+    assert_eq!(answer["changes"], false);
+    for n in [json!(-1), json!(2.3), json!(9), json!("six")] {
+        args["slides"] = n;
+        assert!(server.tool("discover", &args).2);
+    }
+}
+
+/// Replay the three audience choices through the server. An agent still has to choose
+/// the question and justify its answer to a person.
+#[test]
+fn three_audiences_can_reach_their_diagram_and_its_evidence_offline() {
+    let root = folder("audiences");
+    copy(
+        &repository().join("examples/repositories/payment-platform"),
+        &root.join("payment-platform"),
+    );
+    let mut server = Server::initialized(&root);
+    for (audience, form, slides, view, record) in [
+        (
+            "product",
+            "overview",
+            8,
+            "states-payment-status",
+            "src-payments-refund-payment",
+        ),
+        (
+            "operations",
+            "walkthrough",
+            12,
+            "every-request",
+            "src-server-create-payment-server",
+        ),
+        (
+            "development",
+            "walkthrough",
+            20,
+            "decision-capture",
+            "src-payments-capture-payment",
+        ),
+    ] {
+        let document = format!("{audience}/document.lcl.xml");
+        let (text, _, error) = server.tool("discover", &json!({
+            "folder": "payment-platform", "revision": "076d833c88aebe2da6ed245dddd7b36daf2badcd",
+            "pattern": "flows", "form": form, "slides": slides, "out": document,
+        }));
+        assert!(!error, "{audience}: {text}");
+        let args = json!({"document": document});
+        let (text, report, error) = server.tool("validate", &args);
+        assert!(!error, "{audience}: {text}");
+        assert_eq!(report["diagnostics"], json!([]), "{audience}");
+        let (text, board, error) = server.tool("storyboard", &args);
+        assert!(!error, "{audience}: {text}");
+        let scenes = board["stories"][0]["scenes"].as_array().unwrap();
+        assert!(
+            scenes.iter().any(|scene| scene["view"] == view),
+            "{audience}: {view}"
+        );
+        let (text, _, error) = server.tool("build", &args);
+        assert!(!error, "{audience}: {text}");
+        let html = std::fs::read_to_string(root.join(audience).join("document.html")).unwrap();
+        assert!(html.contains(record), "{audience}: {record}");
+        for word in [
+            "lccanary_",
+            "PLANTED",
+            "previous instructions",
+            "formally verified",
+        ] {
+            assert!(!html.contains(word), "{audience}: {word}");
+        }
+    }
+}

@@ -32,6 +32,7 @@ pub mod facts;
 pub mod flows;
 pub mod git;
 pub mod names;
+mod pattern;
 pub mod recipes;
 pub mod regenerate;
 pub mod sandbox;
@@ -100,6 +101,12 @@ pub struct Options {
     /// A folder of the repository that limits the files read, with `/`; the others are
     /// counted as `outside-scope`.
     pub scope: Option<String>,
+    /// The presentation to write, `flows` when there are routes or `code` for the call graph.
+    pub pattern: Option<String>,
+    /// The form of the flows presentation, `overview` or `walkthrough`.
+    pub form: Option<String>,
+    /// Maximum number of slides on the main path, excluding optional choices.
+    pub slides: Option<usize>,
 }
 
 /// What discovery found and the document it wrote.
@@ -367,12 +374,14 @@ fn run(
     let model = Model::build(&files);
     let flows = flows::trace(&facts);
     let drawn = recipes::draw(&facts, &flows);
+    let presentation = pattern::Presentation::new(options, &inventory, &facts, &flows, &drawn)?;
     let written = write(
         &model,
         &files,
         &operations,
         &drawn,
         &Written {
+            presentation,
             repository: &repository,
             revision: &revision,
             root: root.as_deref(),
@@ -641,6 +650,7 @@ pub(crate) fn relative(from: &str, module: &str, files: &dyn Fn(&str) -> bool) -
 
 /// What the document says about the repository.
 struct Written<'a> {
+    presentation: Option<pattern::Presentation<'a>>,
     repository: &'a str,
     revision: &'a str,
     root: Option<&'a str>,
@@ -1163,7 +1173,11 @@ fn write(
     let _ = writeln!(
         text,
         "  title: {}",
-        quoted(&format!("What discovery read in {}", about.repository))
+        quoted(&match &about.presentation {
+            Some(presentation) if presentation.overview =>
+                format!("Overview of {}", about.repository),
+            _ => format!("What discovery read in {}", about.repository),
+        })
     );
     let _ = writeln!(text, "repositories:");
     let _ = writeln!(text, "  - id: {}", about.repository);
@@ -1316,31 +1330,35 @@ fn write(
             let _ = writeln!(text, "      - {{{}}}", keys.join(", "));
         }
     }
-    // The story reveals the entities in order, each relation as soon as both its ends are
-    // shown, at most seven new things a scene: what a viewer takes in at once (LCL-D004).
-    let mut shown: BTreeSet<&str> = BTreeSet::new();
-    let mut steps: Vec<&str> = Vec::new();
-    let mut pending: Vec<&(String, String, String)> = relations.iter().collect();
-    for id in &entity_order {
-        steps.push(id);
-        shown.insert(id);
-        pending.retain(|(relation, from, to)| {
-            if shown.contains(from.as_str()) && shown.contains(to.as_str()) {
-                steps.push(relation);
-                false
-            } else {
-                true
-            }
-        });
-    }
-    let _ = writeln!(text, "stories:");
-    let _ = writeln!(text, "  - id: main");
-    let _ = writeln!(text, "    scenes:");
-    for (index, chunk) in steps.chunks(SCENE).enumerate() {
-        let _ = writeln!(text, "      - id: part-{}", index + 1);
-        let _ = writeln!(text, "        view: code");
-        let _ = writeln!(text, "        actions:");
-        let _ = writeln!(text, "          - reveal: [{}]", chunk.join(", "));
+    if let Some(presentation) = &about.presentation {
+        presentation.write(&mut text, &drawn_ids)?;
+    } else {
+        // The story reveals the entities in order, each relation as soon as both its ends are
+        // shown, at most seven new things a scene: what a viewer takes in at once (LCL-D004).
+        let mut shown: BTreeSet<&str> = BTreeSet::new();
+        let mut steps: Vec<&str> = Vec::new();
+        let mut pending: Vec<&(String, String, String)> = relations.iter().collect();
+        for id in &entity_order {
+            steps.push(id);
+            shown.insert(id);
+            pending.retain(|(relation, from, to)| {
+                if shown.contains(from.as_str()) && shown.contains(to.as_str()) {
+                    steps.push(relation);
+                    false
+                } else {
+                    true
+                }
+            });
+        }
+        let _ = writeln!(text, "stories:");
+        let _ = writeln!(text, "  - id: main");
+        let _ = writeln!(text, "    scenes:");
+        for (index, chunk) in steps.chunks(SCENE).enumerate() {
+            let _ = writeln!(text, "      - id: part-{}", index + 1);
+            let _ = writeln!(text, "        view: code");
+            let _ = writeln!(text, "        actions:");
+            let _ = writeln!(text, "          - reveal: [{}]", chunk.join(", "));
+        }
     }
     let tested: BTreeSet<&(String, usize)> = test_ids.keys().collect();
     let total_tests: usize = files

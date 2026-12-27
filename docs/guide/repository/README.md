@@ -17,6 +17,7 @@ through tools whose changes you accept.
 | Page | What you learn |
 |---|---|
 | [Discover a repository](discover-a-repository.md) | Run `lonely-chart discover` on a repository of TypeScript, read the document it writes, and correct what it refuses |
+| [Present the flows of a repository](present-the-flows.md) | Set a slide budget and follow a decision in the payment sample |
 | [Correct a generated story](correct-a-generated-story.md) | Keep what discovery writes as a generated layer, correct it from your own document, and regenerate it after the code changes without losing a correction |
 | [Explore a repository](explore-a-repository.md) | Run a repository's own tests inside the sandbox of the operating system, and mark `test-backed` each claim whose test passed |
 | [Work with an agent](work-with-an-agent.md) | Serve the tools to an agent with `lonely-chart mcp`, or with the kit in Claude Code, let it discover, check and propose changes inside one folder, and accept what it proposes with `lonely-chart apply` |
@@ -25,6 +26,7 @@ through tools whose changes you accept.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Add the guide to presenting flows. |
 | 2026-12-24 | Work with an agent starts the server with the kit in Claude Code. |
 | 2026-12-13 | Work with an agent. |
 | 2026-12-12 | Explore a repository. |

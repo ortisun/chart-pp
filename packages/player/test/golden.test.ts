@@ -12,7 +12,7 @@ import tokens from "../../../libraries/themes/light/tokens.json" with { type: "j
 import { Player } from "../src/player.ts";
 
 /** The golden presentations of `examples/golden/`, by the name the plans are built under. */
-const GOLDEN = ["osi-model"];
+const GOLDEN = ["osi-model", "payment-lifecycle"];
 
 /** The time between two animation frames at 60 frames a second, in milliseconds. */
 const FRAME_MS = 1000 / 60;
@@ -181,4 +181,18 @@ describe.each(GOLDEN)("the golden presentation %s", (name) => {
     expect(drawing(canvas)).toBe(direct(player.current.path, 0));
     expect(compared).toBe(2 * checkpoints.length - 1);
   });
+});
+
+test("the checkout and its labels fit inside the first frame", () => {
+  const plan = JSON.parse(inject("plans")["payment-lifecycle"] as string) as Plan;
+  const story = plan.stories[0] as Story;
+  const scene = story.scenes[0] as Scene;
+  const frame = frameAt(new PlanIndex(plan), { story: story.id, path: [scene.id], timeMs: scene.durationMs });
+  expect(frame.nodes.length).toBeGreaterThanOrEqual(4);
+  for (const node of frame.nodes) {
+    expect(node.x).toBeGreaterThanOrEqual(0);
+    expect(node.y).toBeGreaterThanOrEqual(0);
+    expect(node.x + node.width).toBeLessThanOrEqual(frame.camera.width);
+    expect(node.y + node.height).toBeLessThanOrEqual(frame.camera.height);
+  }
 });

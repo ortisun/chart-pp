@@ -16,6 +16,9 @@ studio and, when it compiles, a link to play it. You type a title, the studio wr
 template under that title into a new file of the folder, then opens it. This page starts a
 story about a café from "An order on the web" and lists what can go wrong.
 
+The list shows the author’s document once. Generated layers under `generated/` belong to
+that document and stay out of the list.
+
 ## How a story starts
 
 ```mermaid
@@ -239,6 +242,7 @@ card, and a story opened 151 to 161 milliseconds after Enter, with no message in
 
 | Date | Change |
 |---|---|
+| 2026-12-26 | Explain where to open a story with a generated layer. |
 | 2026-12-13 | The tool **Box** of the tools over the canvas, with R and Enter, in place of **Add a box**. |
 | 2026-12-12 | An editor checks a new document once its files are associated with the XSD, since the address answers 404 ([the note](../../verification/2026-12-12-editor-checks-from-the-xsd.md)). |
 | 2026-12-12 | A new document is in XML and named `.lcl.xml`; the examples show the XML of the templates ([decision record 39](../../architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md)). |

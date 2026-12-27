@@ -361,3 +361,20 @@ fn the_refund_journey_dives_from_a_sketch_into_its_process_and_rises_back() {
         lengths.iter().sum::<u32>()
     );
 }
+
+#[test]
+fn payment_lifecycle_composes_the_trace_with_the_checkout_and_process() {
+    let plan = golden("payment-lifecycle", &[]);
+    assert_eq!(plan.stories[0].id, "payment-lifecycle");
+    assert_eq!(plan.stories[1].id, "flows");
+    assert_eq!(plan.stories[0].scenes.len(), 6);
+    for id in [
+        "containers",
+        "sequence-authorize",
+        "decision-capture",
+        "process",
+    ] {
+        assert!(plan.views.iter().any(|v| v.id == id));
+    }
+    assert!(plan.evidence.iter().any(|e| e.id == "pay-seen"));
+}
