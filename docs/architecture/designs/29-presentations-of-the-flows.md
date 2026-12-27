@@ -15,7 +15,7 @@ summary: "The specification of the structure of plugins and skills with which lo
     and rewritten with their recommendations (the brief says which). Build steps 1 to 5 are
     built on 2026-12-13, and Build step 8 the same day, its **Accept** in the studio on
     2026-12-14. Build step 6 followed on 2026-12-15 and step 7 on 2026-12-26. Step 9 has
-    the skills. Step 10 followed on 2026-12-26. Evaluations with a model remain open.
+    the skills. Step 10 followed on 2026-12-26. Recorded answers are checked offline.
 *   **What works:** `lonely-chart discover` sweeps every file the index of Git tracks, gives
     each a kind and writes `<repository>.inventory.json` with the analyzer that read it or
     the reason none did, and the coverage; past a budget it reads in part, and `--scope`
@@ -701,3 +701,6 @@ from a comment; nothing is kept without the person's acceptance.
     Python. The existing tracer and recipes draw the module map, two sequences and the
     refusal paths of delivery. The regression test opens the source line of every step
     and checks that a planted instruction never reaches the story.
+*   **Build step 9 on 2026-12-26.** [The audience check](../../reference/agent-tools.md#evaluate-the-three-answers)
+    replays recorded answers or checks an agent’s supplied response against the server,
+    the compiled records and the offline HTML. A separate live model run is optional.

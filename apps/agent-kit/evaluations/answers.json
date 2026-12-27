@@ -1,0 +1,29 @@
+{
+  "product": {
+    "form": "overview",
+    "slides": 8,
+    "view": "states-payment-status",
+    "claims": [
+      {"text": "A partial refund leaves the payment in the captured state.", "record": "src-payments-refund-payment"},
+      {"text": "The payment becomes refunded when the sum of refunds reaches the captured amount.", "record": "src-payments-refund-payment"}
+    ]
+  },
+  "operations": {
+    "form": "walkthrough",
+    "slides": 12,
+    "view": "every-request",
+    "claims": [
+      {"text": "After reading the body the server calls route and passes errors to answerError.", "record": "src-server-create-payment-server"},
+      {"text": "The router returns 404 for an unknown operation or a payment identifier absent from the store.", "record": "src-server-route"}
+    ]
+  },
+  "development": {
+    "form": "walkthrough",
+    "slides": 20,
+    "view": "decision-capture",
+    "claims": [
+      {"text": "Capture requires an authorized payment and rejects an amount above the hold.", "record": "src-payments-capture-payment"},
+      {"text": "The repeat capture test checks that a captured payment cannot be captured a second time.", "record": "test-payments-a-captured-payment-cannot-be-captured-again"}
+    ]
+  }
+}

@@ -115,8 +115,17 @@ three choices against the payment sample. A product overview of eight slides inc
 the states of a payment. An operations walkthrough of twelve includes the shared request
 path. A development walkthrough of twenty includes the decision on capture. The counts
 are limits on the main path. The test checks each storyboard, the evidence in its offline
-file and the absence of the planted instruction and canary. Evaluating the words a model
-writes for these audiences is a separate check.
+file and the absence of the planted instruction and canary. The same test checks the
+sentences in [the recorded answers](evaluations/answers.json) against the compiled
+records, including the test behind repeat capture.
+
+To evaluate an agent, give it [the questions](evaluations/questions.json) and the sample
+payment platform. Ask it to follow `fit-an-audience` and `present-the-flows` with the
+three budgets above and return JSON in the form of the recorded answers. Keep each
+sentence and its record together. Save the response outside the repository and run
+`LCL_AUDIENCE_ANSWERS=/absolute/path/to/answers.json make agent-kit`. The path must be
+absolute because Cargo runs the tests inside the CLI crate. This command starts no model.
+Review whether the cited lines actually support the words.
 
 The kit carries a version of its own, in `plugin.json`, raised by hand when a skill or a
 manifest changes, as a content library's is

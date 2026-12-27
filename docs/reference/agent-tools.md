@@ -549,13 +549,32 @@ refuses:
 | A tool listed under `Tools`, or a word in code after "call" or "tool", that `tools/list` does not offer; a tool called and not listed | A skill that names a tool that does not exist stops an agent |
 | A skill the kit's page does not list with the same tools, a version the page's history does not name | The page a person reads says what the kit does |
 
-No test runs an agent on a skill: the evaluations of Build step 9 of design 29, which need a
-model, are not built.
+### Evaluate the three answers
+
+`make agent-kit` replays the questions in `apps/agent-kit/evaluations/questions.json`
+against the payment sample and the recorded answers beside them. To check a fresh
+response, set `LCL_AUDIENCE_ANSWERS` to its absolute JSON path. The check calls the
+server locally and sends nothing to a model. Running a new model session is separate.
+
+| Audience key | Form | Slides | Required view |
+|---|---|---|---|
+| `product` | `overview` | 8 | `states-payment-status` |
+| `operations` | `walkthrough` | 12 | `every-request` |
+| `development` | `walkthrough` | 20 | `decision-capture` |
+
+Each key holds `form`, `slides`, `view` and `claims`. Each claim has a `text` of one
+sentence ending with a period, with no other sentence punctuation, and a `record` that
+must be present in the compiled plan. At least one record must name the expected
+source of the answer. The test rejects the planted text and canary, a missing record,
+a second sentence sharing the first citation and a missing diagram. It checks the
+storyboard and offline HTML after a dry run. A person still checks the meaning of each
+sentence against the lines named by its record.
 
 ## History
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Check the citations of recorded or supplied answers for three audiences. |
 | 2026-12-26 | Add the flow presentation arguments and the three skills for flows. |
 | 2026-12-24 | `guide`, `storyboard` and `draft`: ten tools; the rule of the text people wrote in a document; the kit for agents and its check ([decision record 50](../architecture/decisions/0050-an-agent-starts-a-story-as-a-new-file-and-changes-one-only-by-a-proposal.md), proposed). |
 | 2026-12-14 | `propose` refuses a summary or an operation that holds a secret, before it writes ([the note](../verification/2026-12-14-the-traps-of-the-sample-reach-no-file.md)). |
