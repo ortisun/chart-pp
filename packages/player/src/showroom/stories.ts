@@ -152,10 +152,10 @@ export function storyFeatures(plan: Plan): string[] {
   const actions = new Set(steps.map((step) => step.action));
   const effects = new Set(steps.flatMap((step) => (step.action === "transition" ? [step.effect] : [])));
   return [
-    ...(plan.views.some((view) => view.derivative) ? ["a secant and its limit"] : []),
+    ...(plan.views.some((view) => view.math || view.derivative) ? ["a secant and its limit"] : []),
     ...(plan.views.some((view) => view.market) ? ["synthetic market replay"] : []),
     // A drawing's parts are placed by its file, not laid out by the compiler.
-    ...(plan.views.some((view) => view.kind !== "drawio" && view.kind !== "excalidraw" && view.kind !== "bpmn" && view.appearances.some((appearance) => appearance.placed)) ? ["automatic layout"] : []),
+    ...(plan.views.some((view) => !view.math && view.kind !== "drawio" && view.kind !== "excalidraw" && view.kind !== "bpmn" && view.appearances.some((appearance) => appearance.placed)) ? ["automatic layout"] : []),
     ...(plan.views.some((view) => view.appearances.some((appearance) => appearance.route)) ? ["routed connectors"] : []),
     ...(plan.views.some((view) => view.kind === "mermaid") ? ["Mermaid views"] : []),
     ...(plan.views.some((view) => view.kind === "drawio") ? ["Draw.io views"] : []),

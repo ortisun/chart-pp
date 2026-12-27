@@ -561,7 +561,10 @@ refuses:
 `make agent-kit` replays the questions in `apps/agent-kit/evaluations/questions.json`
 against the payment sample and the recorded answers beside them. To check a fresh
 response, set `LCL_AUDIENCE_ANSWERS` to its absolute JSON path. The check calls the
-server locally and sends nothing to a model. Running a new model session is separate.
+server locally and sends nothing to a model. The [independent reading](../verification/2026-12-27-a-team-and-a-repository.md)
+is recorded as `independent.json` in that folder. Check it with
+`LCL_AUDIENCE_ANSWERS="$PWD/apps/agent-kit/evaluations/independent.json" make agent-kit`.
+Running a new model session is separate.
 
 | Audience key | Form | Slides | Required view |
 |---|---|---|---|

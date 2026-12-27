@@ -82,7 +82,10 @@ switching traffic. The two stores have separate data. Changing the setting does 
 A 401 calls for a new key or a verified proxy session. Check membership on 404.
 For 409, keep the local edits and reopen the current revision before resubmitting.
 A story must be a standalone XML document up to 1 MiB. The server resolves only installed
-asset sets. Reduce the document on 422 and retry later on 503. See the
+asset sets. OSI Model, Essence of Derivatives and Market Structure and Trading
+each fit this boundary. For Kubernetes Internals, open the full bundle in the studio
+so that its Mermaid files are available. Reduce the document on 422 and retry later
+on 503. See the
 [team API](../reference/team-workspaces.md) for roles, operations and limits.
 
 ## History

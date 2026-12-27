@@ -22,7 +22,7 @@ when Phase 0 shows how long a build step takes from its fixture to its merge.
 | | 2. A story is edited on the canvas | Kubernetes Internals | The studio edits the canvas, code, properties and storyboard with one history. [Kubernetes Internals](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/kubernetes-internals) plays the control loop, scheduling and recovery. Nested layout is built. Usability sessions with people remain open |
 | | 3. Diagrams come in, packages go out | Both stories with imported diagrams, as packages | The compiler reads Mermaid, checks the story and imports bundles. The player exports frames and presents full screen. The studio imports a story from a bundle |
 | 2. From a repository to a story | 4. A story is generated and stays true | Payment Lifecycle | [Payment Lifecycle](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/payment-lifecycle) combines discovery, an observed checkout and an authored process. The [flow presentation](../guide/repository/present-the-flows.md) and the kit work on the TypeScript samples. The [Python analyzer](../guide/repository/discover-a-repository.md#trace-a-parcel-in-python) traces the two routes of the parcel service. A separate agent completed the [three audience tasks](../verification/2026-12-27-a-team-and-a-repository.md) on the sample |
-| 3. Domains | 5. Mathematics | Essence of Derivatives | [The quadratic example](../guide/player/play-a-story.md#explore-the-two-studies) plays from a typed study on a canvas. The general math library and gallery parity of design 9 remain open |
+| 3. Domains | 5. Mathematics | Essence of Derivatives | [The quadratic example](../guide/player/play-a-story.md#explore-the-two-studies) plays from a typed study on a canvas. The [mathematics library](../guide/language/write-a-mathematics-study.md) accepts bounded polynomials, axes, secants and identified formula terms. Tests compare the recorded gallery to the compiled story |
 | | 6. Markets | Market Structure and Trading | The [synthetic series](../reference/plan.md#studies-on-a-canvas) replays with separate hindsight, costs and a test of every prefix |
 | | 7. More notations and tools | BPMN, Excalidraw, Draw.io, documentation mode, video export | Its drawings opened on 2026-12-13, ahead of the rest, at the owner's request ([the brief](briefs/2026-12-13-the-owner-asks-for-drawings-with-hooks.md)): [design 30](../architecture/designs/30-drawings-with-hooks.md) plans Excalidraw, Draw.io and BPMN files as views, with tags that open hooks. Draw.io, Excalidraw and BPMN views are built ([Draw.io](../guide/language/draw-a-view-from-a-drawio-file.md), [Excalidraw](../guide/language/draw-a-view-from-an-excalidraw-file.md), [BPMN](../guide/language/draw-a-view-from-a-bpmn-file.md)), and a viewer can [open the hooks by hand](../guide/player/play-a-story.md#open-the-hooks-of-a-drawing). Read shows authored text beside live scenes and Export saves the main path as WebM |
 | 4. Teams | 8. A shared server | Collaboration, permissions, registries, traces | A [self-hosted service](../operations/run-a-team-server.md) and browser client run with SQLite or PostgreSQL |
@@ -491,9 +491,9 @@ and an instruction to an agent planted on purpose, checked by `make repositories
     offers ([the kit](../reference/agent-tools.md#the-kit-for-agents)). The kit also offers `present-the-flows`, `fit-an-audience` and
     `resolve-a-gap`. The last can investigate and document a gap. It cannot insert a step
     into the trace. `correct-a-drawing`
-    renames and hides; merging two boxes and naming a store wait for the language. The
+    can rename, hide or merge generated entities and mark a store by its cylinder shape. The
     evaluations check recorded answers for three audiences and can check the output of
-    another agent. A live run with a separate model stays outside `make check`. What the skills
+    another agent. A separate agent completed all three tasks on the payment sample. What the skills
     write is built on 2026-12-13: an agent's change is a proposal in `proposals/`, the
     operations of a transaction with the digest of the document, which the author reads and
     accepts with `lonely-chart apply`, or since 2026-12-14 with **Accept** in the studio,
@@ -626,7 +626,7 @@ reason for each is in
 
 | Date | What changed |
 |---|---|
-| 2026-12-27 | Record the team service and the evaluation of the sample by a separate agent. |
+| 2026-12-27 | Record team workspaces, the independent reading of the payment sample, drawing corrections and the mathematics library. |
 | 2026-12-26 | Play the two domain stories from data on a canvas. |
 | 2026-12-26 | Check the evidence of each sentence in the kit’s sample answers. |
 | 2026-12-26 | The Python sample follows the same tracer and recipes as the TypeScript samples. |

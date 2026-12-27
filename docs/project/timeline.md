@@ -104,7 +104,7 @@ enters it when the tool is run.
 *   **Asked.** [The owner asks to build everything](briefs/2026-12-12-the-owner-asks-to-build-everything.md)
 *   **Asked.** [The owner asks to edit every presentation](briefs/2026-12-12-the-owner-asks-to-edit-every-presentation.md)
 *   **Specified.** [Design 8: Automatic layout](../architecture/designs/08-automatic-layout.md)
-*   **Specified.** [Design 9: Timelines in a document](../architecture/designs/09-timelines-in-a-document.md) (drafted)
+*   **Specified.** [Design 9: Timelines in a document](../architecture/designs/09-timelines-in-a-document.md)
 *   **Specified.** [Design 10: The studio](../architecture/designs/10-the-studio.md) (drafted)
 *   **Specified.** [Design 20: The didactic pass](../architecture/designs/20-the-didactic-pass.md)
 *   **Specified.** [Design 21: Bundles](../architecture/designs/21-bundles.md)
@@ -270,4 +270,6 @@ enters it when the tool is run.
 
 *   **Decided.** [0051: Share stories as revisions](../architecture/decisions/0051-share-stories-as-revisions.md)
 *   **Decided.** [0052: A drawing override may merge generated entities and name their shape](../architecture/decisions/0052-a-drawing-override-may-merge-generated-entities-and-name-their-shape.md)
+*   **Decided.** [0053: A formula is identified checked terms and needs no typesetting runtime](../architecture/decisions/0053-a-formula-is-identified-checked-terms-and-needs-no-typesetting-runtime.md)
 *   **Measured.** [A team and a repository](../verification/2026-12-27-a-team-and-a-repository.md)
+*   **Measured.** [The derivative story and gallery share one checked mathematics timeline](../verification/2026-12-27-declarative-mathematics.md)

@@ -51,6 +51,44 @@ fn every_valid_fixture_has_a_plan_and_every_invalid_one_has_none() {
 }
 
 #[test]
+fn a_roundoff_only_formula_is_numerical_and_not_claimed_as_verified() {
+    let folder =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/golden/essence-of-derivatives");
+    let source = document_in(&folder)
+        .expect("the golden document exists")
+        .replacen(
+            "terms=\"h + h^2/2\"",
+            "terms=\"h + h^2/2.000000000000004\"",
+            1,
+        );
+    let compilation = lcl::compile_in(&source, &lcl::resolution::Folder(folder));
+    let plan = compilation
+        .plan
+        .unwrap_or_else(|| panic!("{:?}", compilation.diagnostics));
+    assert_eq!(
+        plan.views[0].math.as_ref().unwrap().formulas[1].status,
+        "numerical"
+    );
+}
+
+#[test]
+fn a_mathematics_axis_cannot_make_more_than_256_tick_intervals() {
+    let folder =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/golden/essence-of-derivatives");
+    let source = document_in(&folder)
+        .expect("the golden document exists")
+        .replacen("x-range=\"-1 4 1\"", "x-range=\"-1 4 0.01\"", 1);
+    let compilation = lcl::compile_in(&source, &lcl::resolution::Folder(folder));
+    assert!(compilation.plan.is_none());
+    assert!(
+        compilation
+            .diagnostics
+            .iter()
+            .any(|finding| finding.code == "LCL-R097")
+    );
+}
+
+#[test]
 fn properties_take_the_order_of_the_schema_so_formatting_never_changes_a_plan() {
     // Found by the fuzzer: the same appearance with `shape` last gave other bytes than its
     // canonical form, where `shape` comes after `entity`.

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 ../../../packages/contracts/lcl-1.0.xsd"
+     version="1.0">
+  <document id="math" title="Components for explanatory mathematics" version="0.1.0" language="en"/>
+
+  <components>
+    <component id="axes" title="Coordinate axes">
+      <states>
+        <state name="shown"/>
+      </states>
+    </component>
+    <component id="function" title="Function of one variable">
+      <states>
+        <state name="shown"/>
+      </states>
+    </component>
+    <component id="secant" title="Secant and limiting tangent">
+      <states>
+        <state name="shown"/>
+      </states>
+    </component>
+    <component id="number" title="Number readout">
+      <states>
+        <state name="shown"/>
+      </states>
+    </component>
+    <component id="formula" title="Formula with identified terms">
+      <states>
+        <state name="shown"/>
+      </states>
+    </component>
+  </components>
+</lcl>

@@ -213,6 +213,32 @@ pub(crate) fn element_at(path: &str, name: &'static str) -> &'static str {
     parent.map_or(name, |action| action.name)
 }
 
+// Resolve the declared component instead of offering every mathematical field on
+// every canvas box. A generated appearance may only have its written fields here.
+fn math_component<'a>(tree: &'a SyntaxTree, node: &Node) -> Option<&'a str> {
+    let id = &node.get("entity")?.scalar()?.value;
+    let entity = walk(tree, &format!("model/entities/{id}"))?.node?;
+    entity
+        .get("component")?
+        .scalar()?
+        .value
+        .strip_prefix("math.")
+}
+
+fn math_field(name: &str) -> Option<&'static str> {
+    Some(match name {
+        "x-range" | "y-range" => "axes",
+        "on" => "axes-reference",
+        "curve" | "variable" | "domain" | "label" => "function",
+        "curve-ref" | "at-x" | "run" | "stage" => "secant",
+        "source" | "prefix" | "decimals" => "number",
+        "formula-stage" | "terms" | "term-ids" | "checker" | "equivalent-to" | "condition" => {
+            "formula"
+        }
+        _ => return None,
+    })
+}
+
 /// What the part at `path` may hold, or `None` when the path names nothing or names a single
 /// value. Paths are written as a transaction writes them; an item of a list is named by its
 /// `id`, its `entity`, its `relation` or `#n`.
@@ -266,6 +292,9 @@ pub fn describe(tree: &SyntaxTree, path: &str) -> Option<Description> {
     };
     let schema = object_schema(ty, Some(node))?;
     node.entries()?;
+    let component = (schema.name == "appearance")
+        .then(|| math_component(tree, node))
+        .flatten();
     let group = schema.name == "appearance" && node.get("members").is_some();
     // A connector draws a relation between two boxes: it has no place or size of its own.
     let connector = schema.name == "appearance"
@@ -275,6 +304,16 @@ pub fn describe(tree: &SyntaxTree, path: &str) -> Option<Description> {
     let mut keys: Vec<KeyDescription> = schema
         .fields
         .iter()
+        .filter(|field| {
+            if schema.name != "appearance" || node.get(field.name).is_some() {
+                return true;
+            }
+            match math_field(field.name) {
+                Some("axes-reference") => matches!(component, Some("function" | "secant")),
+                Some(kind) => component == Some(kind),
+                None => true,
+            }
+        })
         .filter(|field| !group || definition::GROUP_KEYS.contains(&field.name))
         .filter(|field| !connector || definition::CONNECTOR_KEYS.contains(&field.name))
         .filter(|field| connector || !definition::CONNECTOR_ONLY.contains(&field.name))
@@ -486,6 +525,21 @@ mod tests {
     use super::describe;
 
     const OSI: &str = include_str!("../../../../examples/golden/osi-model/document.lcl.xml");
+
+    #[test]
+    fn math_fields_belong_to_their_components_only() {
+        let story =
+            include_str!("../../../../examples/golden/essence-of-derivatives/document.lcl.xml");
+        let tree = crate::parse(story);
+        let curve = describe(&tree, "views/chart/appearances/parabola").expect("function");
+        assert!(curve.keys.iter().any(|field| field.name == "curve"));
+        assert!(!curve.keys.iter().any(|field| field.name == "formula-stage"));
+        let ordinary =
+            describe(&crate::parse(OSI), "views/stack/appearances/transport").expect("box");
+        assert!(!ordinary.keys.iter().any(|field| field.name == "curve"));
+        let formula = describe(&tree, "views/chart/appearances/rise").expect("formula");
+        assert!(formula.keys.iter().any(|field| field.name == "condition"));
+    }
 
     #[test]
     fn an_appearance_gives_its_keys_its_basic_ones_and_their_values() {
