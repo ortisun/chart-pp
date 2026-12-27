@@ -124,6 +124,7 @@ assets: ## Check the manifests and files of the asset sets under libraries/asset
 # tests, so `make check` does; this runs it alone.
 agent-kit: ## Check the kit for agents against its rules and the tools the server offers
 	cargo test -p lonely-chart --test agent_kit
+	cargo test -p lonely-chart --test mcp audien
 
 hooks: ## Install the hook that checks commit messages
 	git config core.hooksPath .githooks

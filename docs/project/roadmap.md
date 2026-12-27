@@ -482,7 +482,7 @@ and an instruction to an agent planted on purpose, checked by `make repositories
     ([discovery](../architecture/discovery.md#recipes)). The
     [flows pattern](../guide/repository/present-the-flows.md) gives an overview or a
     walkthrough with optional detours. Grouping uses the record changed and the request
-    path. Python uses the same tracer, recipes and pattern. Evaluations for three audiences remain open.
+    path. Python uses the same tracer, recipes and pattern. The [audience check](../reference/agent-tools.md#evaluate-the-three-answers) replays supplied answers.
 *   The assistant proposes the storyboard as transactions, and the author reviews them.
     Design 29 gives it as skills for agents in `apps/agent-kit/`, which write the words of
     a presentation for an audience as overrides the author reviews. The kit is built on
@@ -493,8 +493,8 @@ and an instruction to an agent planted on purpose, checked by `make repositories
     `resolve-a-gap`. The last can investigate and document a gap. It cannot insert a step
     into the trace. `correct-a-drawing`
     renames and hides; merging two boxes and naming a store wait for the language. The
-    evaluations that run an agent on the sample for three audiences are not built: they
-    need a model, which `make check` does not have. What the skills
+    evaluations check recorded answers for three audiences and can check the output of
+    another agent. A live run with a separate model stays outside `make check`. What the skills
     write is built on 2026-12-13: an agent's change is a proposal in `proposals/`, the
     operations of a transaction with the digest of the document, which the author reads and
     accepts with `lonely-chart apply`, or since 2026-12-14 with **Accept** in the studio,
@@ -627,6 +627,7 @@ reason for each is in
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Check the evidence of each sentence in the kit’s sample answers. |
 | 2026-12-26 | The Python sample follows the same tracer and recipes as the TypeScript samples. |
 | 2026-12-26 | Build reading mode and silent video export with Payment Lifecycle. |
 | 2026-12-26 | Complete step 3 of automatic layout. |

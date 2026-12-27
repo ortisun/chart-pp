@@ -1,0 +1,5 @@
+{
+  "product": "Which state does a partial refund leave, and when does that state change?",
+  "operations": "Where do requests go after reading the body, and which cases return 404?",
+  "development": "What are the preconditions for capture, and which test covers a repeat capture?"
+}
