@@ -271,5 +271,7 @@ enters it when the tool is run.
 *   **Decided.** [0051: Share stories as revisions](../architecture/decisions/0051-share-stories-as-revisions.md)
 *   **Decided.** [0052: A drawing override may merge generated entities and name their shape](../architecture/decisions/0052-a-drawing-override-may-merge-generated-entities-and-name-their-shape.md)
 *   **Decided.** [0053: A formula is identified checked terms and needs no typesetting runtime](../architecture/decisions/0053-a-formula-is-identified-checked-terms-and-needs-no-typesetting-runtime.md)
+*   **Decided.** [0054: Budget polynomial work and store sparse powers](../architecture/decisions/0054-budget-polynomial-work-and-store-sparse-powers.md)
 *   **Measured.** [A team and a repository](../verification/2026-12-27-a-team-and-a-repository.md)
 *   **Measured.** [The derivative story and gallery share one checked mathematics timeline](../verification/2026-12-27-declarative-mathematics.md)
+*   **Measured.** [High powers in the compiler and the offline player](../verification/2026-12-27-high-powers.md)

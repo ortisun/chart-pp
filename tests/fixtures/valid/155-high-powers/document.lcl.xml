@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 ../../../../packages/contracts/lcl-1.0.xsd"
+     version="1.0">
+  <document id="high-powers" title="When a high power disappears" language="en"/>
+
+  <imports>
+    <import library="lonely-chart/math" version="0.1.0"/>
+  </imports>
+
+  <model>
+    <entities>
+      <entity id="axes" component="math.axes"/>
+      <entity id="curve" component="math.function"/>
+      <entity id="secant-line" component="math.secant"/>
+      <entity id="slope" component="math.number"/>
+      <entity id="rise" component="math.formula"/>
+      <entity id="expanded" component="math.formula"/>
+      <entity id="quotient" component="math.formula"/>
+    </entities>
+    <signals>
+      <signal id="h" initial="1" range="0, 1"/>
+      <signal id="step" initial="0" range="0, 2"/>
+    </signals>
+  </model>
+
+  <views>
+    <canvas id="chart" size="1920, 1080">
+      <appearances>
+        <appearance entity="axes" at="160, 280" size="930, 620" x-range="-1 1 0.5" y-range="-1 2 0.5"/>
+        <appearance entity="curve" on="axes" variable="x" curve="=x + x ^ 64" domain="-1, 1" label="f(x) = x + x⁶⁴"/>
+        <appearance entity="secant-line" on="axes" curve-ref="curve" at-x="0" run="h" stage="step"/>
+        <appearance entity="slope" source="secant-line" prefix="Slope" decimals="3"/>
+        <appearance entity="rise" formula-stage="0" checker="polynomial-coefficients" equivalent-to="rise" terms="(h+h^64) - 0" term-ids="after minus before"/>
+        <appearance entity="expanded" formula-stage="1" checker="polynomial-coefficients" equivalent-to="rise" terms="h + h^64" term-ids="linear plus remainder"/>
+        <appearance entity="quotient" formula-stage="2" checker="polynomial-coefficients" equivalent-to="slope" condition="h ≠ 0" terms="1 + h^63" term-ids="linear plus remainder"/>
+      </appearances>
+    </canvas>
+  </views>
+
+  <stories>
+    <story id="main" audience="student">
+      <scenes>
+        <scene id="secant" title="A line through two points" view="chart">
+          <description>From zero to one, the linear term and the 64th power each add one to the height. The secant has slope 2.</description>
+          <actions>
+            <wait duration="3s"/>
+          </actions>
+        </scene>
+        <scene id="expand" title="Separate the two terms" view="chart">
+          <description>The starting height is zero. The rise is h plus its 64th power. Both terms have a factor of h.</description>
+          <actions>
+            <set signal="step" to="1" duration="1500ms" easing="linear"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="divide" title="Cancel the common factor" view="chart">
+          <description>For h greater than zero, divide the rise by h. This gives 1 + h^63. At zero the original quotient has no value.</description>
+          <actions>
+            <set signal="step" to="2" duration="1500ms" easing="linear"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="limit" title="The tangent at zero" view="chart">
+          <description>Try h = 0.9. The 63rd power is already close to zero. As h shrinks, the slope approaches 1 and the tangent follows the linear term.</description>
+          <actions>
+            <set signal="h" to="0" duration="6s" easing="linear"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+      </scenes>
+    </story>
+  </stories>
+</lcl>

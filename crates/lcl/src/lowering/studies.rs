@@ -3,7 +3,10 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::{Diagnostic, JsonSchema, Node, Serialize, list, number, text};
-use crate::expression::{Binding, Expression};
+use crate::expression::Binding;
+
+mod polynomial;
+use polynomial::{Budget, Polynomial, Proof};
 
 /// A declarative mathematics canvas made from the official `lonely-chart/math` components.
 #[derive(Clone, Debug, PartialEq, Serialize, JsonSchema)]
@@ -44,10 +47,13 @@ pub struct MathFunction {
     pub on: String,
     /// Bound variable.
     pub variable: String,
-    /// Expression text and tree. The player evaluates only the tree.
+    /// Source expression and tree. Playback uses the checked coefficients.
     pub value: Binding,
-    /// Polynomial coefficients in ascending order.
+    /// Coefficients from the constant upward, empty for a sparse polynomial.
     pub coefficients: Vec<f64>,
+    /// Nonzero (power, coefficient) pairs in strictly ascending order, only for sparse curves.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub sparse: Vec<(u64, f64)>,
     /// Lowest and highest sampled input.
     pub domain: [f64; 2],
     /// Label beside the curve.
@@ -239,145 +245,17 @@ fn figures<const N: usize>(node: &Node, key: &str) -> Option<[f64; N]> {
         .ok()
 }
 
-fn polynomial(expression: &Expression, variable: &str) -> Option<Vec<f64>> {
-    fn is_zero(value: f64) -> bool {
-        value.to_bits().trailing_zeros() >= 63
-    }
-    fn trim(mut values: Vec<f64>) -> Vec<f64> {
-        while values.len() > 1 && values.last().is_some_and(|value| is_zero(*value)) {
-            values.pop();
+fn formula_status(actual: &Polynomial, expected: &Polynomial, equivalent_to: &str) -> &'static str {
+    if actual == expected {
+        if equivalent_to == "slope" {
+            "conditional"
+        } else {
+            "verified"
         }
-        values
-    }
-    fn add(a: &[f64], b: &[f64], sign: f64) -> Vec<f64> {
-        trim(
-            (0..a.len().max(b.len()))
-                .map(|i| a.get(i).copied().unwrap_or(0.0) + sign * b.get(i).copied().unwrap_or(0.0))
-                .collect(),
-        )
-    }
-    fn multiply(a: &[f64], b: &[f64]) -> Option<Vec<f64>> {
-        let mut out = vec![0.0; a.len() + b.len() - 1];
-        for (i, left) in a.iter().enumerate() {
-            for (j, right) in b.iter().enumerate() {
-                out[i + j] += left * right;
-            }
-        }
-        (out.len() <= 9).then(|| trim(out))
-    }
-    match expression {
-        Expression::Number { number } => Some(vec![*number]),
-        Expression::Signal { signal } if signal == variable => Some(vec![0.0, 1.0]),
-        Expression::Apply { op, args } if op == "neg" && args.len() == 1 => Some(
-            polynomial(&args[0], variable)?
-                .into_iter()
-                .map(|value| -value)
-                .collect(),
-        ),
-        Expression::Apply { op, args } if (op == "+" || op == "-") && args.len() == 2 => Some(add(
-            &polynomial(&args[0], variable)?,
-            &polynomial(&args[1], variable)?,
-            if op == "+" { 1.0 } else { -1.0 },
-        )),
-        Expression::Apply { op, args } if op == "*" && args.len() == 2 => multiply(
-            &polynomial(&args[0], variable)?,
-            &polynomial(&args[1], variable)?,
-        ),
-        Expression::Apply { op, args } if op == "/" && args.len() == 2 => {
-            let denominator = polynomial(&args[1], variable)?;
-            if denominator.len() != 1 || denominator[0] == 0.0 {
-                return None;
-            }
-            Some(
-                polynomial(&args[0], variable)?
-                    .into_iter()
-                    .map(|value| value / denominator[0])
-                    .collect(),
-            )
-        }
-        Expression::Apply { op, args } if op == "^" && args.len() == 2 => {
-            let exponent = polynomial(&args[1], variable)?;
-            if exponent.len() != 1
-                || exponent[0].fract() != 0.0
-                || !(0.0..=8.0).contains(&exponent[0])
-            {
-                return None;
-            }
-            let base = polynomial(&args[0], variable)?;
-            let mut result = vec![1.0];
-            let count = (0_u8..=8)
-                .find(|candidate| (exponent[0] - f64::from(*candidate)).abs() < f64::EPSILON)?;
-            for _ in 0..usize::from(count) {
-                result = multiply(&result, &base)?;
-            }
-            Some(result)
-        }
-        Expression::Signal { .. } | Expression::Apply { .. } => None,
-    }
-}
-
-fn rise(coefficients: &[f64], point: f64) -> Vec<f64> {
-    let mut result = vec![0.0; coefficients.len()];
-    let mut power = vec![1.0];
-    for coefficient in coefficients {
-        for (index, value) in power.iter().enumerate() {
-            result[index] += coefficient * value;
-        }
-        let mut next = vec![0.0; power.len() + 1];
-        for (index, value) in power.iter().enumerate() {
-            next[index] += point * value;
-            next[index + 1] += value;
-        }
-        power = next;
-    }
-    result[0] = 0.0;
-    while result.len() > 1
-        && result
-            .last()
-            .is_some_and(|value| value.to_bits().trailing_zeros() >= 63)
-    {
-        result.pop();
-    }
-    result
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum PolynomialCheck {
-    Exact,
-    Numerical,
-    Unverified,
-}
-
-fn polynomial_check(left: &[f64], right: &[f64]) -> PolynomialCheck {
-    let length = left.len().max(right.len());
-    let pairs = (0..length).map(|index| {
-        (
-            left.get(index).copied().unwrap_or(0.0),
-            right.get(index).copied().unwrap_or(0.0),
-        )
-    });
-    if pairs.clone().all(|(actual, expected)| {
-        actual.to_bits() == expected.to_bits()
-            || (actual.to_bits() | expected.to_bits()).trailing_zeros() >= 63
-    }) {
-        return PolynomialCheck::Exact;
-    }
-    if pairs.clone().all(|(actual, expected)| {
-        let scale = actual.abs().max(expected.abs()).max(1.0);
-        (actual - expected).abs() <= 64.0 * f64::EPSILON * scale
-    }) {
-        PolynomialCheck::Numerical
+    } else if actual.close_to(expected) {
+        "numerical"
     } else {
-        PolynomialCheck::Unverified
-    }
-}
-
-fn formula_status(check: PolynomialCheck, equivalent_to: &str) -> &'static str {
-    match check {
-        PolynomialCheck::Exact if equivalent_to == "slope" => "conditional",
-        PolynomialCheck::Exact => "verified",
-        PolynomialCheck::Numerical => "numerical",
-        PolynomialCheck::Unverified => "unverified",
+        "unverified"
     }
 }
 
@@ -408,33 +286,17 @@ pub(super) fn math(root: &Node, view: &Node) -> Option<Math> {
     let (number_id, number_node) = one("math.number")?;
     let variable = text(function, "variable")?;
     let binding = Binding::of(text(function, "curve")?)?;
-    let coefficients = polynomial(&binding.tree, variable)?;
-    let mut formulas: Vec<MathFormula> = typed
-        .iter()
-        .filter(|(_, component, _)| *component == "math.formula")
-        .filter_map(|(id, _, formula)| {
-            let terms = words(formula, "terms");
-            let ids = words(formula, "term-ids");
-            let condition = text(formula, "condition").map(str::to_owned);
-            let value = Binding::of(&format!("={}", terms.join(" ")))?;
-            Some(MathFormula {
-                id: (*id).to_owned(),
-                stage: whole_u8(formula, "formula-stage")?,
-                checker: text(formula, "checker")?.to_owned(),
-                equivalent_to: text(formula, "equivalent-to")?.to_owned(),
-                value,
-                status: "unverified".to_owned(),
-                condition,
-                terms: ids
-                    .into_iter()
-                    .zip(terms)
-                    .map(|(id, text)| MathTerm { id, text })
-                    .collect(),
-            })
-        })
-        .collect();
-    formulas.sort_by_key(|formula| formula.stage);
-    let mut study = Math {
+    let mut budget = Budget::new();
+    let curve = Polynomial::read(&binding.tree, variable, &mut budget)?;
+    let domain = figures(function, "domain")?;
+    if !curve.fits(domain) {
+        return None;
+    }
+    let proof = Proof::new(&curve, value(secant, "at-x"), &mut budget)?;
+    let (coefficients, sparse) = curve.encode();
+    let run = word(secant, "run");
+    let formulas = checked_formulas(&typed, &run, &proof, &mut budget)?;
+    Some(Math {
         axes: MathAxes {
             id: axes_id.to_owned(),
             x: figures(axes, "x-range")?,
@@ -448,7 +310,8 @@ pub(super) fn math(root: &Node, view: &Node) -> Option<Math> {
             variable: variable.to_owned(),
             value: binding,
             coefficients,
-            domain: figures(function, "domain")?,
+            sparse,
+            domain,
             label: word(function, "label"),
         },
         secant: MathSecant {
@@ -456,7 +319,7 @@ pub(super) fn math(root: &Node, view: &Node) -> Option<Math> {
             on: word(secant, "on"),
             curve: word(secant, "curve-ref"),
             at: value(secant, "at-x"),
-            run: word(secant, "run"),
+            run,
             stage: word(secant, "stage"),
         },
         number: MathNumber {
@@ -466,20 +329,50 @@ pub(super) fn math(root: &Node, view: &Node) -> Option<Math> {
             decimals: whole_u8(number_node, "decimals")?,
         },
         formulas,
-    };
-    let rise = rise(&study.function.coefficients, study.secant.at);
-    let slope = rise.get(1..).unwrap_or_default();
-    for formula in &mut study.formulas {
-        let actual = polynomial(&formula.value.tree, &study.secant.run)?;
-        let expected = if formula.equivalent_to == "rise" {
-            rise.as_slice()
-        } else {
-            slope
-        };
-        formula_status(polynomial_check(&actual, expected), &formula.equivalent_to)
-            .clone_into(&mut formula.status);
+    })
+}
+
+fn checked_formulas(
+    typed: &[(&str, &str, &Node)],
+    run: &str,
+    proof: &Proof,
+    budget: &mut Budget,
+) -> Option<Vec<MathFormula>> {
+    let nodes = typed
+        .iter()
+        .filter(|(_, component, _)| *component == "math.formula");
+    if !(1..=8).contains(&nodes.clone().count()) {
+        return None;
     }
-    Some(study)
+    let mut formulas: Vec<MathFormula> = nodes
+        .map(|(id, _, formula)| {
+            let terms = words(formula, "terms");
+            let ids = words(formula, "term-ids");
+            if ids.len() != terms.len() || !(1..=24).contains(&terms.len()) {
+                return None;
+            }
+            let condition = text(formula, "condition").map(str::to_owned);
+            let value = Binding::of(&format!("={}", terms.join(" ")))?;
+            let equivalent_to = text(formula, "equivalent-to")?;
+            let status = proof.check(&value.tree, run, equivalent_to, budget)?;
+            Some(MathFormula {
+                id: (*id).to_owned(),
+                stage: whole_u8(formula, "formula-stage")?,
+                checker: text(formula, "checker")?.to_owned(),
+                equivalent_to: equivalent_to.to_owned(),
+                value,
+                status: status.to_owned(),
+                condition,
+                terms: ids
+                    .into_iter()
+                    .zip(terms)
+                    .map(|(id, text)| MathTerm { id, text })
+                    .collect(),
+            })
+        })
+        .collect::<Option<_>>()?;
+    formulas.sort_by_key(|formula| formula.stage);
+    Some(formulas)
 }
 
 fn valid_series(m: &Market) -> bool {
@@ -615,18 +508,12 @@ pub(crate) fn check(root: &Node) -> Vec<Diagnostic> {
                     && study.function.domain[1] <= study.axes.x[1]
                     && (study.function.domain[0]..=study.function.domain[1])
                         .contains(&study.secant.at)
-                    && study.function.coefficients.len() <= 9
-                    && study
-                        .function
-                        .coefficients
-                        .iter()
-                        .all(|value| value.is_finite() && value.abs() <= 1e9)
             });
             if !valid || view.get("derivative").is_some() || view.get("market").is_some() {
                 diagnostics.push(Diagnostic::error(
                     "LCL-R097",
                     view.span,
-                    "Use one axes, function, secant and number from `lonely-chart/math`, followed by 1 to 8 formula stages whose identified terms equal the rise or conditional slope. Keep the polynomial at degree 8 or below, each axis at no more than 256 tick intervals, and drive the secant with two distinct bounded input signals.".to_owned(),
+                    "Use one axes, function, secant and number from `lonely-chart/math`, followed by 1 to 8 formula stages whose identified terms equal the rise or conditional slope. Use nonnegative integer powers, keep each expansion within 1,024 nonzero terms and each axis within 256 tick intervals, and use two distinct bounded inputs.".to_owned(),
                 ));
             }
         }
@@ -650,26 +537,4 @@ pub(crate) fn check(root: &Node) -> Vec<Diagnostic> {
         }
     }
     diagnostics
-}
-
-#[cfg(test)]
-mod mathematics_tests {
-    use super::{PolynomialCheck, polynomial_check};
-
-    #[test]
-    fn exact_numerical_and_false_identities_have_different_statuses() {
-        let expected = [0.0, 1.0, 0.5];
-        assert_eq!(
-            polynomial_check(&expected, &expected),
-            PolynomialCheck::Exact
-        );
-        assert_eq!(
-            polynomial_check(&[0.0, 1.0, 0.5 + 1e-15], &expected),
-            PolynomialCheck::Numerical
-        );
-        assert_eq!(
-            polynomial_check(&[0.0, 1.0, 0.5 + 5e-10], &expected),
-            PolynomialCheck::Unverified
-        );
-    }
 }

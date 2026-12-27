@@ -258,7 +258,7 @@ function build(): void {
   const bindings = section(
     "bindings",
     "Signals and bindings",
-    "A canvas whose places are expressions of signals: the end of the secant line of x² at x = 1 is bound to two derived signals of h, and a set animates h from 1 to 0.05, so the line turns toward the tangent while the scene plays. The tile shows the moment the set starts. The player works out every binding at the time of each frame, from the tree the compiler wrote into the plan. Compiled from a fixture of the language when this page was built.",
+    "Watch a secant turn toward the tangent of x² as h shrinks. In the second study, move h from 1 to 0.9 and see how quickly the 64th power loses its effect on the slope. Both stories use the signals and expressions of the compiled plan.",
     // The moment the first set starts: at the end of the scene the secant has shrunk to a point.
     grid(BOUND.map((story) => storyTile(story, "binding", "tests/fixtures/valid", (scene) => scene.steps.find((step) => step.action === "set")?.startMs ?? scene.durationMs))),
   );

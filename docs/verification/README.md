@@ -17,6 +17,7 @@ and the usability sessions.
 
 | Day | Note | Result |
 |---|---|---|
+| 2026-12-27 | [High powers in the compiler and the offline player](2026-12-27-high-powers.md) | A 64th power and a millionth power, checked, bundled and played in Chrome |
 | 2026-12-27 | [A team and a repository](2026-12-27-a-team-and-a-repository.md) | A presentation across two browsers, a separate agent and a story from Lonely Wiki |
 | 2026-12-27 | [The derivative story and gallery share one checked mathematics timeline](2026-12-27-declarative-mathematics.md) | The official mathematics components compile the four-scene derivative, reject an unverified identity, match direct and recorded frames forward and backward, and draw their terms and zero-run control in Chrome without an error |
 | 2026-12-26 | [The two checks that failed on Linux](2026-12-26-the-two-checks-that-failed-on-linux.md) | The tangent of 1 has another last digit on Linux, and the font of Linux made the row of controls of a frame of 320 pixels 9 pixels wider than the frame. The test of the compiler takes 12 digits, and the controls wrap |

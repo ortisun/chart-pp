@@ -463,7 +463,7 @@ In **Essence of Derivatives**, press **Play**. Watch the identified terms move t
 three compiler-checked formulas. Move **Horizontal step h** to 1. The secant has slope 1.5.
 Move it to 0. The points coincide, the quotient is undefined and the limiting line has
 slope 1. The notice beside the equation names the check and the condition on cancellation.
-The checker compares all coefficients of the authored polynomial, through degree 8. A false
+The checker compares all coefficients, including sparse high powers. A false
 formula does not compile. The gallery and the story use the same frame constructor, so the
 marks also stay equal after seeking backward and recording the gallery again.
 
@@ -496,6 +496,7 @@ See [the plan](../../reference/plan.md#studies-on-a-canvas) for the fields and f
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Include the check of high powers in a mathematics study. |
 | 2026-12-26 | Inspect a quadratic and replay a synthetic market from an offline story. |
 | 2026-12-26 | Read a scene description beside the live player. |
 | 2026-12-14 | Corrected: marks stood over an open callout, and a long caption ran past the sheet of a phone. The marks a callout covers are hidden until it closes, and a caption shrinks to the sheet's width; the golden presentation of a refund journey is the example to try ([the note](../../verification/2026-12-14-the-refund-journey.md)). |

@@ -11,6 +11,7 @@ const repository = resolve(import.meta.dirname, "../../..");
 
 /** The documents the tests play, by the name a test asks for. */
 const DOCUMENTS: Record<string, string> = {
+  "high-powers": "tests/fixtures/valid/155-high-powers/document.lcl.xml",
   "osi-model": "examples/golden/osi-model/document.lcl.xml",
   "kubernetes-internals": "examples/golden/kubernetes-internals/document.lcl.xml",
   "refund-journey": "examples/golden/refund-journey/document.lcl.xml",

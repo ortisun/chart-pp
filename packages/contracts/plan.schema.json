@@ -1389,7 +1389,7 @@
       "type": "object",
       "properties": {
         "coefficients": {
-          "description": "Polynomial coefficients in ascending order.",
+          "description": "Coefficients from the constant upward, empty for a sparse polynomial.",
           "type": "array",
           "items": {
             "type": "number",
@@ -1418,8 +1418,28 @@
           "description": "Identifier of its axes.",
           "type": "string"
         },
+        "sparse": {
+          "description": "Nonzero (power, coefficient) pairs in strictly ascending order, only for sparse curves.",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer",
+                "format": "uint64",
+                "minimum": 0
+              },
+              {
+                "type": "number",
+                "format": "double"
+              }
+            ]
+          }
+        },
         "value": {
-          "description": "Expression text and tree. The player evaluates only the tree.",
+          "description": "Source expression and tree. Playback uses the checked coefficients.",
           "$ref": "#/$defs/Binding"
         },
         "variable": {
