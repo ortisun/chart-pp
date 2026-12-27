@@ -249,7 +249,7 @@ function build(): void {
   const repositories = section(
     "repositories",
     "Repositories",
-    "Stories whose every entity and relation cites what it rests on in a repository: the fixture of the language with each kind of record, and the story lonely-chart discover wrote from the sample payment platform. Open one and select an entity: the panel lists its evidence, the class of each claim in words, the place, and a link to the line on GitHub. A record is shown as text, and a link is made only for a host the player knows.",
+    "Follow a payment from the module map through the decisions to capture and refund. At the state diagram, choose a sequence or continue the walkthrough. Select a module to inspect its evidence. The other examples show the kinds of records and a capture of the Pay button.",
     grid(REPOSITORIES.map((story, at) => storyTile(story, "repository", (REPOSITORY_DOCUMENTS[at] ?? "").split("/").slice(0, -2).join("/")))),
   );
   const bindings = section(

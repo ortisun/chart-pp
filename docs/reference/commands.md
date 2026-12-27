@@ -213,12 +213,13 @@ info[LCL-D002]: A viewer can finish the story without meeting the objective `rec
 
 Wrote `examples/golden/kubernetes-internals/document.plan.json`.
 Wrote `examples/golden/osi-model/document.plan.json`.
+Wrote `examples/golden/payment-lifecycle/document.plan.json`.
 Wrote `examples/golden/refund-journey/document.plan.json`.
-Checked 3 files: 0 errors, 0 warnings, 1 info. Built 3 plans.
+Checked 5 files: 0 errors, 0 warnings, 1 info. Built 4 plans.
 ```
 
-The information is the didactic pass's, on the branches of the Kubernetes story; it does not
-stop the plan.
+The compiler checks the generated layer of Payment Lifecycle along with the four stories.
+Only the stories get plans. The information concerns the branches of the Kubernetes story.
 
 A document with an error is reported and gets no plan; the line ends with
 `Built 0 plans; 1 document with an error has no plan.` and the status is 1.
@@ -309,14 +310,41 @@ Checked 1 bundle: no problems. Unpacked the library `acme/billing` into `second/
 
 ## Repositories
 
+### `init`
+
+Create a story that reads its own generated layer. The repository's code never runs.
+
+| Field | Value |
+|---|---|
+| **Syntax** | `lonely-chart init <folder> --out <new-folder> [--id <identifier>] [--revision <hash>] [--url <address>] [--scope <path>] [--pattern flows\|code] [--form overview\|walkthrough] [--slides <count>]` |
+| **Arguments** | The repository and the options of [discover](#discover). Give a new folder for `--out`. Its last component cannot be `generated`, which holds layers. |
+| **Output** | Coverage, the files written, the document to edit and the layer to regenerate. |
+| **Exit status** | `0` on success. Discovery refusals have the same status as `discover`. An existing destination or a write failure gives `2`. |
+| **Files** | Creates `document.lcl.xml` and, under `generated/`, the repository layer, its inventory and any Mermaid diagrams. A write failure can leave partial output in the new folder. |
+| **Since** | 2026-12-26 | Document `init` for a new story over a generated layer. |
+| 2026-12-26 |
+
+```bash
+lonely-chart init examples/repositories/payment-platform --out target/payments --form overview
+```
+
+The last line names the two documents.
+
+```text
+Edit `target/payments/document.lcl.xml`. Regenerate only `target/payments/generated/payment-platform.lcl.xml`.
+```
+
+[Correct a generated story](../guide/repository/correct-a-generated-story.md) builds and
+refreshes this example.
+
 ### `discover`
 
 Sweeps every file of a repository, reads its TypeScript, its OpenAPI description, its manifests and its documents in Markdown, and writes a document whose every entity and relation cites its evidence, with the views its six recipes draw (a map, a record, the states of a field, every request, and a sequence and a decision of a flow), with an inventory of every file beside it and, when asked, the facts the analyzers read.
 
 | | |
 |---|---|
-| **Syntax** | `lonely-chart discover <folder> [--out <file>] [--id <identifier>] [--revision <hash>] [--url <address>] [--scope <folder>] [--facts <file>] [--flows <file>] [--regenerate]` |
-| **Arguments** | `<folder>`: the folder of the repository, or a folder inside one. `--out`: the file to write, by default `<repository>.lcl.xml` in the current folder; its folder is made when missing, such as `generated` for a generated layer. The document is written in XML, and in YAML when `--out` ends in `.lcl` ([decision record 43](../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)). `--id`: the identifier of the repository, by default made from the folder's name, or with `--regenerate` taken from the layer replaced. `--revision`: the full hash of the commit the files are at, by default read from `.git/HEAD` without running `git`. `--url`: the `https` address of the repository's home page. `--scope`: a folder of the repository, from its top with `/`, that limits the files read; the others are counted in the inventory as `outside-scope`. `--facts`: also write the facts the analyzers read to this file, as JSON, replacing it, making its folder when missing ([the facts](facts.md)). `--flows`: also write the flows the tracer followed from each entry point through the facts, as JSON, replacing the file, making its folder when missing ([the flows](flows.md)). `--regenerate`: replace the generated layer `--out` names, which must be a file discovery wrote, in the spelling its name gives: a record keeps its identifier while it points at the same symbol, operation or test, an entity while its first record does, a relation while it joins the same entities, and no old identifier is given to anything new; an entity or a relation that the author's documents name, the `.lcl.xml` and `.lcl` files beside the folder `generated` that name the repository, is kept while its code is gone, and a record they name or that such an entity cites is kept with `revision` and `stale` set to the revision where it last held ([decision record 34](../architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md)) |
+| **Syntax** | `lonely-chart discover <folder> [--out <file>] [--id <identifier>] [--revision <hash>] [--url <address>] [--scope <folder>] [--facts <file>] [--flows <file>] [--pattern <name>] [--form <name>] [--slides <count>] [--regenerate]` |
+| **Arguments** | `<folder>`: the folder of the repository, or a folder inside one. `--out`: the file to write, by default `<repository>.lcl.xml` in the current folder; its folder is made when missing, such as `generated` for a generated layer. The document is written in XML, and in YAML when `--out` ends in `.lcl` ([decision record 43](../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)). `--id`: the identifier of the repository, by default made from the folder's name, or with `--regenerate` taken from the layer replaced. `--revision`: the full hash of the commit the files are at, by default read from `.git/HEAD` without running `git`. `--url`: the `https` address of the repository's home page. `--scope`: a folder of the repository, from its top with `/`, that limits the files read; the others are counted in the inventory as `outside-scope`. `--pattern` selects `flows` (default with an operation and a module map) or `code` (the fallback). For flows, `--form overview` gives up to eight slides and `--form walkthrough` defaults to twenty. `--slides` sets the main path budget, 4 to 8 or 4 to 100 respectively. Detours do not count. Repeat the options on regeneration ([Present the flows](../guide/repository/present-the-flows.md)). `--facts`: also write the facts the analyzers read to this file, as JSON, replacing it, making its folder when missing ([the facts](facts.md)). `--flows`: also write the flows the tracer followed from each entry point through the facts, as JSON, replacing the file, making its folder when missing ([the flows](flows.md)). `--regenerate`: replace the generated layer `--out` names, which must be a file discovery wrote, in the spelling its name gives: a record keeps its identifier while it points at the same symbol, operation or test, an entity while its first record does, a relation while it joins the same entities, and no old identifier is given to anything new; an entity or a relation that the author's documents name, the `.lcl.xml` and `.lcl` files beside the folder `generated` that name the repository, is kept while its code is gone, and a record they name or that such an entity cites is kept with `revision` and `stale` set to the revision where it last held ([decision record 34](../architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md)) |
 | **Output** | The coverage, `Read <n> of <n> files and <n> of <n> lines of source; not read: <n> <reason>, ...`, a note naming the files whose content differs from what Git tracks, a note for each file read in part, then `Read <n> files of <repository> at <short hash>. Wrote <file>: <n> entities, <n> relations and <n> records of evidence, each unverified or documented until a person or a test checks it.`, with the number of tests left out, to the standard output. A refusal for a secret or a limit to the standard output; a refusal of the input to the standard error. With `--regenerate`, `Rewrote` in place of `Wrote`, then what was kept, a note for each likely rename and each generated value that changed under an override, a warning for each override that names an object the new layer lacks, and the number of identifiers dropped; then `Wrote <n> files of Mermaid the views draw to <folder>.` when the recipes drew one, `Wrote the inventory of every file to <file>.`, with `--facts`, `Wrote the facts the analyzers read to <file>.`, and with `--flows`, last, `Wrote the flows the tracer followed to <file>.` |
 | **Exit status** | `0` when the document is written; `1` when a text looks like a secret, a file takes longer than 2 seconds to parse, no file an analyzer reads gave an entity, or the document would have a problem, and nothing is written; `2` when the folder cannot be read, an option is not of its form, no revision is known, or the file exists or cannot be written; with `--regenerate`, `2` also when `--out` is missing or is not a layer that discovery wrote, or `--id` names another repository than the layer's |
 | **Files** | Sweeps the files `.git/index` tracks under the folder, or, outside a working tree of Git or with an index it does not read (SHA-256, sparse), every file under it, counting and not entering `.git`, `node_modules`, `dist`, `build`, `coverage`, `out`, `target`, `__pycache__` and `.venv`; never through a link; the first 8,000 bytes of each file, and the whole of a file of text at most 1 MiB, up to 64 MiB in all, 100,000 files and 32 folders deep, past which files are counted as `budget`. Reads with an analyzer the files ending in `.ts`, `.mts` and `.cts`, not `.d.ts`, `openapi.json` and `swagger.json`, `package.json`, `Cargo.toml`, `pyproject.toml` and `go.mod`, and `.md`, up to 50,000,000 nodes of syntax trees, past which files are `budget` ([the analyzers](facts.md#the-analyzers)). Reads `.git/HEAD`, the references, `packed-refs`, `index` and `config` above the folder, and `.gitattributes` at the folder. Writes the document, never over a file that exists, making its folder when missing, the Mermaid files of the views its recipes draw as `generated/<repository>/<view>.mmd` in the story's folder (the document's folder, or the folder above `generated` for a generated layer), replacing those an earlier discovery wrote, and `<repository>.inventory.json` beside it ([the inventory](inventory.md)), the files `--facts` and `--flows` name, and nothing into the repository. With `--regenerate`, reads the layer and the author's documents beside its folder `generated`, regular files of at most 8 MiB, and writes the new layer beside the old one, then renames it over it in one step |
@@ -594,6 +622,7 @@ or the file from `build --html`) and choose **Export frame**
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Add the pattern, form and slide budget of discovery. |
 | 2026-12-24 | `mcp` serves ten tools: `guide`, `storyboard` and `draft` take an agent from a subject to a new story ([Write a story with an agent](../guide/language/write-a-story-with-an-agent.md)). |
 | 2026-12-14 | `apply` refuses a proposal that holds a secret, with the status 1. |
 | 2026-12-14 | `explore` says what it runs and asks first; `--yes` runs without the question. |

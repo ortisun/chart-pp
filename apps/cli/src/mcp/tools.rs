@@ -77,6 +77,9 @@ const TOOLS: [Tool; 10] = [
             with(
                 repository(),
                 json!({
+                    "pattern": {"type": "string", "enum": ["flows", "code"], "description": "Present operations and decisions, or show the call graph. Defaults to flows when a map and operations exist."},
+                    "form": {"type": "string", "enum": ["overview", "walkthrough"], "description": "For flows, choose a short overview or the default walkthrough."},
+                    "slides": {"type": "integer", "minimum": 4, "maximum": 100, "description": "Maximum slides on the main path. An overview allows up to 8, a walkthrough defaults to 20."},
                     "out": {"type": "string", "description": "The layer to write, from the root; by default `generated/<repository>.lcl.xml`."},
                     "url": {"type": "string", "description": "The `https` address of the repository's home page."},
                     "dry_run": {"type": "boolean", "description": "Write nothing; say which files would be written and whether the layer would change. Default false."},
@@ -310,6 +313,17 @@ fn discovered(root: &Root, arguments: &Arguments) -> Result<(PathBuf, Options), 
         revision: arguments.text("revision")?.map(str::to_owned),
         url: arguments.text("url")?.map(str::to_owned),
         scope: arguments.text("scope")?.map(str::to_owned),
+        pattern: arguments.text("pattern")?.map(str::to_owned),
+        form: arguments.text("form")?.map(str::to_owned),
+        slides: arguments
+            .0
+            .get("slides")
+            .map(|v| {
+                v.as_u64()
+                    .and_then(|n| usize::try_from(n).ok())
+                    .ok_or("Give a whole number of slides.")
+            })
+            .transpose()?,
     };
     Ok((folder, options))
 }
@@ -547,10 +561,15 @@ fn layer(root: &Root, arguments: &Arguments) -> Result<Answer, String> {
         ("--revision", &options.revision),
         ("--url", &options.url),
         ("--scope", &options.scope),
+        ("--pattern", &options.pattern),
+        ("--form", &options.form),
     ] {
         if let Some(value) = value {
             command.extend([flag.to_owned(), value.clone()]);
         }
+    }
+    if let Some(slides) = options.slides {
+        command.extend(["--slides".to_owned(), slides.to_string()]);
     }
     let (ok, output) = run(root, &command)?;
     let value = json!({

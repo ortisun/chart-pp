@@ -21,10 +21,10 @@ first ([what a change shows](../../contributing/development.md#what-a-change-sho
 ```mermaid
 flowchart TB
     page["the showroom"]
-    page --> stories["Stories<br/>3 golden presentations"]
+    page --> stories["Stories<br/>4 golden presentations"]
     page --> layout["Automatic layout<br/>5 views the compiler lays out,<br/>3 of them from Mermaid files"]
     page --> diagrams["Diagram gallery<br/>3 references, one for each notation"]
-    page --> repositories["Repositories<br/>3 stories whose claims cite evidence"]
+    page --> repositories["Repositories<br/>4 stories whose claims cite evidence"]
     page --> bindings["Signals and bindings<br/>1 view bound to signals"]
     page --> hooks["Hooks<br/>3 drawings whose hooks open views,<br/>and one opened by hand"]
     page --> edits["Edits<br/>the editor of a presentation,<br/>2 drags, before and after their patch"]
@@ -70,7 +70,7 @@ root, such as `/?plan=/plans/examples/golden/osi-model/document.plan.json`, goes
 
 ![The top of the showroom in the light theme: the title Showroom, a line that counts 2 golden presentations, 5 views the compiler lays out, 3 references of the diagram gallery, 8 timelines, 66 specimens in 16 areas, 3 components, the studio's shell in 11 states and 11 controls of the studio, 28 assets and both themes, ten links to the sections, and the section Stories, whose text names Export frame, with a tile of Kubernetes internals showing its control plane and a tile of the OSI model showing its seven layers.](../../assets/showroom/showroom-light.jpg)
 
-The links under the title go to the eleven sections. Each section and each area of the engine
+The links under the title go to the sections of the page. Each section and each area of the engine
 has an anchor you can keep, such as `#area-solids`. Add `?theme=light` or `?theme=dark` to
 choose the theme whatever the system asks for.
 
@@ -87,8 +87,9 @@ still of "Down the sender", and does not answer the pointer. Go to it with
 ## See a story inside another page
 
 The next tile, A story inside another page, shows the player as a page of text frames it: waiting
-and exploring in a column of 720 pixels, and waiting and with its outline open on a phone of
-390, each in both themes. Each frame is the player itself, drawn at two thirds of its size, and
+and exploring in a column of 720 pixels, waiting and with its outline open on a phone of
+390, and waiting in 320 pixels with letters 1.5 pixels wider, where the controls take a second
+line, each in both themes. Each frame is the player itself, drawn at two thirds of its size, and
 does not answer the pointer. Go to it with `#story-embedded`; to do it in a page of your own,
 read [Put a story in a page](put-a-story-in-a-page.md).
 
@@ -102,11 +103,12 @@ A reference added to the folder appears here by itself.
 
 ## Read what a claim rests on
 
-The section Repositories shows three stories whose every entity and relation cites what it
-rests on: fixture 96 of the language, with a record of each kind that reads a repository,
-the story `lonely-chart discover` wrote from the sample payment platform, kept beside the
-test of discovery, and fixture 118, "What the button Pay sends", whose records are captures
-of the sample's checkout page. Open one, select an entity, and the panel lists its evidence
+The section Repositories shows four stories. Each entity and relation cites its evidence.
+Fixture 96 shows the kinds of evidence from a repository. The walkthrough and the overview
+of the sample payment platform show [two ways to present its flows](../repository/present-the-flows.md).
+Fixture 118, "What the button Pay sends", uses captures of the sample's checkout page.
+In Stories, Payment Lifecycle combines the capture with the generated diagrams and a
+BPMN drawing of the checkout. Open one, select an entity, and the panel lists its evidence
 with a link to the line on GitHub, or for a capture its picture with the element outlined
 ([Read what a claim rests on](play-a-story.md#read-what-a-claim-rests-on)).
 The tile names "evidence" among what the story uses.
@@ -325,6 +327,8 @@ a visible scope leave the showroom as it was.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Added Payment Lifecycle in Stories and the overview in Repositories. |
+| 2026-12-26 | The tile A story inside another page has a fifth state, 320 pixels with wider letters ([the note](../../verification/2026-12-26-the-two-checks-that-failed-on-linux.md)). |
 | 2026-12-16 | The tile A story inside another page, in four states and both themes ([the note](../../verification/2026-12-16-the-player-inside-a-page.md)). |
 | 2026-12-14 | "See the hooks of a drawing": the section Hooks, its tile of hooks opened by hand with what the outline says, and a third golden presentation, the refund journey; the page has thirteen sections. |
 | 2026-12-13 | The states show the tools over the canvas; "Words aligned, Text chosen". |

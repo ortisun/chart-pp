@@ -48,8 +48,8 @@ story knows what the story does not cover
     class; an `interface` record for each operation of `openapi.json`, cited by the function
     whose name is the operation's `operationId`, or by an entity of its own; a `test` record
     for each test with a literal name, cited by every exported function it calls.
-*   **A canvas view** laid out by the compiler, and **a story** that reveals the boxes in
-    order, each arrow once both its ends are shown, at most seven new things a scene.
+*   **A map of the code and a presentation.** With an operation and a module map,
+    the story follows the flows. Otherwise it reveals the code in groups of seven.
 
 Nothing of the repository is run, and its comments are never read. Every record is
 `unverified`, except the operations, which are `documented`: a parser read the code, and no
@@ -296,9 +296,8 @@ keeps them. The second sample, the lending library, gets 42 views from the recip
 of `status` for each of its books, loans and members, and a sequence for each of its routes
 that passes through 3 modules.
 
-The story of the layer still reveals the view `code` alone: the pattern that orders these
-views into the slides of a presentation is not built yet
-([design 29](../../architecture/designs/29-presentations-of-the-flows.md), Build step 7).
+The story plays these views in a walkthrough. [Present the flows](present-the-flows.md)
+shows how to choose a shorter path and open the other sequences as detours.
 
 ## Read what it wrote
 
@@ -345,7 +344,7 @@ of `payments.test.ts`.
 Build the offline file and open it in a browser:
 
 ```bash
-lonely-chart build --html payment-platform.lcl
+lonely-chart build --html payment-platform.lcl.xml
 ```
 
 ```text
@@ -353,6 +352,8 @@ Wrote `payment-platform.plan.json`.
 Wrote `payment-platform.html`.
 Checked 1 file: no problems. Built 1 plan.
 ```
+
+For the call graph shown here, add `--pattern code` when running discovery in a fresh folder.
 
 ![The last scene of the discovered story in the light theme: createPaymentServer calls PaymentStore and route; route calls createPayment, capturePayment, refundPayment and authorizePayment; those call money, checkAmount, checkCurrency, PaymentError and askIssuer, which calls signRequest; checkAmount and checkCurrency call MoneyError; the operation GET /payments/{id} stands alone at the bottom left. The side panel lists what is shown and the five scenes.](../../assets/repository/discovered-light.jpg)
 
@@ -448,6 +449,7 @@ document over a file; the Mermaid files, the inventory, the facts and the flows 
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Describe the flow presentation and how to keep the call graph. |
 | 2026-12-15 | "Read the views it draws": the six recipes draw a map, a record, the states, every request, a sequence and a decision of each flow, and write their Mermaid files in `generated/<repository>/`. |
 | 2026-12-14 | The facts are the same with and without the planted instruction, by a test. |
 | 2026-12-13 | The facts follow a call through a value a function returns and through the fields of a class or an interface. |

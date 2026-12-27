@@ -1,6 +1,7 @@
-//! The command `discover`: a repository read into a document whose claims cite their
+//! The commands `init` and `discover`: a repository read into a document whose claims cite their
 //! evidence (design 26, Build step 3).
 
+use std::io::Write as _;
 use std::path::Path;
 use std::process::ExitCode;
 
@@ -8,6 +9,66 @@ use lcl_discover::regenerate::Previous;
 use lcl_discover::{Limits, Options, Refusal};
 
 use crate::UNUSABLE_INPUT;
+
+/// Start a story over a generated layer. Discover before creating anything, then reserve
+/// the output directory exclusively, so no earlier story or companion file is replaced.
+pub fn init(folder: &Path, out: &Path, options: &Options) -> ExitCode {
+    let author = out.join("document.lcl.xml");
+    if out.file_name().is_none() || lcl::layers::is_layer(&author.to_string_lossy()) {
+        eprintln!("error: give a new story folder outside `generated` with `--out`.");
+        return ExitCode::from(UNUSABLE_INPUT);
+    }
+    let found = match lcl_discover::discover(folder, options, &Limits::default()) {
+        Ok(found) => found,
+        Err(refusal) => return refused(&refusal),
+    };
+    notes(&found);
+    let made = out
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .map_or(Ok(()), std::fs::create_dir_all);
+    if let Err(error) = made.and_then(|()| std::fs::create_dir(out)) {
+        eprintln!(
+            "error: cannot create `{}`: {error}. Give a new folder with `--out`.",
+            out.display()
+        );
+        return ExitCode::from(UNUSABLE_INPUT);
+    }
+    let id = &found.repository;
+    let layer = out.join(lcl::layers::path_of(id));
+    let status = write_discovery(&found, &layer, None, None);
+    if status != ExitCode::SUCCESS {
+        return status;
+    }
+    // The repository identifier is a checked LCL name. It is safe in both attributes.
+    let document = format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="{ns}"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="{ns} {schema}"
+     version="1.0">
+  <document id="story" title="A tour of {id}"/>
+  <generated>
+    <layer repository="{id}"/>
+  </generated>
+</lcl>
+"#,
+        ns = lcl::xml::NAMESPACE,
+        schema = lcl::xml::SCHEMA_LOCATION
+    );
+    if let Err(error) =
+        std::fs::File::create_new(&author).and_then(|mut file| file.write_all(document.as_bytes()))
+    {
+        eprintln!("error: `{}` cannot be written: {error}.", author.display());
+        return ExitCode::from(UNUSABLE_INPUT);
+    }
+    println!(
+        "Edit `{}`. Regenerate only `{}`.",
+        author.display(),
+        layer.display()
+    );
+    ExitCode::SUCCESS
+}
 
 /// Read the repository in `folder` and write its document to `out`, making its folder when
 /// missing, or to `<repository>.lcl.xml` in the current folder. An existing file is never
@@ -37,7 +98,17 @@ pub fn discover(
         },
         Path::to_path_buf,
     );
-    let document = match spelled(&found.document, &target) {
+    write_discovery(&found, &target, facts, flows)
+}
+
+/// Write the new layer and its companion files after reading the repository once.
+fn write_discovery(
+    found: &lcl_discover::Discovery,
+    target: &Path,
+    facts: Option<&Path>,
+    flows: Option<&Path>,
+) -> ExitCode {
+    let document = match spelled(&found.document, target) {
         Ok(document) => document,
         Err(status) => return status,
     };
@@ -54,12 +125,14 @@ pub fn discover(
         .parent()
         .filter(|parent| !parent.as_os_str().is_empty() && !parent.exists())
         .map_or(Ok(()), std::fs::create_dir_all);
-    if let Err(error) = made.and_then(|()| std::fs::write(&target, &document)) {
+    if let Err(error) =
+        made.and_then(|()| std::fs::File::create_new(target)?.write_all(document.as_bytes()))
+    {
         eprintln!("error: `{}` cannot be written: {error}.", target.display());
         return ExitCode::from(UNUSABLE_INPUT);
     }
-    println!("{}", summary(&found, "Wrote", &target));
-    write_inventory(&found, &target, facts, flows)
+    println!("{}", summary(found, "Wrote", target));
+    write_inventory(found, target, facts, flows)
 }
 
 /// The path of the inventory beside a layer: `<repository>.inventory.json` in its folder.

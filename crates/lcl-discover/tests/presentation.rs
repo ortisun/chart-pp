@@ -266,3 +266,168 @@ fn the_flows_of_the_sample_are_kept_beside_this_test() {
         "run with LCL_WRITE_DISCOVERY=1 to write it again"
     );
 }
+
+#[test]
+fn payments_play_in_lifecycle_order_and_name_the_limits_of_the_sweep() {
+    let found = discover(
+        &sample("payment-platform"),
+        &Options::default(),
+        &Limits::default(),
+    )
+    .unwrap();
+    let story = found.document.split("<stories>").nth(1).unwrap();
+    let mut rest = story;
+    for id in [
+        "opening",
+        "map",
+        "record-payment",
+        "states-payment-status",
+        "every-request",
+        "sequence-create-payment",
+        "sequence-authorize",
+        "decision-authorize",
+        "decision-capture",
+        "decision-refund",
+        "other-operations",
+        "evidence",
+    ] {
+        rest = rest
+            .split_once(&format!("<scene id=\"show-{id}\""))
+            .unwrap_or_else(|| panic!("missing {id} in {story}"))
+            .1;
+    }
+    assert!(story.contains("effect=\"morph\""));
+    assert!(found.document.contains("14 of 15 files"));
+    assert!(found.document.contains("getPayment"));
+    assert!(found.document.contains("1 embedded"));
+}
+
+#[test]
+fn both_forms_keep_their_budget_and_every_detour_returns() {
+    for repo in ["payment-platform", "lending-library"] {
+        for (form, slides, budget) in [
+            ("overview", None, 8),
+            ("walkthrough", None, 20),
+            ("walkthrough", Some(4), 4),
+        ] {
+            let options = Options {
+                revision: Some(REVISION.to_owned()),
+                form: Some(form.to_owned()),
+                slides,
+                ..Options::default()
+            };
+            let found = discover(&sample(repo), &options, &Limits::default())
+                .unwrap_or_else(|e| panic!("{repo} {form}: {e}"));
+            let compiled = lcl::compile(&found.document);
+            assert!(
+                compiled.diagnostics.is_empty(),
+                "{:?}",
+                compiled.diagnostics
+            );
+            let plan = compiled.plan.unwrap();
+            let story = &plan.stories[0];
+            assert_eq!(story.id, "flows");
+            let scenes = &story.scenes;
+            let scene = |id: &str| scenes.iter().find(|s| s.id == id).unwrap();
+            assert!(scenes.iter().all(|s| s.choices.len() <= 7));
+            if repo == "lending-library" {
+                for record in ["Book", "Member", "Loan"] {
+                    assert!(
+                        found
+                            .document
+                            .contains(&format!("Follow the operations for {record}."))
+                    );
+                }
+                assert!(found.document.contains("getCard"));
+            }
+            let mut current = &scenes[0];
+            let mut length = 1;
+            let mut detours = 0;
+            while let Some(next) = current.next.first() {
+                for choice in current.choices.iter().skip(1) {
+                    detours += 1;
+                    let mut step = scene(&choice.scene);
+                    for _ in 0..scenes.len() {
+                        if step.id == *next {
+                            break;
+                        }
+                        step = scene(&step.next[0]);
+                    }
+                    assert_eq!(&step.id, next);
+                }
+                current = scene(next);
+                length += 1;
+                assert!(length <= budget, "{repo} exceeds {budget}");
+            }
+            assert_eq!(current.id, "show-evidence");
+            assert!(detours > 0);
+        }
+    }
+}
+
+#[test]
+fn code_remains_available_and_an_invalid_budget_is_refused() {
+    let mut options = Options {
+        pattern: Some("code".into()),
+        ..Options::default()
+    };
+    let repo = sample("payment-platform");
+    assert!(
+        discover(&repo, &options, &Limits::default())
+            .unwrap()
+            .document
+            .contains("<scene id=\"part-1\" view=\"code\"")
+    );
+    options.form = Some("overview".into());
+    assert!(discover(&repo, &options, &Limits::default()).is_err());
+    options.pattern = Some("flows".into());
+    for n in [0, 3, 9, usize::MAX] {
+        options.slides = Some(n);
+        assert!(matches!(
+            discover(&repo, &options, &Limits::default()),
+            Err(lcl_discover::Refusal::Option(_))
+        ));
+    }
+}
+
+#[test]
+fn the_showroom_overview_and_the_golden_layer_follow_discovery() {
+    let mut options = Options {
+        revision: Some(REVISION.to_owned()),
+        url: Some("https://github.com/ortisun/lonely-chart".to_owned()),
+        ..Options::default()
+    };
+    let source = sample("payment-platform");
+    let golden = source.join("../../golden/payment-lifecycle/generated/payment-platform.lcl.xml");
+    let layer = discover(&source, &options, &Limits::default()).unwrap();
+    assert_eq!(
+        std::fs::read_to_string(golden).unwrap(),
+        layer.document.replace(
+            lcl::xml::SCHEMA_LOCATION,
+            "../../../../packages/contracts/lcl-1.0.xsd"
+        )
+    );
+    options.form = Some("overview".into());
+    let overview = discover(&source, &options, &Limits::default()).unwrap();
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/payment-overview");
+    let document = folder.join("document.lcl.xml");
+    if std::env::var_os("LCL_WRITE_DISCOVERY").is_some() {
+        std::fs::create_dir_all(&folder).unwrap();
+        std::fs::write(&document, &overview.document).unwrap();
+        for (path, contents) in &overview.diagrams {
+            let file = folder.join(path);
+            std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+            std::fs::write(file, contents).unwrap();
+        }
+    }
+    assert_eq!(
+        std::fs::read_to_string(document).unwrap(),
+        overview.document
+    );
+    for (path, contents) in &overview.diagrams {
+        assert_eq!(
+            &std::fs::read_to_string(folder.join(path)).unwrap(),
+            contents
+        );
+    }
+}

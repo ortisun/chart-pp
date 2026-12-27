@@ -26,6 +26,47 @@ struct Cli {
     command: Command,
 }
 
+/// Options shared by the first discovery and later regenerations.
+#[derive(clap::Args)]
+struct RepositoryArgs {
+    /// The identifier of the repository; by default made from its folder's name.
+    #[arg(long)]
+    id: Option<String>,
+    /// The full hash of the commit the files are at; by default read from Git's `HEAD`.
+    #[arg(long)]
+    revision: Option<String>,
+    /// The `https` address of the repository's home page.
+    #[arg(long)]
+    url: Option<String>,
+    /// A folder of the repository, from its top with `/`, that limits the files read;
+    /// the others are counted in the inventory as outside the scope.
+    #[arg(long)]
+    scope: Option<String>,
+    /// Present the flows of a repository or reveal the exported code in order.
+    #[arg(long, value_parser = ["flows", "code"])]
+    pattern: Option<String>,
+    /// Use a short overview or a walkthrough of the flows.
+    #[arg(long, value_parser = ["overview", "walkthrough"])]
+    form: Option<String>,
+    /// Limit the main path, leaving the other drawings as choices.
+    #[arg(long)]
+    slides: Option<usize>,
+}
+
+impl From<RepositoryArgs> for lcl_discover::Options {
+    fn from(args: RepositoryArgs) -> Self {
+        Self {
+            id: args.id,
+            revision: args.revision,
+            url: args.url,
+            scope: args.scope,
+            pattern: args.pattern,
+            form: args.form,
+            slides: args.slides,
+        }
+    }
+}
+
 #[derive(Subcommand)]
 enum Command {
     /// Check documents and print what is wrong with them, where, and what to do.
@@ -92,6 +133,19 @@ enum Command {
         #[arg(long, default_value_t = serve::DEFAULT_PORT)]
         port: u16,
     },
+    /// Start an editable story in a new folder, with its discovered layer kept apart.
+    ///
+    /// Open document.lcl.xml to change the title or add overrides. Refresh its layer
+    /// later with discover --regenerate. No code of the repository runs.
+    Init {
+        /// The folder of the repository, or a folder inside one.
+        folder: PathBuf,
+        /// A new folder for the story. An existing folder is refused.
+        #[arg(long)]
+        out: PathBuf,
+        #[command(flatten)]
+        source: RepositoryArgs,
+    },
     /// Read a repository of TypeScript and write a document whose every entity and relation
     /// cites its evidence.
     ///
@@ -116,23 +170,12 @@ enum Command {
         /// The file to write; by default `<repository>.lcl.xml` in the current folder.
         #[arg(long)]
         out: Option<PathBuf>,
-        /// The identifier of the repository; by default made from its folder's name.
-        #[arg(long)]
-        id: Option<String>,
-        /// The full hash of the commit the files are at; by default read from Git's `HEAD`.
-        #[arg(long)]
-        revision: Option<String>,
-        /// The `https` address of the repository's home page.
-        #[arg(long)]
-        url: Option<String>,
+        #[command(flatten)]
+        source: RepositoryArgs,
         /// Replace the generated layer `--out` names, keeping its identifiers and what the
         /// author's documents name.
         #[arg(long)]
         regenerate: bool,
-        /// A folder of the repository, from its top with `/`, that limits the files read;
-        /// the others are counted in the inventory as outside the scope.
-        #[arg(long)]
-        scope: Option<String>,
         /// Also write the facts the analyzers read to this file, as JSON: the symbols, the
         /// calls, the entry points, the dispatches, the guards, the transitions, the catches
         /// and the tests, for an agent or a test. An existing file is replaced.
@@ -324,23 +367,20 @@ fn main() -> ExitCode {
                 pages: page,
             }),
         ),
+        Command::Init {
+            folder,
+            out,
+            source,
+        } => discover::init(&folder, &out, &source.into()),
         Command::Discover {
             folder,
             out,
-            id,
-            revision,
-            url,
+            source,
             regenerate,
-            scope,
             facts,
             flows,
         } => {
-            let options = lcl_discover::Options {
-                id,
-                revision,
-                url,
-                scope,
-            };
+            let options = source.into();
             if regenerate {
                 discover::regenerate(
                     &folder,

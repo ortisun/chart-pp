@@ -1246,7 +1246,7 @@ const COLOR_XML: &str =
     "a color: a hexadecimal color such as `#1F6FEB`, or a color of the theme such as `accent`";
 
 /// How many more parentheses a text opens than it closes.
-fn parenthesis_depth(text: &str) -> i64 {
+pub(crate) fn parenthesis_depth(text: &str) -> i64 {
     text.chars().fold(0, |depth, c| match c {
         '(' => depth + 1,
         ')' => depth - 1,

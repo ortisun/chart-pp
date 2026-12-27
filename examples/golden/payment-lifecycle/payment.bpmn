@@ -1,0 +1,34 @@
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_checkout" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Checkout" isExecutable="false">
+    <bpmn:startEvent id="Pay" name="Pay"/>
+    <bpmn:task id="Create" name="Create payment"/>
+    <bpmn:task id="Authorize" name="Authorize"/>
+    <bpmn:exclusiveGateway id="Approval" name="Approved?"/>
+    <bpmn:task id="Capture" name="Capture"/>
+    <bpmn:endEvent id="Paid" name="Captured"/>
+    <bpmn:endEvent id="Declined" name="Failed"/>
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Pay" targetRef="Create"/>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Create" targetRef="Authorize"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Authorize" targetRef="Approval"/>
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Approval" targetRef="Capture" name="Yes"/>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Capture" targetRef="Paid"/>
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Approval" targetRef="Declined" name="No"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Checkout">
+      <bpmndi:BPMNShape id="Pay_di" bpmnElement="Pay"><dc:Bounds x="50" y="200" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Create_di" bpmnElement="Create"><dc:Bounds x="155" y="178" width="150" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Authorize_di" bpmnElement="Authorize"><dc:Bounds x="375" y="178" width="150" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Approval_di" bpmnElement="Approval"><dc:Bounds x="615" y="193" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Capture_di" bpmnElement="Capture"><dc:Bounds x="755" y="178" width="150" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Paid_di" bpmnElement="Paid"><dc:Bounds x="985" y="200" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Declined_di" bpmnElement="Declined"><dc:Bounds x="622" y="390" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0_di" bpmnElement="Flow_0"><di:waypoint x="86" y="218"/><di:waypoint x="155" y="218"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="305" y="218"/><di:waypoint x="375" y="218"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="525" y="218"/><di:waypoint x="615" y="218"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="665" y="218"/><di:waypoint x="755" y="218"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="905" y="218"/><di:waypoint x="985" y="218"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="640" y="243"/><di:waypoint x="640" y="390"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

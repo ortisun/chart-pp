@@ -377,10 +377,9 @@ error: `other/document-6c9b98a08948.json` is not in a folder `proposals`: `apply
     within 1.5 seconds.
 *   **The studio shows the proposals of the open document only,** from `proposals/` of the
     folder `serve` serves, at most 200 files of it, by name.
-*   **The skills that write a presentation from the flows** are not written. The kit holds
-    `name-and-explain` and `correct-a-drawing` for a discovered story; `present-the-flows`,
-    `fit-an-audience` and `resolve-a-gap` wait for the pattern of slides and for a place to
-    add a step to a flow ([the roadmap](../../project/roadmap.md)).
+*   **A gap stays in the trace until the facts change.** Use `present-the-flows` to
+    [make a presentation](present-the-flows.md), `fit-an-audience` to choose its form and
+    `resolve-a-gap` to investigate a missing step and propose an evidence note.
 *   **Tools only.** The server offers no resources, prompts or sampling of the protocol, and
     no notification of a change of the tools.
 *   **Each call of `sweep`, `flows` or `facts` runs discovery again.** On the sample each
@@ -409,6 +408,7 @@ error: `other/document-6c9b98a08948.json` is not in a folder `proposals`: `apply
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Explain the limits of gap review. |
 | 2026-12-24 | The server offers ten tools, and the kit starts it in Claude Code with the skills for a discovered story ([Write a story with an agent](../language/write-a-story-with-an-agent.md)). |
 | 2026-12-14 | A proposal that holds a secret is refused by `propose`, `apply` and **Accept** ([the note](../../verification/2026-12-14-the-traps-of-the-sample-reach-no-file.md)). |
 | 2026-12-14 | Accept a proposal in the studio. |

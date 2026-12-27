@@ -14,7 +14,8 @@ summary: "The specification of the structure of plugins and skills with which lo
     and the security of tools for agents and by one in teaching software through diagrams,
     and rewritten with their recommendations (the brief says which). Build steps 1 to 5 are
     built on 2026-12-13, and Build step 8 the same day, its **Accept** in the studio on
-    2026-12-14; Build step 6, the recipes, on 2026-12-15; steps 7, 9 and 10 are not.
+    2026-12-14. Build step 6 followed on 2026-12-15 and step 7 on 2026-12-26. Step 9 has
+    the skills. Its model evaluations and step 10 remain open.
 *   **What works:** `lonely-chart discover` sweeps every file the index of Git tracks, gives
     each a kind and writes `<repository>.inventory.json` with the analyzer that read it or
     the reason none did, and the coverage; past a budget it reads in part, and `--scope`
@@ -24,23 +25,20 @@ summary: "The specification of the structure of plugins and skills with which lo
     [the flows](../../reference/flows.md)). The six recipes draw the views `map`,
     `record-<record>`, `states-<record>-<field>`, `every-request`, `sequence-<flow>` and
     `decision-<flow>` into the layer, the last three as Mermaid files in
-    `generated/<repository>/` ([discovery](../discovery.md#recipes)). The story of the layer
-    still reveals one canvas of every entity, in order
-    ([design 26](26-from-a-repository-to-a-story.md)); the pattern of slides replaces it
-    with a presentation of the flows. `lonely-chart mcp --root`
+    `generated/<repository>/` ([discovery](../discovery.md#recipes)). The story follows the flows
+    when there are operations and a map. With `--pattern code` it reveals a single canvas
+    ([design 26](26-from-a-repository-to-a-story.md)). `lonely-chart mcp --root`
     serves the seven tools of Contract 5 to an agent, and `lonely-chart apply` accepts the
     proposal an agent wrote ([the tools for agents](../../reference/agent-tools.md)). Since
     2026-12-24 the server also serves `guide`, `storyboard` and `draft`, and the kit of
-    Contract 6 exists in `apps/agent-kit/` with four skills; the three skills that need the
-    pattern of slides or a place to close a gap, and the evaluations of Build step 9, are
-    not built.
+    Contract 6 exists in `apps/agent-kit/` with seven skills, including
+    one that documents a gap without inserting a step into a trace.
 *   **Owner's request:** [the brief](../../project/briefs/2026-12-13-the-owner-asks-for-a-presentation-of-the-flows.md),
     "Quero definir uma estrutura de skills e plugins para que através da estrutura do
     projeto, essa ferramenta seja capaz de definir os desenhos", "Definir os desenhos e
     slides para uma apresentacao dos fluxos", "Deve ser capaz de varrer todo o projeto para
     essa finalidade."
-*   **The page for a user:** written with Build step 7, as
-    `guide/repository/present-the-flows.md`.
+*   **The page for a user:** [Present the flows of a repository](../../guide/repository/present-the-flows.md).
 
 ## 1. Goals
 
@@ -672,7 +670,7 @@ from a comment; nothing is kept without the person's acceptance.
     repository quotes: `storyboard` gives the titles and the sentences of a document, and a
     diagnostic quotes a document and the files it names, so the instructions now name both
     as data ([the note](../../verification/2026-12-24-an-agent-writes-a-story-through-the-server.md)).
-*   **Build step 9, the kit, with four skills and without the evaluations.**
+*   **Build step 9, the first four skills on 2026-12-24.**
     `apps/agent-kit/` holds the manifest of a plugin of Claude Code, `.mcp.json`, and four
     skills. Its server is started with `lonely-chart mcp --root ${CLAUDE_PROJECT_DIR}` and
     not with `--root .` as Contract 6 wrote it: the documents of Claude Code do not say in
@@ -683,10 +681,7 @@ from a comment; nothing is kept without the person's acceptance.
     validation of Claude Code asks for one. `write-a-story` is new, for the brief of
     2026-12-23. `review-the-deck` and `name-and-explain` are written as the contract names
     them. `correct-a-drawing` renames and hides, which is what an override can do; merging
-    two boxes and saying that a class is a store are not in the language. `present-the-flows`
-    and `fit-an-audience` are not written, since both rest on the pattern of slides of
-    Build step 7, and `resolve-a-gap` is not, since a flow is traced and no document has a
-    place to add a step to it. A sentence about the code cites the place a fact gives, as
+    two boxes and saying that a class is a store are not in the language. The three other skills followed with the pattern of slides. A sentence about the code cites the place a fact gives, as
     `path:line`, beside the sentence the agent shows the person: an override has no key
     for evidence. The rules are a test, `apps/cli/tests/agent_kit.rs`, which starts the
     server by the line of `.mcp.json` and refuses a skill without its front matter, its
@@ -694,3 +689,10 @@ from a comment; nothing is kept without the person's acceptance.
     `tools/list` does not offer. The evaluations that run an agent on the sample for three
     audiences are not built: they need a model and an account, which `make check` does not
     have ([the tools for agents](../../reference/agent-tools.md#the-kit-for-agents)).
+*   **Build steps 7 and 9 on 2026-12-26.** [The presentation](../discovery.md#the-presentation)
+    counts the main path and pages the choices that lead to the other diagrams. The command
+    and the server use the same options. Both forms of the payment sample play in the
+    showroom. The test in `crates/lcl-discover/tests/presentation.rs` follows each choice
+    and checks the budgets on both samples. Version 0.2.0 of the kit adds
+    `present-the-flows`, `fit-an-audience` and `resolve-a-gap`. The last can propose a note
+    about evidence. The tracer still owns every step.

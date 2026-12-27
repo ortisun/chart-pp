@@ -212,6 +212,16 @@ impl<'a> Printer<'a> {
     /// A scalar or a flow collection, written on one line.
     fn inline(&self, node: &'a Node, in_flow: bool) -> String {
         match &node.kind {
+            // In a flow list the schema diagnoses an unmatched opening parenthesis
+            // as a split expression only when the scalar was plain (LCL-S015).
+            NodeKind::Scalar(scalar)
+                if in_flow
+                    && scalar.style != ScalarStyle::Plain
+                    && scalar.value.starts_with('=')
+                    && crate::schema::parenthesis_depth(&scalar.value) > 0 =>
+            {
+                double_quoted(&scalar.value)
+            }
             NodeKind::Scalar(scalar) => scalar_text(&scalar.value, in_flow),
             NodeKind::Sequence { items, .. } => {
                 let items: Vec<String> = items.iter().map(|item| self.inline(item, true)).collect();
