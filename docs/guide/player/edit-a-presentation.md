@@ -57,7 +57,7 @@ prints ([the compiler](../../reference/compiler.md)).
     [Play a story](play-a-story.md). Go to the scene you want to change: here
     **Down the sender**, the third.
 
-3.  Press **Edit**, beside **Export frame**, or press E. The story pauses, the source opens
+3.  Press **Edit**, beside **Export**, or press E. The story pauses, the source opens
     on the left with the cursor on the definition of the current scene,
     `<scene id="down-the-sender"`, and the focus moves into it. The text is highlighted in
     its spelling: XML here, as for every golden presentation, and YAML for a `.lcl` file
@@ -207,5 +207,6 @@ The story shows the last version that worked." after each compile, and each save
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | The export menu is called Export. |
 | 2026-12-12 | First written, with the editor of a presentation ([the note](../../verification/2026-12-12-editing-a-presentation.md)). |
 | 2026-12-12 | The OSI Model is edited in XML, its primary spelling, which the source is highlighted in ([decision record 39](../../architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md)); the line of the file was checked on a copy, the page in the browser was not run again. |

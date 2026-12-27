@@ -31,7 +31,7 @@ controls:
 | A click on a box | Explores it in the same place; **Close** or Escape returns to the story |
 | **Present** | The slide show, in full screen when the page allows it, otherwise in the frame |
 
-The speed, **Reverse**, **Reduce motion** and **Export frame** have no button there. `<`, `>` and
+The speed, **Reverse**, **Reduce motion** and **Export** have no button there. `<`, `>` and
 R still work, and a system set to reduced motion gets the reduced form.
 
 ## Write the file of the story
@@ -112,5 +112,6 @@ the controls went to a second line
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | The export menu is called Export. |
 | 2026-12-26 | The controls of a frame narrower than 400 pixels go to a second line when one does not hold them ([the note](../../verification/2026-12-26-the-two-checks-that-failed-on-linux.md)). |
 | 2026-12-16 | First written, with `?embed` ([the note](../../verification/2026-12-16-the-player-inside-a-page.md)). |

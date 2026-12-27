@@ -362,6 +362,7 @@ A number without a fraction is written as an integer: `560`, not `560.0`.
 |---|---|---|
 | `id` | string | The identifier of the scene, which is also the checkpoint at its end |
 | `title` | string or null | What a viewer reads as the scene's name, as the document writes it; `null` when it writes none, and the player then names the scene after its identifier |
+| `description` | string, absent | Plain text the author supplies for [Read](../guide/player/play-a-story.md#read-the-text-beside-the-scenes). Omitted when the scene has no description |
 | `view` | string or null | The view the scene starts in: the one it names, otherwise the one every path into it leaves it in. `null` when the paths disagree, and the player then keeps the view it shows |
 | `durationMs` | integer | The time from the start of the scene to its end |
 | `steps` | array of [steps](#a-step) | The actions, each placed on the timeline of the scene |
@@ -438,6 +439,7 @@ with a migration of stored plans
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | A scene can carry a description for reading beside the diagram. |
 | 2026-12-15 | A container, a group with `at`, `size` and `text` in its `properties`, and `locked` kept as the string `"true"`, with fixture 147. |
 | 2026-12-14 | The `via` of a connector, an array of bends in units of the scene, and its `from-side` and `to-side`, which replace the `route` of the layout, with fixture 143. |
 | 2026-12-14 | The `points` of a line drawn by hand, an array of pairs from its `at`, with fixture 141. |

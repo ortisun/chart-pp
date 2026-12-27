@@ -24,7 +24,7 @@ when Phase 0 shows how long a build step takes from its fixture to its merge.
 | 2. From a repository to a story | 4. A story is generated and stays true | Payment Lifecycle | [Payment Lifecycle](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/payment-lifecycle) combines discovery, an observed checkout and an authored process. The [flow presentation](../guide/repository/present-the-flows.md) and the kit work on the TypeScript samples. The Python analyzer and evaluations with a model remain open |
 | 3. Domains | 5. Mathematics | Essence of Derivatives | Not started as a milestone. Its drawing and motion are built ahead of it, at the owner's request: the animation engine records timelines of shapes, plots, formulas typeset by MathJax and solids, after Manim, played by the page of timelines ([Animate with a timeline](../guide/engine/animate-with-a-timeline.md), [decision record 13](../architecture/decisions/0013-one-engine-records-timelines-after-manim-in-the-runtime.md)). The language does not hold a timeline yet |
 | | 6. Markets | Market Structure and Trading | Not started |
-| | 7. More notations and tools | BPMN, Excalidraw, Draw.io, documentation mode, video export | Its drawings opened on 2026-12-13, ahead of the rest, at the owner's request ([the brief](briefs/2026-12-13-the-owner-asks-for-drawings-with-hooks.md)): [design 30](../architecture/designs/30-drawings-with-hooks.md) plans Excalidraw, Draw.io and BPMN files as views, with tags that open hooks. Draw.io, Excalidraw and BPMN views are built ([Draw.io](../guide/language/draw-a-view-from-a-drawio-file.md), [Excalidraw](../guide/language/draw-a-view-from-an-excalidraw-file.md), [BPMN](../guide/language/draw-a-view-from-a-bpmn-file.md)), and a viewer can [open the hooks by hand](../guide/player/play-a-story.md#open-the-hooks-of-a-drawing). Documentation mode and video export remain open |
+| | 7. More notations and tools | BPMN, Excalidraw, Draw.io, documentation mode, video export | Its drawings opened on 2026-12-13, ahead of the rest, at the owner's request ([the brief](briefs/2026-12-13-the-owner-asks-for-drawings-with-hooks.md)): [design 30](../architecture/designs/30-drawings-with-hooks.md) plans Excalidraw, Draw.io and BPMN files as views, with tags that open hooks. Draw.io, Excalidraw and BPMN views are built ([Draw.io](../guide/language/draw-a-view-from-a-drawio-file.md), [Excalidraw](../guide/language/draw-a-view-from-an-excalidraw-file.md), [BPMN](../guide/language/draw-a-view-from-a-bpmn-file.md)), and a viewer can [open the hooks by hand](../guide/player/play-a-story.md#open-the-hooks-of-a-drawing). Read shows authored text beside live scenes and Export saves the main path as WebM |
 | 4. Teams | 8. A shared server | Collaboration, permissions, registries, traces | Not started |
 
 The planning pages exist: [the product](../overview/product.md),
@@ -600,9 +600,10 @@ YAML ([the expressions](../reference/expressions.md)).
     (design 30, question 1).
 *   Documentation mode shows text with embedded live scenes. A page of any tool can frame a
     story today, with `?embed` in its address
-    ([Put a story in a page](../guide/player/put-a-story-in-a-page.md), 2026-12-16); the text
-    beside live scenes written in a document of lonely-chart is not built.
-*   A story exports to video from the deterministic clock.
+    ([Put a story in a page](../guide/player/put-a-story-in-a-page.md), 2026-12-16); [Read](../guide/player/play-a-story.md#read-the-text-beside-the-scenes)
+    shows the descriptions an author writes beside the live scenes of Payment Lifecycle.
+*   A story exports to [silent WebM video](../guide/player/export-a-frame.md#save-the-story-as-a-video)
+    from the deterministic clock, following the first branch at each choice.
 
 ## Phase 4: teams
 
@@ -626,6 +627,7 @@ reason for each is in
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Build reading mode and silent video export with Payment Lifecycle. |
 | 2026-12-26 | Complete step 3 of automatic layout. |
 | 2026-12-26 | Add the flow presentations, Payment Lifecycle and the three skills for the flows. Correct the status of the studio and the YAML formatter. |
 | 2026-12-24 | The server gains `guide`, `storyboard` and `draft`, and the kit for agents is built with four of its skills ([the brief](briefs/2026-12-23-the-owner-asks-for-mcp-for-lonely-chart-and-lonely-wiki.md)). |

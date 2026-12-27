@@ -430,6 +430,24 @@ intervals above 17 milliseconds. Drawing one frame took 0.106 milliseconds on av
 player is 11.1 kilobytes compressed without content
 ([the note](../../verification/2026-12-11-the-player-plays-the-osi-model.md)).
 
+## Read the text beside the scenes
+
+Open **Payment Lifecycle** and choose **Read**. Under each scene title you will see the
+author's text. Choose a title to replay that scene on the same stage. The narrow layout
+keeps the stage above the scrolling text. Press **Read** again to return to the outline
+without resetting the story. Add `?read` to an offline file's address to open it this way.
+
+To add text to your story, put a `description` inside a scene. This example comes from
+Payment Lifecycle.
+
+```xml
+<description>The merchant can capture all or part of the amount held. A second capture fails because the first one already changed the status to captured.</description>
+```
+
+The equivalent in YAML is a `description` key beside `title`. The player treats the text
+as plain text. A story with no descriptions has no **Read** button. A player embedded in
+another page uses that page's surrounding text instead.
+
 ## Related pages
 
 *   [The player](../../reference/player.md): every control, key, message and public function.
@@ -446,6 +464,7 @@ player is 11.1 kilobytes compressed without content
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Read a scene description beside the live player. |
 | 2026-12-14 | Corrected: marks stood over an open callout, and a long caption ran past the sheet of a phone. The marks a callout covers are hidden until it closes, and a caption shrinks to the sheet's width; the golden presentation of a refund journey is the example to try ([the note](../../verification/2026-12-14-the-refund-journey.md)). |
 | 2026-12-14 | A viewer opens the hooks of a drawing by hand: the marks, the keyboard, Escape, the breadcrumb, **In this view**, **Opens**, the slide show, and the sheet of a small stage. Correction: on a screen narrower than 800 pixels the stage keeps 62% of the screen's height and the page scrolls; the stage used to shrink to nothing above the outline ([the note](../../verification/2026-12-14-hooks-by-hand.md)). |
 | 2026-12-13 | The panel of evidence shows the picture of a capture, cropped around its element and outlined ([decision record 48](../../architecture/decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md)). |

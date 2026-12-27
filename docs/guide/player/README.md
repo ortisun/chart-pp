@@ -23,6 +23,6 @@ them.
 | [Share a story as one file](share-a-story-as-one-file.md) | Write the offline file of a story with `build --html`, open it with no server or network, and send it |
 | [Put a story in a page](put-a-story-in-a-page.md) | Show a story inside an article, a wiki or a manual, with one frame and `?embed` in its address, and size and secure that frame |
 | [Edit a presentation](edit-a-presentation.md) | Open the source of a story beside its stage in `serve` or in an offline file, see each change at the same moment, save it, and go on |
-| [Export a frame](export-a-frame.md) | Save the frame on screen as an SVG, a PNG or a PDF with Export frame, read the name of the file, and know what each format keeps and refuses |
+| [Export a frame](export-a-frame.md) | Save a story as WebM or its current frame as SVG, PNG or PDF, read the name of the file, and know what each format keeps and refuses |
 | [Play a timeline](play-a-timeline.md) | Open the page of timelines, choose one of the gallery, follow it with the controls and the keyboard, and take a picture of it in a chosen theme |
 | [Browse the showroom](browse-the-showroom.md) | Open the page of every example and capability, at `/` or as one offline file, play a tile in place or open it in the full player, find the specimen of a name of the engine, and add one |

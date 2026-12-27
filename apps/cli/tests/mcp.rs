@@ -657,7 +657,11 @@ fn the_guide_teaches_the_language_from_what_the_compiler_and_the_libraries_hold(
         .iter()
         .filter_map(|key| key["name"].as_str())
         .collect();
-    assert_eq!(keys, ["id", "title", "view"], "the required and the basic");
+    assert_eq!(
+        keys,
+        ["id", "title", "description", "view"],
+        "the required and the basic"
+    );
     let import = parts
         .iter()
         .find(|part| part["part"] == "import")

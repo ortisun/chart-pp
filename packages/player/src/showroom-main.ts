@@ -230,7 +230,7 @@ function build(): void {
   const stories = section(
     "stories",
     "Stories",
-    "The golden presentations, compiled from examples/golden/ when this page was built, and played by the player of a story. Its Export frame saves the frame on screen as SVG, PNG or PDF, and its Present plays the story as a slide show, in full screen, shown in its states after the stories, with the player inside another page.",
+    "Open a story to play it or use Present for a slide show. In Payment Lifecycle, choose Read to follow the text alongside the live checkout. Export saves the current frame as SVG, PNG or PDF, or the main path as a silent WebM video.",
     grid(STORIES.map((story) => storyTile(story))),
     element("div", { class: "sr-controls-grid" }, slideShowTile(drawShowStill), embeddedTile(mountEmbedded)),
   );
