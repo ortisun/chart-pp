@@ -18,3 +18,6 @@ __pycache__/
 /showroom.html
 # Worktrees that Claude Code makes for agents inside the repository.
 /.claude/worktrees/
+
+/apps/api/node_modules/
+/apps/api/teams.sqlite*

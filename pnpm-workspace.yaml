@@ -2,3 +2,4 @@
 packages:
   - packages/*
   - apps/studio
+  - apps/api

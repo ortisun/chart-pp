@@ -290,8 +290,7 @@ and the license of each package and version is checked when it is added.
 | FFmpeg | Video export | LGPL or GPL, by build | Phase 3, as a separate program that the user installs, called by an isolated worker and never bundled |
 | DuckDB | Local analysis of market data | MIT | Phase 3 if the market golden needs it |
 | SymPy | Symbolic checks beyond the browser | BSD | Postponed: a worker in Python enters when a derivation cannot be checked in the browser |
-| PostgreSQL, object storage | Hosted server | PostgreSQL license | Phase 4 |
-| Yjs | Collaboration | MIT | Phase 4 |
+| Node.js, SQLite and pg | [Team service](../operations/run-a-team-server.md), built-in SQLite and optional PostgreSQL client | MIT for pg | Phase 4 |
 | OpenTelemetry | Trace ingestion, and the product's own telemetry | Apache-2.0 | Phase 4 for ingestion |
 | PixiJS, Three.js | GPU and 3D rendering | MIT | Postponed: the animation engine draws solids as projected, sorted and lit faces in SVG. Enters when the frame rate budget fails |
 | Lightweight Charts, ECharts | Financial series | Apache-2.0; Lightweight Charts asks for its attribution and a link to tradingview.com where a chart is shown | Postponed: enters when SVG cannot draw the market golden within budget |
@@ -338,6 +337,7 @@ Each kind of test guards one rule of this page.
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Describe revision storage and the team service. |
 | 2026-12-26 | Add the MIT grammar of Python for the parcel service of design 29. |
 | 2026-12-24 | The clients: an agent learns the language and starts a story as a new file through `lonely-chart mcp`, and the kit of skills is content in `apps/agent-kit/` ([decision record 50](decisions/0050-an-agent-starts-a-story-as-a-new-file-and-changes-one-only-by-a-proposal.md), proposed). |
 | 2026-12-13 | The clients: agents reach the tools through `lonely-chart mcp`, and change a document only by a proposal the person applies ([decision record 49](decisions/0049-an-agent-proposes-a-change-as-a-file-that-only-a-person-applies.md)). |

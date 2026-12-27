@@ -39,7 +39,8 @@ lonely-chart/
     cli/                  the `lonely-chart` binary; `serve` hosts the studio locally
     studio/               the studio, served by `serve`: its shell today; later its home
     agent-kit/            the skills for agents and the manifests that start `lonely-chart mcp`, a plugin of Claude Code
-    api/                  the hosted server
+    api/                  the team server
+    teams/                the team browser client
   crates/
     lcl/                  readers of XML and YAML, model, transactions, compiler, expressions, the XSD
     lcl-discover/         discovery: a repository read into a document that cites its evidence
@@ -96,7 +97,7 @@ lonely-chart/
 | `crates/lcl-package`, `plugins/diagram-adapters/mermaid`, `libraries/diagrams`, `packages/plugin-sdk` | Phase 1, milestone 3 | The plugin contract is extracted from the first adapter, not written before it. `crates/lcl-package` exists since 2026-12-12 ([design 21](designs/21-bundles.md)). The Mermaid reader is the module `mermaid` of `crates/lcl` since 2026-12-12, because the compiler must read the file to check its bindings ([decision record 29](decisions/0029-a-mermaid-file-is-read-by-a-subset-reader-in-the-compiler.md)); `plugins/diagram-adapters/` is created with a notation whose adapter is a plugin |
 | `crates/knowledge`, `crates/lcl-discover`, `crates/agent`, `apps/agent-kit`, `plugins/analyzers`, `examples/repositories` | Phase 2 | `apps/agent-kit` holds seven skills and its manifests; it holds no code, and the test `apps/cli/tests/agent_kit.rs` checks it against the server ([the kit](../reference/agent-tools.md#the-kit-for-agents)). `examples/repositories` exists since 2026-12-12 with the sample payment platform ([design 26](designs/26-from-a-repository-to-a-story.md)). `crates/lcl-discover`, the analyzers of source, interfaces and tests that the plan first called `crates/repository`, exists since 2026-12-12 and is named like the other crates; only `apps/cli` depends on it, since it compiles C, and `make boundaries` checks it [decision record 33](decisions/0033-discovery-reads-typescript-with-tree-sitter-in-a-crate-of-its-own.md) |
 | `plugins/domains`, the other adapters, `workers/` | Phase 3 | |
-| `apps/api`, `deploy/` | Phase 4 | |
+| `apps/api`, `apps/teams`, `deploy/teams.Dockerfile` | Phase 4 | [Team service](../operations/run-a-team-server.md) and browser client. The server owns the database and compiles standalone stories in a worker |
 
 The prompt proposes more crates (`core`, `compiler`, `evidence`, `storytelling`) and says the
 count is not required. The plan starts with fewer and splits a crate when its build time or
@@ -286,6 +287,7 @@ too long.
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Locate the team server, browser and tests. |
 | 2026-12-26 | Update the contents of the kit. |
 | 2026-12-24 | `apps/agent-kit/` is created, with four skills and the manifests of a plugin of Claude Code, and `make agent-kit` checks it against the server; the command line carries the templates ([the brief](../project/briefs/2026-12-23-the-owner-asks-for-mcp-for-lonely-chart-and-lonely-wiki.md)). |
 | 2026-12-13 | `examples/repositories/lending-library` joins the payment platform ([design 29](designs/29-presentations-of-the-flows.md), Build step 4). |

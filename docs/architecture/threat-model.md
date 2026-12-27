@@ -112,14 +112,27 @@ below.
 *   **A gap is fixed with a test or listed here.** A threat without a built defense stays
     in the table, with the build step that closes it, until that step is built.
 
+## The team service
+
+A shared installation trusts the [configured sign-in proxy](../operations/run-a-team-server.md)
+only with a dedicated credential. Individual keys identify one account each. The service
+checks Origin on browser requests and verifies the workspace role on every operation.
+Publishing a community library discloses that version to all signed-in users of the site.
+A stale edit fails before it can overwrite another revision.
+
+Treat story text, library entries, comments and observed spans as untrusted content.
+The compiler worker receives no environment secrets or repository resolver. At most four
+compilations run at once, each for at most ten seconds. A worker shares the server's host.
+Run it as an unprivileged user with a memory limit. Restrict access to database files and
+backups, which contain source and trace data. Remove secrets before importing traces.
+
 ## What it is not
 
 *   **It is not an audit.** No one outside the project has tested the product, and no
     penetration test has been run. The table lists what the design defends, not what an
     attacker failed to do.
-*   **It does not cover accounts and servers.** A shared server for teams is Phase 4, and
-    its threats (authentication, permissions between users, data at rest) are modeled
-    when it is designed.
+*   **The operator protects the host.** The sign-in proxy, its sessions, encryption at rest,
+    backup retention and rate limits belong to the operator.
 *   **It is not a privacy policy.** What a model provider does with content it receives is
     its own policy. This page covers only the consent before content is sent.
 
@@ -137,6 +150,7 @@ below.
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Document team identities, private records and compiler limits. |
 | 2026-12-24 | The row Tools served to an agent: `draft` writes a new document only, with its limits and the tests of each refusal ([decision record 50](decisions/0050-an-agent-starts-a-story-as-a-new-file-and-changes-one-only-by-a-proposal.md), proposed). |
 | 2026-12-14 | The rows Repositories an agent reads and Tools served to an agent: the traps of the sample tested end to end, and a proposal that holds a secret refused. |
 | 2026-12-14 | Repositories an agent reads: `explore` asks before it runs a repository's code, and runs it from a script only with `--yes`. |

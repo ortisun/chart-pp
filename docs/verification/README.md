@@ -17,6 +17,7 @@ and the usability sessions.
 
 | Day | Note | Result |
 |---|---|---|
+| 2026-12-27 | [A team and a repository](2026-12-27-a-team-and-a-repository.md) | A presentation across two browsers, a separate agent and a story from Lonely Wiki |
 | 2026-12-26 | [The two checks that failed on Linux](2026-12-26-the-two-checks-that-failed-on-linux.md) | The tangent of 1 has another last digit on Linux, and the font of Linux made the row of controls of a frame of 320 pixels 9 pixels wider than the frame. The test of the compiler takes 12 digits, and the controls wrap |
 | 2026-12-24 | [An agent writes a story through the server, and the kit is validated](2026-12-24-an-agent-writes-a-story-through-the-server.md) | Nine calls took a story from an empty folder to an offline file of 2,761,844 bytes, each under 70 ms but the first search of the drawings, 1.2 s; a draft with an error and a second draft of the same name were refused; the kit passes the strict validation of Claude Code 2.1.358 |
 | 2026-12-16 | [The player inside a page](2026-12-16-the-player-inside-a-page.md) | In a frame of 720 by 480 the whole player gave the stage 298 pixels of height and cut its controls; with `?embed` the stage has 421, every control fits at four sizes down to 320 by 260, and the first scene is drawn before Play |

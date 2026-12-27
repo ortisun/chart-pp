@@ -265,3 +265,8 @@ enters it when the tool is run.
 ## 2026-12-26
 
 *   **Measured.** [The two checks that failed on Linux](../verification/2026-12-26-the-two-checks-that-failed-on-linux.md)
+
+## 2026-12-27
+
+*   **Decided.** [0051: Share stories as revisions](../architecture/decisions/0051-share-stories-as-revisions.md)
+*   **Measured.** [A team and a repository](../verification/2026-12-27-a-team-and-a-repository.md)

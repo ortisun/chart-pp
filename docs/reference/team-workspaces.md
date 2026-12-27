@@ -58,7 +58,7 @@ submit the same revision cannot both commit.
 | `POST /api/workspaces/:id/presence` | Story, scene, and `presenting` | `{ "ok": true }` | Story and scene are both strings or both `null`; viewers cannot present |
 
 Clients refresh presence about every 10 seconds. The service omits an entry 30 seconds after
-its last refresh.
+its last refresh. Leaving clears presence. Starting to present hands control to the last presenter.
 
 ## Repositories and libraries
 
@@ -66,7 +66,7 @@ its last refresh.
 |---|---|---|---|
 | `POST /api/workspaces/:id/repositories` | Name, HTTPS `url`, and Git `revision` | `{ "ok": true }` | Revision is exactly 40 hexadecimal characters |
 | `POST /api/workspaces/:id/libraries` | Name, semantic `version`, visibility, and JSON `content` | `{ "ok": true }` | Content is a JSON object of at most 1 MiB; a name and version can be published once |
-| `GET /api/workspaces/:id/libraries/:name/:version` | None | `{ "content": "..." }` | Private versions require membership; `community` versions are public |
+| `GET /api/workspaces/:id/libraries/:name/:version` | None | `{ "content": "..." }` | Private versions require membership; `community` versions are visible across workspaces to signed-in members of this installation |
 
 Library content remains the exact JSON text that its publisher supplied. Publishing the same
 name and version again returns `409` instead of replacing it.

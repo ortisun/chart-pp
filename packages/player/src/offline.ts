@@ -134,12 +134,21 @@ function escapeText(text: string): string {
  * @throws Error when the template lacks a marker, or holds one twice.
  */
 export function fillPage(template: string, parts: PageParts): string {
+  return renderPage(template, parts, true);
+}
+
+/** A sandboxed team preview carries the checked plan alone, with the offline player's policy. */
+export function previewPage(template: string, title: string, plan: string): string {
+  return renderPage(template, {title, plan, compiler:"", pictures:"{}"}, false);
+}
+
+function renderPage(template: string, parts: Omit<PageParts, "source"> & {source?: FileSource}, editable: boolean): string {
   const fills: Array<[string, string]> = [
-    [POLICY_MARKER, POLICIES.file],
+    [POLICY_MARKER, editable ? POLICIES.file : POLICIES.playOnly],
     [TITLE_MARKER, escapeText(parts.title)],
     [PLAN_MARKER, safeJson(parts.plan)],
     [IMAGES_MARKER, "{}"],
-    [EDIT_MARKER, safeJson(sourceJson(parts.source))],
+    [EDIT_MARKER, parts.source ? safeJson(sourceJson(parts.source)) : "null"],
     [PICTURES_MARKER, safeJson(parts.pictures)],
     [COMPILER_MARKER, parts.compiler],
   ];

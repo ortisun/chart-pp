@@ -186,7 +186,8 @@ synonyms for them. The entries are in alphabetical order.
 | Player | The surface where a story is watched and explored, and, in `serve` and in an offline file, where its source is edited beside the stage ([Edit a presentation](../guide/player/edit-a-presentation.md)). |
 | Position | A place in a story: the story, the scenes taken from its first scene, and the time in the last of them, in milliseconds. The same position always gives the same frame. |
 | Product mark | The logo of a product or a company in an asset set, such as `messaging.kafka`: a trademark of its owner, written in its manifest as an `<asset>` with a `<mark>` that gives its `owner` and `color`, or in `lonely-chart/logos` as a `<logo>` with its `color`, and drawn as its owner publishes it, in the owner's color, never the theme's. It takes no `stroke` (`LCL-R061`). Not a mark of the animation engine ([decision record 38](../architecture/decisions/0038-a-product-mark-is-drawn-as-its-owner-draws-it.md)). |
-| Project folder | The folder that holds the files of one or more documents. It is the storage of the product until Phase 4. |
+| Project folder | The folder that holds the files of one or more documents. It stores local stories. |
+| Team workspace | A [shared collection](team-workspaces.md) of story revisions, roles, comments, repository references, libraries and observed traces. |
 | Provisional fixture | A named timeline of the gallery of the player, recorded and checked by `make check`, that stands for a golden presentation not written yet, so that a dependency may enter for it ([decision record 7](../architecture/decisions/0007-a-dependency-enters-when-a-golden-presentation-needs-it.md)). When that presentation is written it uses the dependency, or the dependency leaves. |
 | Proposal | A transaction for an author's document that an agent wrote through the tool `propose`, kept as a file in `proposals/` with the digest of the document it applies to, the digest of the document it gives and one sentence; it changes the document only when the person accepts it, with **Accept** in the studio or `lonely-chart apply`, each of which refuses it when the document changed since ([the form of a proposal](agent-tools.md#the-form-of-a-proposal), [decision record 49](../architecture/decisions/0049-an-agent-proposes-a-change-as-a-file-that-only-a-person-applies.md)). |
 | Rate function | The function that shapes the progress of an animation, from 0 to 1, such as `smooth`, `linear` or `thereAndBack` ([the animation engine](../architecture/animation-engine.md)). |
@@ -254,6 +255,7 @@ synonyms for them. The entries are in alphabetical order.
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Define a team workspace. |
 | 2026-12-26 | Discovery reads Python modules and tests. |
 | 2026-12-26 | List the tasks of the seven skills. |
 | 2026-12-24 | Draft; Agent kit, Skill, Storyboard, Template and Model Context Protocol say what the kit and the three new tools are. |

@@ -59,6 +59,7 @@ Records 2 and 3 were accepted on the evidence of the spikes of Phase 0.
 | 48 | [Explore captures the running application with a headless Chromium in the sandbox](0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md) | Accepted |
 | 49 | [An agent proposes a change as a file that only a person applies](0049-an-agent-proposes-a-change-as-a-file-that-only-a-person-applies.md) | Accepted |
 | 50 | [An agent starts a story as a new file and changes one only by a proposal](0050-an-agent-starts-a-story-as-a-new-file-and-changes-one-only-by-a-proposal.md) | Accepted |
+| 51 | [Share stories as revisions](0051-share-stories-as-revisions.md) | Proposed |
 
 The numbers 17 to 25 are kept for the decisions of the studio and 26 and above for
 milestones 3 and 4, which are built at the same time; two branches agree on a number before

@@ -48,6 +48,7 @@ test-typescript:
 	pnpm -s typecheck
 	pnpm -s test
 	pnpm -s showroom
+	node --test apps/api/test/*.test.mjs apps/teams/client-tests/*.test.mjs
 
 actions: ## Check that every action of the workflows is pinned by the hash of a commit
 	uv run python tools/check_actions.py

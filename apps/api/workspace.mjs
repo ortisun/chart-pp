@@ -107,8 +107,7 @@ function storyJson(id, row, history) {
   };
 }
 
-async function storyForScene(connection, workspace, story, scene, nullable = false) {
-  if (story === null && scene === null && nullable) return;
+async function storyForScene(connection, workspace, story, scene) {
   const storyId = text(story, "The story identifier", 64);
   const row = await latestRevision(connection, workspace, storyId);
   const scenes = JSON.parse(row.scenes);
@@ -165,7 +164,7 @@ async function workspaceState(store, workspace, user) {
       "SELECT name, url, revision FROM repositories WHERE workspace = ? ORDER BY name", [workspace],
     )).map(row => ({ name: row.name, url: row.url, revision: row.revision }));
     const libraries = (await connection.all(
-      "SELECT name, version, visibility, workspace FROM libraries WHERE workspace = ? ORDER BY name, version", [workspace],
+      "SELECT name, version, visibility, workspace FROM libraries WHERE workspace = ? OR visibility = 'community' ORDER BY name, version, workspace", [workspace],
     )).map(row => ({ name: row.name, version: row.version, visibility: row.visibility, workspace: row.workspace }));
     const traces = await traceState(connection, workspace);
     const auditRows = role === "owner" ? await connection.all(
@@ -279,6 +278,9 @@ async function changeMembers(store, workspace, user, data) {
       const count = await connection.get("SELECT COUNT(*) AS count FROM workspace_members WHERE workspace = ? AND role = 'owner'", [workspace]);
       if (Number(count.count) <= 1) failure(409, "A workspace must keep an owner.");
     }
+    if (role === "remove" || role === "viewer") {
+      await connection.run("DELETE FROM presence WHERE workspace = ? AND member_user = ?", [workspace, member]);
+    }
     if (role === "remove") {
       if (current) await connection.run("DELETE FROM workspace_members WHERE workspace = ? AND member_user = ?", [workspace, member]);
     } else {
@@ -335,7 +337,12 @@ async function updatePresence(store, workspace, user, data) {
     const role = await roleOf(connection, workspace, user);
     requireRole(role, ["owner", "editor", "viewer"], true);
     if (data.presenting && role === "viewer") failure(403, "A viewer cannot present a story.");
-    await storyForScene(connection, workspace, story, scene, true);
+    if (story === null && !data.presenting) {
+      await connection.run("DELETE FROM presence WHERE workspace = ? AND member_user = ?", [workspace, user]);
+      return { ok: true };
+    }
+    await storyForScene(connection, workspace, story, scene);
+    if (data.presenting) await connection.run("UPDATE presence SET presenting = 0 WHERE workspace = ?", [workspace]);
     await connection.run(
       `INSERT INTO presence (workspace, member_user, story, scene, presenting, updated) VALUES (?, ?, ?, ?, ?, ?)
        ON CONFLICT (workspace, member_user) DO UPDATE SET story = excluded.story, scene = excluded.scene,
