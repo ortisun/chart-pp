@@ -14,6 +14,11 @@ export interface ShownEmbeddedState {
   readonly height: number;
   /** Brings a player that waits to the state. */
   readonly reach: (player: Player) => void;
+  /**
+   * How many pixels wider each letter of the controls is, to show a machine whose font draws
+   * their names wider. Absent for the letters of this machine.
+   */
+  readonly letters?: number;
 }
 
 /**
@@ -32,6 +37,7 @@ export const EMBEDDED_STATES: readonly ShownEmbeddedState[] = [
   },
   { name: "Waiting, on a phone of 390 pixels", width: 390, height: 290, reach: () => undefined },
   { name: "The outline over the stage, on a phone", width: 390, height: 290, reach: (player) => player.openOutline() },
+  { name: "Waiting, in 320 pixels, with wider letters", width: 320, height: 260, letters: 1.5, reach: () => undefined },
 ];
 
 /**
@@ -40,7 +46,7 @@ export const EMBEDDED_STATES: readonly ShownEmbeddedState[] = [
  *
  * @example
  * embeddedTile((host, theme) => new Player(host, plan, rendererTheme(theme), { reducedMotion: true, embedded: true }))
- *   .querySelectorAll(":scope > table > tbody > tr").length; // 4
+ *   .querySelectorAll(":scope > table > tbody > tr").length; // 5
  */
 export function embeddedTile(mount: (host: HTMLElement, theme: ThemeName) => Player): HTMLElement {
   const make = <K extends keyof HTMLElementTagNameMap>(tag: K, attributes: Record<string, string> = {}, ...children: Array<Node | string>): HTMLElementTagNameMap[K] => {
@@ -49,13 +55,15 @@ export function embeddedTile(mount: (host: HTMLElement, theme: ThemeName) => Pla
     made.append(...children);
     return made;
   };
-  const rows = EMBEDDED_STATES.map(({ name, width, height, reach }) => {
+  const rows = EMBEDDED_STATES.map(({ name, width, height, reach, letters }) => {
     const shown = (theme: ThemeName) => {
       const host = make("div", { class: "sr-embedded-frame", inert: "" });
       for (const [variable, value] of Object.entries(pageStyle(theme))) host.style.setProperty(variable, value);
       host.style.width = `${width}px`;
       host.style.height = `${height}px`;
       reach(mount(host, theme));
+      // A button does not take the spacing of what holds it, so each control is given it.
+      if (letters) for (const control of host.querySelectorAll<HTMLElement>(".lc-controls *")) control.style.letterSpacing = `${letters}px`;
       return make("td", { class: `sr-control sr-shell lc-${theme}` }, host);
     };
     return make("tr", {}, make("th", { scope: "row" }, name), shown("light"), shown("dark"));
@@ -67,7 +75,7 @@ export function embeddedTile(mount: (host: HTMLElement, theme: ThemeName) => Pla
     make(
       "p",
       { class: "sr-muted" },
-      "With ?embed in its address, the page of a story goes in a frame of a page of text: the stage over one line of controls, with no header. It waits with its first scene drawn, and Play starts that scene from its beginning. What a viewer explores opens beside the stage, and over it in a frame narrower than 640 pixels. Built by ",
+      "With ?embed in its address, the page of a story goes in a frame of a page of text: the stage over one line of controls, with no header. It waits with its first scene drawn, and Play starts that scene from its beginning. What a viewer explores opens beside the stage, and over it in a frame narrower than 640 pixels. The names of the controls are as wide as the font of the machine draws them: in a frame narrower than 400 pixels the ones that the row does not hold go to a second row, and none leaves the frame. Built by ",
       make("code", {}, "packages/player/src/player.ts"),
       ".",
     ),

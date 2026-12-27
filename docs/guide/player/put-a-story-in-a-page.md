@@ -26,7 +26,7 @@ controls:
 |---|---|
 | The stage | All the height but the line of controls |
 | Before the first **Play** | The first scene as it ends, so the page shows a picture and not an empty box. **Play** starts that scene from its beginning |
-| **Play**, **Previous**, **Next**, the slider, the scene | One line. A frame narrower than 640 pixels leaves out the number of the scene, and one narrower than 400 leaves out **Previous** |
+| **Play**, **Previous**, **Next**, the slider, the scene | One line. A frame narrower than 640 pixels leaves out the number of the scene, and one narrower than 400 leaves out **Previous**. There the names are as wide as the font of the machine draws them, so the controls that the line does not hold go to a second line, and none leaves the frame |
 | **Outline** | Opens the outline and the list of scenes: beside the stage, or over it in a frame narrower than 640 pixels. O, Escape and **Close** work too |
 | A click on a box | Explores it in the same place; **Close** or Escape returns to the story |
 | **Present** | The slide show, in full screen when the page allows it, otherwise in the frame |
@@ -97,6 +97,10 @@ In a frame of 720 by 480 pixels the stage is 421 pixels high and the controls en
 bottom edge; the whole player in the same frame gave the stage 298 and ended 46 pixels below
 it ([the note](../../verification/2026-12-16-the-player-inside-a-page.md)).
 
+In a frame of 320 pixels the line of controls ended at 329 with the font of Linux, before
+the controls went to a second line
+([the note](../../verification/2026-12-26-the-two-checks-that-failed-on-linux.md)).
+
 ## Related pages
 
 *   [Share a story as one file](share-a-story-as-one-file.md): the file the frame shows.
@@ -108,4 +112,5 @@ it ([the note](../../verification/2026-12-16-the-player-inside-a-page.md)).
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | The controls of a frame narrower than 400 pixels go to a second line when one does not hold them ([the note](../../verification/2026-12-26-the-two-checks-that-failed-on-linux.md)). |
 | 2026-12-16 | First written, with `?embed` ([the note](../../verification/2026-12-16-the-player-inside-a-page.md)). |

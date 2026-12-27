@@ -301,8 +301,12 @@ describe.skipIf(chromePath === undefined && !required)("the OSI model in Google 
   });
 
   // The sizes of a frame inside a page of text: a wide column, a common column and a phone.
-  for (const [width, height] of [[1120, 700], [720, 480], [390, 300], [320, 260]] as const) {
-    test(`plays inside a frame of ${width} by ${height}, sandboxed, with its stage in view and no control over another`, async () => {
+  // The last one has letters 1.5 pixels wider, as the font of another machine may be: on
+  // Linux the names of the controls are wider than on macOS, and the row of the smallest
+  // frame was 9 pixels wider than the frame.
+  for (const [width, height, wider] of [[1120, 700, 0], [720, 480, 0], [390, 300, 0], [320, 260, 0], [320, 260, 1.5]] as const) {
+    const letters = wider ? `, with letters ${wider} pixels wider` : "";
+    test(`plays inside a frame of ${width} by ${height}${letters}, sandboxed, with its stage in view and no control over another`, async () => {
       const page = await chrome.page(WIDTH, HEIGHT);
       const folder = mkdtempSync(join(tmpdir(), "lonely-chart-embed-"));
       const host = join(folder, "host.html");
@@ -312,6 +316,8 @@ describe.skipIf(chromePath === undefined && !required)("the OSI model in Google 
       );
       const frame = await frameOf(page, `file://${host}`);
       await frame.until("document.querySelectorAll('.lc-stage svg [data-key]').length > 0", 20_000);
+      // A button does not take the spacing of the page, so each control is given it.
+      if (wider) await frame.evaluate(`document.querySelectorAll(".lc-controls *").forEach((each) => { each.style.letterSpacing = "${wider}px"; })`);
       type Box = { left: number; top: number; right: number; bottom: number };
       type Measured = { stage: Box; side: Box | null; drawn: number; controls: Array<Box & { name: string }>; scrolls: boolean[] };
       const measure = () =>

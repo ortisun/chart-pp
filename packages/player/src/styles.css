@@ -894,6 +894,12 @@ button[aria-pressed="true"]:not(.lc-primary) {
   .lc-embedded .lc-controls button[aria-keyshortcuts="ArrowLeft"] {
     display: none;
   }
+
+  /* The names of the controls are as wide as the font of the machine draws them. Where one
+     row does not hold them, the last ones go to a second row and none leaves the frame. */
+  .lc-embedded .lc-controls {
+    flex-wrap: wrap;
+  }
 }
 
 /* Present: the two ways into a slide show, before Export frame. */
