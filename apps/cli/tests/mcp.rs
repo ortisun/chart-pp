@@ -439,10 +439,14 @@ fn validate_gives_the_diagnostics_and_build_writes_only_without_its_dry_run() {
         &repository().join("tests/fixtures/invalid/27-duplicate-identifier"),
         &root.join("wrong"),
     );
-    copy(
-        &repository().join("examples/golden/osi-model"),
-        &root.join("osi"),
-    );
+    // A local preview may already exist beside the golden source. Copy only the input
+    // so a dry run cannot inherit the output it is being tested for.
+    std::fs::create_dir(root.join("osi")).unwrap();
+    std::fs::copy(
+        repository().join("examples/golden/osi-model/document.lcl.xml"),
+        root.join("osi/document.lcl.xml"),
+    )
+    .unwrap();
     let mut server = Server::initialized(&root);
 
     let (text, answer, error) =
