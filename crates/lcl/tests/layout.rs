@@ -156,3 +156,63 @@ fn the_same_document_gives_the_same_plan_every_time() {
         assert_eq!(plan(&source).to_json(), first);
     }
 }
+
+#[test]
+fn the_layout_reserves_space_for_nested_frames_in_every_direction() {
+    let source = fixture("150-nested-layout");
+    for direction in ["right", "left", "up", "down"] {
+        let plan = plan(&source.replace("layout: right", &format!("layout: {direction}")));
+        let axis = usize::from(matches!(direction, "up" | "down"));
+        let d = if matches!(direction, "up" | "left") {
+            -1
+        } else {
+            1
+        };
+        let gap = |from, to| {
+            let a = placed(&plan, from);
+            let b = placed(&plan, to);
+            d * (b.at[axis] - a.at[axis]) - a.size[axis]
+        };
+        assert_eq!(gap("check", "save"), 80);
+        assert_eq!(gap("request", "check"), 100);
+        assert_eq!(gap("save", "receipt"), 120);
+        assert!(appearance(&plan, "accepts").route.is_some());
+    }
+}
+
+#[test]
+fn a_pinned_box_reserves_its_place_when_it_would_cover_another_box() {
+    let source = fixture("55-automatic-layout");
+    let before = plan(&source);
+    let [x, y] = placed(&before, "compare").at;
+    let pinned = source.replace(
+        "{entity: act, shape: rectangle}",
+        &format!("{{entity: act, shape: rectangle, at: [{x}, {y}]}}"),
+    );
+    let after = plan(&pinned);
+    assert!(appearance(&after, "act").placed.is_none());
+    let [cx, cy] = placed(&after, "compare").at;
+    assert!((x - cx).abs() >= 200 || (y - cy).abs() >= 80);
+}
+
+#[test]
+fn a_fixed_container_centers_its_contents_and_a_second_group_does_not_move_them() {
+    let source = fixture("150-nested-layout");
+    let pinned = source.replace(
+        "id: work, members:",
+        "id: work, at: [480, 300], size: [600, 200], members:",
+    );
+    assert_ne!(pinned, source);
+    let first = plan(&pinned);
+    assert_eq!(placed(&first, "check").at, [540, 360]);
+    assert_eq!(placed(&first, "save").at, [820, 360]);
+    let overlapping = pinned.replace(
+        "      - {entity: check,",
+        "      - {id: alias, members: [check, save]}\n      - {entity: check,",
+    );
+    assert_ne!(overlapping, pinned);
+    let after = plan(&overlapping);
+    for name in ["request", "check", "save", "receipt"] {
+        assert_eq!(placed(&first, name), placed(&after, name));
+    }
+}

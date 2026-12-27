@@ -55,6 +55,7 @@ mod json;
 
 pub use json::{PLAN_VERSION, plan_schema};
 
+mod compound;
 mod diagram;
 mod hooks;
 
@@ -1024,9 +1025,12 @@ fn pair(value: Option<&PropertyValue>) -> Option<[i64; 2]> {
         return None;
     };
     let whole = |item: &PropertyValue| match item {
-        // A size of a document is far below the range of an i64.
+        // Keep room for accumulated coordinates, including a chain of nested
+        // frames and the layout weights. The original property stays in the plan.
         #[allow(clippy::cast_possible_truncation)]
-        PropertyValue::Number(number) if number.is_finite() => Some(number.round() as i64),
+        PropertyValue::Number(number) if number.abs() <= 1_000_000_000.0 => {
+            Some(number.round() as i64)
+        }
         _ => None,
     };
     match items.as_slice() {
@@ -1518,7 +1522,7 @@ impl<'a> Lowering<'a> {
 
     /// Places the boxes of a canvas view that write no `at` (design 8): every box takes part
     /// in the layout, linked by the relations the view shows, and only those without `at`
-    /// take its place, so a box the author placed moves nothing else.
+    /// take its place. Groups reserve their bounds and fixed boxes keep their coordinates.
     fn lay_out(
         &mut self,
         view: &Node,
@@ -1585,28 +1589,16 @@ impl<'a> Lowering<'a> {
                 ),
             ));
         }
-        let places = crate::layout::arrange(&sizes, &edges, direction);
         let view_size = properties
             .iter()
             .find(|(key, _)| key == "size")
             .and_then(|(_, value)| pair(Some(value)))
             .unwrap_or([1920, 1080]);
-        // Centered in the view when it fits, otherwise from the margin.
-        let start = |room: i64, extent: i64| {
-            if extent + 2 * LAYOUT_MARGIN <= room {
-                (room - extent) / 2
-            } else {
-                LAYOUT_MARGIN
-            }
-        };
-        let origin = [
-            start(view_size[0], places.extent[0]),
-            start(view_size[1], places.extent[1]),
-        ];
+        let places = compound::place(appearances, &boxes, &sizes, &edges, direction, view_size);
         for (k, &i) in boxes.iter().enumerate() {
             if property(&appearances[i], "at").is_none() {
                 appearances[i].placed = Some(Placed {
-                    at: [origin[0] + places.at[k][0], origin[1] + places.at[k][1]],
+                    at: places.at[k],
                     size: sizes[k],
                 });
             }
@@ -1618,12 +1610,7 @@ impl<'a> Lowering<'a> {
                 && laid(from)
                 && laid(to)
             {
-                appearances[i].route = Some(
-                    points
-                        .into_iter()
-                        .map(|[x, y]| [origin[0] + x, origin[1] + y])
-                        .collect(),
-                );
+                appearances[i].route = Some(points);
             }
         }
     }

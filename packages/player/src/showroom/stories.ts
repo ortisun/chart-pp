@@ -15,6 +15,7 @@ import type { Plan, PropertyValue } from "@lonely-chart/contracts";
 export const LAYOUT_FIXTURES: readonly string[] = [
   "55-automatic-layout",
   "56-layout-to-the-right",
+  "150-nested-layout",
   "82-mermaid-flowchart-and-canvas",
   "83-mermaid-sequence",
   "89-mermaid-dropped-and-changed",

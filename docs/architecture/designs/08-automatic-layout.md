@@ -5,7 +5,7 @@ area: architecture
 number: 8
 status: built
 date: 2026-12-12
-summary: "The compiler places the boxes of a canvas view that the author did not position, with a layered layout in integers, routes their connectors, and writes both into the plan; steps 1 and 2 are built."
+summary: "The compiler places nested groups and automatic boxes in layers, reserves fixed positions, routes connectors and writes the result into the plan."
 ---
 
 # Design 8: Automatic layout
@@ -13,14 +13,15 @@ summary: "The compiler places the boxes of a canvas view that the author did not
 *   **Status:** Drafted and decided on 2026-12-12 by an agent under the owner's delegation,
     after two independent expert reviews, one of graph drawing and one of architecture
     ([decision record 14](../decisions/0014-automatic-layout-runs-in-the-compiler.md)).
-    Build step 1 is built the same day, and step 2 later that day (section 7); step 3 is not.
+    Build step 1 is built the same day, and step 2 later that day. Step 3 followed on 2026-12-26 (section 7).
 *   **What works:** a canvas view whose boxes write no `at` is laid out top down, or in the
     direction its `layout` names; a loop, parts no relation links, sizes of their own, a box
     the author placed beside laid-out ones, and the limit of 500 boxes.
 *   **What also works:** the connectors between laid-out boxes follow routes the compiler
     gives them, around the boxes between, turning only in the gaps between layers.
-*   **What does not:** a group is not laid out as one box; a box the author placed does not
-    steer the others, and its connectors run from edge to edge.
+*   **Groups and fixed boxes.** The compiler packs each group from its innermost group
+    outward. A fixed position reserves its space. A connector across a group boundary
+    runs between the actual members.
 *   **Owner's request:** [the roadmap, milestone 2](../../project/roadmap.md#milestone-2-a-story-is-edited-on-the-canvas):
     "Automatic layout arranges a graph the author did not position."
 *   **The page for a user:** [Build a plan, "Let the compiler lay out a view"](../../guide/language/build-a-plan.md#let-the-compiler-lay-out-a-view).
@@ -31,7 +32,7 @@ summary: "The compiler places the boxes of a canvas view that the author did not
     the view reads as a diagram: relations point one way, few cross, no boxes overlap.
 *   **Goal 2.** The same document gives the same places everywhere: natively, in WebAssembly,
     in the studio and in the player, on every run.
-*   **Goal 3.** A small edit moves little. Placing one box by hand moves no other box.
+*   **Goal 3.** A small edit moves little. A pin in free space leaves other independent boxes where they were.
 *   **Goal 4.** The player and the offline file do not grow, and no license enters.
 
 ## 2. Decisions
@@ -49,10 +50,10 @@ summary: "The compiler places the boxes of a canvas view that the author did not
     compared as a fraction without division, every sort is stable, every loop has a fixed
     count, and every tie falls to the order the document writes. Nothing reads a clock, a
     random number or the order of a hash map.
-5.  **A box the author placed keeps its place and steers nothing.** Every box takes part in
-    the layout, and only the boxes without `at` take its place. Dragging one box in the
-    studio writes its `at` and moves no other. The cost: a laid-out box may meet a placed
-    one, which the author sees and corrects.
+5.  **The author has priority.** Every box takes part in layout. Among siblings, a
+    literal `at` reserves its rectangle before the automatic boxes take their places.
+    A collision pushes an automatic box across the flow in the positive direction.
+    Two boxes fixed in the same place stay there.
 6.  **The places are written apart from what the document wrote.** `placed` beside
     `properties`, so the studio can tell a computed place from a written one, and
     `properties` keeps meaning "what the author wrote".
@@ -85,8 +86,7 @@ summary: "The compiler places the boxes of a canvas view that the author did not
     long edges, bend in the gaps between layers, each on its own track, and spread along
     the side of a box; the plan carries their points. Built (section 7).
 3.  **Groups and fixed boxes.** A group laid out as one box, nested from the inside out, and
-    a box the author placed taking part as a fixed point. Built when a golden presentation
-    needs it: Kubernetes Internals places its boxes by hand. Not built.
+    a box the author placed taking part as a fixed point. Built with fixture 150.
 
 The steps of the layout, in `crates/lcl/src/layout/mod.rs`:
 
@@ -124,7 +124,7 @@ top-left corner.
 *   Fixture 55: a loop stands in one column in the order written, a part of its own beside
     it, the drawing centered (`crates/lcl/tests/layout.rs`).
 *   Fixture 56: `layout: right` puts the boxes in a row; the box with `at` keeps it.
-*   Placing one box by hand leaves the `placed` of every other box as it was.
+*   A pin in free space leaves the control loop stable. A pin over Compare displaces Compare.
 *   No two boxes overlap, in the four directions, on a graph of seven boxes with a cycle and
     sizes of their own (the tests of the module).
 *   The same document gives byte-identical plans on 50 runs, and the WebAssembly answer
@@ -162,3 +162,17 @@ and a turn the other way the further back, so two turns the same way do not cros
 runtime keeps a route only while both boxes stand where the layout put them: after a `move`,
 the connector runs from edge to edge as before. The extent of a drawing now counts the points
 of long edges, so a route never leaves it.
+
+Step 3 was built on 2026-12-26. In `lowering/compound.rs` a queue processes children
+before parents, including when a frame precedes its members in paint order. Each sibling
+graph lifts a relation to the two direct children that hold its ends. A framed group
+reserves 20 units per side. Its first fixed descendant anchors its position. A fixed
+container centers its automatic contents where space allows. The player measures child
+frames before the parent and paints them all in document order.
+
+Animation may address the same box through several groups. For placement the first
+group naming that box owns it. An expression in `at` only has a value at playback, so
+it cannot reserve a rectangle at compile time. Beyond 500 groups the layout falls
+back to independent boxes. An oversized group or a collision can extend past the view.
+Fixture 150 exercises nested frames and a relation to a box outside them. Tests turn
+the flow in all four directions, pin a box, and check the spacing in a rendered frame.

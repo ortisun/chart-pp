@@ -380,9 +380,13 @@ What decides the places:
     belongs to a canvas view only: on a Mermaid or an image view it is the error
     [`LCL-S016`](../../reference/diagnostics.md#lcl-s016-a-view-that-is-not-a-canvas-asks-for-a-layout).
 *   **The size.** A box keeps its own `size`, otherwise it is 200 by 80.
-*   **A box that writes `at`** keeps it and moves no other box: give a box `at` and the
-    others stay where they were. The layout does not avoid it, so check that it meets no
-    laid-out box.
+*   **A box that writes `at`** keeps it. The compiler moves a colliding automatic box
+    to the right for a vertical flow or down for a horizontal one. Two positions you
+    wrote yourself can still overlap.
+*   **A group** takes part as one box. In the showroom, open **From a request to a receipt**.
+    The frame around Check and Save sits inside the frame that also holds Request.
+    Receipt stays outside both. Use `members` to group the boxes and `shape: rectangle`
+    to show a frame. A fixed container centers automatic members when they fit.
 *   **A loop** is drawn in the direction of the layout from the box written first, and its
     arrows keep their way.
 *   **Boxes no relation links** stand side by side, in the order of their first box.
@@ -853,8 +857,10 @@ kept.
 *   **A color is a word of the theme or a hexadecimal**, with no second form such as
     `rgb(...)`, and no other token of the theme, such as `panel`, has a word
     ([design 3, question 4](../../architecture/designs/03-the-lcl-subset-of-yaml-and-the-language-fixtures.md)).
-*   **Automatic layout does not lay out a group as one box**, and a box with `at` does not
-    steer the others, so a laid-out box may meet it, and a connector to it may cross a box
+*   **Overlapping groups** share members for actions. The first group naming a box
+    places it. A position given by an expression cannot reserve space before playback.
+    A connector crossing a group boundary can cross another box. Beyond 500 groups
+    the compiler places the individual boxes
     ([design 8, build step 3](../../architecture/designs/08-automatic-layout.md#4-build-steps)).
 *   **Only an elbow goes around.** A straight connector runs through what stands in its way,
     as a straight arrow of Excalidraw does, and a connector with bends goes where its bends
@@ -896,6 +902,7 @@ OSI Model all conform to the schema, measured on 2026-12-11
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Explain nested layout and fixed positions with fixture 150. |
 | 2026-12-15 | "Draw a box by hand": `fill-style`, `sloppiness` and `font-family`, with fixture 149 ([the note](../../verification/2026-12-15-the-drawn-look.md)). |
 | 2026-12-15 | An elbow fixed to the sides it takes by itself turns halfway between its boxes, not close to the one it enters. |
 | 2026-12-15 | "Hold boxes in a container": a group with `at`, `size` and `text` is a container, `locked` on an appearance, and `LCL-S013` for `at` without `size`, with fixtures 147 and 148 ([design 11](../../architecture/designs/11-structure-on-the-canvas.md)). |
