@@ -8,7 +8,7 @@ summary: "The choices that are expensive to reverse, in the order they were take
 
 # Decision records
 
-A record with the status "proposed" waits for the owner: record 53 waits now. On
+A record with the status "proposed" waits for the owner: records 51 through 54 wait now. On
 2026-12-11 the owner delegated the pending decisions: nine records were accepted with
 changes and record 9 was amended
 ([the brief](../../project/briefs/2026-12-11-the-owner-delegates-the-pending-decisions.md)).
@@ -62,6 +62,7 @@ Records 2 and 3 were accepted on the evidence of the spikes of Phase 0.
 | 51 | [Share stories as revisions](0051-share-stories-as-revisions.md) | Proposed |
 | 52 | [A drawing override may merge generated entities and name their shape](0052-a-drawing-override-may-merge-generated-entities-and-name-their-shape.md) | Proposed |
 | 53 | [A formula is identified checked terms and needs no typesetting runtime](0053-a-formula-is-identified-checked-terms-and-needs-no-typesetting-runtime.md) | Proposed |
+| 54 | [Budget polynomial work and store sparse powers](0054-budget-polynomial-work-and-store-sparse-powers.md) | Proposed |
 
 The numbers 17 to 25 are kept for the decisions of the studio and 26 and above for
 milestones 3 and 4, which are built at the same time; two branches agree on a number before

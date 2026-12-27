@@ -230,13 +230,22 @@ from appearances of the five official components `math.axes`, `math.function`,
 shows its LCL.
 
 The plan's `math` object holds `axes` (`id`, three-number `x` and `y` ranges, `at`, `size`),
-`function` (`id`, `on`, `variable`, expression `value`, polynomial `coefficients`, `domain`,
+`function` (`id`, `on`, `variable`, expression `value`, polynomial `coefficients`, optional `sparse`, `domain`,
 `label`), `secant` (`id`, `on`, `curve`, `at`, `run`, `stage`), `number` (`id`, `source`,
 `prefix`, `decimals`) and `formulas`. Each formula has `id`, consecutive `stage`, `checker`,
 `equivalentTo`, checked expression `value`, compiler-produced `status`, optional `condition`
 and `terms`; each term has stable `id` and displayed `text`.
 
-The compiler supports finite polynomials through degree 8 and compares all coefficients
+A dense curve stores 1 to 1,024 coefficients in ascending order starting with the
+constant. The zero curve stores `[0]`. A sparse curve has `coefficients: []` and
+`sparse` holds 1 to 1,024 pairs of power and nonzero coefficient in strictly increasing
+power order. For example, `[[1, 1], [64, 1]]` describes `x + x^64`. Powers are nonnegative
+safe integers. Each curve coefficient is finite with magnitude at most one billion.
+For a radius equal to the larger of one and both absolute domain endpoints, the sum
+of each absolute coefficient times the radius to its power times the larger of one and
+that power must be finite. This bounds the height and slope before drawing.
+
+The compiler compares all coefficients
 with the rise or, under a stated nonzero condition, its quotient by the run. Exact equality
 is `verified`, or `conditional` for the quotient. A difference within 64 floating-point
 epsilons at the coefficient's scale is `numerical`; it is not called an exact proof.
@@ -501,6 +510,7 @@ with a migration of stored plans
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Describe sparse powers, the dense form and bounds on both. |
 | 2026-12-26 | Describe a derivative and the inputs and fill rules of a market. |
 | 2026-12-26 | A scene can carry a description for reading beside the diagram. |
 | 2026-12-15 | A container, a group with `at`, `size` and `text` in its `properties`, and `locked` kept as the string `"true"`, with fixture 147. |

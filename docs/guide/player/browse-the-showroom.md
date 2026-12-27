@@ -25,7 +25,7 @@ flowchart TB
     page --> layout["Automatic layout<br/>6 views the compiler lays out,<br/>3 of them from Mermaid files"]
     page --> diagrams["Diagram gallery<br/>6 references"]
     page --> repositories["Repositories<br/>6 stories whose claims cite evidence"]
-    page --> bindings["Signals and bindings<br/>1 view bound to signals"]
+    page --> bindings["Signals and bindings<br/>2 views bound to signals"]
     page --> hooks["Hooks<br/>3 drawings whose hooks open views,<br/>and one opened by hand"]
     page --> edits["Edits<br/>the editor of a presentation,<br/>drags, before and after their patch"]
     page --> timelines["Timelines<br/>8 of the gallery"]
@@ -75,6 +75,14 @@ root, such as `/?plan=/plans/examples/golden/osi-model/document.plan.json`, goes
 The links under the title go to the sections of the page. Each section and each area of the engine
 has an anchor you can keep, such as `#area-solids`. Add `?theme=light` or `?theme=dark` to
 choose the theme whatever the system asks for.
+
+## Compare two secants
+
+In **Signals and bindings**, open **When a high power disappears**. Move the horizontal
+step from 1 to 0.9. The slope falls from 2.000 to 1.001 because the 63rd power of the
+step shrinks so quickly. Compare this with the quadratic in the other tile.
+[Write a mathematics study](../language/write-a-mathematics-study.md#plot-a-high-power)
+shows how to build the example.
 
 ## See nested groups
 
@@ -348,6 +356,7 @@ or the rest of a studio window. The rest of the page stays in place.
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Show the degree 64 study beside the quadratic binding. |
 | 2026-12-27 | Fit the showroom to small screens and keep wide comparisons scrollable inside their tiles. |
 | 2026-12-27 | Show the shared workspace with presence, follow the presenter and scene review. |
 | 2026-12-27 | Repositories shows fixture 46, with a generated box drawn as a store and another merged into it. |

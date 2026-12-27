@@ -5,7 +5,7 @@
     {
       "code": "LCL-R097",
       "severity": "error",
-      "message": "Use one axes, function, secant and number from `lonely-chart/math`, followed by 1 to 8 formula stages whose identified terms equal the rise or conditional slope. Keep the polynomial at degree 8 or below, each axis at no more than 256 tick intervals, and drive the secant with two distinct bounded input signals.",
+      "message": "Use one axes, function, secant and number from `lonely-chart/math`, followed by 1 to 8 formula stages whose identified terms equal the rise or conditional slope. Use nonnegative integer powers, keep each expansion within 1,024 nonzero terms and each axis within 256 tick intervals, and use two distinct bounded inputs.",
       "span": {
         "start": {
           "line": 27,

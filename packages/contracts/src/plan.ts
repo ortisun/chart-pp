@@ -1369,7 +1369,7 @@ export interface Binding1 {
  */
 export interface MathFunction {
   /**
-   * Polynomial coefficients in ascending order.
+   * Coefficients from the constant upward, empty for a sparse polynomial.
    */
   coefficients: number[];
   /**
@@ -1391,6 +1391,10 @@ export interface MathFunction {
    * Identifier of its axes.
    */
   on: string;
+  /**
+   * Nonzero (power, coefficient) pairs in strictly ascending order, only for sparse curves.
+   */
+  sparse?: [number, number][];
   value: Binding2;
   /**
    * Bound variable.
@@ -1548,7 +1552,7 @@ export interface MathAxes1 {
  */
 export interface MathFunction1 {
   /**
-   * Polynomial coefficients in ascending order.
+   * Coefficients from the constant upward, empty for a sparse polynomial.
    */
   coefficients: number[];
   /**
@@ -1570,6 +1574,10 @@ export interface MathFunction1 {
    * Identifier of its axes.
    */
   on: string;
+  /**
+   * Nonzero (power, coefficient) pairs in strictly ascending order, only for sparse curves.
+   */
+  sparse?: [number, number][];
   value: Binding2;
   /**
    * Bound variable.

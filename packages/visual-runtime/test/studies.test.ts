@@ -19,6 +19,51 @@ describe("declarative mathematics from a plan", () => {
         expect(study.formulas[1]!.value.tree).toEqual({ op: "+", args: [{ signal: "h" }, { op: "/", args: [{ op: "^", args: [{ signal: "h" }, { number: 2 }] }, { number: 2 }] }] });
         expect(study.formulas[1]!.terms.map((term) => term.id)).toEqual(["linear", "plus", "remainder"]);
     });
+    test("plots a sparse polynomial and cancels h without losing its tangent", () => {
+        const study = documentFor("high-powers").views[0]!.math!;
+        expect(study.function.sparse).toEqual([[1, 1], [64, 1]]);
+        expect(study.formulas.map((formula) => formula.status)).toEqual(["verified", "verified", "conditional"]);
+        expect(mathAt(study, 1).slope).toBe(2);
+        expect(mathAt(study, 0.98).slope).toBeCloseTo(1 + 0.98 ** 63, 12);
+        expect(mathAt(study, 0)).toEqual({ h: 0, slope: 1, quotient: null });
+        expect(mathMarks(study, 1, 0).find((mark) => mark.key === "slope")).toMatchObject({ text: "2.000" });
+        const huge: MathStudy = { ...study, function: { ...study.function, sparse: [[1, 1], [1000000, -2]] } };
+        expect(mathAt(huge, 1).slope).toBe(-1);
+        expect(mathAt(huge, 0).slope).toBe(1);
+        expect(JSON.stringify(mathMarks(huge, 1, 1))).not.toMatch(/NaN|Infinity/);
+    });
+    test("keeps the slope for runs smaller than the spacing at a nonzero point", () => {
+        const study = documentFor("essence-of-derivatives").views[0]!.math!;
+        const power = { ...study, function: { ...study.function, coefficients: [...Array(12).fill(0), 1] } };
+        expect(mathAt(power, 1e-20).slope).toBe(12);
+        expect(mathAt(power, 0).slope).toBe(12);
+        expect(mathAt(power, 0.5).slope).toBeCloseTo(2 * (1.5 ** 12 - 1), 11);
+    });
+    test("clips steep curves at both edges and follows a negative tangent", () => {
+        const study = documentFor("high-powers").views[0]!.math!;
+        const curve: MathStudy = { ...study, function: { ...study.function, sparse: [[1, -1], [65, 100]] } };
+        const marks = mathMarks(curve, 0, 0);
+        const plot = marks.find((m) => m.key === "parabola");
+        if (plot?.kind !== "path") throw new Error("Missing polynomial");
+        const ys = [...plot.d.matchAll(/ [^ML]+/g)].map(([y]) => Number(y));
+        expect(Math.min(...ys)).toBeCloseTo(280);
+        expect(Math.max(...ys)).toBeCloseTo(900);
+        expect(marks.find((m) => m.key === "secant")).toMatchObject({ d: expect.stringMatching(/^M160 [0-9.]+L1090 900$/) });
+        const shifted: MathStudy = { ...curve, secant: { ...curve.secant, at: -0.8 } };
+        expect(mathAt(shifted, 1.5).slope).toBeCloseTo(-1 + 100 * (0.7 ** 65 - (-0.8) ** 65) / 1.5, 10);
+    });
+    test("leaves room for the subtraction after a long exponent", () => {
+        const study = documentFor("high-powers").views[0]!.math!;
+        const formulas = study.formulas.map((formula) => ({
+            ...formula,
+            terms: formula.terms.map((term) => ({ ...term, text: term.text.replace("64", "1000000") })),
+        }));
+        const marks = mathMarks({ ...study, formulas }, 1, 0);
+        const start = marks.find((mark) => mark.key === "formula-term:after");
+        const minus = marks.find((mark) => mark.key === "formula-term:minus");
+        if (start?.kind !== "text" || minus?.kind !== "text") throw new Error("Missing subtraction");
+        expect(minus.matrix[4] - start.matrix[4]).toBeGreaterThan(7.2 * start.fontSize);
+    });
     test("takes a secant to the derivative without evaluating expression text", () => {
         const study = documentFor("essence-of-derivatives").views[0]!.math!;
         expect(mathAt(study, 2).slope).toBe(2);
@@ -83,7 +128,11 @@ describe("declarative mathematics from a plan", () => {
     test("refuses an untrusted plan beyond the compiler's mathematics limits", () => {
         const study = documentFor("essence-of-derivatives").views[0]!.math!;
         const invalid: [string, MathStudy][] = [
-            ["degree", { ...study, function: { ...study.function, coefficients: Array(10).fill(1) } }],
+            ["work", { ...study, function: { ...study.function, coefficients: Array(1025).fill(1) } }],
+            ["mixed", { ...study, function: { ...study.function, sparse: [[10, 1]] } }],
+            ["empty", { ...study, function: { ...study.function, coefficients: [] } }],
+            ...[[[1, 1], [1, 3]], [[2, 1], [1, 1]], [[2.5, 1]], [[-1, 1]], [[2 ** 53, 1]], [[2, 0]], [[2, 1e10]], [[2000, 1]], [[2, Infinity]]].map((sparse): [string, MathStudy] =>
+                ["invalid sparse", { ...study, function: { ...study.function, coefficients: [], sparse: sparse as [number, number][] } }]),
             ["coefficient", { ...study, function: { ...study.function, coefficients: [1e10] } }],
             ["axis interval", { ...study, axes: { ...study.axes, x: [0, 0, 1] } }],
             ["axis tick count", { ...study, axes: { ...study.axes, x: [0, 1, 0.001] } }],

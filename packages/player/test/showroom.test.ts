@@ -389,6 +389,10 @@ describe("the stories of the showroom", () => {
     expect(documents.map((document) => document.split(/[\\/]/).at(-2))).toEqual([...BINDING_FIXTURES]);
     for (const document of documents) {
       expect(existsSync(document)).toBe(true);
+      if (document.includes("155-high-powers")) {
+        expect(readFileSync(document, "utf8")).toContain('curve="=x + x ^ 64"');
+        continue;
+      }
       // A place that is an expression: `at="=x, ..."` in XML, `at: [=x, ...]` in YAML.
       expect(readFileSync(document, "utf8")).toMatch(/at="=|: \[=/);
     }

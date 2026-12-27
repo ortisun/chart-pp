@@ -3,7 +3,7 @@ title: "Write a mathematics study"
 type: guide
 area: language
 date: 2026-12-27
-summary: "Import the official mathematics library, plot a bounded polynomial, identify formula terms, animate a secant and let the compiler check every formula stage."
+summary: "Import the official mathematics library, plot a polynomial with high powers, identify formula terms, animate a secant and let the compiler check every formula stage."
 ---
 
 # Write a mathematics study
@@ -40,12 +40,14 @@ one function, one secant, one number and from one to eight formulas.
 ```
 
 `h` and `step` must be different input signals. Scenes animate them with ordinary `set`
-actions; the player also offers them as the study controls.
+actions. The player lets the reader move the run directly. A rename of the run updates
+its uses in the formula terms and condition. The variable declared by the curve is local
+and keeps its name.
 
 ## Place the study
 
 Each appearance names its entity. The function's `curve` is a polynomial expression in the
-one name given by `variable`; its degree is at most eight. The domain must stay inside the
+one name given by `variable`. Use whole, nonnegative powers. The domain must stay inside the
 x range and the secant's `at-x` must stay inside the domain.
 
 ```xml
@@ -100,9 +102,37 @@ lonely-chart build --html examples/golden/essence-of-derivatives/document.lcl.xm
 Open the HTML file and move **Horizontal step h**. The same plan produces the same marks
 when played forward, backward or sought directly.
 
+## Plot a high power
+
+Open the study in [fixture 155](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/155-high-powers).
+It uses `curve="=x + x ^ 64"` on `[-1, 1]`, with `at-x="0"` and a run from 0 to 1.
+The rise is `h + h^64`. The conditional slope is `1 + h^63` for nonzero h.
+
+```sh
+lonely-chart validate tests/fixtures/valid/155-high-powers
+lonely-chart build --html tests/fixtures/valid/155-high-powers
+```
+
+Validation prints `Checked 1 file: no problems.` Open `document.html` and move
+**Horizontal step h** from 1 to 0.9 to 0. The readout moves from 2.000 to 1.001 to
+1.000. At zero the line is the tangent. Its slope comes from the linear term.
+The [verification note](../../verification/2026-12-27-high-powers.md) compares it
+with a millionth power.
+
 ## Limits
 
-The compiler and runtime both enforce degree 8, at most 256 tick intervals on either axis,
+The compiler budgets work by term count and multiplication. A power must be an integer from 0 to
+9,007,199,254,740,991 so the compiler and the browser agree on it. A polynomial can
+have up to 1,024 nonzero terms during expansion. The curve and all formula checks on one
+canvas share 1,048,576 coefficient products. A monomial such as `x^1000000` at zero fits
+on the domain `[-1, 1]`. Expanding `(1+x)^1000000` exceeds the budget.
+
+If `LCL-R097` appears, check the identities and ranges. Simplify a dense expansion or
+narrow the domain if the function or its slope would overflow. At a nonzero point, a
+conditional slope can keep the rise in parentheses divided by the run. This lets the
+compiler check the numerator without spelling out a long sum.
+
+The compiler and runtime both enforce at most 256 tick intervals on either axis,
 one to eight formula stages, one to 24
 identified terms per formula, decimal precision from 0 to 6, finite coefficients of
 absolute value at most one billion, valid axis intervals and a drawing size from 100 to
@@ -120,4 +150,5 @@ that did not pass through the compiler.
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Show how to plot and check high powers with fixture 155. |
 | 2026-12-27 | First written with the bounded polynomial vocabulary, identified formula terms, compiler statuses and runtime limits. |

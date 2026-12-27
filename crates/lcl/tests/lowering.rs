@@ -405,3 +405,63 @@ fn every_transition_has_a_reduced_form_in_which_nothing_moves() {
         [(Effect::Cut, 0), (Effect::Crossfade, REDUCED_DURATION_MS)]
     );
 }
+
+#[test]
+fn powers_cost_terms_instead_of_their_degree() {
+    let folder =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/valid/155-high-powers");
+    let source = document_in(&folder).unwrap();
+    let compile = |text: &str| lcl::compile_in(text, &lcl::resolution::Folder(folder.clone()));
+    for degree in [9, 12, 64, 1024, 1_000_000] {
+        let text = source
+            .replace("^ 64", &format!("^ {degree}"))
+            .replace("^64", &format!("^{degree}"))
+            .replace("^63", &format!("^{}", degree - 1));
+        let plan = compile(&text).plan.unwrap();
+        let study = plan.views[0].math.as_ref().unwrap();
+        assert_eq!(study.formulas[2].status, "conditional");
+        assert!(plan.to_json().len() < 30_000);
+        assert!(compile(&text.replace("1 + h^", "2 + h^")).plan.is_none());
+    }
+    for curve in [
+        "x ^ 0.5",
+        "x ^ (-2)",
+        "x ^ x",
+        "x ^ 9007199254740992",
+        "(1+x)^1000000",
+        "x + x ^ 64 + 2 ^ 1024",
+        "x + x ^ 64 + (x ^ 9007199254740991 * x)",
+    ] {
+        let invalid = source.replace("x + x ^ 64", curve);
+        assert!(compile(&invalid).plan.is_none(), "{curve}");
+    }
+    assert!(
+        compile(
+            &source
+                .replace("64", "2000")
+                .replace("63", "1999")
+                .replace("-1, 1", "-1, 2")
+                .replace("-1 1 0.5", "-1 2 0.5")
+        )
+        .plan
+        .is_none()
+    );
+}
+
+#[test]
+fn a_shifted_millionth_power_stays_sparse_and_checks_the_numerator() {
+    let folder =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/valid/155-high-powers");
+    let source = document_in(&folder)
+        .unwrap()
+        .replace("x + x ^ 64", "x ^ 1000000")
+        .replace("at-x=\"0\"", "at-x=\"-1\"")
+        .replace("(h+h^64) - 0", "(h - 1)^1000000-1")
+        .replace("h + h^64", "(h - 1)^1000000-1")
+        .replace("1 + h^63", "((h - 1)^1000000-1)/h");
+    let compile = |text: &str| lcl::compile_in(text, &lcl::resolution::Folder(folder.clone()));
+    let plan = compile(&source).plan.unwrap();
+    let study = plan.views[0].math.as_ref().unwrap();
+    assert_eq!(study.formulas[2].status, "conditional");
+    assert!(compile(&source.replace("-1)/h", "-2)/h")).plan.is_none());
+}

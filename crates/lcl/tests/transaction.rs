@@ -528,3 +528,20 @@ fn the_patch_sends_the_whole_plan_when_a_table_changes() {
         [Change::Appearance { .. }]
     ));
 }
+
+#[test]
+fn renaming_a_run_reaches_terms_and_conditions_but_leaves_the_bound_variable_alone() {
+    let source = include_str!("../../../tests/fixtures/valid/155-high-powers/document.lcl.xml")
+        .replace(
+            "variable=\"x\" curve=\"=x + x ^",
+            "variable=\"h\" curve=\"=h + h ^",
+        );
+    let result = one(&source, Operation::rename("h", "delta")).unwrap();
+    assert!(result.source.contains("terms=\"delta + delta^64\""));
+    assert!(result.source.contains("condition=\"delta ≠ 0\""));
+    assert!(result.source.contains("curve=\"=h + h ^ 64\""));
+    assert_eq!(
+        apply(&result.source, &result.inverse).unwrap().source,
+        source
+    );
+}

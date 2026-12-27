@@ -309,6 +309,7 @@ pub(crate) fn occurrences(tree: &SyntaxTree) -> Vec<(String, Span)> {
     resolver.collect(&tree.root);
     resolver.references(&tree.root);
     resolver.expressions(&tree.root);
+    resolver.study_names(&tree.root);
     resolver.occurrences
 }
 
@@ -375,12 +376,47 @@ impl<'a> Resolver<'a> {
         }
     }
 
+    // Study validation lives in lowering. A rename must also reach the links
+    // between objects and each use of the run inside the displayed terms.
+    fn study_names(&mut self, root: &Node) {
+        for view in list(root, "views") {
+            let appearances = list(view, "appearances");
+            let run = appearances.iter().find_map(|node| text(node, "run"));
+            for appearance in appearances {
+                for key in ["on", "curve-ref", "run", "stage", "source"] {
+                    if let Some(link) = appearance.get(key) {
+                        self.note(link);
+                    }
+                }
+                let Some((run, _)) = run else { continue };
+                for term in list(appearance, "terms")
+                    .iter()
+                    .chain(appearance.get("condition"))
+                {
+                    let span = self.inside(term);
+                    let written = &self.source[span.start..span.end];
+                    for name in crate::semantic::names_in(written) {
+                        if name == run {
+                            let at =
+                                span.start + (name.as_ptr() as usize - written.as_ptr() as usize);
+                            self.occurrences
+                                .push((name.to_owned(), Span::new(at, at + name.len())));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     /// The names that expressions read, such as `height` in `=height * 2`.
     fn expressions(&mut self, node: &Node) {
         match &node.kind {
             NodeKind::Mapping { entries, .. } => {
                 for entry in entries {
-                    self.expressions(&entry.value);
+                    // The variable in a polynomial curve is local to that function.
+                    if entry.key.name != "curve" || node.get("variable").is_none() {
+                        self.expressions(&entry.value);
+                    }
                 }
             }
             NodeKind::Sequence { items, .. } => {

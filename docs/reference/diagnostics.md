@@ -4030,8 +4030,9 @@ error LCL-R097 at 17:7: A derivative needs distinct input signals for run and st
 the official mathematics components, give one axes, function, secant and number, consecutive
 formula stages and one term identifier per term. Make every `rise` formula equal
 `f(at-x + h) - f(at-x)`; make every conditional `slope` formula equal that rise divided by
-`h`. The compiler compares their complete coefficient arrays and refuses fixture 154's
-`h + h^2/3` for the curve `x^2/2`.
+`h`. The compiler compares every coefficient and refuses fixture 154's
+`h + h^2/3` for the curve `x^2/2`. Use nonnegative whole powers, keep the plotted range
+finite and simplify expansions that exceed the [polynomial work limits](../guide/language/write-a-mathematics-study.md#limits).
 
 ### `LCL-R098` A market cannot replay its candles
 
@@ -5280,6 +5281,7 @@ the layout, so giving boxes `at` helps only when every box has one: then nothing
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Explain how to reduce a costly polynomial expansion for LCL-R097. |
 | 2026-12-27 | `LCL-R050` covers a missing merge target, a merge into itself and a cycle ([decision record 52](../architecture/decisions/0052-a-drawing-override-may-merge-generated-entities-and-name-their-shape.md)). |
 | 2026-12-26 | Check the inputs of the two studies in fixtures 151 and 152. |
 | 2026-12-14 | `LCL-S014` names the twelve colors and the four prefixes of a shade, rather than every word. |

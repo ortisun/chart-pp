@@ -30,11 +30,11 @@ export const ASSET_FIXTURES: readonly string[] = ["60-asset-on-a-canvas", "100-p
 
 /**
  * The fixtures of the language that the showroom shows in its section Signals and bindings,
- * by folder of `tests/fixtures/valid/`: a canvas whose places are expressions of signals,
+ * by folder of `tests/fixtures/valid/`: canvases with places or a polynomial curve driven by signals,
  * which the player works out at every frame while a `set` animates a signal (design 9,
  * decision 3), compiled when the page is built.
  */
-export const BINDING_FIXTURES: readonly string[] = ["10-expressions-and-signals"];
+export const BINDING_FIXTURES: readonly string[] = ["10-expressions-and-signals", "155-high-powers"];
 
 /**
  * The fixtures of the language that the showroom shows in its section Hooks, by folder of

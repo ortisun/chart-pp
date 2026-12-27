@@ -26,10 +26,21 @@ const FORMS = [
   },
 ];
 
+// Schemars emits fixed tuples in draft 2020-12. The TypeScript generator reads
+// the earlier tuple spelling, where "items" itself holds the positional schemas.
+function fixedTuples(_key, value) {
+  if (Array.isArray(value?.prefixItems) && value.items === undefined &&
+      value.minItems === value.prefixItems.length && value.maxItems === value.minItems) {
+    const { prefixItems, ...array } = value;
+    return { ...array, items: prefixItems };
+  }
+  return value;
+}
+
 const check = process.argv.includes("--check");
 let differs = false;
 for (const form of FORMS) {
-  const schema = JSON.parse(await readFile(new URL(`../${form.schema}`, import.meta.url), "utf8"));
+  const schema = JSON.parse(await readFile(new URL(`../${form.schema}`, import.meta.url), "utf8"), fixedTuples);
   const types = await compile(schema, form.name, {
     bannerComment: `// Generated from packages/contracts/${form.schema} by scripts/generate.mjs.\n// Do not edit: ${form.change} and run \`pnpm contracts\`.`,
     additionalProperties: false,
