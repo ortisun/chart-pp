@@ -21,6 +21,7 @@ const DOCUMENTS: Record<string, string> = {
   "groups-and-pan": "tests/fixtures/valid/35-groups-and-pan/document.lcl.xml",
   "scene-title": "tests/fixtures/valid/44-scene-title/document.lcl.xml",
   "automatic-layout": "tests/fixtures/valid/55-automatic-layout/document.lcl.xml",
+  "nested-layout": "tests/fixtures/valid/150-nested-layout/document.lcl.xml",
   evidence: "tests/fixtures/valid/96-evidence/document.lcl.xml",
   "asset-on-a-canvas": "tests/fixtures/valid/60-asset-on-a-canvas/document.lcl.xml",
   "product-mark": "tests/fixtures/valid/100-product-mark/document.lcl.xml",

@@ -512,8 +512,11 @@ a relation. Lowering gives `layout::arrange` the size of each box, its own or 20
 (`DEFAULT_SIZE`), the relations the view shows as edges between the boxes of their entities,
 and the direction the view's `layout` names, `down` by default. It centers the drawing in the
 view when it fits, otherwise starts it `LAYOUT_MARGIN`, 40 units, from the top-left corner,
-and writes `placed` on each box without `at`. A box with `at` takes part and keeps its place,
-so it moves no other box. The layout is layered, after Sugiyama: parts apart, cycles broken
+and writes `placed` on each box without `at`. A literal `at` reserves the box before
+automatic siblings are placed. The compiler lays out nested groups from the inside out
+and lifts edges to the containing groups for ordering. Only edges between individual
+boxes at their computed places keep an automatic route
+([design 8](designs/08-automatic-layout.md#7-what-the-build-changed)). The layout is layered, after Sugiyama: parts apart, cycles broken
 by reversing the edge that returns to an open box, layers, 24 sweeps that reduce crossings,
 eight sweeps that place each box under its neighbors. Every value is an integer and every tie
 falls to the order written, so the native and the WebAssembly plans are the same bytes. Past
@@ -894,6 +897,7 @@ median of 3.5 to 3.9 milliseconds on an Apple M3 Max, and every built pass toget
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Lower groups from the inside out and reserve fixed positions. |
 | 2026-12-24 | `schema::parts` and `schema::actions` list the schema for a caller that teaches the language. |
 | 2026-12-14 | The drill-downs of a BPMN view: `Reading::drill_downs`, `DrillDown`, `Sources::drills` and `Drill`, read in one pass of the file (design 30, build step 4c). |
 | 2026-12-13 | The pictures of hooks: `lcl::image`, `Package::bytes`, `Plan.images` and the bytes beside the plan, `LCL-R094` to `LCL-R096` (design 30, build step 4b). |

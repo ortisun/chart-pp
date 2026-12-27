@@ -22,8 +22,8 @@ first ([what a change shows](../../contributing/development.md#what-a-change-sho
 flowchart TB
     page["the showroom"]
     page --> stories["Stories<br/>4 golden presentations"]
-    page --> layout["Automatic layout<br/>5 views the compiler lays out,<br/>3 of them from Mermaid files"]
-    page --> diagrams["Diagram gallery<br/>3 references, one for each notation"]
+    page --> layout["Automatic layout<br/>6 views the compiler lays out,<br/>3 of them from Mermaid files"]
+    page --> diagrams["Diagram gallery<br/>6 references"]
     page --> repositories["Repositories<br/>4 stories whose claims cite evidence"]
     page --> bindings["Signals and bindings<br/>1 view bound to signals"]
     page --> hooks["Hooks<br/>3 drawings whose hooks open views,<br/>and one opened by hand"]
@@ -73,6 +73,13 @@ root, such as `/?plan=/plans/examples/golden/osi-model/document.plan.json`, goes
 The links under the title go to the sections of the page. Each section and each area of the engine
 has an anchor you can keep, such as `#area-solids`. Add `?theme=light` or `?theme=dark` to
 choose the theme whatever the system asks for.
+
+## See nested groups
+
+In Automatic layout, open **From a request to a receipt**. Check and Save share an
+inner frame, Request sits in the outer frame, and Receipt stands outside. The
+[layout guide](../language/build-a-plan.md#let-the-compiler-lay-out-a-view) explains
+how to use the same arrangement.
 
 ## See the slide show
 
@@ -327,6 +334,7 @@ a visible scope leave the showroom as it was.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Add the nested layout and correct the count of repository stories. |
 | 2026-12-26 | Added Payment Lifecycle in Stories and the overview in Repositories. |
 | 2026-12-26 | The tile A story inside another page has a fifth state, 320 pixels with wider letters ([the note](../../verification/2026-12-26-the-two-checks-that-failed-on-linux.md)). |
 | 2026-12-16 | The tile A story inside another page, in four states and both themes ([the note](../../verification/2026-12-16-the-player-inside-a-page.md)). |
