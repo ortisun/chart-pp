@@ -98,6 +98,10 @@ pub static OFFICIAL: &[Library] = &[
         source: include_str!("../../../libraries/components/kubernetes/library.lcl.xml"),
     },
     Library {
+        name: "lonely-chart/math",
+        source: include_str!("../../../libraries/components/math/library.lcl.xml"),
+    },
+    Library {
         name: "lonely-chart/networking",
         source: include_str!("../../../libraries/components/networking/library.lcl.xml"),
     },

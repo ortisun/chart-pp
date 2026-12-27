@@ -18,7 +18,7 @@
 //!
 //! [decision record 34]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use crate::diagnostic::{Diagnostic, Severity};
 use crate::resolution::{Package, Text};
@@ -359,6 +359,8 @@ pub(crate) fn compose(tree: &SyntaxTree, layers: &[Layer]) -> (Composed, Vec<Dia
         seen: BTreeSet::new(),
         hidden: Vec::new(),
         relabeled: Vec::new(),
+        restyled: Vec::new(),
+        merged: Vec::new(),
     };
     if let Some(overrides) = tree.root.get("overrides") {
         overriding.apply(overrides);
@@ -367,9 +369,13 @@ pub(crate) fn compose(tree: &SyntaxTree, layers: &[Layer]) -> (Composed, Vec<Dia
         diagnostics,
         hidden,
         relabeled,
+        restyled,
+        merged,
         ..
     } = overriding;
+    merge(&mut root, &counts, &merged);
     relabel(&mut root, &counts, &relabeled);
+    restyle(&mut root, &restyled);
     hide(&mut root, &counts, &hidden);
     let composed = SyntaxTree {
         syntax: tree.syntax,
@@ -487,6 +493,26 @@ struct Hidden {
     relation: Option<String>,
 }
 
+/// A generated entity drawn with another basic shape in every canvas.
+struct Restyled {
+    entity: String,
+    shape: Entry,
+}
+
+/// One generated entity whose boxes join the boxes of another generated entity.
+struct Merged {
+    source: String,
+    target: String,
+    span: Span,
+}
+
+/// How the names of appearances change in one view after boxes are merged.
+struct ViewTargets {
+    view: String,
+    redirected: BTreeMap<String, String>,
+    removed: BTreeSet<String>,
+}
+
 /// The overrides of the author's document, applied to the composed root.
 struct Overriding<'a> {
     author: &'a Node,
@@ -496,6 +522,8 @@ struct Overriding<'a> {
     seen: BTreeSet<String>,
     hidden: Vec<Hidden>,
     relabeled: Vec<Relabeled>,
+    restyled: Vec<Restyled>,
+    merged: Vec<Merged>,
 }
 
 impl Overriding<'_> {
@@ -529,8 +557,12 @@ impl Overriding<'_> {
                         set(target, entry);
                     }
                 }
+                if path == ["model", "entities"] {
+                    self.entity_drawing(item);
+                }
             }
         }
+        self.reject_merge_cycles();
         for view in overrides
             .get("views")
             .and_then(Node::items)
@@ -538,6 +570,96 @@ impl Overriding<'_> {
         {
             self.view(view);
         }
+    }
+
+    /// Keep drawing corrections apart from the generated entity, whose schema has neither
+    /// key. One changes every canvas and the other joins boxes without deleting
+    /// the facts discovery found.
+    fn entity_drawing(&mut self, item: &Node) {
+        let Some(source) = text(item, "id").map(str::to_owned) else {
+            return;
+        };
+        if let Some(shape) = item
+            .entries()
+            .unwrap_or_default()
+            .iter()
+            .find(|entry| entry.key.name == "shape")
+        {
+            self.restyled.push(Restyled {
+                entity: source.clone(),
+                shape: shape.clone(),
+            });
+        }
+        let Some(written) = item.get("merge-into") else {
+            return;
+        };
+        let Some(target) = written.scalar().map(|scalar| scalar.value.clone()) else {
+            return;
+        };
+        if target == source {
+            self.diagnostics.push(Diagnostic::error(
+                "LCL-R050",
+                written.span,
+                format!("The entity `{source}` cannot merge into itself."),
+            ));
+            return;
+        }
+        let entities_at = LISTS
+            .iter()
+            .position(|path| *path == ["model", "entities"])
+            .unwrap_or_default();
+        let generated = &items_at(self.root, &["model", "entities"])[..self.counts[entities_at]];
+        if !generated
+            .iter()
+            .any(|entity| text(entity, "id") == Some(target.as_str()))
+        {
+            self.diagnostics.push(Diagnostic::error(
+                "LCL-R050",
+                written.span,
+                format!("No generated layer has the merge target entity `{target}`."),
+            ));
+            return;
+        }
+        self.merged.push(Merged {
+            source,
+            target,
+            span: written.span,
+        });
+    }
+
+    fn reject_merge_cycles(&mut self) {
+        let mut invalid = BTreeSet::new();
+        for change in &self.merged {
+            let mut at = change.source.as_str();
+            let mut path = BTreeSet::new();
+            let cycled = loop {
+                if !path.insert(at) {
+                    break true;
+                }
+                let Some(next) = self
+                    .merged
+                    .iter()
+                    .find(|candidate| candidate.source == at)
+                    .map(|candidate| candidate.target.as_str())
+                else {
+                    break false;
+                };
+                at = next;
+            };
+            if cycled {
+                invalid.extend(path.into_iter().map(str::to_owned));
+                self.diagnostics.push(Diagnostic::error(
+                    "LCL-R050",
+                    change.span,
+                    format!(
+                        "Merging the entity `{}` reaches a cycle at `{at}`. Point each merged entity toward one box that is not merged.",
+                        change.source
+                    ),
+                ));
+            }
+        }
+        self.merged
+            .retain(|change| !invalid.contains(&change.source));
     }
 
     /// The generated object an override names, or None with its diagnostic.
@@ -706,6 +828,367 @@ fn set(target: &mut Node, entry: &Entry) {
     {
         Some(own) => own.value = entry.value.clone(),
         None => entries.push(entry.clone()),
+    }
+}
+
+/// Join generated boxes while keeping every discovered object and record. The receiving
+/// entity cites the union of their evidence; relations and generated actions use the
+/// receiving identifier, and a relation that becomes internal is no longer drawn.
+fn merge(root: &mut Node, counts: &[usize], merged: &[Merged]) {
+    if merged.is_empty() {
+        return;
+    }
+    let redirects: BTreeMap<&str, &str> = merged
+        .iter()
+        .map(|change| {
+            (
+                change.source.as_str(),
+                final_target(change.target.as_str(), merged),
+            )
+        })
+        .collect();
+    let distances: BTreeMap<&str, usize> = merged
+        .iter()
+        .map(|change| {
+            (
+                change.source.as_str(),
+                merge_distance(&change.source, merged),
+            )
+        })
+        .collect();
+    merge_evidence(root, counts, &redirects);
+    let internal = redirect_relations(root, counts, &redirects);
+    let views = merge_appearances(root, &redirects, &distances, &internal);
+    merge_story_actions(root, &views);
+}
+
+/// Cite the source box's records on the receiving box, once each.
+fn merge_evidence(root: &mut Node, counts: &[usize], redirects: &BTreeMap<&str, &str>) {
+    let entities_at = LISTS
+        .iter()
+        .position(|path| *path == ["model", "entities"])
+        .unwrap_or_default();
+    let entities = list_mut(root, &["model", "entities"], Span::empty(0));
+    for (source, target) in redirects {
+        let Some(source_at) = entities[..counts[entities_at]]
+            .iter()
+            .position(|entity| text(entity, "id") == Some(source))
+        else {
+            continue;
+        };
+        let Some(target_at) = entities[..counts[entities_at]]
+            .iter()
+            .position(|entity| text(entity, "id") == Some(target))
+        else {
+            continue;
+        };
+        let source_evidence = entities[source_at]
+            .get("evidence")
+            .and_then(Node::items)
+            .unwrap_or_default()
+            .to_vec();
+        let Some(target_evidence) = sequence_mut(&mut entities[target_at], "evidence") else {
+            if let Some(entry) = entities[source_at]
+                .entries()
+                .unwrap_or_default()
+                .iter()
+                .find(|entry| entry.key.name == "evidence")
+                .cloned()
+            {
+                set(&mut entities[target_at], &entry);
+            }
+            continue;
+        };
+        for record in source_evidence {
+            let repeated = record.scalar().is_some_and(|record| {
+                target_evidence
+                    .iter()
+                    .any(|own| own.scalar().is_some_and(|own| own.value == record.value))
+            });
+            if !repeated {
+                target_evidence.push(record);
+            }
+        }
+    }
+}
+
+/// Redirect the ends of generated relations and return those that now stay inside one box.
+fn redirect_relations(
+    root: &mut Node,
+    counts: &[usize],
+    redirects: &BTreeMap<&str, &str>,
+) -> BTreeSet<String> {
+    let relations_at = LISTS
+        .iter()
+        .position(|path| *path == ["model", "relations"])
+        .unwrap_or_default();
+    let relations = list_mut(root, &["model", "relations"], Span::empty(0));
+    let mut internal = BTreeSet::new();
+    for relation in &mut relations[..counts[relations_at]] {
+        for key in ["from", "to"] {
+            replace_redirect(relation, key, redirects);
+        }
+        if text(relation, "from") == text(relation, "to")
+            && let Some(id) = text(relation, "id")
+        {
+            internal.insert(id.to_owned());
+        }
+    }
+    internal
+}
+
+/// Keep the receiving appearance when a view draws both boxes; otherwise give its source
+/// appearance the receiving identifier. An internal relation has no line to draw.
+fn merge_appearances(
+    root: &mut Node,
+    redirects: &BTreeMap<&str, &str>,
+    distances: &BTreeMap<&str, usize>,
+    internal: &BTreeSet<String>,
+) -> Vec<ViewTargets> {
+    let receivers: BTreeSet<&str> = redirects.values().copied().collect();
+    let mut changes = Vec::new();
+    let views = list_mut(root, &["views"], Span::empty(0));
+    for view in views {
+        let Some(view_id) = text(view, "id").map(str::to_owned) else {
+            continue;
+        };
+        let Some(appearances) = sequence_mut(view, "appearances") else {
+            continue;
+        };
+        let winners = merge_winners(appearances, redirects, distances, &receivers);
+        let winner_names: BTreeMap<String, String> = winners
+            .iter()
+            .map(|(target, (_, index))| {
+                let appearance = &appearances[*index];
+                let name = text(appearance, "id").unwrap_or(target).to_owned();
+                (target.clone(), name)
+            })
+            .collect();
+        let mut redirected = BTreeMap::new();
+        let mut removed = BTreeSet::new();
+        let mut kept = Vec::with_capacity(appearances.len());
+        for (index, mut appearance) in std::mem::take(appearances).into_iter().enumerate() {
+            let old_name = appearance_name(&appearance).map(str::to_owned);
+            if text(&appearance, "relation").is_some_and(|id| internal.contains(id)) {
+                removed.extend(old_name);
+                continue;
+            }
+            if let Some(source) = text(&appearance, "entity").map(str::to_owned)
+                && let Some(target) = redirects.get(source.as_str())
+            {
+                let winner = winners.get(*target).map(|(_, winner)| *winner);
+                let new_name = winner_names.get(*target).cloned();
+                if let (Some(old), Some(new)) = (old_name, new_name)
+                    && old != new
+                {
+                    redirected.insert(old, new);
+                }
+                if winner != Some(index) {
+                    continue;
+                }
+                replace_redirect(&mut appearance, "entity", redirects);
+            }
+            kept.push(appearance);
+        }
+        *appearances = kept;
+        changes.push(ViewTargets {
+            view: view_id,
+            redirected,
+            removed,
+        });
+    }
+    changes
+}
+
+/// Choose the appearance nearest the final receiver in each group. The final receiver wins
+/// when it is shown; otherwise the last intermediate box supplies its place and words.
+fn merge_winners(
+    appearances: &[Node],
+    redirects: &BTreeMap<&str, &str>,
+    distances: &BTreeMap<&str, usize>,
+    receivers: &BTreeSet<&str>,
+) -> BTreeMap<String, (usize, usize)> {
+    let mut winners = BTreeMap::new();
+    for (index, appearance) in appearances.iter().enumerate() {
+        let Some(entity) = text(appearance, "entity") else {
+            continue;
+        };
+        let (target, distance) = if let Some(target) = redirects.get(entity) {
+            (
+                *target,
+                distances.get(entity).copied().unwrap_or(usize::MAX),
+            )
+        } else if receivers.contains(entity) {
+            (entity, 0)
+        } else {
+            continue;
+        };
+        let candidate = (distance, index);
+        let winner = winners.entry(target.to_owned()).or_insert(candidate);
+        if candidate < *winner {
+            *winner = candidate;
+        }
+    }
+    winners
+}
+
+fn appearance_name(appearance: &Node) -> Option<&str> {
+    text(appearance, "id")
+        .or_else(|| text(appearance, "entity"))
+        .or_else(|| text(appearance, "relation"))
+}
+
+/// Redirect targets in both authored and generated stories, without changing a value in
+/// another namespace that happens to equal a generated identifier.
+fn merge_story_actions(root: &mut Node, views: &[ViewTargets]) {
+    let stories = list_mut(root, &["stories"], Span::empty(0));
+    for story in stories {
+        for scene in sequence_mut(story, "scenes").into_iter().flatten() {
+            let Some(view) = text(scene, "view") else {
+                continue;
+            };
+            let Some(targets) = views.iter().find(|targets| targets.view == view) else {
+                continue;
+            };
+            if let Some(actions) = sequence_mut(scene, "actions") {
+                redirect_actions(actions, targets);
+            }
+        }
+    }
+}
+
+/// Redirect only the targets of an action. Names of scenes, hooks, signals, states and
+/// checkpoints are separate namespaces and may happen to equal a generated entity.
+fn redirect_actions(actions: &mut Vec<Node>, targets: &ViewTargets) {
+    actions.retain_mut(|action| redirect_action(action, targets));
+}
+
+fn redirect_action(action: &mut Node, targets: &ViewTargets) -> bool {
+    let Some(entry) = entries_mut(action).first_mut() else {
+        return true;
+    };
+    let name = entry.key.name.clone();
+    let short = crate::schema::definition::action_schema(&name).and_then(|schema| schema.short);
+    if short == Some("target") && !matches!(entry.value.kind, NodeKind::Mapping { .. }) {
+        return redirect_targets(&mut entry.value, targets);
+    }
+    if short == Some("actions")
+        && let NodeKind::Sequence { items, .. } = &mut entry.value.kind
+    {
+        redirect_actions(items, targets);
+        return !items.is_empty();
+    }
+    let NodeKind::Mapping { entries, .. } = &mut entry.value.kind else {
+        return true;
+    };
+    if let Some(target) = entries.iter_mut().find(|field| field.key.name == "target")
+        && !redirect_targets(&mut target.value, targets)
+    {
+        return false;
+    }
+    if let Some(nested) = entries.iter_mut().find(|field| field.key.name == "actions")
+        && let NodeKind::Sequence { items, .. } = &mut nested.value.kind
+    {
+        redirect_actions(items, targets);
+        return !items.is_empty();
+    }
+    true
+}
+
+fn redirect_targets(targets: &mut Node, changes: &ViewTargets) -> bool {
+    if let NodeKind::Sequence { items, .. } = &mut targets.kind {
+        for item in items.iter_mut() {
+            replace_named_scalar(item, &changes.redirected);
+        }
+        let mut seen = BTreeSet::new();
+        items.retain(|item| {
+            item.scalar().is_none_or(|value| {
+                !changes.removed.contains(&value.value) && seen.insert(value.value.clone())
+            })
+        });
+        return !items.is_empty();
+    }
+    if targets
+        .scalar()
+        .is_some_and(|value| changes.removed.contains(&value.value))
+    {
+        return false;
+    }
+    replace_named_scalar(targets, &changes.redirected);
+    true
+}
+
+fn final_target<'a>(mut target: &'a str, merged: &'a [Merged]) -> &'a str {
+    for _ in 0..merged.len() {
+        let Some(next) = merged
+            .iter()
+            .find(|change| change.source == target)
+            .map(|change| change.target.as_str())
+        else {
+            break;
+        };
+        target = next;
+    }
+    target
+}
+
+fn merge_distance(source: &str, merged: &[Merged]) -> usize {
+    let mut at = source;
+    for distance in 1..=merged.len() {
+        let Some(next) = merged
+            .iter()
+            .find(|change| change.source == at)
+            .map(|change| change.target.as_str())
+        else {
+            return distance - 1;
+        };
+        at = next;
+    }
+    merged.len()
+}
+
+fn replace_redirect(node: &mut Node, key: &str, redirects: &BTreeMap<&str, &str>) {
+    if let Some(entry) = entries_mut(node)
+        .iter_mut()
+        .find(|entry| entry.key.name == key)
+    {
+        replace_scalar(&mut entry.value, redirects);
+    }
+}
+
+fn replace_scalar(node: &mut Node, redirects: &BTreeMap<&str, &str>) {
+    if let NodeKind::Scalar(value) = &mut node.kind
+        && let Some(target) = redirects.get(value.value.as_str())
+    {
+        value.value = (*target).to_owned();
+    }
+}
+
+fn replace_named_scalar(node: &mut Node, redirects: &BTreeMap<String, String>) {
+    if let NodeKind::Scalar(value) = &mut node.kind
+        && let Some(target) = redirects.get(value.value.as_str())
+    {
+        value.value.clone_from(target);
+    }
+}
+
+/// Give every canvas appearance of an entity the shape the author chose.
+fn restyle(root: &mut Node, restyled: &[Restyled]) {
+    if restyled.is_empty() {
+        return;
+    }
+    for view in list_mut(root, &["views"], Span::empty(0)) {
+        if text(view, "kind") != Some("canvas") {
+            continue;
+        }
+        for appearance in sequence_mut(view, "appearances").into_iter().flatten() {
+            if let Some(change) = restyled
+                .iter()
+                .find(|change| text(appearance, "entity") == Some(change.entity.as_str()))
+            {
+                set(appearance, &change.shape);
+            }
+        }
     }
 }
 

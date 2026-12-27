@@ -186,6 +186,163 @@ fn an_override_wins_over_the_generated_value_and_adds_a_key_it_lacks() {
 }
 
 #[test]
+fn an_entity_can_be_drawn_as_a_store_in_every_canvas() {
+    let source = author(
+        "overrides:\n  model:\n    entities:\n      - {id: capture-payment, shape: cylinder}\n",
+    );
+    let plan = lcl::compile_in(&source, &Files(vec![(PATH, layer().into())]))
+        .plan
+        .expect("a plan");
+    let capture = plan.views[0]
+        .appearances
+        .iter()
+        .find(|appearance| appearance.entity.as_deref() == Some("capture-payment"))
+        .expect("capture is shown");
+    assert_eq!(
+        capture
+            .properties
+            .iter()
+            .find(|(key, _)| key == "shape")
+            .map(|(_, value)| value),
+        Some(&lcl::lowering::PropertyValue::Text("cylinder".to_owned()))
+    );
+}
+
+#[test]
+fn merging_boxes_keeps_the_model_and_evidence_and_combines_the_generated_drawing() {
+    // Let an easing and two appearances in another view have the same names as merged
+    // objects: only targets in the view whose boxes changed follow the merge.
+    let renamed_layer = layer().replace("authorize-payment", "linear");
+    let source = author(
+        "overrides:\n  model:\n    entities:\n      - {id: linear, merge-into: capture-payment}\n      - {id: capture-payment, merge-into: get-payment}\nviews:\n  - id: unrelated\n    kind: drawio\n    source: unrelated.drawio\nstories:\n  - id: authored\n    scenes:\n      - id: merged\n        view: code\n        actions:\n          - reveal: {target: [linear, capture-payment, capture-payment-calls-linear], duration: 100ms, easing: linear}\n      - id: names-in-another-view\n        view: unrelated\n        actions:\n          - reveal: [linear, capture-payment-calls-linear]\n",
+    );
+    let drawing = br#"<mxfile><diagram name="Page-1"><mxGraphModel><root>
+<mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="linear" value="Linear" vertex="1" parent="1"><mxGeometry x="0" y="0" width="100" height="80" as="geometry"/></mxCell>
+<mxCell id="capture-payment-calls-linear" value="Relation" vertex="1" parent="1"><mxGeometry x="200" y="0" width="100" height="80" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>"#
+        .to_vec();
+    let compilation = lcl::compile_in(
+        &source,
+        &Files(vec![
+            (PATH, renamed_layer.into()),
+            ("unrelated.drawio", drawing),
+        ]),
+    );
+    assert!(
+        compilation
+            .diagnostics
+            .iter()
+            .all(|diagnostic| diagnostic.severity != Severity::Error),
+        "{:?}",
+        compilation.diagnostics
+    );
+    let plan = compilation.plan.expect("a plan");
+    let get = plan
+        .model
+        .entities
+        .iter()
+        .find(|entity| entity.id == "get-payment")
+        .expect("the receiving entity stays");
+    assert_eq!(
+        get.evidence,
+        [
+            "openapi-get-payments-id",
+            "src-payments-capture-payment",
+            "src-payments-linear"
+        ]
+    );
+    assert!(
+        plan.model
+            .entities
+            .iter()
+            .any(|entity| entity.id == "linear"),
+        "merging boxes does not delete the discovered entity"
+    );
+    assert!(
+        plan.model
+            .relations
+            .iter()
+            .any(|relation| relation.id == "capture-payment-calls-linear"),
+        "merging boxes does not delete the discovered relation and its evidence"
+    );
+    let shown: Vec<&str> = plan.views[0]
+        .appearances
+        .iter()
+        .map(|appearance| appearance.name.as_str())
+        .collect();
+    assert_eq!(shown, ["get-payment"]);
+    assert_eq!(
+        plan.views[0].appearances[0]
+            .properties
+            .iter()
+            .find(|(key, _)| key == "text")
+            .map(|(_, value)| value),
+        Some(&lcl::lowering::PropertyValue::Text(
+            "GET /payments/{id}".to_owned()
+        ))
+    );
+    let authored_story = serde_json::to_value(&plan.stories[0])
+        .expect("the authored story serializes")
+        .to_string();
+    assert!(authored_story.contains("get-payment"), "{authored_story}");
+    assert!(
+        authored_story.contains("\"easing\":\"linear\""),
+        "an easing equal to an entity is not redirected: {authored_story}"
+    );
+    assert_eq!(
+        authored_story
+            .matches("capture-payment-calls-linear")
+            .count(),
+        1,
+        "the drawing part in another view keeps the internal relation's name: {authored_story}"
+    );
+    assert_eq!(
+        authored_story.matches("\"linear\"").count(),
+        2,
+        "the easing and the drawing part in another view keep their name: {authored_story}"
+    );
+    let generated_story = serde_json::to_value(&plan.stories[1])
+        .expect("the generated story serializes")
+        .to_string();
+    assert!(!generated_story.contains("linear"), "{generated_story}");
+    assert!(generated_story.contains("get-payment"), "{generated_story}");
+}
+
+#[test]
+fn a_merge_target_must_be_a_different_generated_entity() {
+    for (target, message) in [
+        (
+            "ghost",
+            "No generated layer has the merge target entity `ghost`.",
+        ),
+        (
+            "capture-payment",
+            "The entity `capture-payment` cannot merge into itself.",
+        ),
+    ] {
+        let source = author(&format!(
+            "overrides:\n  model:\n    entities:\n      - {{id: capture-payment, merge-into: {target}}}\n"
+        ));
+        let compilation = lcl::compile_in(&source, &Files(vec![(PATH, layer().into())]));
+        assert_eq!(compilation.diagnostics[0].code, "LCL-R050");
+        assert_eq!(compilation.diagnostics[0].message, message);
+    }
+}
+
+#[test]
+fn merged_entities_cannot_form_a_cycle() {
+    let source = author(
+        "overrides:\n  model:\n    entities:\n      - {id: capture-payment, merge-into: authorize-payment}\n      - {id: authorize-payment, merge-into: capture-payment}\n",
+    );
+    let compilation = lcl::compile_in(&source, &Files(vec![(PATH, layer().into())]));
+    assert!(compilation.plan.is_none());
+    assert!(compilation.diagnostics.iter().all(|diagnostic| {
+        diagnostic.code == "LCL-R050" && diagnostic.message.contains("reaches a cycle")
+    }));
+}
+
+#[test]
 fn overrides_with_no_layer_name_nothing() {
     let source = "lcl: 1.0\ndocument: {id: x, title: y}\noverrides:\n  model:\n    entities:\n      - {id: ghost, title: Ghost}\n";
     let compilation = lcl::compile(source);

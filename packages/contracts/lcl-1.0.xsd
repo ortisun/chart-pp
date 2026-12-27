@@ -315,6 +315,8 @@
     </xs:all>
     <xs:attribute name="id" type="lcl:Identifier" use="required"/>
     <xs:attribute name="title" type="xs:string" use="optional"/>
+    <xs:attribute name="shape" type="lcl:ShapeChoice" use="optional"/>
+    <xs:attribute name="merge-into" type="lcl:Identifier" use="optional"/>
   </xs:complexType>
 
   <xs:complexType name="RelationOverride">
@@ -675,6 +677,26 @@
     <xs:attribute name="from-side" type="lcl:FromSideChoice" use="optional"/>
     <xs:attribute name="to-side" type="lcl:ToSideChoice" use="optional"/>
     <xs:attribute name="locked" type="lcl:Boolean" use="optional"/>
+    <xs:attribute name="x-range" type="lcl:Numbers" use="optional"/>
+    <xs:attribute name="y-range" type="lcl:Numbers" use="optional"/>
+    <xs:attribute name="on" type="lcl:Reference" use="optional"/>
+    <xs:attribute name="variable" type="lcl:Identifier" use="optional"/>
+    <xs:attribute name="curve" type="xs:string" use="optional"/>
+    <xs:attribute name="domain" type="lcl:Range" use="optional"/>
+    <xs:attribute name="label" type="xs:string" use="optional"/>
+    <xs:attribute name="curve-ref" type="lcl:Reference" use="optional"/>
+    <xs:attribute name="at-x" type="lcl:Number" use="optional"/>
+    <xs:attribute name="run" type="lcl:Reference" use="optional"/>
+    <xs:attribute name="stage" type="lcl:Reference" use="optional"/>
+    <xs:attribute name="formula-stage" type="lcl:Number" use="optional"/>
+    <xs:attribute name="source" type="lcl:Reference" use="optional"/>
+    <xs:attribute name="prefix" type="xs:string" use="optional"/>
+    <xs:attribute name="decimals" type="lcl:Number" use="optional"/>
+    <xs:attribute name="checker" type="lcl:CheckerChoice" use="optional"/>
+    <xs:attribute name="equivalent-to" type="lcl:EquivalentToChoice" use="optional"/>
+    <xs:attribute name="condition" type="xs:string" use="optional"/>
+    <xs:attribute name="terms" type="lcl:Texts" use="optional"/>
+    <xs:attribute name="term-ids" type="lcl:Identifiers" use="optional"/>
   </xs:complexType>
 
   <xs:complexType name="Hook">
@@ -1210,6 +1232,13 @@
     <xs:union memberTypes="lcl:Number lcl:Expression"/>
   </xs:simpleType>
 
+  <xs:simpleType name="Numbers">
+    <xs:annotation>
+      <xs:documentation>Numbers separated by spaces.</xs:documentation>
+    </xs:annotation>
+    <xs:list itemType="lcl:Number"/>
+  </xs:simpleType>
+
   <xs:simpleType name="Operation">
     <xs:annotation>
       <xs:documentation>An operation: an HTTP method in capitals, one space and a path from `/`, such as `POST /payments` (LCL-S033).</xs:documentation>
@@ -1337,6 +1366,13 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <xs:simpleType name="Texts">
+    <xs:annotation>
+      <xs:documentation>Text terms separated by spaces.</xs:documentation>
+    </xs:annotation>
+    <xs:list itemType="xs:string"/>
+  </xs:simpleType>
+
   <xs:simpleType name="ThemeColor">
     <xs:annotation>
       <xs:documentation>A color of the theme, which the player resolves in the light or the dark theme (LCL-S014).</xs:documentation>
@@ -1407,6 +1443,20 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <xs:simpleType name="ShapeChoice">
+    <xs:annotation>
+      <xs:documentation>One of `rectangle`, `ellipse`, `diamond`, `text`, `line`, `cylinder`.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="rectangle"/>
+      <xs:enumeration value="ellipse"/>
+      <xs:enumeration value="diamond"/>
+      <xs:enumeration value="text"/>
+      <xs:enumeration value="line"/>
+      <xs:enumeration value="cylinder"/>
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:simpleType name="ClaimChoice">
     <xs:annotation>
       <xs:documentation>One of `source-backed`, `test-backed`, `documented`, `inferred`, `unverified`, `observed`.</xs:documentation>
@@ -1448,19 +1498,6 @@
     </xs:annotation>
     <xs:restriction base="xs:string">
       <xs:enumeration value="synthetic"/>
-    </xs:restriction>
-  </xs:simpleType>
-
-  <xs:simpleType name="ShapeChoice">
-    <xs:annotation>
-      <xs:documentation>One of `rectangle`, `ellipse`, `diamond`, `text`, `line`.</xs:documentation>
-    </xs:annotation>
-    <xs:restriction base="xs:string">
-      <xs:enumeration value="rectangle"/>
-      <xs:enumeration value="ellipse"/>
-      <xs:enumeration value="diamond"/>
-      <xs:enumeration value="text"/>
-      <xs:enumeration value="line"/>
     </xs:restriction>
   </xs:simpleType>
 
@@ -1616,6 +1653,25 @@
       <xs:enumeration value="right"/>
       <xs:enumeration value="bottom"/>
       <xs:enumeration value="left"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CheckerChoice">
+    <xs:annotation>
+      <xs:documentation>One of `polynomial-coefficients`.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="polynomial-coefficients"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EquivalentToChoice">
+    <xs:annotation>
+      <xs:documentation>One of `rise`, `slope`.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="rise"/>
+      <xs:enumeration value="slope"/>
     </xs:restriction>
   </xs:simpleType>
 

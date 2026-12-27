@@ -5,7 +5,20 @@
      version="1.0">
   <document id="essence-of-derivatives" title="Essence of Derivatives" language="en"/>
 
+  <imports>
+    <import library="lonely-chart/math" version="0.1.0"/>
+  </imports>
+
   <model>
+    <entities>
+      <entity id="axes" component="math.axes"/>
+      <entity id="parabola" component="math.function"/>
+      <entity id="secant-line" component="math.secant"/>
+      <entity id="slope" component="math.number"/>
+      <entity id="rise" component="math.formula"/>
+      <entity id="expanded" component="math.formula"/>
+      <entity id="quotient" component="math.formula"/>
+    </entities>
     <signals>
       <signal id="h" initial="2" range="0, 2"/>
       <signal id="step" initial="0" range="0, 2"/>
@@ -14,7 +27,15 @@
 
   <views>
     <canvas id="chart" size="1920, 1080">
-      <derivative run="h" stage="step" coefficient="0.5" point="1"/>
+      <appearances>
+        <appearance entity="axes" at="160, 280" size="930, 620" x-range="-1 4 1" y-range="-1 6 1"/>
+        <appearance entity="parabola" on="axes" variable="x" curve="=x ^ 2 / 2" domain="-1, 3.4" label="f(x) = x² / 2"/>
+        <appearance entity="secant-line" on="axes" curve-ref="parabola" at-x="1" run="h" stage="step"/>
+        <appearance entity="slope" source="secant-line" prefix="Slope" decimals="3"/>
+        <appearance entity="rise" formula-stage="0" checker="polynomial-coefficients" equivalent-to="rise" terms="(1+h)^2/2 - 1/2" term-ids="after minus before"/>
+        <appearance entity="expanded" formula-stage="1" checker="polynomial-coefficients" equivalent-to="rise" terms="h + h^2/2" term-ids="linear plus remainder"/>
+        <appearance entity="quotient" formula-stage="2" checker="polynomial-coefficients" equivalent-to="slope" condition="h ≠ 0" terms="1 + h/2" term-ids="linear plus remainder"/>
+      </appearances>
     </canvas>
   </views>
 

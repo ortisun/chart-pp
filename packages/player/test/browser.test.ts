@@ -203,6 +203,34 @@ describe.skipIf(chromePath === undefined && !required)("the OSI model in Google 
     await page.close();
   });
 
+  test("draws the checked mathematics terms and its zero-run control in Chrome", async () => {
+    const path = inject("pages")["essence-of-derivatives"];
+    if (!path) throw new Error("no offline file essence-of-derivatives");
+    const page = await chrome.page(WIDTH, HEIGHT);
+    await page.beforeEveryDocument(CLOCK);
+    await page.open(`file://${path}`);
+    await page.until(`document.querySelector(".lc-stage svg")?.textContent.includes("(1+h)^2/2")`, 5000);
+    await page.evaluate(PROBES);
+    await page.evaluate(`__probe.endOf(2)`);
+    expect(await page.evaluate<string>(`document.querySelector(".lc-stage svg").textContent`)).toContain("h/2");
+    expect(await page.evaluate<string>(`document.querySelector(".lc-stage svg").textContent`)).toContain("This step requires h ≠ 0.");
+    await page.evaluate(`
+      const input = document.querySelector(".lc-study input");
+      input.value = "0";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    `);
+    expect(await page.evaluate<string>(`document.querySelector(".lc-stage svg").textContent`)).toContain("Tangent at x = 1");
+    expect(await page.evaluate<string>(`document.querySelector(".lc-study output").textContent`)).toContain("1.000");
+    const problems = page.events.filter(
+      (event) =>
+        event.method === "Runtime.exceptionThrown" ||
+        (event.method === "Log.entryAdded" && ["error", "warning"].includes((event.params.entry as { level: string }).level)) ||
+        (event.method === "Runtime.consoleAPICalled" && ["error", "warning", "assert"].includes(event.params.type as string)),
+    );
+    expect(problems).toEqual([]);
+    await page.close();
+  });
+
   test("plays to its end and back on Chrome's own frames, ending where a jump lands", async () => {
     const page = await opened();
     const start = await page.evaluate<string>("__probe.canvas()");

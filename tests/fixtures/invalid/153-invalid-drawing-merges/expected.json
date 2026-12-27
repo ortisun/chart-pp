@@ -1,0 +1,70 @@
+{
+  "summary": "A drawing merge must reach another generated entity and cannot form a cycle: `LCL-R050` for each invalid direction.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-R050",
+      "severity": "error",
+      "message": "No generated layer has the merge target entity `ghost`.",
+      "span": {
+        "start": {
+          "line": 15,
+          "column": 49
+        },
+        "end": {
+          "line": 15,
+          "column": 54
+        },
+        "text": "ghost"
+      }
+    },
+    {
+      "code": "LCL-R050",
+      "severity": "error",
+      "message": "The entity `same-box` cannot merge into itself.",
+      "span": {
+        "start": {
+          "line": 16,
+          "column": 43
+        },
+        "end": {
+          "line": 16,
+          "column": 51
+        },
+        "text": "same-box"
+      }
+    },
+    {
+      "code": "LCL-R050",
+      "severity": "error",
+      "message": "Merging the entity `cycle-a` reaches a cycle at `cycle-a`. Point each merged entity toward one box that is not merged.",
+      "span": {
+        "start": {
+          "line": 17,
+          "column": 42
+        },
+        "end": {
+          "line": 17,
+          "column": 49
+        },
+        "text": "cycle-b"
+      }
+    },
+    {
+      "code": "LCL-R050",
+      "severity": "error",
+      "message": "Merging the entity `cycle-b` reaches a cycle at `cycle-b`. Point each merged entity toward one box that is not merged.",
+      "span": {
+        "start": {
+          "line": 18,
+          "column": 42
+        },
+        "end": {
+          "line": 18,
+          "column": 49
+        },
+        "text": "cycle-a"
+      }
+    }
+  ]
+}

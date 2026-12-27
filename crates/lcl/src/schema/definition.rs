@@ -141,7 +141,14 @@ const fn optional(name: &'static str, ty: Type) -> Field {
 }
 
 pub const EASINGS: &[&str] = &["linear", "ease-in", "ease-out", "ease-in-out"];
-pub const SHAPES: &[&str] = &["rectangle", "ellipse", "diamond", "text", "line"];
+pub const SHAPES: &[&str] = &[
+    "rectangle",
+    "ellipse",
+    "diamond",
+    "text",
+    "line",
+    "cylinder",
+];
 /// How a connector runs between its boxes: in a straight line, at right angles, or in a curve
 /// that leaves and enters as an elbow does.
 pub const CONNECTORS: &[&str] = &["straight", "elbow", "curved"];
@@ -286,6 +293,8 @@ pub static ENTITY_OVERRIDE: ObjectSchema = ObjectSchema {
         required("id", Type::Identifier),
         optional("title", Type::Text).basic(),
         optional("description", Type::Text).basic(),
+        optional("shape", Type::Choice(SHAPES)).basic(),
+        optional("merge-into", Type::Identifier),
     ],
 };
 
@@ -542,6 +551,28 @@ pub static CANVAS_APPEARANCE: ObjectSchema = ObjectSchema {
         optional("from-side", Type::Choice(SIDES)),
         optional("to-side", Type::Choice(SIDES)),
         optional("locked", Type::Boolean),
+        // The stored vocabulary of lonely-chart/math (design 9). The semantic pass accepts
+        // these only on entities of the matching official component.
+        optional("x-range", Type::List(&Type::Number)),
+        optional("y-range", Type::List(&Type::Number)),
+        optional("on", Type::Reference),
+        optional("variable", Type::Identifier),
+        optional("curve", Type::Text),
+        optional("domain", Type::Range),
+        optional("label", Type::Text),
+        optional("curve-ref", Type::Reference),
+        optional("at-x", Type::Number),
+        optional("run", Type::Reference),
+        optional("stage", Type::Reference),
+        optional("formula-stage", Type::Number),
+        optional("source", Type::Reference),
+        optional("prefix", Type::Text),
+        optional("decimals", Type::Number),
+        optional("checker", Type::Choice(&["polynomial-coefficients"])),
+        optional("equivalent-to", Type::Choice(&["rise", "slope"])),
+        optional("condition", Type::Text),
+        optional("terms", Type::List(&Type::Text)),
+        optional("term-ids", Type::List(&Type::Identifier)),
     ],
 };
 

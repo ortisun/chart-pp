@@ -1,13 +1,15 @@
 // @vitest-environment jsdom
-import { beforeAll, describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, inject, test } from "vitest";
 
 import { createRenderer, themeFromTokens } from "@lonely-chart/renderer-svg";
-import { type RecordOptions, type Timeline, record } from "@lonely-chart/visual-runtime";
+import type { Plan } from "@lonely-chart/contracts";
+import { type Mark, type RecordOptions, type Timeline, PlanIndex, frameAt, mathAt, mathMarks, record } from "@lonely-chart/visual-runtime";
 import { createMathJaxRenderer } from "@lonely-chart/visual-runtime/mathjax";
 
 import darkTokens from "../../../libraries/themes/dark/tokens.json" with { type: "json" };
 import lightTokens from "../../../libraries/themes/light/tokens.json" with { type: "json" };
 import { GALLERY } from "../src/gallery/index.ts";
+import { derivativeOracle, derivativeStudy } from "../src/gallery/derivative.ts";
 
 const themes = { light: themeFromTokens(lightTokens), dark: themeFromTokens(darkTokens) };
 const recorded = new Map<string, Timeline>();
@@ -30,8 +32,42 @@ const timelineOf = (id: string): Timeline => {
 
 /** Times across a timeline: every start and middle of a step, and the end. */
 const times = (timeline: Timeline): number[] => [...timeline.steps.flatMap((step) => [step.startMs, step.startMs + step.durationMs / 2]), timeline.durationMs];
+const sorted = (marks: readonly Mark[]): Mark[] => [...marks].sort((a, b) => a.key.localeCompare(b.key));
+const derivativeStateAt = (timeMs: number): { h: number; stage: number } => {
+  if (timeMs <= 3000) return { h: 2, stage: 0 };
+  if (timeMs <= 4500) return { h: 2, stage: (timeMs - 3000) / 1500 };
+  if (timeMs <= 6500) return { h: 2, stage: 1 };
+  if (timeMs <= 8000) return { h: 2, stage: 1 + (timeMs - 6500) / 1500 };
+  if (timeMs <= 10000) return { h: 2, stage: 2 };
+  if (timeMs <= 16000) return { h: 2 * (1 - (timeMs - 10000) / 6000), stage: 2 };
+  return { h: 0, stage: 2 };
+};
 
 describe("the gallery", () => {
+  test("is the independent numerical oracle of the declarative derivative", () => {
+    const plan = JSON.parse(inject("plans")["essence-of-derivatives"]!) as Plan;
+    const study = plan.views[0]!.math!;
+    expect(derivativeStudy).toEqual(study);
+    for (let at = 0; at <= 200; at += 1) {
+      const h = at / 100;
+      expect(mathAt(study, h).slope).toBeCloseTo(derivativeOracle(h), 12);
+    }
+    const index = new PlanIndex(plan);
+    const position = { story: "main", path: ["secant", "expand", "divide", "limit"], timeMs: 8000 };
+    const first = frameAt(index, position);
+    frameAt(index, { ...position, timeMs: 0 });
+    expect(frameAt(index, position)).toEqual(first);
+  });
+
+  test("records the same declarative frames as direct story playback", () => {
+    const plan = JSON.parse(inject("plans")["essence-of-derivatives"]!) as Plan;
+    const study = plan.views[0]!.math!;
+    const timeline = timelineOf("derivative");
+    for (const time of times(timeline)) {
+      const state = derivativeStateAt(time);
+      expect(sorted(timeline.frameAt(time).marks), `at ${time} ms`).toEqual(sorted(mathMarks(study, state.h, state.stage)));
+    }
+  });
   test("names each timeline once, with words that describe it", () => {
     expect(new Set(GALLERY.map((entry) => entry.id)).size).toBe(GALLERY.length);
     for (const entry of GALLERY) {

@@ -339,6 +339,9 @@ pub struct View {
     /// A quadratic study, when the canvas declares one.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub derivative: Option<studies::Derivative>,
+    /// Declarative objects of `lonely-chart/math`, when the canvas uses that library.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub math: Option<Box<studies::Math>>,
     /// A candle replay, when the canvas declares one.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub market: Option<studies::Market>,
@@ -1444,6 +1447,7 @@ fn drill_downs(views: &mut Vec<View>, sources: &Sources) {
         views.push(View {
             id: drill.target.clone(),
             derivative: None,
+            math: None,
             market: None,
             kind,
             properties: source
@@ -1523,6 +1527,7 @@ impl<'a> Lowering<'a> {
         }
         let mut lowered = View {
             derivative: view.get("derivative").map(studies::derivative),
+            math: studies::math(self.root, view).map(Box::new),
             market: view.get("market").map(studies::market),
             id,
             kind,

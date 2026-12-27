@@ -111,7 +111,7 @@
   "LCL-R094": {"pass": "resolution", "severity": "error", "title": "An image cannot be shown"},
   "LCL-R095": {"pass": "resolution", "severity": "warning", "title": "An image carries metadata the plan leaves out"},
   "LCL-R096": {"pass": "resolution", "severity": "warning", "title": "An image was not read here"},
-  "LCL-R097": {"pass": "resolution", "severity": "error", "title": "A derivative has invalid inputs"},
+  "LCL-R097": {"pass": "resolution", "severity": "error", "title": "A mathematics study has invalid inputs"},
   "LCL-R098": {"pass": "resolution", "severity": "error", "title": "A market cannot replay its candles"},
   "LCL-V001": {"pass": "semantic", "severity": "error", "title": "A component does not declare a transition"},
   "LCL-V002": {"pass": "semantic", "severity": "error", "title": "Bindings form a cycle"},

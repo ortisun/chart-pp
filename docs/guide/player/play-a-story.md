@@ -459,12 +459,13 @@ lonely-chart build --html examples/golden/essence-of-derivatives/document.lcl.xm
 lonely-chart build --html examples/golden/market-structure-and-trading/document.lcl.xml
 ```
 
-In **Essence of Derivatives**, press **Play**. Watch the numerator expand and the two
-factors of h disappear. Move **Horizontal step h** to 1. The secant has slope 1.5.
+In **Essence of Derivatives**, press **Play**. Watch the identified terms move through the
+three compiler-checked formulas. Move **Horizontal step h** to 1. The secant has slope 1.5.
 Move it to 0. The points coincide, the quotient is undefined and the limiting line has
 slope 1. The notice beside the equation names the check and the condition on cancellation.
-The checker compares the coefficients for a quadratic. It makes no claim about a
-different function.
+The checker compares all coefficients of the authored polynomial, through degree 8. A false
+formula does not compile. The gallery and the story use the same frame constructor, so the
+marks also stay equal after seeking backward and recording the gallery again.
 
 In **Market Structure and Trading**, move **Completed candles** to 5. A dot above the
 candle marks a close above the three preceding highs. No trade has opened. At 6 the

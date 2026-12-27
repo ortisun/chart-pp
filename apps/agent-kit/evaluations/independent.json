@@ -1,0 +1,87 @@
+{
+  "product": {
+    "form": "overview",
+    "slides": 8,
+    "view": "states-payment-status",
+    "claims": [
+      {
+        "text": "A partial refund leaves the payment in captured status.",
+        "record": "src-payments-refund-payment"
+      },
+      {
+        "text": "The status changes to refunded when cumulative refunds equal the captured amount.",
+        "record": "src-payments-refund-payment"
+      },
+      {
+        "text": "The refund accumulation test covers both the partial captured status and the final refunded status.",
+        "record": "test-payments-refunds-add-up-to-at-most-the-captured-amount"
+      }
+    ]
+  },
+  "operations": {
+    "form": "walkthrough",
+    "slides": 12,
+    "view": "every-request",
+    "claims": [
+      {
+        "text": "After reading the body the server sends the store method URL and body to route.",
+        "record": "src-server-create-payment-server"
+      },
+      {
+        "text": "Routing errors go to answerError and every resulting answer goes to send.",
+        "record": "src-server-create-payment-server"
+      },
+      {
+        "text": "Route returns 404 when the first path segment is not payments.",
+        "record": "src-server-route"
+      },
+      {
+        "text": "Route returns 404 when the path has more than three segments.",
+        "record": "src-server-route"
+      },
+      {
+        "text": "Route returns 404 when the requested payment identifier is absent from the store.",
+        "record": "src-server-route"
+      },
+      {
+        "text": "For an existing payment a POST to an unknown action returns 404.",
+        "record": "src-server-route"
+      },
+      {
+        "text": "The interface test confirms that only create read authorize capture and refund operations are supported.",
+        "record": "test-openapi-the-server-answers-every-operation-the-interface"
+      }
+    ]
+  },
+  "development": {
+    "form": "walkthrough",
+    "slides": 20,
+    "view": "decision-capture",
+    "claims": [
+      {
+        "text": "The payment status must be authorized before capture.",
+        "record": "src-payments-capture-payment"
+      },
+      {
+        "text": "The capture amount defaults to the authorized payment amount.",
+        "record": "src-payments-capture-payment"
+      },
+      {
+        "text": "The capture amount must be a positive whole number no greater than one hundred million.",
+        "record": "src-money-check-amount"
+      },
+      {
+        "text": "The capture amount cannot exceed the authorized payment amount.",
+        "record": "src-payments-capture-payment"
+      },
+      {
+        "text": "Capture changes the status to captured so a second capture fails the authorized status check.",
+        "record": "src-payments-capture-payment"
+      },
+      {
+        "text": "The captured payment cannot be captured again test covers repeat capture.",
+        "record": "test-payments-a-captured-payment-cannot-be-captured-again"
+      }
+    ]
+  }
+}

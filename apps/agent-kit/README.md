@@ -23,7 +23,7 @@ apps/agent-kit/
     write-a-story/SKILL.md       from a subject to the offline file a person opens
     review-the-deck/SKILL.md     read a story as it plays, and report what to change
     name-and-explain/SKILL.md    titles, labels and descriptions of a discovered story, from facts
-    correct-a-drawing/SKILL.md   rename or hide a box of a generated drawing, by overrides
+    correct-a-drawing/SKILL.md   rename, hide, merge or classify boxes, by overrides
 ```
 
 | Skill | Use it when | Tools it calls |
@@ -34,15 +34,16 @@ apps/agent-kit/
 | `write-a-story` | A person asks to explain or present a subject, and no document of it exists | `guide`, `draft`, `validate`, `storyboard`, `build`, `propose` |
 | `review-the-deck` | A story exists and must be checked for its audience | `validate`, `storyboard`, `guide`, `build`, `propose` |
 | `name-and-explain` | A discovered story shows names of the code where a person needs words | `flows`, `facts`, `storyboard`, `propose`, `validate`, `discover` |
-| `correct-a-drawing` | A generated drawing shows a wrong name, or a part the audience does not need | `storyboard`, `facts`, `propose`, `validate` |
+| `correct-a-drawing` | A generated drawing groups code incorrectly, shows a wrong name or shows too much | `storyboard`, `facts`, `propose`, `validate` |
 
 ## Limits
 
 `resolve-a-gap` can document a gap and propose an evidence note. A traced step
 changes only when the facts change.
 
-`correct-a-drawing` renames and hides. Merging two boxes and saying that a class is a store
-are not in the language yet, and the skill says so to the person.
+`correct-a-drawing` renames and hides, merges generated entities into one visible box and
+draws a generated class as a store. A merge keeps both discovered entities and their
+evidence while the drawing and its actions use the receiving identifier.
 
 ## The four rules
 

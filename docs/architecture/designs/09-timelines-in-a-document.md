@@ -3,27 +3,31 @@ title: "Design 9: Timelines in a document"
 type: design
 area: architecture
 number: 9
-status: drafted
+status: partly-built
 date: 2026-12-12
-summary: "A timeline enters a document as LCL compiled into the plan: signals and bindings for updaters, kinds from official libraries, no code in the player. Built in milestone 5."
+summary: "A timeline enters a document as LCL compiled into the plan: signals and bindings for updaters, kinds from official libraries, no code in the player. Its bounded polynomial vocabulary is built."
 ---
 
 # Design 9: Timelines in a document
 
-*   **Status:** Drafted and decided on 2026-12-12 by an agent under the owner's delegation,
+*   **Status:** Partly built on 2026-12-27 after it was drafted and decided on 2026-12-12 by an agent under the owner's delegation,
     after three independent expert reviews, of language design, of architecture and
     security, and of tools for explanatory animation, which reached the same answer apart
     ([decision record 15](../decisions/0015-a-timeline-enters-a-document-as-lcl-and-runs-no-code.md)).
     It answers [design 7, question 1](07-the-animation-engine.md#6-open-questions). Build
-    step 1, this page and the record, is done; nothing else is built.
-*   **What works:** nothing a user can run. A timeline is still a program in TypeScript built
-    into the player's page, and a document cannot hold one
-    ([the animation engine](../animation-engine.md#what-it-is-not)).
+    steps 1 through 5 are built for the bounded polynomial vocabulary. Decision 10's TeX
+    representation is not built; proposed decision record 53 would replace it with the
+    identified text terms the implementation uses.
+*   **What works:** a document imports `lonely-chart/math`, compiles axes, a degree-eight
+    polynomial function, a secant, a number and identified formula terms into the plan, and
+    plays four scenes with live controls. The compiler proves an exact formula identity,
+    labels a match within floating-point roundoff `numerical`, refuses `unverified`, and the
+    runtime refuses an untrusted plan past the same limits. The gallery records through the
+    same parameterized frame function as direct playback.
 *   **Owner's request:** [the brief of the delegated decisions](../../project/briefs/2026-12-11-the-owner-delegates-the-pending-decisions.md):
     "Inside milestone 2, design 7's first question is answered on paper", and the owner's
     words of that day, "Decida por mim. Use os melhores experts na decisao."
-*   **The page for a user:** none yet. The guide page is written with build step 3, in
-    milestone 5.
+*   **The page for a user:** [Write a mathematics study](../../guide/language/write-a-mathematics-study.md).
 
 ## 1. Goals
 
@@ -223,6 +227,19 @@ step 3.
     need a view of their own. Answered when a golden presentation needs a solid.
 
 ## 7. What the build changed
+
+*   **Build steps 3 through 5** are built on 2026-12-27. The official library has axes,
+    function, secant, number and formula components; the compiler lowers the typed study,
+    accepts finite polynomials through degree eight, proves exact identified terms by
+    coefficient equality, labels a roundoff-only match `numerical` and refuses an
+    `unverified` step. Essence of Derivatives keeps four scenes and the two live inputs.
+    `mathMarks` is the pure frame function for direct story playback and for the gallery's
+    parameterized `constructMathStudy`; tests compare the compiled study with the gallery,
+    every sampled frame forward and backward, and a fresh recording. The runtime separately
+    checks the compiler's counts and numeric bounds before drawing a plan supplied directly.
+    Formula terms use the deterministic text renderer rather than the TeX representation
+    anticipated here, as [proposed decision record 53](../decisions/0053-a-formula-is-identified-checked-terms-and-needs-no-typesetting-runtime.md)
+    records.
 
 *   **Build step 2** is built in the compiler on 2026-12-12: expressions are read, checked
     and written into the plan as trees, with the signals of the model

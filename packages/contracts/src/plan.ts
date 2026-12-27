@@ -908,6 +908,10 @@ export interface View {
    */
   market?: Market | null;
   /**
+   * Declarative objects of `lonely-chart/math`, when the canvas uses that library.
+   */
+  math?: Math | null;
+  /**
    * Its other fields, such as `size` or `background`, typed by the schema, in the order of
    * the schema, then the keys it does not know in the order written.
    */
@@ -1245,6 +1249,215 @@ export interface Candle {
   time: number;
 }
 /**
+ * A declarative mathematics canvas made from the official `lonely-chart/math` components.
+ *
+ * This interface was referenced by `Plan`'s JSON-Schema
+ * via the `definition` "Math".
+ */
+export interface Math {
+  axes: MathAxes;
+  /**
+   * Formula stages with stable occurrence identifiers.
+   */
+  formulas: MathFormula[];
+  function: MathFunction;
+  number: MathNumber;
+  secant: MathSecant;
+}
+/**
+ * Coordinate axes.
+ */
+export interface MathAxes {
+  /**
+   * Top-left corner in scene units.
+   *
+   * @minItems 2
+   * @maxItems 2
+   */
+  at: [number, number];
+  /**
+   * Entity identifier.
+   */
+  id: string;
+  /**
+   * Width and height in scene units.
+   *
+   * @minItems 2
+   * @maxItems 2
+   */
+  size: [number, number];
+  /**
+   * Lowest value, highest value and tick interval of x.
+   *
+   * @minItems 3
+   * @maxItems 3
+   */
+  x: [number, number, number];
+  /**
+   * Lowest value, highest value and tick interval of y.
+   *
+   * @minItems 3
+   * @maxItems 3
+   */
+  y: [number, number, number];
+}
+/**
+ * A displayed formula, its identified terms and the compiler's check.
+ *
+ * This interface was referenced by `Plan`'s JSON-Schema
+ * via the `definition` "MathFormula".
+ */
+export interface MathFormula {
+  /**
+   * Name of the checker that produced `status`.
+   */
+  checker: string;
+  /**
+   * Condition of a conditional step.
+   */
+  condition?: string | null;
+  /**
+   * `rise` or `slope`, the polynomial this formula is equivalent to.
+   */
+  equivalentTo: string;
+  /**
+   * Entity identifier.
+   */
+  id: string;
+  /**
+   * Formula stage from zero through seven.
+   */
+  stage: number;
+  /**
+   * `verified`, `conditional`, `numerical` or `unverified`.
+   */
+  status: string;
+  /**
+   * Displayed terms in order.
+   */
+  terms: MathTerm[];
+  value: Binding1;
+}
+/**
+ * One occurrence of a term in a formula.
+ *
+ * This interface was referenced by `Plan`'s JSON-Schema
+ * via the `definition` "MathTerm".
+ */
+export interface MathTerm {
+  /**
+   * Identifier that survives a morph between formulas.
+   */
+  id: string;
+  /**
+   * Text drawn for this occurrence.
+   */
+  text: string;
+}
+/**
+ * A binding as the plan carries it: the expression as written, and its tree.
+ */
+export interface Binding1 {
+  /**
+   * The expression as the document writes it, with its `=`.
+   */
+  expression: string;
+  tree: Expression;
+}
+/**
+ * The function plotted on the axes.
+ */
+export interface MathFunction {
+  /**
+   * Polynomial coefficients in ascending order.
+   */
+  coefficients: number[];
+  /**
+   * Lowest and highest sampled input.
+   *
+   * @minItems 2
+   * @maxItems 2
+   */
+  domain: [number, number];
+  /**
+   * Entity identifier.
+   */
+  id: string;
+  /**
+   * Label beside the curve.
+   */
+  label: string;
+  /**
+   * Identifier of its axes.
+   */
+  on: string;
+  value: Binding2;
+  /**
+   * Bound variable.
+   */
+  variable: string;
+}
+/**
+ * A binding as the plan carries it: the expression as written, and its tree.
+ */
+export interface Binding2 {
+  /**
+   * The expression as the document writes it, with its `=`.
+   */
+  expression: string;
+  tree: Expression;
+}
+/**
+ * The number that reads the secant's slope.
+ */
+export interface MathNumber {
+  /**
+   * Decimal places from zero through six.
+   */
+  decimals: number;
+  /**
+   * Entity identifier.
+   */
+  id: string;
+  /**
+   * Words before the number.
+   */
+  prefix: string;
+  /**
+   * Mathematical object whose value it shows.
+   */
+  source: string;
+}
+/**
+ * The secant driven by an input signal.
+ */
+export interface MathSecant {
+  /**
+   * Input at which the derivative is studied.
+   */
+  at: number;
+  /**
+   * Identifier of the function.
+   */
+  curve: string;
+  /**
+   * Entity identifier.
+   */
+  id: string;
+  /**
+   * Identifier of the axes.
+   */
+  on: string;
+  /**
+   * Input signal for the horizontal displacement.
+   */
+  run: string;
+  /**
+   * Input signal that chooses the formula stage.
+   */
+  stage: string;
+}
+/**
  * What the document is: its identifier, its title and its language.
  *
  * This interface was referenced by `Plan`'s JSON-Schema
@@ -1286,6 +1499,138 @@ export interface Drawing1 {
    * @maxItems 4
    */
   view_box: [number, number, number, number];
+}
+/**
+ * Coordinate ranges and the rectangle in which they are drawn.
+ *
+ * This interface was referenced by `Plan`'s JSON-Schema
+ * via the `definition` "MathAxes".
+ */
+export interface MathAxes1 {
+  /**
+   * Top-left corner in scene units.
+   *
+   * @minItems 2
+   * @maxItems 2
+   */
+  at: [number, number];
+  /**
+   * Entity identifier.
+   */
+  id: string;
+  /**
+   * Width and height in scene units.
+   *
+   * @minItems 2
+   * @maxItems 2
+   */
+  size: [number, number];
+  /**
+   * Lowest value, highest value and tick interval of x.
+   *
+   * @minItems 3
+   * @maxItems 3
+   */
+  x: [number, number, number];
+  /**
+   * Lowest value, highest value and tick interval of y.
+   *
+   * @minItems 3
+   * @maxItems 3
+   */
+  y: [number, number, number];
+}
+/**
+ * One bounded polynomial function of one variable.
+ *
+ * This interface was referenced by `Plan`'s JSON-Schema
+ * via the `definition` "MathFunction".
+ */
+export interface MathFunction1 {
+  /**
+   * Polynomial coefficients in ascending order.
+   */
+  coefficients: number[];
+  /**
+   * Lowest and highest sampled input.
+   *
+   * @minItems 2
+   * @maxItems 2
+   */
+  domain: [number, number];
+  /**
+   * Entity identifier.
+   */
+  id: string;
+  /**
+   * Label beside the curve.
+   */
+  label: string;
+  /**
+   * Identifier of its axes.
+   */
+  on: string;
+  value: Binding2;
+  /**
+   * Bound variable.
+   */
+  variable: string;
+}
+/**
+ * A numeric readout of another mathematical object.
+ *
+ * This interface was referenced by `Plan`'s JSON-Schema
+ * via the `definition` "MathNumber".
+ */
+export interface MathNumber1 {
+  /**
+   * Decimal places from zero through six.
+   */
+  decimals: number;
+  /**
+   * Entity identifier.
+   */
+  id: string;
+  /**
+   * Words before the number.
+   */
+  prefix: string;
+  /**
+   * Mathematical object whose value it shows.
+   */
+  source: string;
+}
+/**
+ * A secant that becomes the limiting tangent at a zero run.
+ *
+ * This interface was referenced by `Plan`'s JSON-Schema
+ * via the `definition` "MathSecant".
+ */
+export interface MathSecant1 {
+  /**
+   * Input at which the derivative is studied.
+   */
+  at: number;
+  /**
+   * Identifier of the function.
+   */
+  curve: string;
+  /**
+   * Entity identifier.
+   */
+  id: string;
+  /**
+   * Identifier of the axes.
+   */
+  on: string;
+  /**
+   * Input signal for the horizontal displacement.
+   */
+  run: string;
+  /**
+   * Input signal that chooses the formula stage.
+   */
+  stage: string;
 }
 /**
  * The model of the document, which every view shows a part of.
