@@ -1082,7 +1082,6 @@ export function createRenderer(svg: SVGSVGElement, initial: Theme): Renderer {
         const element = make(mark.kind);
         element.dataset["key"] = mark.key;
         if (mark.kind === "text") {
-          element.setAttribute("text-anchor", "middle");
           // Spaces at the ends of a line are part of it.
           element.setAttribute("xml:space", "preserve");
         }
@@ -1121,6 +1120,7 @@ export function createRenderer(svg: SVGSVGElement, initial: Theme): Renderer {
   }
 
   function drawText(element: SVGTextElement, mark: Extract<Mark, { kind: "text" }>): void {
+    setAttribute(element, "text-anchor", mark.anchor ?? "middle");
     setAttribute(element, "transform", `matrix(${mark.matrix.join(" ")})`);
     setAttribute(element, "font-size", String(mark.fontSize));
     setAttribute(element, "font-family", mark.family === "mono" ? theme.monoFamily : theme.fontFamily);

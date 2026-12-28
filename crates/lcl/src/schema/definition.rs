@@ -141,7 +141,14 @@ const fn optional(name: &'static str, ty: Type) -> Field {
 }
 
 pub const EASINGS: &[&str] = &["linear", "ease-in", "ease-out", "ease-in-out"];
-pub const SHAPES: &[&str] = &["rectangle", "ellipse", "diamond", "text", "line"];
+pub const SHAPES: &[&str] = &[
+    "rectangle",
+    "ellipse",
+    "diamond",
+    "text",
+    "line",
+    "cylinder",
+];
 /// How a connector runs between its boxes: in a straight line, at right angles, or in a curve
 /// that leaves and enters as an elbow does.
 pub const CONNECTORS: &[&str] = &["straight", "elbow", "curved"];
@@ -286,6 +293,8 @@ pub static ENTITY_OVERRIDE: ObjectSchema = ObjectSchema {
         required("id", Type::Identifier),
         optional("title", Type::Text).basic(),
         optional("description", Type::Text).basic(),
+        optional("shape", Type::Choice(SHAPES)).basic(),
+        optional("merge-into", Type::Identifier),
     ],
 };
 
@@ -451,6 +460,47 @@ pub static SIGNAL: ObjectSchema = ObjectSchema {
     ],
 };
 
+pub static DERIVATIVE: ObjectSchema = ObjectSchema {
+    name: "derivative",
+    fields: &[
+        required("run", Type::Identifier),
+        required("stage", Type::Identifier),
+        required("coefficient", Type::Number),
+        required("point", Type::Number),
+    ],
+};
+
+pub static MARKET: ObjectSchema = ObjectSchema {
+    name: "market",
+    fields: &[
+        required("clock", Type::Identifier),
+        required("instrument", Type::Text),
+        required("venue", Type::Text),
+        required("currency", Type::Text),
+        required("zone", Type::Choice(&["UTC"])),
+        required("calendar", Type::Text),
+        required("interval", Type::Number),
+        required("license", Type::Text),
+        required("source", Type::Choice(&["synthetic"])),
+        required("risk", Type::Number),
+        required("reward", Type::Number),
+        required("fee", Type::Number),
+        required("slippage", Type::Number),
+        required("candles", Type::List(&Type::Object(&CANDLE))),
+    ],
+};
+
+pub static CANDLE: ObjectSchema = ObjectSchema {
+    name: "candle",
+    fields: &[
+        required("time", Type::Number),
+        required("open", Type::Number),
+        required("high", Type::Number),
+        required("low", Type::Number),
+        required("close", Type::Number),
+    ],
+};
+
 pub static CANVAS: ObjectSchema = ObjectSchema {
     name: "view",
     fields: &[
@@ -459,6 +509,8 @@ pub static CANVAS: ObjectSchema = ObjectSchema {
         optional("size", Type::Size).basic(),
         optional("background", Type::Color).basic(),
         optional("layout", Type::Choice(LAYOUT_DIRECTIONS)),
+        optional("derivative", Type::Object(&DERIVATIVE)),
+        optional("market", Type::Object(&MARKET)),
         optional("appearances", Type::List(&Type::Object(&CANVAS_APPEARANCE))),
         optional("hooks", Type::List(&Type::Object(&HOOK))),
     ],
@@ -499,6 +551,28 @@ pub static CANVAS_APPEARANCE: ObjectSchema = ObjectSchema {
         optional("from-side", Type::Choice(SIDES)),
         optional("to-side", Type::Choice(SIDES)),
         optional("locked", Type::Boolean),
+        // The stored vocabulary of lonely-chart/math (design 9). The semantic pass accepts
+        // these only on entities of the matching official component.
+        optional("x-range", Type::List(&Type::Number)),
+        optional("y-range", Type::List(&Type::Number)),
+        optional("on", Type::Reference),
+        optional("variable", Type::Identifier),
+        optional("curve", Type::Text),
+        optional("domain", Type::Range),
+        optional("label", Type::Text),
+        optional("curve-ref", Type::Reference),
+        optional("at-x", Type::Number),
+        optional("run", Type::Reference),
+        optional("stage", Type::Reference),
+        optional("formula-stage", Type::Number),
+        optional("source", Type::Reference),
+        optional("prefix", Type::Text),
+        optional("decimals", Type::Number),
+        optional("checker", Type::Choice(&["polynomial-coefficients"])),
+        optional("equivalent-to", Type::Choice(&["rise", "slope"])),
+        optional("condition", Type::Text),
+        optional("terms", Type::List(&Type::Text)),
+        optional("term-ids", Type::List(&Type::Identifier)),
     ],
 };
 
@@ -692,6 +766,7 @@ pub static SCENE: ObjectSchema = ObjectSchema {
     fields: &[
         required("id", Type::Identifier),
         optional("title", Type::Text).basic(),
+        optional("description", Type::Text).basic(),
         optional("view", Type::Reference).basic(),
         optional("covers", Type::List(&Type::Reference)),
         optional("actions", Type::List(&Type::Action)),

@@ -25,6 +25,7 @@ each rule with its reason.
 | `title` before `id` | `id` first | Keys follow the schema, which puts the identifier first |
 | Four spaces, or a sequence at the column of its key | Two spaces, the sequence under its key | One indentation |
 | `title: 'A story'` | `title: A story` | Quotes only when the parser needs them |
+| A quoted expression such as `"=max(width"` in a list | The quotes stay while a parenthesis is open | Removing them would report a split at a comma and change the diagnostic |
 | `title: '#1 in the list'` | `title: "#1 in the list"` | Without quotes, `#` would start a comment |
 | `{title: B,id: a}` | `{id: a, title: B}` | One spacing in a collection on one line |
 | `value      # note` | `value # note` | A comment one space after its value |
@@ -208,6 +209,7 @@ its end, which are line feeds of its value; the formatter keeps them now
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Keep the diagnostic of an unfinished quoted expression in a list. |
 | 2026-12-12 | A document of XML is written in the canonical XML of [the mapping](../../reference/xml.md#the-mapping), and keeps its spelling ([decision record 39](../../architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md)). |
 | 2026-12-11 | A block scalar keeps the blank lines at its start and those that `+` keeps at its end; the fuzzer checks the formatter on every run ([the note](../../verification/2026-12-11-the-fuzzer.md)). |
 | 2026-12-11 | First written, with the command `fmt`. |

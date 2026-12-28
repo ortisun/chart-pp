@@ -16,6 +16,29 @@ The page builds such a document over the sample payment platform, regenerates th
 after a function is renamed, and shows what the compiler reports when a correction names
 nothing.
 
+## Start with one command
+
+From the repository root, choose a folder that does not exist.
+
+```bash
+lonely-chart init examples/repositories/payment-platform --out target/payments --form overview
+lonely-chart build --html target/payments/document.lcl.xml
+```
+
+Open `target/payments/document.html`. To change its title, edit the `document` element of
+`target/payments/document.lcl.xml` and build again. This file belongs to you. Its
+`generated` element names the layer where discovery wrote the model and the scenes.
+
+When the source changes, repeat the presentation options and update only that layer.
+
+```bash
+lonely-chart discover examples/repositories/payment-platform --form overview --regenerate --out target/payments/generated/payment-platform.lcl.xml
+lonely-chart validate target/payments
+```
+
+Validation reports `Checked 2 files: no problems.` The following sections show how to
+make the same arrangement by hand and add your own overrides and scenes.
+
 ## How the files are laid out
 
 A story's folder holds two kinds of file:
@@ -88,6 +111,9 @@ overrides:
       - id: capture-payment
         title: Capture the payment
         description: Takes at most the authorized amount, and only once.
+        shape: cylinder
+      - id: get-payment
+        merge-into: capture-payment
   views:
     - id: code
       appearances:
@@ -133,16 +159,18 @@ Checked 2 files: no problems. Built 1 plan.
 ```
 
 One plan is written, for your document. The layer has none of its own, since it is played
-through the document that reads it. In the plan, the entity `capture-payment` has your
-title and description, its box reads "Capture", and the box of `GET /payments/{id}` is not
-drawn. Your story comes first, then the generated story `main`, with the box hidden from it
-too.
+through the document that reads it. In the plan, the entity `capture-payment` has your title
+and description and its box is the cylinder of a store. `GET /payments/{id}` joins that box,
+so their evidence is available on `capture-payment`, their arrows end there and a relation
+between the two becomes internal. Both entities and every record remain in the model. Your
+story comes first, then the generated story `main`, with the same merge and hidden
+appearance.
 
 ## What an override may change
 
 | Under `overrides` | Each item names | The keys it may change |
 |---|---|---|
-| `model.entities` | a generated entity, by `id` | `title`, `description` |
+| `model.entities` | a generated entity, by `id` | `title`, `description`, `shape`, `merge-into` |
 | `model.relations` | a generated relation, by `id` | `label` |
 | `evidence` | a generated record, by `id` | `note` |
 | `views` | a generated view, by `id`, and under `appearances` an appearance, by `entity` or `relation` | `text`, `hidden` |
@@ -153,8 +181,17 @@ hidden box, and takes the hidden name out of the actions of the generated storie
 that view. Nothing is deleted from the model: a hidden entity stays in the plan, and a view
 of your own may still show it.
 
+`shape` changes every canvas that shows the generated entity, including a canvas the author
+writes. Use `cylinder` to say that a
+class or component represents a store, and `rectangle` to restore the ordinary box. A
+`merge-into` names the receiving generated entity. It redirects relations and actions,
+unites the evidence on the receiving entity without repetition and leaves both discovered
+entities and every relation in the model. Relations that become internal are not drawn.
+Chains end at the last receiving entity; a cycle and a merge into the same entity are
+refused with `LCL-R050`.
+
 Any other key is refused by the schema, with the keys it accepts. Raising the class of a
-claim, and moving or resizing a generated box, are not in this first cut.
+claim, and moving or resizing a generated box, are not built.
 
 ## Regenerate after the code changes
 
@@ -221,6 +258,9 @@ has, which `LCL-R050` then reports in your document.
 | `` error[LCL-R049]: The generated layer `generated/payment-platform.lcl.xml` holds `overrides`, ... `` | The layer has a problem, or was edited by hand | Run `lonely-chart validate generated/payment-platform.lcl.xml`, and write the layer again with `discover` |
 | `` error[LCL-R049]: The story's folder holds the generated layer of `payment-platform` twice, ... `` | The folder holds the layer as `.lcl.xml` and as `.lcl`, as after a `convert` | Keep the one the last discovery wrote, and remove the other |
 | `` error[LCL-R050]: No generated layer has the entity `capture`. ... `` | The override names an identifier the layer does not have | Copy the identifier from the layer |
+| `` error[LCL-R050]: No generated layer has the merge target entity `payments`. `` | `merge-into` names an identifier the layer does not have | Copy the receiving identifier from the layer |
+| `` error[LCL-R050]: The entity `payments` cannot merge into itself. `` | The leaving and receiving boxes are the same | Remove the merge or name a different receiving box |
+| `` error[LCL-R050]: Merging the entity `a` reaches a cycle at `a`. ... `` | Two or more merges lead back to the first entity | Point every merged entity toward one final box |
 | `` error[LCL-R051]: The entity `issuer` is written in this document, not in a generated layer. ... `` | The override names an object of your own | Change it where you wrote it |
 | `` error[LCL-R002]: The entity `capture-payment` is already overridden. ... `` | Two overrides of one object | Write its changes in one override |
 | `` error: `--regenerate` replaces a generated layer: name it with `--out`. `` | `--regenerate` without the layer | Give `--out generated/<repository>.lcl.xml` |
@@ -284,6 +324,8 @@ not written in your file: the studio does not edit it there.
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Merge generated boxes and draw a generated class as a store without losing its records. |
+| 2026-12-26 | Start an editable story with `init` and regenerate its layer. |
 | 2026-12-12 | Discovery writes the layer in XML, `generated/<repository>.lcl.xml`; a layer of YAML is still read and regenerated in YAML, and a folder that holds both is refused ([decision record 43](../../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)). The runs were made again on 2026-12-12. |
 | 2026-12-12 | A document is `.lcl.xml`, in XML, or `.lcl`, in YAML, and both are read ([decision record 39](../../architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md)). |
 | 2026-12-12 | Regenerate after the code changes, with `discover --regenerate`. |

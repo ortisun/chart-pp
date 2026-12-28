@@ -24,7 +24,7 @@ const root = document.getElementById("app") as HTMLElement;
 const named = themeOfAddress(location.search);
 let themeName: ThemeName = named ?? preferredTheme(matchMedia);
 /** Whether the page is a frame of another page, which asks for it with `?embed`. */
-const inAnotherPage = embeddedOfAddress(location.search);
+const inAnotherPage = root.hasAttribute("data-start-scene") || embeddedOfAddress(location.search);
 let player: Player | null = null;
 // Each request for a plan takes the next number; a slower one that finds a later number gives
 // way, so a plan dropped while the address loads is not replaced when the load ends.
@@ -91,6 +91,9 @@ function start(plan: Plan): void {
   const next = new Player(root, plan, rendererTheme(themeName), { reducedMotion, pictures: embeddedPictures(), images, embedded: inAnotherPage });
   player?.dispose();
   player = next;
+  // A team preview can open at the presenter's scene. The plan still chooses the path.
+  const startScene = root.dataset.startScene;
+  if (startScene) next.jump(startScene);
   document.title = `${plan.document.title} · lonely-chart`;
   const header = root.querySelector<HTMLElement>(".lc-header");
   if (editor && header) editor.attach(header);

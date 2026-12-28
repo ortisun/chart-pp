@@ -171,7 +171,7 @@ the commands that read the repository; the compiler checks the form of evidence 
 opens a repository ([decision record 32](decisions/0032-a-story-cites-its-evidence-in-the-document.md),
 [design 26](designs/26-from-a-repository-to-a-story.md)). Built in the language and the plan;
 `lonely-chart discover` writes records for the source, the operations and the tests of a
-repository of TypeScript, each `unverified` or `documented`
+repository of TypeScript or Python, each `unverified` or `documented`
 ([decision record 33](decisions/0033-discovery-reads-typescript-with-tree-sitter-in-a-crate-of-its-own.md)),
 `discover --regenerate` writes `stale`, and `explore` runs the tests in the sandbox for
 `test-backed` and, with `--capture`, drives a headless Chromium in the same sandbox for
@@ -280,7 +280,7 @@ and the license of each package and version is checked when it is added.
 | Mermaid | Ingested adapter | MIT | Not adopted on 2026-12-12: the compiler reads the subset of flowcharts and sequence diagrams that fixture 11 and the Kubernetes golden presentation need with a reader of its own, so no Mermaid code runs or ships, where the library would add 1.66 megabytes with gzip to every player ([decision record 29](decisions/0029-a-mermaid-file-is-read-by-a-subset-reader-in-the-compiler.md), [the spike](../verification/2026-12-11-the-mermaid-spike.md)). The notation stays: a Mermaid file is a source a view draws |
 | MathJax (`@mathjax/src` and `@mathjax/mathjax-newcm-font`) | Typesetting TeX into outlines for the animation engine, behind a port, in the module `@lonely-chart/visual-runtime/mathjax` only | Apache-2.0; the font declares Apache-2.0 and carries no license file, and its glyphs come from New Computer Modern under the GUST Font License | Spike of MathJax 4.1.3 run in Phase 0 ([the note](../verification/2026-12-11-the-math-spike.md)); adopted on 2026-12-11 with the animation engine ([decision record 13](decisions/0013-one-engine-records-timelines-after-manim-in-the-runtime.md)), with the gallery's `formula` and `derivative` as provisional fixtures. Kept out of the offline file of a story until the font's license is confirmed with MathJax ([decision record 9](decisions/0009-the-product-is-open-source-under-the-mit-license.md)) |
 | MathLive, Compute Engine | Math editing, checking | MIT, MIT | Adopt in Phase 3 |
-| Tree-sitter: tree-sitter 0.27 and tree-sitter-typescript 0.23, with tree-sitter-language, streaming-iterator, regex, regex-automata, regex-syntax, aho-corasick, cc, shlex, find-msvc-tools, indexmap, hashbrown, equivalent and foldhash | Reading TypeScript in discovery, in `crates/lcl-discover` | MIT; the others MIT or Apache-2.0, aho-corasick Unlicense or MIT, foldhash Zlib | Adopted on 2026-12-12 with discovery, for the golden presentation Payment Lifecycle and its sample repository ([decision record 33](decisions/0033-discovery-reads-typescript-with-tree-sitter-in-a-crate-of-its-own.md)). Compiles C with `cc`, so only the command line depends on it, checked by `make boundaries` |
+| Tree-sitter: tree-sitter 0.27, tree-sitter-python 0.25 and tree-sitter-typescript 0.23, with tree-sitter-language, streaming-iterator, regex, regex-automata, regex-syntax, aho-corasick, cc, shlex, find-msvc-tools, indexmap, hashbrown, equivalent and foldhash | Reading TypeScript and Python in discovery, in `crates/lcl-discover` | MIT; the others MIT or Apache-2.0, aho-corasick Unlicense or MIT, foldhash Zlib | Adopted on 2026-12-12 with discovery, for the golden presentation Payment Lifecycle and its sample repository ([decision record 33](decisions/0033-discovery-reads-typescript-with-tree-sitter-in-a-crate-of-its-own.md)). The MIT Python grammar entered for the [parcel service](../guide/repository/discover-a-repository.md#trace-a-parcel-in-python) on 2026-12-26. Compiles C with `cc`, so only the command line depends on it, checked by `make boundaries` |
 | SCIP indexers | Repository analysis with types | Apache-2.0 | Phase 2 |
 | Playwright | Screenshots, traces, export rendering | Apache-2.0 | Phase 2 |
 | Excalidraw | Hosted adapter | MIT | Phase 3 for the hosted editor. Its libraries import without any of its code since 2026-12-12: `tools/import_excalidrawlib.py` reads the JSON with Python's own reader ([decision record 30](decisions/0030-an-excalidraw-library-is-imported-by-a-maintainer-tool.md)) |
@@ -290,8 +290,7 @@ and the license of each package and version is checked when it is added.
 | FFmpeg | Video export | LGPL or GPL, by build | Phase 3, as a separate program that the user installs, called by an isolated worker and never bundled |
 | DuckDB | Local analysis of market data | MIT | Phase 3 if the market golden needs it |
 | SymPy | Symbolic checks beyond the browser | BSD | Postponed: a worker in Python enters when a derivation cannot be checked in the browser |
-| PostgreSQL, object storage | Hosted server | PostgreSQL license | Phase 4 |
-| Yjs | Collaboration | MIT | Phase 4 |
+| Node.js, SQLite and pg | [Team service](../operations/run-a-team-server.md), built-in SQLite and optional PostgreSQL client | MIT for pg | Phase 4 |
 | OpenTelemetry | Trace ingestion, and the product's own telemetry | Apache-2.0 | Phase 4 for ingestion |
 | PixiJS, Three.js | GPU and 3D rendering | MIT | Postponed: the animation engine draws solids as projected, sorted and lit faces in SVG. Enters when the frame rate budget fails |
 | Lightweight Charts, ECharts | Financial series | Apache-2.0; Lightweight Charts asks for its attribution and a link to tradingview.com where a chart is shown | Postponed: enters when SVG cannot draw the market golden within budget |
@@ -338,6 +337,8 @@ Each kind of test guards one rule of this page.
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Describe revision storage and the team service. |
+| 2026-12-26 | Add the MIT grammar of Python for the parcel service of design 29. |
 | 2026-12-24 | The clients: an agent learns the language and starts a story as a new file through `lonely-chart mcp`, and the kit of skills is content in `apps/agent-kit/` ([decision record 50](decisions/0050-an-agent-starts-a-story-as-a-new-file-and-changes-one-only-by-a-proposal.md), proposed). |
 | 2026-12-13 | The clients: agents reach the tools through `lonely-chart mcp`, and change a document only by a proposal the person applies ([decision record 49](decisions/0049-an-agent-proposes-a-change-as-a-file-that-only-a-person-applies.md)). |
 | 2026-12-13 | Evidence: the kind `capture` and the class `observed`, written by `explore --capture` with a headless Chromium in the sandbox ([decision record 48](decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md)). |

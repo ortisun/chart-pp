@@ -489,3 +489,5 @@ export {
   type TableOptions,
   type TablePosition,
 } from "./mobject/table.ts";
+export { mathAt, mathMarks } from "./studies.ts";
+export { constructMathStudy } from "./math-timeline.ts";

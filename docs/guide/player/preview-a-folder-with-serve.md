@@ -63,6 +63,9 @@ define lists:
 | **The OSI model, and what TCP/IP implements** · `golden/osi-model/document.lcl.xml` | The player with the story, as in [Play a story](play-a-story.md) |
 | **drafts/payment.lcl** · 1 error: open it to see where | "This document cannot be played", a link back to all documents, and the source open beside it with the error underlined; the story plays as soon as the text compiles |
 
+The list leaves out the layers under `generated/`. Open **Payment Lifecycle** to see
+the author's story together with the layer of the payment platform.
+
 Beside each document, **Open in the studio** opens it in the studio that `serve` carries,
 which follows the file without a reload
 ([Open a document in the studio](../studio/open-a-document-in-the-studio.md)).
@@ -163,6 +166,7 @@ in `If-Match`, or `If-None-Match: *` for a new document.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Keep the generated layer out of the list of stories. |
 | 2026-12-12 | The list shows the golden presentations as `document.lcl.xml`, the documents of XML ([decision record 39](../../architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md)). |
 | 2026-12-12 | The player edits the document beside the story and saves it, and a document with an error opens in the player with its source ([Edit a presentation](edit-a-presentation.md)). |
 | 2026-12-12 | A folder with no document is served, for the studio's home page. |

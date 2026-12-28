@@ -11,15 +11,20 @@ const repository = resolve(import.meta.dirname, "../../..");
 
 /** The documents the tests play, by the name a test asks for. */
 const DOCUMENTS: Record<string, string> = {
+  "high-powers": "tests/fixtures/valid/155-high-powers/document.lcl.xml",
   "osi-model": "examples/golden/osi-model/document.lcl.xml",
   "kubernetes-internals": "examples/golden/kubernetes-internals/document.lcl.xml",
   "refund-journey": "examples/golden/refund-journey/document.lcl.xml",
+  "payment-lifecycle": "examples/golden/payment-lifecycle/document.lcl.xml",
+  "essence-of-derivatives": "examples/golden/essence-of-derivatives/document.lcl.xml",
+  "market-structure-and-trading": "examples/golden/market-structure-and-trading/document.lcl.xml",
   "morph-between-views": "tests/fixtures/valid/05-morph-between-views/document.lcl.xml",
   "checkpoints-and-choices": "tests/fixtures/valid/09-checkpoints-and-choices/document.lcl.xml",
   "expressions-and-signals": "tests/fixtures/valid/10-expressions-and-signals/document.lcl.xml",
   "groups-and-pan": "tests/fixtures/valid/35-groups-and-pan/document.lcl.xml",
   "scene-title": "tests/fixtures/valid/44-scene-title/document.lcl.xml",
   "automatic-layout": "tests/fixtures/valid/55-automatic-layout/document.lcl.xml",
+  "nested-layout": "tests/fixtures/valid/150-nested-layout/document.lcl.xml",
   evidence: "tests/fixtures/valid/96-evidence/document.lcl.xml",
   "asset-on-a-canvas": "tests/fixtures/valid/60-asset-on-a-canvas/document.lcl.xml",
   "product-mark": "tests/fixtures/valid/100-product-mark/document.lcl.xml",

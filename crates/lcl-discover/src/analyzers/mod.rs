@@ -10,12 +10,13 @@
 //! ```
 //! use lcl_discover::analyzers::{all, Analyzer};
 //! let names: Vec<&str> = all().iter().map(|a| a.name()).collect();
-//! assert_eq!(names, ["typescript", "openapi", "manifests", "markdown"]);
+//! assert_eq!(names, ["typescript", "python", "openapi", "manifests", "markdown"]);
 //! ```
 
 pub mod manifests;
 pub mod markdown;
 pub mod openapi;
+pub mod python;
 pub mod typescript;
 
 use std::collections::BTreeMap;
@@ -75,6 +76,7 @@ pub trait Analyzer {
 pub fn all() -> Vec<Box<dyn Analyzer>> {
     vec![
         Box::new(typescript::TypeScript::default()),
+        Box::new(python::Python::default()),
         Box::new(openapi::OpenApi),
         Box::new(manifests::Manifests),
         Box::new(markdown::Markdown::default()),
@@ -88,6 +90,8 @@ pub struct Analyzed {
     pub facts: Facts,
     /// The analyzer of TypeScript, which keeps the legacy reading of its files.
     pub typescript: typescript::TypeScript,
+    /// Python files that also feed the code diagram.
+    pub python: python::Python,
 }
 
 /// Run every analyzer over the texts the sweep gave, mark the inventory, link the names, and
@@ -109,6 +113,7 @@ pub fn run(
         ..Facts::default()
     };
     let mut ts = typescript::TypeScript::default();
+    let mut python = python::Python::default();
     let mut others: Vec<Box<dyn Analyzer>> = vec![
         Box::new(openapi::OpenApi),
         Box::new(manifests::Manifests),
@@ -126,6 +131,8 @@ pub fn run(
         };
         let analyzer: Option<&mut dyn Analyzer> = if ts.claims(file) {
             Some(&mut ts)
+        } else if python.claims(file) {
+            Some(&mut python)
         } else {
             others
                 .iter_mut()
@@ -144,6 +151,7 @@ pub fn run(
         }
     }
     ts.link(&mut facts);
+    python.link(&mut facts);
     for analyzer in &mut others {
         analyzer.link(&mut facts);
     }
@@ -165,6 +173,7 @@ pub fn run(
     Ok(Analyzed {
         facts,
         typescript: ts,
+        python,
     })
 }
 

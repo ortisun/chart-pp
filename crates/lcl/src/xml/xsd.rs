@@ -414,6 +414,8 @@ impl Generator {
         let name = match (&field.ty, split) {
             (Type::Text | Type::Path, _) => return "xs:string".to_owned(),
             (Type::List(Type::Identifier), _) => "Identifiers",
+            (Type::List(Type::Number), _) => "Numbers",
+            (Type::List(Type::Text), _) => "Texts",
             (Type::List(_), _) => "References",
             (Type::Choice(words), _) => return self.choice(field.name, words),
             (ty, _) => simple_name(ty),
@@ -421,6 +423,9 @@ impl Generator {
         self.simple.insert(name);
         if name == "Identifiers" {
             self.simple.insert("Identifier");
+        }
+        if name == "Numbers" {
+            self.simple.insert("Number");
         }
         if matches!(name, "References" | "Targets") {
             self.simple.insert("Reference");
@@ -532,6 +537,13 @@ impl Generator {
                 "Targets" => self.list(name, "What an action acts on: one reference, or several separated by spaces.", "Reference", true),
                 "References" => self.list(name, "References separated by spaces.", "Reference", false),
                 "Identifiers" => self.list(name, "Identifiers separated by spaces.", "Identifier", false),
+                "Numbers" => self.list(name, "Numbers separated by spaces.", "Number", false),
+                "Texts" => {
+                    self.line(2, "<xs:simpleType name=\"Texts\">");
+                    self.documentation(4, "Text terms separated by spaces.");
+                    self.line(4, "<xs:list itemType=\"xs:string\"/>");
+                    self.line(2, "</xs:simpleType>");
+                }
                 "RepositoryPath" => self.pattern(name, "A path inside a repository, relative to its root: parts joined by `/`, none empty, `.` or `..`, no `\\`, no `:` in the first part, and no character that hides or reorders text (LCL-S030).", &format!("{}(/{})*", path_part(":"), path_part(""))),
                 "Revision" => self.pattern(name, "The full hash of a commit: 40 or 64 lowercase hexadecimal characters (LCL-S031).", "[0-9a-f]{40}|[0-9a-f]{64}"),
                 "Operation" => self.pattern(name, "An operation: an HTTP method in capitals, one space and a path from `/`, such as `POST /payments` (LCL-S033).", &format!(r"({}) /[^\s{hidden}]*", crate::evidence::METHODS.join("|"))),

@@ -70,7 +70,7 @@ of the kind `configuration`, is the one file no analyzer reads.
 | `kind` | string | One of [the kinds](#kinds) |
 | `language` | string, absent | The language of a file of source or tests, from the ending of its name, such as `typescript`, `python` or `go`; `typescript-declarations` for `.d.ts` |
 | `lines` | number, absent | The lines of a file of source or tests whose text was read |
-| `read` | string or null | The analyzer that read it: `typescript`, `openapi`, `manifests` or `markdown` ([the analyzers](facts.md#the-analyzers)) |
+| `read` | string or null | The analyzer that read it: `typescript`, `python`, `openapi`, `manifests` or `markdown` ([the analyzers](facts.md#the-analyzers)) |
 | `reason` | string, absent | Why no analyzer read it: one of [the reasons](#reasons) |
 | `modified` | `true`, absent | The content on disk differs from the content the index of Git holds, so its lines are cited as they are on disk and may not hold at the revision |
 
@@ -106,7 +106,7 @@ the first rule that holds wins.
 | `infrastructure` | A `Dockerfile`, a file of Compose, a `.tf` or `.tfvars`, a `Procfile`, a `Makefile`, a `justfile`, a workflow of `.github/workflows/`, `.gitlab-ci.yml`, the settings of Vercel, Netlify or Fly, or YAML or JSON in a folder named `k8s`, `kubernetes`, `helm`, `charts`, `manifests`, `deploy` or `terraform` |
 | `migration` | It is in a folder named `migrations`, `migration` or `migrate`, or is SQL in a folder named `db`, `schema` or `database` |
 | `source` | Its name ends with the ending of a language (`.ts`, `.js`, `.py`, `.go`, `.rs`, `.java`, and about forty more), and it is not a file of tests |
-| `test` | As `source`, in a folder named `test`, `tests` or `__tests__`, or with `.test.` or `.spec.` in its name |
+| `test` | As `source`, in a folder named `test`, `tests` or `__tests__`, or with `.test.` or `.spec.` in its name. Python also accepts `test_*.py` and `*_test.py` |
 | `document` | Markdown, reStructuredText, AsciiDoc, Org, plain text, or a `LICENSE`, `NOTICE`, `AUTHORS`, `README` or `CHANGELOG` with no ending |
 | `asset` | A picture, a font, a sound, a video or a PDF |
 | `configuration` | JSON, YAML, TOML, INI, XML, an `.env` file, a document of LCL, or any other file whose name starts with `.` |
@@ -144,5 +144,6 @@ counted, that the files of a revision add up, and each reason.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Name the Python reader and its two test filename conventions. |
 | 2026-12-13 | `manifests` and `markdown` read the manifests and the documents, and the budget of nodes of the analyzers marks a file `budget` ([the facts](facts.md)). |
 | 2026-12-13 | First written, with the sweep of design 29. |

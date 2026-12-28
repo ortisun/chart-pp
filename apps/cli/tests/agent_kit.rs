@@ -478,7 +478,17 @@ fn the_kit_holds_to_its_rules_against_the_tools_the_server_offers() {
 
     let skills = skills();
     assert!(
-        skills.contains(&"write-a-story".to_owned()),
+        [
+            "write-a-story",
+            "present-the-flows",
+            "fit-an-audience",
+            "resolve-a-gap",
+            "review-the-deck",
+            "name-and-explain",
+            "correct-a-drawing"
+        ]
+        .iter()
+        .all(|name| skills.iter().any(|s| s == name)),
         "the kit has its skills: {skills:?}"
     );
     for folder in &skills {

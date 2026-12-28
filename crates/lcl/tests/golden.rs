@@ -361,3 +361,35 @@ fn the_refund_journey_dives_from_a_sketch_into_its_process_and_rises_back() {
         lengths.iter().sum::<u32>()
     );
 }
+
+#[test]
+fn payment_lifecycle_composes_the_trace_with_the_checkout_and_process() {
+    let plan = golden("payment-lifecycle", &[]);
+    assert!(plan.stories[0].scenes.iter().all(|scene| {
+        scene
+            .description
+            .as_ref()
+            .is_some_and(|words| !words.is_empty())
+    }));
+    assert_eq!(plan.stories[0].id, "payment-lifecycle");
+    assert_eq!(plan.stories[1].id, "flows");
+    assert_eq!(plan.stories[0].scenes.len(), 6);
+    for id in [
+        "containers",
+        "sequence-authorize",
+        "decision-capture",
+        "process",
+    ] {
+        assert!(plan.views.iter().any(|v| v.id == id));
+    }
+    assert!(plan.evidence.iter().any(|e| e.id == "pay-seen"));
+}
+
+#[test]
+fn the_derivative_and_the_market_play_from_signals() {
+    for name in ["essence-of-derivatives", "market-structure-and-trading"] {
+        let story = golden(name, &[]);
+        assert_eq!(story.stories[0].scenes.len(), 4);
+        assert!(story.stories[0].scenes.iter().all(|s| s.duration_ms > 0));
+    }
+}

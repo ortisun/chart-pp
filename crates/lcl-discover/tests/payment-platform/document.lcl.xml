@@ -299,33 +299,139 @@
         <appearance entity="payment-status-captured" node="s_payment_status_captured"/>
       </appearances>
     </mermaid>
+    <canvas id="card-opening" size="1920, 1080">
+      <appearances>
+        <appearance id="card-opening-line-0" shape="text" at="80, 285" size="1760, 120" text="payment-platform flows" font-size="54"/>
+        <appearance id="card-opening-line-1" shape="text" at="80, 415" size="1760, 120" text="Walkthrough at revision 076d833" font-size="36"/>
+        <appearance id="card-opening-line-2" shape="text" at="80, 545" size="1760, 120" text="Analyzers read 14 of 15 files" font-size="36"/>
+        <appearance id="card-opening-line-3" shape="text" at="80, 675" size="1760, 120" text="Payment (5)" font-size="36"/>
+      </appearances>
+    </canvas>
+    <canvas id="card-other-operations" size="1920, 1080">
+      <appearances>
+        <appearance id="card-other-operations-line-0" shape="text" at="80, 415" size="1760, 120" text="Other operations" font-size="54"/>
+        <appearance id="card-other-operations-line-1" shape="text" at="80, 545" size="1760, 120" text="getPayment" font-size="36"/>
+      </appearances>
+    </canvas>
+    <canvas id="card-evidence" size="1920, 1080">
+      <appearances>
+        <appearance id="card-evidence-line-0" shape="text" at="80, 220" size="1760, 120" text="What the story rests on" font-size="54"/>
+        <appearance id="card-evidence-line-1" shape="text" at="80, 350" size="1760, 120" text="0 gaps in calls, 0 unmatched operations, 0 inferred matches" font-size="36"/>
+        <appearance id="card-evidence-line-2" shape="text" at="80, 480" size="1760, 120" text="1 embedded script outside the analysis" font-size="36"/>
+        <appearance id="card-evidence-line-3" shape="text" at="80, 610" size="1760, 120" text="Unread files (Configuration (1))" font-size="36"/>
+        <appearance id="card-evidence-line-4" shape="text" at="80, 740" size="1760, 120" text="Select a module to inspect its source. Discovery does not run the code." font-size="30"/>
+      </appearances>
+    </canvas>
   </views>
   <stories>
-    <story id="main">
+    <story id="flows" title="payment-platform flows">
+      <objectives>
+        <objective id="follow-group-1">
+          <statement>Follow the operations for Payment.</statement>
+        </objective>
+      </objectives>
       <scenes>
-        <scene id="part-1" view="code">
+        <scene id="show-opening" title="payment-platform flows" view="card-opening" covers="follow-group-1">
           <actions>
-            <reveal target="sign-request ask-issuer ask-issuer-calls-sign-request money-error check-amount check-amount-calls-money-error check-currency"/>
+            <reveal target="card-opening-line-0 card-opening-line-1 card-opening-line-2 card-opening-line-3"/>
+            <wait duration="2s"/>
           </actions>
         </scene>
-        <scene id="part-2" view="code">
+        <scene id="show-map" title="Modules and calls" view="map" covers="follow-group-1">
           <actions>
-            <reveal target="check-currency-calls-money-error money money-calls-check-amount money-calls-check-currency payment-error create-payment create-payment-calls-money"/>
+            <reveal target="module-src-config module-src-issuer module-src-main module-src-money module-src-payments module-src-server module-src-store"/>
+            <wait duration="2s"/>
           </actions>
         </scene>
-        <scene id="part-3" view="code">
+        <scene id="show-map-part-2" title="Modules and calls" view="map" covers="follow-group-1">
           <actions>
-            <reveal target="authorize-payment authorize-payment-calls-ask-issuer authorize-payment-calls-payment-error capture-payment capture-payment-calls-check-amount capture-payment-calls-payment-error refund-payment"/>
+            <reveal target="src-issuer-calls-src-config src-payments-calls-src-issuer src-payments-calls-src-money src-server-calls-src-payments src-server-calls-src-store"/>
+            <wait duration="2s"/>
           </actions>
         </scene>
-        <scene id="part-4" view="code">
+        <scene id="show-record-payment" title="The payment record" view="record-payment" covers="follow-group-1">
           <actions>
-            <reveal target="refund-payment-calls-check-amount refund-payment-calls-payment-error create-payment-server route create-payment-server-calls-route route-calls-authorize-payment route-calls-capture-payment"/>
+            <reveal target="payment-record money-record payment-holds-money"/>
+            <wait duration="2s"/>
           </actions>
         </scene>
-        <scene id="part-5" view="code">
+        <scene id="show-states-payment-status" title="Changes to payment status" view="states-payment-status" covers="follow-group-1">
           <actions>
-            <reveal target="route-calls-create-payment route-calls-refund-payment payment-store create-payment-server-calls-payment-store get-payment"/>
+            <reveal target="payment-status-created payment-status-failed payment-status-authorized payment-status-captured payment-status-refunded payment-status-authorized-to-captured payment-status-captured-to-refunded"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-states-payment-status-part-2" title="Changes to payment status" view="states-payment-status" covers="follow-group-1">
+          <actions>
+            <reveal target="payment-status-created-to-authorized payment-status-created-to-failed"/>
+            <wait duration="2s"/>
+          </actions>
+          <choices>
+            <choice label="Continue" scene="show-every-request"/>
+            <choice label="Follow capture" scene="show-sequence-capture"/>
+            <choice label="Follow refund" scene="show-sequence-refund"/>
+          </choices>
+        </scene>
+        <scene id="show-sequence-capture" title="Follow capture" view="sequence-capture" covers="follow-group-1" next="show-every-request">
+          <actions>
+            <reveal target="module-src-server module-src-store module-src-payments src-server-calls-src-store src-server-calls-src-payments"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-sequence-refund" title="Follow refund" view="sequence-refund" covers="follow-group-1" next="show-every-request">
+          <actions>
+            <reveal target="module-src-server module-src-store module-src-payments src-server-calls-src-store src-server-calls-src-payments"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-every-request" title="What every request shares" view="every-request" covers="follow-group-1">
+          <actions>
+            <reveal target="module-src-server"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-sequence-create-payment" title="Follow createPayment" covers="follow-group-1">
+          <actions>
+            <transition to="sequence-create-payment" effect="morph" duration="600ms"/>
+            <reveal target="module-src-server module-src-store module-src-payments module-src-money src-server-calls-src-store src-server-calls-src-payments src-payments-calls-src-money"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-sequence-authorize" title="Follow authorize" covers="follow-group-1">
+          <actions>
+            <transition to="sequence-authorize" effect="morph" duration="600ms"/>
+            <reveal target="module-src-server module-src-store module-src-payments module-src-issuer module-src-config src-server-calls-src-store src-server-calls-src-payments src-payments-calls-src-issuer src-issuer-calls-src-config"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-decision-authorize" title="Decisions in authorize" view="decision-authorize" covers="follow-group-1">
+          <actions>
+            <reveal target="payment-status-failed payment-status-authorized"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-decision-capture" title="How capture differs from authorize" view="decision-capture" covers="follow-group-1">
+          <actions>
+            <reveal target="payment-status-captured"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-decision-refund" title="How refund differs from authorize" view="decision-refund" covers="follow-group-1">
+          <actions>
+            <reveal target="payment-status-refunded payment-status-captured"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-other-operations" title="Other operations" view="card-other-operations" covers="follow-group-1">
+          <actions>
+            <reveal target="card-other-operations-line-0 card-other-operations-line-1"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-evidence" title="What the story rests on" view="card-evidence" covers="follow-group-1">
+          <actions>
+            <reveal target="card-evidence-line-0 card-evidence-line-1 card-evidence-line-2 card-evidence-line-3 card-evidence-line-4"/>
+            <wait duration="2s"/>
           </actions>
         </scene>
       </scenes>

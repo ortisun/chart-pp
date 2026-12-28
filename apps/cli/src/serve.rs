@@ -348,6 +348,11 @@ pub(crate) fn documents(session: &Session) -> Vec<(String, PathBuf)> {
         .unwrap_or_default()
         .into_iter()
         .filter_map(|file| {
+            // The author opens the story that reads a generated layer. Listing
+            // the layer itself would offer a second, machine-owned document.
+            if session.path.is_dir() && lcl::layers::is_layer(&file.to_string_lossy()) {
+                return None;
+            }
             let relative = file.strip_prefix(&base).ok()?;
             let parts: Option<Vec<&str>> = relative
                 .components()
@@ -641,7 +646,22 @@ mod tests {
         assert!(body.contains(
             "<a href=\"studio/?path=golden/osi-model/document.lcl.xml\">Open in the studio</a>"
         ));
-        assert!(body.contains("3 documents. Choose one to play it, or open it in the studio."));
+        assert!(body.contains(
+            "<a href=\"play/golden/payment-lifecycle/document.lcl.xml\">Payment Lifecycle</a>"
+        ));
+        assert!(!body.contains("generated/payment-platform.lcl.xml"));
+        for (slug, title) in [
+            ("essence-of-derivatives", "Essence of Derivatives"),
+            (
+                "market-structure-and-trading",
+                "Market Structure and Trading",
+            ),
+        ] {
+            assert!(body.contains(&format!(
+                r#"<a href="play/golden/{slug}/document.lcl.xml">{title}</a>"#
+            )));
+        }
+        assert!(body.contains("6 documents. Choose one to play it, or open it in the studio."));
         assert!(body.contains("<a href=\"studio/\">Open the studio</a> to start a story"));
         assert!(reply.policy.contains("default-src 'none'"));
     }

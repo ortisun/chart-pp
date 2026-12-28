@@ -93,6 +93,53 @@ A container of a Pod. Its state is the one the kubelet reports for it. It starts
 A crashed container goes from `terminated` to `waiting` while the kubelet waits before it
 restarts it, longer after each crash (the reason `CrashLoopBackOff`), then to `running`.
 
+## `lonely-chart/math` 0.1.0
+
+Components for explanatory mathematics. Needed by Essence of Derivatives.
+
+```yaml
+imports:
+  - library: lonely-chart/math
+    version: 0.1.0
+```
+
+Source: [`libraries/components/math/library.lcl.xml`](https://github.com/ortisun/lonely-chart/blob/develop/libraries/components/math/library.lcl.xml),
+under CC0 1.0.
+
+The components each have one inert state because their mathematical properties, not a
+state transition, determine their marks. The appearances and their bounds are in
+[Write a mathematics study](../guide/language/write-a-mathematics-study.md).
+
+### `axes` Coordinate axes
+
+| State | Text | Goes to |
+|---|---|---|
+| `shown` | `` | None |
+
+### `function` Function of one variable
+
+| State | Text | Goes to |
+|---|---|---|
+| `shown` | `` | None |
+
+### `secant` Secant and limiting tangent
+
+| State | Text | Goes to |
+|---|---|---|
+| `shown` | `` | None |
+
+### `number` Number readout
+
+| State | Text | Goes to |
+|---|---|---|
+| `shown` | `` | None |
+
+### `formula` Formula with identified terms
+
+| State | Text | Goes to |
+|---|---|---|
+| `shown` | `` | None |
+
 ## `lonely-chart/networking` 0.1.1
 
 Components for stories about networks. Needed by the OSI Model.

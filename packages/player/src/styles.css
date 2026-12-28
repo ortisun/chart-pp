@@ -39,7 +39,7 @@ body {
   color: var(--lc-muted);
 }
 
-/* "Export frame": a menu button at the end of the header, its list below it. */
+/* "Export": a menu button at the end of the header, its list below it. */
 .lc-export {
   position: relative;
   display: flex;
@@ -548,7 +548,7 @@ button[aria-pressed="true"]:not(.lc-primary) {
 }
 
 /* The editor of a presentation (design 28): the source on the left of the stage, as the code
-   editor sits in the studio, with a splitter between them. Edit stands before Export frame. */
+   editor sits in the studio, with a splitter between them. Edit stands before Export. */
 .lc-edit-toggle {
   margin-left: auto;
 }
@@ -894,9 +894,15 @@ button[aria-pressed="true"]:not(.lc-primary) {
   .lc-embedded .lc-controls button[aria-keyshortcuts="ArrowLeft"] {
     display: none;
   }
+
+  /* The names of the controls are as wide as the font of the machine draws them. Where one
+     row does not hold them, the last ones go to a second row and none leaves the frame. */
+  .lc-embedded .lc-controls {
+    flex-wrap: wrap;
+  }
 }
 
-/* Present: the two ways into a slide show, before Export frame. */
+/* Present: the two ways into a slide show, before Export. */
 .lc-present {
   display: flex;
   gap: 8px;
@@ -1142,4 +1148,76 @@ button[aria-pressed="true"]:not(.lc-primary) {
   .lc-show-bar {
     transition: none;
   }
+}
+
+/* In reading mode the chapter list becomes the text alongside the same live stage. */
+.lc-prose {
+  display: none;
+}
+.lc-read[aria-pressed="true"] {
+  color: var(--lc-accent);
+  border-color: currentColor;
+}
+.lc-reading:not(.lc-presenting) .lc-main {
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 38vw, 620px);
+}
+.lc-reading .lc-chapters {
+  margin-top: 0;
+}
+.lc-reading:not(.lc-presenting) .lc-side {
+  display: flex;
+  flex-direction: column;
+}
+.lc-reading .lc-chapters {
+  order: -1;
+}
+.lc-reading .lc-chapters li {
+  margin-block-end: 24px;
+}
+.lc-reading .lc-chapters button {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.lc-reading .lc-prose {
+  display: block;
+  margin: 6px 12px 0;
+  max-width: 60ch;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .lc-reading:not(.lc-presenting) .lc-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 55%) minmax(0, 1fr);
+  }
+  .lc-reading:not(.lc-presenting) .lc-stage {
+    flex: 1;
+    height: auto;
+  }
+}
+
+.lc-study:not([hidden]) {
+  display: grid;
+  gap: 12px;
+  order: -2;
+  margin-block-end: 24px;
+  padding-block-end: 18px;
+  border-block-end: 1px solid var(--lc-border);
+}
+.lc-study label {
+  display: grid;
+  gap: 8px;
+}
+.lc-study input {
+  width: 100%;
+}
+.lc-study button[aria-pressed="true"] {
+  color: var(--lc-accent);
+  border-color: currentColor;
+}
+.lc-study output {
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
 }

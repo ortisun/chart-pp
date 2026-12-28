@@ -37,6 +37,7 @@ nav:
           - "Place an asset on a canvas": guide/language/place-an-asset.md
           - "Cite the evidence behind a story": guide/language/cite-evidence.md
           - "Bind a value to a signal": guide/language/bind-a-value-to-a-signal.md
+          - "Write a mathematics study": guide/language/write-a-mathematics-study.md
           - "Build a plan": guide/language/build-a-plan.md
           - "Draw a view from a Mermaid file": guide/language/draw-a-view-from-a-mermaid-file.md
           - "Draw a view from a Draw.io file": guide/language/draw-a-view-from-a-drawio-file.md
@@ -59,6 +60,7 @@ nav:
           - "Browse the showroom": guide/player/browse-the-showroom.md
       - Studio:
           - guide/studio/README.md
+          - "Work with a team": guide/studio/work-with-a-team.md
           - "Start a story from the home page": guide/studio/start-a-story-from-the-home-page.md
           - "Open a document in the studio": guide/studio/open-a-document-in-the-studio.md
           - "Edit a document in code": guide/studio/edit-a-document-in-code.md
@@ -73,6 +75,7 @@ nav:
       - Repository:
           - guide/repository/README.md
           - "Discover a repository": guide/repository/discover-a-repository.md
+          - "Present the flows of a repository": guide/repository/present-the-flows.md
           - "Correct a generated story": guide/repository/correct-a-generated-story.md
           - "Explore a repository": guide/repository/explore-a-repository.md
           - "Work with an agent": guide/repository/work-with-an-agent.md
@@ -90,6 +93,7 @@ nav:
       - "The editor's core": reference/editor.md
       - "The design system": reference/design-system.md
       - "The studio": reference/studio.md
+      - "Team workspaces": reference/team-workspaces.md
       - "The player": reference/player.md
       - "The animation engine": reference/engine.md
       - "Expressions": reference/expressions.md
@@ -110,6 +114,7 @@ nav:
       - "Glossary": reference/glossary.md
   - Operations:
       - operations/README.md
+      - "Run a team server": operations/run-a-team-server.md
       - "Run the usability sessions": operations/run-the-usability-sessions.md
       - "Release a version": operations/release.md
   - Architecture:

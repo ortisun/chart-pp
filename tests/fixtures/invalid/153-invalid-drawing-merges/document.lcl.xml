@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 ../../../../packages/contracts/lcl-1.0.xsd"
+     version="1.0">
+  <document id="invalid-drawing-merges" title="Invalid drawing merges"/>
+
+  <generated>
+    <layer repository="platform"/>
+  </generated>
+
+  <overrides>
+    <model>
+      <entities>
+        <entity id="missing-target" merge-into="ghost"/>
+        <entity id="same-box" merge-into="same-box"/>
+        <entity id="cycle-a" merge-into="cycle-b"/>
+        <entity id="cycle-b" merge-into="cycle-a"/>
+      </entities>
+    </model>
+  </overrides>
+</lcl>

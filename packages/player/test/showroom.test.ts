@@ -23,6 +23,7 @@ import { shownComponents } from "../src/showroom/components.ts";
 import { handTour, hasDive } from "../src/showroom/hooks.ts";
 import { assetDocuments, bindingDocuments, hookDocuments, layoutDocuments, picturesOf, repositoryDocuments } from "../src/golden-stories.ts";
 import { ASSET_FIXTURES, BINDING_FIXTURES, HOOK_FIXTURES, LAYOUT_FIXTURES, REPOSITORY_DOCUMENTS, didacticFindings, didacticLines, storyFeatures } from "../src/showroom/stories.ts";
+import { teamWorkspaceTile } from "../src/showroom/team.ts";
 import { dimmedLabel, swatches } from "../src/showroom/swatches.ts";
 
 const repository = `${resolve(import.meta.dirname, "../../..")}/`;
@@ -261,9 +262,24 @@ describe("the colors of the showroom", () => {
 });
 
 describe("the stories of the showroom", () => {
+  test("show a populated team workspace with presence and review", () => {
+    const tile = teamWorkspaceTile();
+    expect(tile.querySelector("h3")?.textContent).toBe("A shared workspace");
+    expect(tile.textContent).toContain("Follow Ari");
+    expect(tile.textContent).toContain("Can we cite the repeated capture test here?");
+    expect(tile.querySelectorAll("[aria-selected='true']")).toHaveLength(2);
+  });
+
   test("list what each golden presentation uses, the groups and the pan of the OSI Model among it", () => {
     const osi = JSON.parse(inject("plans")["osi-model"] ?? "null") as Plan;
     expect(storyFeatures(osi)).toEqual(["groups", "reveal", "spotlight", "move", "zoom", "pan", "states of a component", "morph", "checkpoints"]);
+  });
+
+  test("identify each interactive study from its compiled view", () => {
+    const math = JSON.parse(inject("plans")["essence-of-derivatives"] ?? "null") as Plan;
+    const market = JSON.parse(inject("plans")["market-structure-and-trading"] ?? "null") as Plan;
+    expect(storyFeatures(math)[0]).toBe("a secant and its limit");
+    expect(storyFeatures(market)[0]).toBe("synthetic market replay");
   });
 
   test("name automatic layout and routed connectors first when the compiler placed a box", () => {
@@ -373,6 +389,10 @@ describe("the stories of the showroom", () => {
     expect(documents.map((document) => document.split(/[\\/]/).at(-2))).toEqual([...BINDING_FIXTURES]);
     for (const document of documents) {
       expect(existsSync(document)).toBe(true);
+      if (document.includes("155-high-powers")) {
+        expect(readFileSync(document, "utf8")).toContain('curve="=x + x ^ 64"');
+        continue;
+      }
       // A place that is an expression: `at="=x, ..."` in XML, `at: [=x, ...]` in YAML.
       expect(readFileSync(document, "utf8")).toMatch(/at="=|: \[=/);
     }

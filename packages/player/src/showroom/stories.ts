@@ -15,6 +15,7 @@ import type { Plan, PropertyValue } from "@lonely-chart/contracts";
 export const LAYOUT_FIXTURES: readonly string[] = [
   "55-automatic-layout",
   "56-layout-to-the-right",
+  "150-nested-layout",
   "82-mermaid-flowchart-and-canvas",
   "83-mermaid-sequence",
   "89-mermaid-dropped-and-changed",
@@ -29,11 +30,11 @@ export const ASSET_FIXTURES: readonly string[] = ["60-asset-on-a-canvas", "100-p
 
 /**
  * The fixtures of the language that the showroom shows in its section Signals and bindings,
- * by folder of `tests/fixtures/valid/`: a canvas whose places are expressions of signals,
+ * by folder of `tests/fixtures/valid/`: canvases with places or a polynomial curve driven by signals,
  * which the player works out at every frame while a `set` animates a signal (design 9,
  * decision 3), compiled when the page is built.
  */
-export const BINDING_FIXTURES: readonly string[] = ["10-expressions-and-signals"];
+export const BINDING_FIXTURES: readonly string[] = ["10-expressions-and-signals", "155-high-powers"];
 
 /**
  * The fixtures of the language that the showroom shows in its section Hooks, by folder of
@@ -59,14 +60,18 @@ export const DIAGRAM_GALLERY = "libraries/diagrams";
 /**
  * The documents whose claims cite evidence in a repository, from the root of the repository,
  * which the section Repositories shows: the fixture of the language that holds every kind of
- * record, the document `lonely-chart discover` writes in XML from the sample payment
- * platform, kept beside the test of discovery (design 26), and the fixture of a capture, whose
+ * record, the generated-layer correction that merges boxes and draws a store, the walkthrough
+ * and overview of the sample payment platform kept beside
+ * the tests of discovery (design 29), and the fixture of a capture, whose
  * picture of the checkout page shows the button Pay outlined (decision record 48). Exploring
  * an entity of any lists what it rests on, with a link to the line or the picture.
  */
 export const REPOSITORY_DOCUMENTS: readonly string[] = [
   "tests/fixtures/valid/96-evidence/document.lcl.xml",
+  "tests/fixtures/valid/46-generated-layer/document.lcl.xml",
   "crates/lcl-discover/tests/payment-platform/document.lcl.xml",
+  "crates/lcl-discover/tests/payment-overview/document.lcl.xml",
+  "crates/lcl-discover/tests/parcel-overview/document.lcl.xml",
   "tests/fixtures/valid/118-capture/document.lcl.xml",
 ];
 
@@ -147,8 +152,10 @@ export function storyFeatures(plan: Plan): string[] {
   const actions = new Set(steps.map((step) => step.action));
   const effects = new Set(steps.flatMap((step) => (step.action === "transition" ? [step.effect] : [])));
   return [
+    ...(plan.views.some((view) => view.math || view.derivative) ? ["a secant and its limit"] : []),
+    ...(plan.views.some((view) => view.market) ? ["synthetic market replay"] : []),
     // A drawing's parts are placed by its file, not laid out by the compiler.
-    ...(plan.views.some((view) => view.kind !== "drawio" && view.kind !== "excalidraw" && view.kind !== "bpmn" && view.appearances.some((appearance) => appearance.placed)) ? ["automatic layout"] : []),
+    ...(plan.views.some((view) => !view.math && view.kind !== "drawio" && view.kind !== "excalidraw" && view.kind !== "bpmn" && view.appearances.some((appearance) => appearance.placed)) ? ["automatic layout"] : []),
     ...(plan.views.some((view) => view.appearances.some((appearance) => appearance.route)) ? ["routed connectors"] : []),
     ...(plan.views.some((view) => view.kind === "mermaid") ? ["Mermaid views"] : []),
     ...(plan.views.some((view) => view.kind === "drawio") ? ["Draw.io views"] : []),

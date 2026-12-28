@@ -55,8 +55,10 @@ mod json;
 
 pub use json::{PLAN_VERSION, plan_schema};
 
+mod compound;
 mod diagram;
 mod hooks;
+pub mod studies;
 
 pub use hooks::GAP as CALLOUT_GAP;
 
@@ -334,6 +336,15 @@ pub struct View {
     #[serde(serialize_with = "write_properties")]
     #[schemars(with = "std::collections::BTreeMap<String, PropertyValue>")]
     pub properties: Vec<(String, PropertyValue)>,
+    /// A quadratic study, when the canvas declares one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub derivative: Option<studies::Derivative>,
+    /// Declarative objects of `lonely-chart/math`, when the canvas uses that library.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub math: Option<Box<studies::Math>>,
+    /// A candle replay, when the canvas declares one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub market: Option<studies::Market>,
     /// The appearances of the view, in the order written, which is the order they are drawn.
     /// A Mermaid view lists the parts of its file instead (design 23): its boxes, then its
     /// links, each either an appearance the document wrote or a part of the backdrop.
@@ -644,6 +655,9 @@ pub struct Scene {
     /// What a viewer reads as the scene's name, when it names one. The player names a scene
     /// without a title after its identifier.
     pub title: Option<String>,
+    /// Plain text a reader sees beside this scene in reading mode.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
     /// The view the scene starts in: the one it names, otherwise the one every path into it
     /// leaves it in, when they agree.
     pub view: Option<String>,
@@ -1024,9 +1038,12 @@ fn pair(value: Option<&PropertyValue>) -> Option<[i64; 2]> {
         return None;
     };
     let whole = |item: &PropertyValue| match item {
-        // A size of a document is far below the range of an i64.
+        // Keep room for accumulated coordinates, including a chain of nested
+        // frames and the layout weights. The original property stays in the plan.
         #[allow(clippy::cast_possible_truncation)]
-        PropertyValue::Number(number) if number.is_finite() => Some(number.round() as i64),
+        PropertyValue::Number(number) if number.abs() <= 1_000_000_000.0 => {
+            Some(number.round() as i64)
+        }
         _ => None,
     };
     match items.as_slice() {
@@ -1429,6 +1446,9 @@ fn drill_downs(views: &mut Vec<View>, sources: &Sources) {
         views[parent].hooks.push(hook);
         views.push(View {
             id: drill.target.clone(),
+            derivative: None,
+            math: None,
+            market: None,
             kind,
             properties: source
                 .into_iter()
@@ -1492,7 +1512,11 @@ impl<'a> Lowering<'a> {
                 })
             })
             .collect();
-        let properties = self.properties(view, schema, &["id", "kind", "appearances", "hooks"]);
+        let properties = self.properties(
+            view,
+            schema,
+            &["id", "kind", "appearances", "hooks", "derivative", "market"],
+        );
         let mut size = None;
         if kind == "canvas" {
             self.lay_out(view, &properties, &mut appearances);
@@ -1502,6 +1526,9 @@ impl<'a> Lowering<'a> {
             (appearances, size) = diagram::lower(view, appearances, source);
         }
         let mut lowered = View {
+            derivative: view.get("derivative").map(studies::derivative),
+            math: studies::math(self.root, view).map(Box::new),
+            market: view.get("market").map(studies::market),
             id,
             kind,
             properties,
@@ -1518,7 +1545,7 @@ impl<'a> Lowering<'a> {
 
     /// Places the boxes of a canvas view that write no `at` (design 8): every box takes part
     /// in the layout, linked by the relations the view shows, and only those without `at`
-    /// take its place, so a box the author placed moves nothing else.
+    /// take its place. Groups reserve their bounds and fixed boxes keep their coordinates.
     fn lay_out(
         &mut self,
         view: &Node,
@@ -1585,28 +1612,16 @@ impl<'a> Lowering<'a> {
                 ),
             ));
         }
-        let places = crate::layout::arrange(&sizes, &edges, direction);
         let view_size = properties
             .iter()
             .find(|(key, _)| key == "size")
             .and_then(|(_, value)| pair(Some(value)))
             .unwrap_or([1920, 1080]);
-        // Centered in the view when it fits, otherwise from the margin.
-        let start = |room: i64, extent: i64| {
-            if extent + 2 * LAYOUT_MARGIN <= room {
-                (room - extent) / 2
-            } else {
-                LAYOUT_MARGIN
-            }
-        };
-        let origin = [
-            start(view_size[0], places.extent[0]),
-            start(view_size[1], places.extent[1]),
-        ];
+        let places = compound::place(appearances, &boxes, &sizes, &edges, direction, view_size);
         for (k, &i) in boxes.iter().enumerate() {
             if property(&appearances[i], "at").is_none() {
                 appearances[i].placed = Some(Placed {
-                    at: [origin[0] + places.at[k][0], origin[1] + places.at[k][1]],
+                    at: places.at[k],
                     size: sizes[k],
                 });
             }
@@ -1618,12 +1633,7 @@ impl<'a> Lowering<'a> {
                 && laid(from)
                 && laid(to)
             {
-                appearances[i].route = Some(
-                    points
-                        .into_iter()
-                        .map(|[x, y]| [origin[0] + x, origin[1] + y])
-                        .collect(),
-                );
+                appearances[i].route = Some(points);
             }
         }
     }
@@ -1747,6 +1757,7 @@ impl<'a> Lowering<'a> {
                 Some(Scene {
                     id: text(scene, "id")?.to_owned(),
                     title: owned(scene, "title"),
+                    description: owned(scene, "description"),
                     view: start.view(),
                     duration_ms: timeline.end_ms,
                     steps: timeline.steps,

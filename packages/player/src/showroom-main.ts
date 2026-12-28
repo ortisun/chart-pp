@@ -41,6 +41,7 @@ import { EDITED_SCENE, type EditorState } from "./showroom/presentation-edit.ts"
 import { slideShowTile } from "./showroom/presentation.ts";
 import { DIAGRAM_GALLERY, REPOSITORY_DOCUMENTS, didacticLines, storyFeatures } from "./showroom/stories.ts";
 import { type ShellState, homeTile, shellTile, studioTiles } from "./showroom/studio.ts";
+import { teamWorkspaceTile } from "./showroom/team.ts";
 import { dimmedLabel, swatches } from "./showroom/swatches.ts";
 import { DARK_QUERY, type ThemeName, pageStyle, preferredTheme, rendererTheme, themeOfAddress } from "./theme.ts";
 import { TimelinePlayer } from "./timeline-player.ts";
@@ -51,6 +52,7 @@ import "@lonely-chart/studio/shell.css";
 import "@lonely-chart/studio/code.css";
 import "@lonely-chart/studio/home.css";
 import "./showroom.css";
+import "../../../apps/teams/public/team.css";
 
 const COMPONENTS = shownComponents(STORIES);
 const DRAGS = STORIES.flatMap((story) => {
@@ -202,7 +204,7 @@ function build(): void {
     element(
       "p",
       { class: "sr-lead" },
-      `Everything lonely-chart can show today: ${count(STORIES.length, "golden presentation")}, ${count(LAYOUTS.length, "view")} the compiler lays out, ${count(DIAGRAMS.length, "reference")} of the diagram gallery, ${count(REPOSITORIES.length, "story")} whose claims cite their evidence, ${count(BOUND.length, "view")} bound to signals, ${count(HOOKED.length, "drawing")} whose hooks open views, ${count(GALLERY.length, "timeline")} of the gallery, ${count(SPECIMENS.length, "specimen")} of the animation engine in ${AREAS.length} areas, ${count(COMPONENTS.length, "component")} with their states, the studio's shell in ${count(SHELL.states.length, "state")}, its home page in ${count(HOME.states.length, "state")} and ${count(new Set(CONTROLS.map((control) => control.component)).size, "control")} of the studio in both themes, ${count(ASSETS.length, "asset")} and the colors of both themes. Each timeline plays in place; Open plays it with the full player.`,
+      `Everything lonely-chart can show today: ${count(STORIES.length, "golden presentation")}, ${count(LAYOUTS.length, "view")} the compiler lays out, ${count(DIAGRAMS.length, "reference")} of the diagram gallery, ${count(REPOSITORIES.length, "story", "stories")} whose claims cite their evidence, ${count(BOUND.length, "view")} bound to signals, ${count(HOOKED.length, "drawing")} whose hooks open views, ${count(GALLERY.length, "timeline")} of the gallery, ${count(SPECIMENS.length, "specimen")} of the animation engine in ${AREAS.length} areas, ${count(COMPONENTS.length, "component")} with their states, the studio's shell in ${count(SHELL.states.length, "state")}, its home page in ${count(HOME.states.length, "state")} and ${count(new Set(CONTROLS.map((control) => control.component)).size, "control")} of the studio in both themes, ${count(ASSETS.length + BADGES.length, "asset")} and the colors of both themes. Each timeline plays in place; Open plays it with the full player.`,
     ),
     element(
       "nav",
@@ -220,6 +222,7 @@ function build(): void {
           ["capabilities", "Capabilities"],
           ["components", "Components"],
           ["studio", "Studio controls"],
+          ["teams", "Teams"],
           ["assets", "Assets"],
           ["themes", "Themes"],
         ].map(([id, title]) => element("li", {}, element("a", { href: `#${id}` }, title as string))),
@@ -230,7 +233,7 @@ function build(): void {
   const stories = section(
     "stories",
     "Stories",
-    "The golden presentations, compiled from examples/golden/ when this page was built, and played by the player of a story. Its Export frame saves the frame on screen as SVG, PNG or PDF, and its Present plays the story as a slide show, in full screen, shown in its states after the stories, with the player inside another page.",
+    "Open a story to play it or use Present for a slide show. Move h to zero in Essence of Derivatives. In Market Structure and Trading, compare a candle with Hindsight. In Payment Lifecycle, choose Read to follow the text alongside the live checkout. Export saves the current frame as SVG, PNG or PDF, or the main path as a silent WebM video.",
     grid(STORIES.map((story) => storyTile(story))),
     element("div", { class: "sr-controls-grid" }, slideShowTile(drawShowStill), embeddedTile(mountEmbedded)),
   );
@@ -249,13 +252,13 @@ function build(): void {
   const repositories = section(
     "repositories",
     "Repositories",
-    "Stories whose every entity and relation cites what it rests on in a repository: the fixture of the language with each kind of record, and the story lonely-chart discover wrote from the sample payment platform. Open one and select an entity: the panel lists its evidence, the class of each claim in words, the place, and a link to the line on GitHub. A record is shown as text, and a link is made only for a host the player knows.",
+    "Follow a payment from the module map through the decisions to capture and refund. At the state diagram, choose a sequence or continue the walkthrough. Follow a parcel from a Python route to its register and see why delivery can fail. Select a module to inspect its evidence. The other examples show the kinds of records and a capture of the Pay button.",
     grid(REPOSITORIES.map((story, at) => storyTile(story, "repository", (REPOSITORY_DOCUMENTS[at] ?? "").split("/").slice(0, -2).join("/")))),
   );
   const bindings = section(
     "bindings",
     "Signals and bindings",
-    "A canvas whose places are expressions of signals: the end of the secant line of x² at x = 1 is bound to two derived signals of h, and a set animates h from 1 to 0.05, so the line turns toward the tangent while the scene plays. The tile shows the moment the set starts. The player works out every binding at the time of each frame, from the tree the compiler wrote into the plan. Compiled from a fixture of the language when this page was built.",
+    "Watch a secant turn toward the tangent of x² as h shrinks. In the second study, move h from 1 to 0.9 and see how quickly the 64th power loses its effect on the slope. Both stories use the signals and expressions of the compiled plan.",
     // The moment the first set starts: at the end of the scene the secant has shrunk to a point.
     grid(BOUND.map((story) => storyTile(story, "binding", "tests/fixtures/valid", (scene) => scene.steps.find((step) => step.action === "set")?.startMs ?? scene.durationMs))),
   );
@@ -305,6 +308,7 @@ function build(): void {
     "The shell of the studio and its home page in each of their states, and every control of its design system in each of its states, in both themes, rendered from apps/studio and packages/design-system when this page was built. A state a pointer or the keyboard brings, such as hovered or focused, is shown as React Aria would mark it.",
     element("div", { class: "sr-controls-grid" }, shellTile(SHELL.states, { scene: drawShellScene, code: drawShellCode, picture: drawShellPicture }), homeTile(HOME.states, drawHomePicture), ...studioTiles(CONTROLS)),
   );
+  const teams = section("teams", "Teams", "A shared workspace keeps the story, its review and the people following it in one place.", grid([teamWorkspaceTile()]));
   const assets = section(
     "assets",
     "Assets",
@@ -315,7 +319,7 @@ function build(): void {
   );
   const themes = section("themes", "Themes", "Every color token of the light and dark themes, with the word a document writes for it and its contrast against the canvas. A line or a shape needs 3:1, and text 4.5:1.", element("div", { class: "sr-themes" }, themeTable("light"), themeTable("dark")));
 
-  const main = element("main", { class: "sr-main" }, stories, layout, diagrams, repositories, bindings, hooks, edits, timelines, capabilities, components, studio, assets, themes);
+  const main = element("main", { class: "sr-main" }, stories, layout, diagrams, repositories, bindings, hooks, edits, timelines, capabilities, components, studio, teams, assets, themes);
   root.replaceChildren(header, main, dialog());
 }
 
@@ -438,8 +442,8 @@ function drawShellCode(mount: HTMLElement, code: NonNullable<ShellState["code"]>
   if (selection) view.dispatch({ selection: { anchor: selection.from, head: selection.to }, scrollIntoView: true });
 }
 
-function count(value: number, word: string): string {
-  return `${value} ${word}${value === 1 ? "" : "s"}`;
+function count(value: number, word: string, plural = `${word}s`): string {
+  return `${value} ${value === 1 ? word : plural}`;
 }
 
 function section(id: string, title: string, description: string, ...content: HTMLElement[]): HTMLElement {

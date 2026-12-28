@@ -125,8 +125,8 @@ fn every_fixture_that_parses_keeps_its_meaning_and_its_comments() {
         formatted += 1;
     }
     // The fixtures the parser refuses are not formatted: 13 to 19, and 41, all of YAML. The
-    // others are 119 documents and the twin of XML of fixture 2.
-    assert_eq!(formatted, 122);
+    // others are 127 documents and the twin of XML of fixture 2.
+    assert_eq!(formatted, 128);
 }
 
 #[test]
@@ -308,4 +308,19 @@ fn any_text_the_parser_accepts_formats_to_the_same_meaning() {
         }
     }
     assert!(accepted > 500, "only {accepted} random texts parsed");
+}
+
+#[test]
+fn formatting_an_unfinished_quoted_expression_keeps_its_diagnostic() {
+    let source =
+        include_str!("../../../tests/fixtures/invalid/43-expression-split-by-a-comma/document.lcl")
+            .replace("at: [=max(width,", "at: [\"=max(width\",");
+    let codes = |text: &str| {
+        lcl::check(text)
+            .into_iter()
+            .map(|d| d.code)
+            .collect::<Vec<_>>()
+    };
+    let formatted = assert_canonical(&source, "quoted expression");
+    assert_eq!(codes(&source), codes(&formatted));
 }

@@ -40,6 +40,8 @@ import {
   viewTitle,
 } from "@lonely-chart/visual-runtime";
 
+import { StudyControls } from "./study-controls.ts";
+import { movie } from "./movie.ts";
 import { type ExportFormat, type ExportMenu, exportMenu, exportName, saveFile } from "./export-menu.ts";
 import { type ShowScreen, SlideShow, type SlideShowState } from "./presentation.ts";
 import { rendererTheme } from "./theme.ts";
@@ -91,6 +93,7 @@ const markKey = (hook: string) => `hook:${hook}`;
 export class Player {
   readonly index: PlanIndex;
   private state: PlayerState;
+  private readonly study?: StudyControls;
   private readonly renderer: Renderer;
   private readonly elements: Elements;
   private frameRequest = 0;
@@ -112,6 +115,7 @@ export class Player {
   private readonly exporter: ExportMenu;
   /** Each export takes the next number; the line of a slower one gives way to a later one. */
   private exportRequest = 0;
+  private recording: AbortController | undefined;
   /** The slide show over the page, which runs between {@link Player.present} and {@link Player.endPresentation}. */
   private readonly show: SlideShow;
   /** The direction of the clock before the show, which plays forward, and gets it back after. */
@@ -186,8 +190,31 @@ export class Player {
     this.elements = build(root, plan, story, this.embedded);
     this.theme = theme;
     this.renderer = createRenderer(this.elements.canvas, theme);
+    if (plan.views.some((view) => view.derivative || view.math || view.market)) {
+      this.study = new StudyControls(this.elements.side, () => this.pause());
+    }
     // Opening the menu pauses the story, so the frame chosen is the frame the viewer sees.
     this.exporter = exportMenu(document, { open: () => this.pause(), choose: (format) => void this.exportFrame(format) });
+    root.classList.remove("lc-reading");
+    if (!this.embedded && story.scenes.some(scene => scene.description?.trim())) {
+      const read = document.createElement("button");
+      read.type = "button";
+      read.className = "lc-read";
+      read.textContent = "Read";
+      read.title = "Read the text beside each live scene";
+      const toggle = (active: boolean) => {
+        root.classList.toggle("lc-reading", active);
+        read.setAttribute("aria-pressed", String(active));
+      };
+      toggle(new URLSearchParams(location.search).has("read"));
+      read.addEventListener("click", () => {
+        this.pause();
+        toggle(!root.classList.contains("lc-reading"));
+        this.elements.side.scrollTop = 0;
+        this.resize();
+      });
+      this.elements.header.append(read);
+    }
     this.elements.header.append(this.exporter.root);
     this.show = new SlideShow({
       root,
@@ -615,6 +642,7 @@ export class Player {
     this.reverseBeforeShow = this.state.reverse;
     this.waiting = false;
     // A show plays forward, and each scene waits at its end for the next press.
+    this.study?.reset();
     this.state = { ...this.state, reverse: false, path: from === "start" ? [(this.story.scenes[0] as Scene).id] : this.state.path, timeMs: 0 };
     this.elements.canvas.setAttribute("aria-label", `The canvas of ${this.index.plan.document.title}, presented as a slide show.`);
     this.show.enter(this.index.plan.document.title);
@@ -816,6 +844,8 @@ export class Player {
   }
 
   dispose(): void {
+    this.exportRequest++;
+    this.recording?.abort();
     cancelAnimationFrame(this.frameRequest);
     cancelAnimationFrame(this.motionRequest);
     for (const remove of this.listeners) remove();
@@ -881,6 +911,7 @@ export class Player {
 
   private set(change: Partial<PlayerState>): void {
     // The story moved: what is on screen is where it is.
+    if (change.path !== undefined || change.timeMs !== undefined || change.playing) this.study?.reset();
     if (change.path !== undefined || change.timeMs !== undefined) this.waiting = false;
     this.state = { ...this.state, ...change };
     this.draw();
@@ -893,7 +924,7 @@ export class Player {
   private frame(): Frame {
     const { width, height } = this.stageSize;
     const small = width > 0 && height > 0 && width < SMALL_STAGE;
-    const options: FrameOptions = { reducedMotion: this.state.reducedMotion, ...(small ? { sheet: width / height } : {}) };
+    const options: FrameOptions = { ...this.study?.options, reducedMotion: this.state.reducedMotion, ...(small ? { sheet: width / height } : {}) };
     return this.exploration
       ? exploreFrame(this.index, this.position, this.exploration, options, this.handMotion())
       : frameAt(this.index, this.position, options);
@@ -905,6 +936,7 @@ export class Player {
    * made, or why nothing was and what to do.
    */
   async exportFrame(format: ExportFormat): Promise<string | null> {
+    this.recording?.abort();
     const mine = ++this.exportRequest;
     const status = this.exporter.status;
     const say = (text: string) => {
@@ -922,6 +954,32 @@ export class Player {
       dark,
       format,
     });
+    if (format === "webm") {
+      this.pause();
+      const controller = new AbortController();
+      this.recording = controller;
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.textContent = "Cancel video";
+      cancel.onclick = () => controller.abort();
+      this.exporter.root.append(cancel);
+      say("Preparing video…");
+      try {
+        const video = await movie(this.index, this.story, this.theme, this.state.reducedMotion, controller.signal,
+          percent => say(`Making video · ${percent}%`));
+        if (controller.signal.aborted) return null;
+        saveFile(document, video, name);
+        say(`Made ${name}. Your browser saves it.`);
+        return name;
+      } catch (error) {
+        say(controller.signal.aborted ? "Video cancelled." : `Video not saved. ${error instanceof Error ? error.message : String(error)}`);
+        return null;
+      } finally {
+        if (document.activeElement === cancel) this.exporter.button.focus();
+        cancel.remove();
+        if (this.recording === controller) this.recording = undefined;
+      }
+    }
     const outline = outlineAt(this.index, this.position, { reducedMotion: this.state.reducedMotion });
     const shown = outline.shown.length > 0 ? `Shown: ${outline.shown.join(", ")}.` : "Nothing is shown yet.";
     const words = {
@@ -960,6 +1018,7 @@ export class Player {
     const frame = this.frame();
     if (this.show.active) this.fit(frame.camera);
     this.renderer.render(frame);
+    this.study?.update(this.index, frame, this.position, this.state.reducedMotion);
     this.overlay(frame);
     this.controls();
     this.show.update();
@@ -1244,7 +1303,13 @@ export class Player {
     on(reduce, "change", () => this.setReducedMotion(reduce.checked));
     on(chapters, "click", (event) => {
       const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-scene]");
-      if (button?.dataset["scene"]) this.jump(button.dataset["scene"]);
+      const scene = button?.dataset["scene"];
+      if (!scene) return;
+      if (this.root.classList.contains("lc-reading")) {
+        this.goToScene(this.story.scenes.findIndex(s => s.id === scene));
+      } else {
+        this.jump(scene);
+      }
     });
     // A click focuses the canvas too, but only the keyboard places the cursor.
     on(canvas as unknown as HTMLElement, "pointerdown", () => {
@@ -1671,6 +1736,9 @@ function build(root: HTMLElement, plan: Plan, story: Story, embedded: boolean): 
   for (const scene of story.scenes) {
     const item = element("li");
     item.append(element("button", { type: "button", "data-scene": scene.id }, sceneTitle(scene)));
+    if (scene.description?.trim()) {
+      item.append(element("p", { class: "lc-prose" }, scene.description));
+    }
     list.append(item);
   }
   chapters.append(element("h2", {}, "Scenes"), list);

@@ -323,6 +323,44 @@
         "tree"
       ]
     },
+    "Candle": {
+      "description": "A completed price interval, identified by its closing Unix second.",
+      "type": "object",
+      "properties": {
+        "close": {
+          "description": "Close.",
+          "type": "number",
+          "format": "double"
+        },
+        "high": {
+          "description": "High.",
+          "type": "number",
+          "format": "double"
+        },
+        "low": {
+          "description": "Low.",
+          "type": "number",
+          "format": "double"
+        },
+        "open": {
+          "description": "Open.",
+          "type": "number",
+          "format": "double"
+        },
+        "time": {
+          "description": "UTC closing time in seconds.",
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close"
+      ]
+    },
     "Checkpoint": {
       "description": "A checkpoint inside a scene: a state the player can restore exactly.",
       "type": "object",
@@ -449,6 +487,36 @@
       },
       "required": [
         "name"
+      ]
+    },
+    "Derivative": {
+      "description": "A quadratic at one point, driven by the run and the derivation stage.",
+      "type": "object",
+      "properties": {
+        "coefficient": {
+          "description": "Coefficient of x squared.",
+          "type": "number",
+          "format": "double"
+        },
+        "point": {
+          "description": "Fixed abscissa of the secant.",
+          "type": "number",
+          "format": "double"
+        },
+        "run": {
+          "description": "Input signal for the horizontal displacement.",
+          "type": "string"
+        },
+        "stage": {
+          "description": "Signal for expansion and cancellation.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run",
+        "stage",
+        "coefficient",
+        "point"
       ]
     },
     "DiagramPart": {
@@ -1081,6 +1149,402 @@
         "color"
       ]
     },
+    "Market": {
+      "description": "A synthetic market clock, provenance and execution assumptions.",
+      "type": "object",
+      "properties": {
+        "calendar": {
+          "description": "Calendar.",
+          "type": "string"
+        },
+        "candles": {
+          "description": "Candles in strictly increasing time order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Candle"
+          }
+        },
+        "clock": {
+          "description": "Input signal counting completed candles.",
+          "type": "string"
+        },
+        "currency": {
+          "description": "Currency.",
+          "type": "string"
+        },
+        "fee": {
+          "description": "Fee per fill.",
+          "type": "number",
+          "format": "double"
+        },
+        "instrument": {
+          "description": "Instrument.",
+          "type": "string"
+        },
+        "interval": {
+          "description": "Seconds per candle.",
+          "type": "number",
+          "format": "double"
+        },
+        "license": {
+          "description": "License.",
+          "type": "string"
+        },
+        "reward": {
+          "description": "Distance to the target.",
+          "type": "number",
+          "format": "double"
+        },
+        "risk": {
+          "description": "Distance to the stop.",
+          "type": "number",
+          "format": "double"
+        },
+        "slippage": {
+          "description": "Adverse price movement per fill.",
+          "type": "number",
+          "format": "double"
+        },
+        "source": {
+          "description": "Only explicitly synthetic data is supported.",
+          "type": "string"
+        },
+        "venue": {
+          "description": "Venue.",
+          "type": "string"
+        },
+        "zone": {
+          "description": "Zone.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "clock",
+        "instrument",
+        "venue",
+        "currency",
+        "zone",
+        "calendar",
+        "interval",
+        "license",
+        "source",
+        "risk",
+        "reward",
+        "fee",
+        "slippage",
+        "candles"
+      ]
+    },
+    "Math": {
+      "description": "A declarative mathematics canvas made from the official `lonely-chart/math` components.",
+      "type": "object",
+      "properties": {
+        "axes": {
+          "description": "Coordinate axes.",
+          "$ref": "#/$defs/MathAxes"
+        },
+        "formulas": {
+          "description": "Formula stages with stable occurrence identifiers.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MathFormula"
+          }
+        },
+        "function": {
+          "description": "The function plotted on the axes.",
+          "$ref": "#/$defs/MathFunction"
+        },
+        "number": {
+          "description": "The number that reads the secant's slope.",
+          "$ref": "#/$defs/MathNumber"
+        },
+        "secant": {
+          "description": "The secant driven by an input signal.",
+          "$ref": "#/$defs/MathSecant"
+        }
+      },
+      "required": [
+        "axes",
+        "function",
+        "secant",
+        "number",
+        "formulas"
+      ]
+    },
+    "MathAxes": {
+      "description": "Coordinate ranges and the rectangle in which they are drawn.",
+      "type": "object",
+      "properties": {
+        "at": {
+          "description": "Top-left corner in scene units.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "id": {
+          "description": "Entity identifier.",
+          "type": "string"
+        },
+        "size": {
+          "description": "Width and height in scene units.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "x": {
+          "description": "Lowest value, highest value and tick interval of x.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "y": {
+          "description": "Lowest value, highest value and tick interval of y.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "at",
+        "size"
+      ]
+    },
+    "MathFormula": {
+      "description": "A displayed formula, its identified terms and the compiler's check.",
+      "type": "object",
+      "properties": {
+        "checker": {
+          "description": "Name of the checker that produced `status`.",
+          "type": "string"
+        },
+        "condition": {
+          "description": "Condition of a conditional step.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "equivalentTo": {
+          "description": "`rise` or `slope`, the polynomial this formula is equivalent to.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Entity identifier.",
+          "type": "string"
+        },
+        "stage": {
+          "description": "Formula stage from zero through seven.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "status": {
+          "description": "`verified`, `conditional`, `numerical` or `unverified`.",
+          "type": "string"
+        },
+        "terms": {
+          "description": "Displayed terms in order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MathTerm"
+          }
+        },
+        "value": {
+          "description": "Expression assembled from the identified terms and checked by the compiler.",
+          "$ref": "#/$defs/Binding"
+        }
+      },
+      "required": [
+        "id",
+        "stage",
+        "checker",
+        "equivalentTo",
+        "value",
+        "status",
+        "terms"
+      ]
+    },
+    "MathFunction": {
+      "description": "One bounded polynomial function of one variable.",
+      "type": "object",
+      "properties": {
+        "coefficients": {
+          "description": "Coefficients from the constant upward, empty for a sparse polynomial.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "domain": {
+          "description": "Lowest and highest sampled input.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "id": {
+          "description": "Entity identifier.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Label beside the curve.",
+          "type": "string"
+        },
+        "on": {
+          "description": "Identifier of its axes.",
+          "type": "string"
+        },
+        "sparse": {
+          "description": "Nonzero (power, coefficient) pairs in strictly ascending order, only for sparse curves.",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer",
+                "format": "uint64",
+                "minimum": 0
+              },
+              {
+                "type": "number",
+                "format": "double"
+              }
+            ]
+          }
+        },
+        "value": {
+          "description": "Source expression and tree. Playback uses the checked coefficients.",
+          "$ref": "#/$defs/Binding"
+        },
+        "variable": {
+          "description": "Bound variable.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "on",
+        "variable",
+        "value",
+        "coefficients",
+        "domain",
+        "label"
+      ]
+    },
+    "MathNumber": {
+      "description": "A numeric readout of another mathematical object.",
+      "type": "object",
+      "properties": {
+        "decimals": {
+          "description": "Decimal places from zero through six.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "id": {
+          "description": "Entity identifier.",
+          "type": "string"
+        },
+        "prefix": {
+          "description": "Words before the number.",
+          "type": "string"
+        },
+        "source": {
+          "description": "Mathematical object whose value it shows.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "prefix",
+        "decimals"
+      ]
+    },
+    "MathSecant": {
+      "description": "A secant that becomes the limiting tangent at a zero run.",
+      "type": "object",
+      "properties": {
+        "at": {
+          "description": "Input at which the derivative is studied.",
+          "type": "number",
+          "format": "double"
+        },
+        "curve": {
+          "description": "Identifier of the function.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Entity identifier.",
+          "type": "string"
+        },
+        "on": {
+          "description": "Identifier of the axes.",
+          "type": "string"
+        },
+        "run": {
+          "description": "Input signal for the horizontal displacement.",
+          "type": "string"
+        },
+        "stage": {
+          "description": "Input signal that chooses the formula stage.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "on",
+        "curve",
+        "at",
+        "run",
+        "stage"
+      ]
+    },
+    "MathTerm": {
+      "description": "One occurrence of a term in a formula.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Identifier that survives a morph between formulas.",
+          "type": "string"
+        },
+        "text": {
+          "description": "Text drawn for this occurrence.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ]
+    },
     "Model": {
       "description": "The model of the document, which every view shows a part of.",
       "type": "object",
@@ -1297,6 +1761,13 @@
           "items": {
             "$ref": "#/$defs/Choice"
           }
+        },
+        "description": {
+          "description": "Plain text a reader sees beside this scene in reading mode.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "durationMs": {
           "description": "The time from the start of the scene to its end, in milliseconds.",
@@ -1785,6 +2256,17 @@
             "$ref": "#/$defs/Appearance"
           }
         },
+        "derivative": {
+          "description": "A quadratic study, when the canvas declares one.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Derivative"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "hooks": {
           "description": "The hooks of the view, in the order written (design 30, decision 11): what `open`\nopens on it. Absent when it has none.",
           "type": "array",
@@ -1799,6 +2281,28 @@
         "kind": {
           "description": "`canvas`, `mermaid` or `image`.",
           "type": "string"
+        },
+        "market": {
+          "description": "A candle replay, when the canvas declares one.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Market"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "math": {
+          "description": "Declarative objects of `lonely-chart/math`, when the canvas uses that library.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Math"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "properties": {
           "description": "Its other fields, such as `size` or `background`, typed by the schema, in the order of\nthe schema, then the keys it does not know in the order written.",

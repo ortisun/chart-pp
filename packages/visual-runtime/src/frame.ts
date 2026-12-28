@@ -1,3 +1,4 @@
+import { studyMarks } from "./studies.ts";
 import type { Appearance, Badge, Drawing, Mark as ProductMark, PropertyValue } from "@lonely-chart/contracts";
 
 import { lerp } from "./easing.ts";
@@ -264,6 +265,10 @@ export interface NodeFrame {
 
 /** How {@link frameAt} composes a frame. */
 export interface FrameOptions extends StateOptions {
+  /** A paused study may choose a new value without editing its authored timeline. */
+  readonly studyValue?: number;
+  /** Explicit retrospective view of the complete synthetic series. */
+  readonly hindsight?: boolean;
   /**
    * The opacity at which a node of the view that the moment does not show is drawn, marked
    * {@link NodeFrame.ghost}; such a node is left out when absent, as the player leaves it.
@@ -338,7 +343,7 @@ export function compose(index: PlanIndex, state: WorldState, options: FrameOptio
         ...(ghost === undefined ? nodes.filter(visible) : nodes.map((node) => (visible(node) ? node : { ...node, opacity: ghost, ghost: true }))),
         ...callout.nodes.filter(visible),
       ],
-      marks: callout.marks,
+      marks: [...studyMarks(index.view(view), signalReader(index.plan.model.signals ?? [], state.signals), options), ...callout.marks],
     };
   }
   if ((transition.effect === "dive" || transition.effect === "rise") && transition.anchor) {
@@ -661,12 +666,26 @@ function viewNodes(index: PlanIndex, state: WorldState, viewId: string | null): 
     const key = keyOf(view.id, appearance);
     shapes.set(key, shapeNode(index, state, view.id, key, appearance));
   }
+  // Resolve nested frames inside out, independently of paint order. A shared
+  // subgroup is measured once per frame, even when it has several parents.
+  const groups = new Map<string, Appearance>();
+  for (const a of appearances) if (a.members) groups.set(keyOf(view.id, a), a);
+  const measured = new Set<string>();
+  function measure(key: string): NodeFrame | undefined {
+    const group = groups.get(key);
+    if (group && !measured.has(key)) {
+      measured.add(key);
+      const frame = frameNode(index, state, view!.id, key, group, measure);
+      if (frame) shapes.set(key, frame);
+    }
+    return shapes.get(key);
+  }
   // Every node is drawn at its place in the list of appearances: a frame under the members
   // written after it, over the ones written before (design 6, section 8, change d).
   for (const appearance of appearances) {
     const key = keyOf(view.id, appearance);
     if (appearance.members) {
-      const frame = frameNode(index, state, view.id, key, appearance, shapes);
+      const frame = measure(key);
       if (frame) nodes.set(key, frame);
     } else if ((appearance.relation && !appearance.entity) || isLink(appearance)) {
       relations.push(appearance);
@@ -1077,7 +1096,7 @@ function frameNode(
   view: string,
   key: string,
   appearance: Appearance,
-  shapes: ReadonlyMap<string, NodeFrame>,
+  measure: (key: string) => NodeFrame | undefined,
 ): NodeFrame | undefined {
   const properties = appearance.properties;
   const own = appearanceAt(appearance);
@@ -1110,14 +1129,14 @@ function frameNode(
     };
   }
   if (text(properties["shape"]) === undefined) return undefined;
-  const members = leaves(index, view, key);
+  const members = frameMembers(index, view, key, measure);
   let left = Infinity;
   let top = Infinity;
   let right = -Infinity;
   let bottom = -Infinity;
   let shown = 0;
   for (const member of members) {
-    const node = shapes.get(member);
+    const node = measure(member);
     if (!node) continue;
     left = Math.min(left, node.x);
     top = Math.min(top, node.y);
@@ -1141,14 +1160,16 @@ function frameNode(
   };
 }
 
-/** The members of a group that are not groups, through the groups it holds, each once. */
-function leaves(index: PlanIndex, view: string, key: string, seen: Set<string> = new Set()): string[] {
+/** A visible frame contributes its own bounds. Unframed groups contribute their descendants. */
+function frameMembers(index: PlanIndex, view: string, key: string, measure: (key: string) => NodeFrame | undefined): string[] {
   const found: string[] = [];
-  for (const member of index.members(view, key)) {
+  const pending = index.members(view, key);
+  const seen = new Set([key]);
+  for (const member of pending) {
     if (seen.has(member)) continue;
     seen.add(member);
-    const inner = index.members(view, member);
-    found.push(...(inner.length > 0 ? leaves(index, view, member, seen) : [member]));
+    if (measure(member)) found.push(member);
+    else pending.push(...index.members(view, member));
   }
   return found;
 }

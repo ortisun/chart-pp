@@ -1,0 +1,22 @@
+{
+  "summary": "The compiler rejects a formula whose identified terms do not equal the polynomial rise.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-R097",
+      "severity": "error",
+      "message": "Use one axes, function, secant and number from `lonely-chart/math`, followed by 1 to 8 formula stages whose identified terms equal the rise or conditional slope. Use nonnegative integer powers, keep each expansion within 1,024 nonzero terms and each axis within 256 tick intervals, and use two distinct bounded inputs.",
+      "span": {
+        "start": {
+          "line": 27,
+          "column": 5
+        },
+        "end": {
+          "line": 35,
+          "column": 14
+        },
+        "text": "<canvas id=\"chart\" size=\"1920, 1080\">\n      <appearances>\n        <appearance entity=\"axes\" at=\"100, 110\" size=\"1040, 790\" x-range=\"-1 4 1\" y-range=\"-1 6 1\"/>\n        <appearance entity=\"curve\" on=\"axes\" variable=\"x\" curve=\"=x ^ 2 / 2\" domain=\"-1, 3.4\" label=\"f(x) = x² / 2\"/>\n        <appearance entity=\"secant\" on=\"axes\" curve-ref=\"curve\" at-x=\"1\" run=\"h\" stage=\"step\"/>\n        <appearance entity=\"readout\" source=\"secant\" prefix=\"Secant slope\" decimals=\"3\"/>\n        <appearance entity=\"false-step\" formula-stage=\"0\" checker=\"polynomial-coefficients\" equivalent-to=\"rise\" terms=\"h + h^2/3\" term-ids=\"linear plus remainder\"/>\n      </appearances>\n    </canvas>"
+      }
+    }
+  ]
+}

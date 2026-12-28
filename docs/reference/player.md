@@ -49,7 +49,7 @@ change where the page's relative addresses lead or send a form.
 |---|---|
 | **Syntax** | `?embed` in the address of the offline file or of `play.html`, such as `osi-model.html?embed&theme=dark`. Its value is not read: `?embed=1` says the same |
 | **What it is** | The player for a frame of another page: `new Player(root, plan, theme, { reducedMotion, embedded: true })`. `root` has the class `lc-embedded` |
-| **Controls** | **Play**, **Previous**, **Next**, the time slider, the number of the scene, **Outline** (`aria-expanded`, O) and **Present**, on one line. No header, **Export frame**, **Edit**, **From this scene**, **Restart**, **Reverse**, speed menu, clock or **Reduce motion**; the keys of the controls still work |
+| **Controls** | **Play**, **Previous**, **Next**, the time slider, the number of the scene, **Outline** (`aria-expanded`, O) and **Present**, on one line. No header, **Export**, **Edit**, **From this scene**, **Restart**, **Reverse**, speed menu, clock or **Reduce motion**; the keys of the controls still work |
 | **Before the first Play** | The canvas shows the first scene at its end, the slider and the words say 0, and no choice is offered. **Play** starts the scene from 0, also after exploring. Going to any scene or moment ends the wait |
 | **The side** | The panel of exploring, the outline and the list of scenes, hidden until **Outline**, O or exploring an entity opens it. In a frame of 640 pixels or wider, 300 pixels beside the stage; in a narrower one, over the stage. **Close** (Escape) hides it, returns to the story when the viewer explored, and gives the focus to **Outline** when it was in the side |
 | **Narrow frames** | Under 640 pixels without the number of the scene, under 480 with smaller buttons, under 400 without **Previous**. The sizes are those of `root`, not of the window |
@@ -78,7 +78,7 @@ How to write the frame is in [Put a story in a page](../guide/player/put-a-story
 |---|---|
 | **What it is** | `<name>.html`, written by [`lonely-chart build --html`](commands.md#build): the player and one plan in one page |
 | **Holds** | The title of the document in `<title>`; the plan in `<script id="lc-plan" type="application/json">`, with every `<` written as `\u003c`; the pictures its hooks show in `<script id="lc-images" type="application/json">`, an object from each path to the `data:` address of its bytes with their metadata removed, `{}` in an editable file, which carries them among the `texts` of its source; the source in `<script id="lc-edit" type="application/json">`, `{"files","mode","path","sets","text","texts"}` with every `<` written as `\u003c`, where `sets` holds the [bundles](compiler.md#a-bundle-of-an-asset-set) of the asset sets the document imports, as objects, or `null` with `--play-only`; the pictures of the captures the plan names in `<script id="lc-pictures" type="application/json">`, `{"<image path>": "data:image/png;base64,…"}`, `{}` when there is none, each a PNG of at most 6 MiB read from the story's folder or its bundle without following a link, and a copy the editor saves carries the same; the compiler's WebAssembly module in base64 in `<script id="lc-compiler" type="application/wasm">`, empty with `--play-only`; the player's style sheet in `<style>` and its script in `<script type="module">`; after the body, an HTML comment with the license notice of lonely-chart and of every third-party package whose code the player bundles, today `d3-color` under ISC and CodeMirror's packages under MIT, of the crates linked into the compiler's module, and of the widths of Helvetica from Adobe's font metrics, with Adobe's paragraph unmodified ([decision record 9](../architecture/decisions/0009-the-product-is-open-source-under-the-mit-license.md)) |
-| **Policy** | `default-src 'none'; script-src 'sha256-…' 'wasm-unsafe-eval'; connect-src 'none'; style-src 'sha256-…'; img-src blob: data:; base-uri 'none'; form-action 'none'`, without `'wasm-unsafe-eval'` for a file written with `--play-only`, and with `connect-src 'self'` in a page of `serve`: the page's own script and style sheet, by their hash, the compiler it carries, and images at a `blob:` address, which the page makes itself to draw the PNG of **Export frame** ([decision record 28](../architecture/decisions/0028-a-frame-exports-from-the-renderers-svg-and-the-pdf-is-written-by-hand.md)), or at a `data:` address, the pictures of captures and of hooks the page carries ([decision record 48](../architecture/decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md)) |
+| **Policy** | `default-src 'none'; script-src 'sha256-…' 'wasm-unsafe-eval'; connect-src 'none'; style-src 'sha256-…'; img-src blob: data:; base-uri 'none'; form-action 'none'`, without `'wasm-unsafe-eval'` for a file written with `--play-only`, and with `connect-src 'self'` in a page of `serve`: the page's own script and style sheet, by their hash, the compiler it carries, and images at a `blob:` address, which the page makes itself to draw the PNG of **Export** ([decision record 28](../architecture/decisions/0028-a-frame-exports-from-the-renderers-svg-and-the-pdf-is-written-by-hand.md)), or at a `data:` address, the pictures of captures and of hooks the page carries ([decision record 48](../architecture/decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md)) |
 | **Default** | Plays the plan it holds; `?plan=` is ignored, **Open a plan** is not offered, and a file dropped on it is left to the browser. **Edit** opens its source ([The editor of the source](#the-editor-of-the-source)) |
 | **Limits** | Makes no request. Tried in Chrome 158 only |
 | **Since** | 2026-12-11 ([the note](../verification/2026-12-11-the-offline-file-plays-without-a-network.md)) |
@@ -117,10 +117,10 @@ in [the README of the themes](https://github.com/ortisun/lonely-chart/blob/devel
 | **Reduce motion** | Plays the reduced form of every step. Starts checked when the system asks for reduced motion | None |
 | List of scenes | Goes to a scene by the shortest way along `next` from the first scene; the current scene is marked | None |
 | Choice buttons | Shown at the end of a scene with choices; each goes to its scene and moves the focus to **Play** | None |
-| **Present** | In the header, before **Export frame**: presents the story from its first scene as a slide show. See [The slide show](#the-slide-show) | F5 |
+| **Present** | In the header, before **Export**: presents the story from its first scene as a slide show. See [The slide show](#the-slide-show) | F5 |
 | **From this scene** | In the header: presents from the start of the current scene | Shift+F5 |
-| **Edit** | A button after **From this scene** and before **Export frame** (`aria-expanded`, `aria-controls="lc-edit"`), in `serve` and in an editable offline file. Opens or closes [the editor of the source](#the-editor-of-the-source) | E |
-| **Export frame** | A menu button at the end of the header (`aria-haspopup="menu"`, `aria-expanded`). Opening it pauses the story. Its items save the frame on screen: **SVG, vector** and **PNG, image** in the theme on screen, **PDF, light, for printing** in the light theme. See [Export frame](#export-frame) | None: Enter, Space or Down arrow on the button opens it |
+| **Edit** | A button after **From this scene** and before **Export** (`aria-expanded`, `aria-controls="lc-edit"`), in `serve` and in an editable offline file. Opens or closes [the editor of the source](#the-editor-of-the-source) | E |
+| **Export** | A menu button at the end of the header (`aria-haspopup="menu"`, `aria-expanded`). Opening it pauses the story. Its items save the frame on screen: **SVG, vector** and **PNG, image** in the theme on screen, **PDF, light, for printing** in the light theme. See [Export frame](#export-frame) | None: Enter, Space or Down arrow on the button opens it |
 
 A key does nothing while the focus is in a field, in the editor of the source or in any
 element that can be edited, or with Alt, Control or Command held. Space on a focused button
@@ -146,6 +146,15 @@ no editor ([The slide show](#the-slide-show)).
 | **Since** | 2026-12-12 ([design 28](../architecture/designs/28-edit-a-presentation.md), [the note](../verification/2026-12-12-editing-a-presentation.md)) |
 
 ### Export frame
+
+Choose **Export** for the frame formats below. The same menu offers **WebM, main story
+without sound**. It encodes the first path in VP8 at 25 frames a second and 1280 by 720,
+up to ten minutes and 192 MiB, with **Cancel video** while it works
+([Save the story as a video](../guide/player/export-a-frame.md#save-the-story-as-a-video)).
+
+When a scene has a `description`, the standalone header also offers **Read**. Its pressed
+state puts the plain text under the scene headings beside the stage. The query `?read`
+starts in this mode. Choosing a chapter in reading mode plays it.
 
 | | |
 |---|---|
@@ -360,7 +369,7 @@ development server and as one offline file
 | Capabilities | A specimen of every object, animation and camera move of the engine, in the 16 areas of `AREAS`, each tile listing the names it shows | `SPECIMENS` of `packages/player/src/showroom/` |
 | Components | Each component the golden presentations use, once: its states, their texts, and how a thing of it reads in each, `web-1: Pending` for a Pod named in its appearance and `DATA` for the packet, which is not | The components of the plans of `virtual:golden-stories`, by `shownComponents` |
 | Studio controls | The tile The shell, `#studio-shell`: the studio's shell in its seven states, rendered by `renderShellStates` of `@lonely-chart/studio/specimens` with the OSI Model and, for "A Mermaid view", fixture 82 compiled with its Mermaid file; the page draws the first scene of the state's plan into the canvas of the states that have one. Then each control of the design system of the studio, in each of its states, the light theme and the dark one side by side; a state a pointer or the keyboard brings shown by the attribute React Aria sets | `renderSpecimens` of `@lonely-chart/design-system/specimens`, rendered to static markup in Node by the plugin `lonely-chart-studio-controls` into `virtual:studio-controls`, with the style sheet of the design system ([the design system](design-system.md#the-specimens)) |
-| Signals and bindings | Each canvas whose places are expressions of signals, as a story tile at the moment its first `set` starts: the secant line of x² at x = 1, whose end follows two derived signals of `h` while the `set` moves it | The fixtures named by `BINDING_FIXTURES` of `packages/player/src/showroom/stories.ts`, fixture 10 of `tests/fixtures/valid/`, compiled with the stories into `BOUND` of `virtual:golden-stories` |
+| Signals and bindings | Two stories show a moving secant. In the quadratic, two derived signals position the end of the line. In the degree 64 study the run controls the slope and the formula stage shows how the power drops by one. | `BINDING_FIXTURES` in `packages/player/src/showroom/stories.ts` lists fixtures 10 and 155 of `tests/fixtures/valid/`, compiled into `BOUND` of `virtual:golden-stories` |
 | Hooks | Each story whose views have hooks, as a story tile at the moment its first callout is open, `#hook-<fixture>`; **Open the story** plays its dives, rises and pictures. Then one tile of hooks opened by hand, `#hook-by-hand-<fixture>`, for the first of them whose first view has a dive: where a viewer ends who follows the first dive of each view, up to three, with the breadcrumb, the words of the marks of the first view, and what the outline says when the story itself dives (`handTour` of `packages/player/src/showroom/hooks.ts`) | The fixtures named by `HOOK_FIXTURES` of `packages/player/src/showroom/stories.ts`, fixtures 134, 137 and 139 of `tests/fixtures/valid/`, compiled with the stories into `HOOKED` of `virtual:golden-stories`, each with the pictures its offline file carries |
 | Assets | Each SVG file of the asset sets, by set | Every `libraries/assets/<set>/*.svg` |
 | Themes | Each color token of both themes, with its value and its contrast against `color.canvas` | `libraries/themes/<theme>/tokens.json` |
@@ -394,7 +403,7 @@ repository (ignored by git), which opens from the disk with no server and no net
 | **Command** | `pnpm showroom`, which runs `packages/player/scripts/showroom.mjs`; `make check` runs it too |
 | **Writes** | `showroom.html` at the root of the repository, about 11 MiB, most of it MathJax and its fonts |
 | **Holds** | One script, with MathJax and every font of it, one style sheet, every asset as a data address, the golden presentations compiled when it was written, and an HTML comment with the license notice of lonely-chart and of the 14 third-party packages it bundles: MathJax and its font under Apache-2.0, `d3-ease` under BSD-3-Clause, and eleven D3 modules under ISC |
-| **Policy** | `default-src 'none'`; the script and the style element only by their SHA-256 hashes; style attributes, for the swatches of the themes; pictures only as `data:` addresses, and as `blob:` addresses, which the page makes itself to draw the PNG of **Export frame**. The page fetches nothing |
+| **Policy** | `default-src 'none'`; the script and the style element only by their SHA-256 hashes; style attributes, for the swatches of the themes; pictures only as `data:` addresses, and as `blob:` addresses, which the page makes itself to draw the PNG of **Export**. The page fetches nothing |
 | **Speed** | In Chrome on an Apple M3 Max, served alone: the first content painted in 152 to 192 ms and the page loaded in 269 to 394 ms over five loads; a recorded tile plays at the rate of the screen, a 95th percentile of 9.2 ms between frames at 120 Hz ([the note](../verification/2026-12-11-the-offline-showroom.md)) |
 | **Limits** | It shows the product as it was when it was written: run the command again after a change. **Open the story** plays the story inside the file; it has no address `?plan=` |
 | **Since** | 2026-12-11 |
@@ -671,7 +680,7 @@ a frame titled at its top is; a pool or a lane, and a closed pool, have square c
 `Renderer.render` also draws the marks of a frame, which a timeline gives, in a layer over
 the nodes and in the order of the frame. A node with a `place` is drawn inside a group whose `transform` starts with
 `matrix(scale 0 0 scale dx dy)`, before its own `translate`, so a callout or a dive draws
-another view's nodes at their own size and moves them all at once; the PDF of **Export frame**
+another view's nodes at their own size and moves them all at once; the PDF of **Export**
 composes the same matrices. A path mark is a `path` with `d`, `fill`, `stroke`
 and their opacities and width, attributes left out when they hold their default. A text
 mark is a `text` placed by `transform="matrix(...)"`, anchored at the middle of its
@@ -738,7 +747,7 @@ centered by those widths, that a faded node is one transparency group, and the r
 | `advance` | `() => "completed" \| "played" \| "moved" \| "choice" \| "end"` | The Next of a show: completes the scene that plays, plays the scene that waits, or plays the next one; says what it did |
 | `retreat` | `() => void` | The Previous of a show: the scene before at its end, paused; at the first scene, its start |
 | `goToScene` | `(index: number) => boolean` | Plays the scene at a place of the story, from 0, by `pathTo`; false when there is none or it cannot be reached |
-| `exportFrame` | `(format: "svg" \| "png" \| "pdf") => Promise<string \| null>` | Exports the frame on screen as **Export frame** does, hands the file to the browser, and gives its name, or null when it was not made; the status line says why |
+| `exportFrame` | `(format: "svg" \| "png" \| "pdf" \| "webm") => Promise<string \| null>` | Exports the frame on screen as **Export** does, hands the file to the browser, and gives its name, or null when it was not made; the status line says why |
 | `dispose` | `() => void` | Stops the clock and removes every listener |
 
 ```ts
@@ -774,7 +783,7 @@ without the Fullscreen API, every key, the toolbar, the overlay and the pointer;
 script of [the note of Firefox and WebKit](../verification/2026-12-12-the-slide-show-in-firefox-and-webkit.md)
 runs every key of the show in the three browsers, outside the tests.
 
-The module `export-menu.ts` of the same package makes the menu **Export frame**:
+The module `export-menu.ts` of the same package makes the menu **Export**:
 
 | Item | Signature | What it does |
 |---|---|---|
@@ -896,6 +905,8 @@ from an embedded plan.
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | List both secant examples in Signals and bindings. |
+| 2026-12-26 | Add reading mode and WebM export. |
 | 2026-12-16 | "Inside another page": `?embed`, the option `embedded` of `Player` and `embeddedOfAddress`. Corrected: the time slider was 16 pixels high and is 24, and the line of the choices kept 12 pixels of room while it offered none ([the note](../verification/2026-12-16-the-player-inside-a-page.md)). |
 | 2026-12-15 | `outlineOf`, `roughPath`, `hatchPath`, `hatchOf`, `letterWidth`, `Theme.handFamily`, and `hatch`, `hand` and `font` of a `NodeFrame` ([design 14](../architecture/designs/14-the-drawn-look.md)). |
 | 2026-12-15 | `labelRegion`, where the words of a node stand, for the picture the studio exports ([the note](../verification/2026-12-15-out-of-the-studio.md)). |

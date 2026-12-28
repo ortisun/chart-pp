@@ -185,7 +185,13 @@ describe("the tile of the showroom", () => {
       [false, false],
       [true, true],
       [false, false],
+      [true, true],
     ]);
+    // The last row shows a machine whose font draws the names of the controls wider.
+    const wider = [...tile.querySelectorAll(":scope > table > tbody > tr")].map((row) => [...row.querySelectorAll<HTMLElement>(".lc-controls button")].map((each) => each.style.letterSpacing));
+    expect(wider.slice(0, 4).flat().every((spacing) => spacing === "")).toBe(true);
+    expect(wider[4]?.length).toBeGreaterThan(0);
+    expect(wider[4]?.every((spacing) => spacing === "1.5px")).toBe(true);
     const ids = [...tile.querySelectorAll("[id]")].filter((each) => !each.closest("svg")).map((each) => each.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const each of players) each.dispose();

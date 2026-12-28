@@ -49,7 +49,8 @@ Each box is a stage or what it writes; the arrows are the order they run in.
 *   **The analyzers** are plugins compiled into `crates/lcl-discover`, behind the trait
     `Analyzer`. Each claims files, reads one at a time into facts, then links the names of
     all its files. The analyzer of TypeScript reads with Tree-sitter, and resolves a call
-    through the imports and the types the code writes
+    through the imports and the types the code writes. Python uses the same parser with
+    its own grammar and resolves named imports and direct calls
     ([the facts](../reference/facts.md)).
 *   **The tracer**, `crates/lcl-discover/src/flows.rs`, reads facts alone. It finds the
     entry points, walks each flow from its entry point, and names its gaps
@@ -120,7 +121,31 @@ it.
 *   **A Mermaid file is read before it is written.** The compiler's reader checks each
     file with the layer, and a file it refuses stops discovery with nothing written.
 *   **A recipe draws, it does not order.** The slides that reveal these views in an order
-    for an audience come from a pattern of slides, which is not built yet.
+    for an audience come from the pattern of slides.
+
+## The presentation
+
+The pattern reads the views and the traced operations after the recipes finish.
+
+```mermaid
+flowchart LR
+    views["Recipe views"] -->|drawings| order["Flows pattern"]
+    trace["Traced operations"] -->|calls and gaps| order
+    order -->|within budget| main["Main path"]
+    order -->|other drawings| choice["Detours"]
+    choice -->|return| main
+    main -->|finish| evidence["Evidence and coverage"]
+```
+
+The boxes show the inputs, the ordering rule and the two ways to reach the evidence.
+The opening groups operations by the record they change, using the request path
+when a flow changes several records or none. For larger sets the pattern ranks writes,
+transitions, outside calls and guards within a group. It shows the decisions of a later
+operation when it shares at least half its steps with one already shown. A sequence can
+morph from a view with a common entity. Views that introduce more than seven ideas use
+several scenes. A detour keeps its scenes together and returns to the same destination
+as **Continue**. More than five detours are paged under **More diagrams**. The budget counts the main path, including the opening and the evidence.
+[Present the flows](../guide/repository/present-the-flows.md) runs both forms.
 
 ## The rules
 
@@ -167,6 +192,8 @@ it.
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | The parcel service exercises a second grammar through the existing tracer and recipes. |
+| 2026-12-26 | Explain the main path and optional sequences. |
 | 2026-12-15 | Recipes: the six recipes that draw the views of a presentation, and how two views share an entity. |
 | 2026-12-13 | What it is not: `explore --capture` records `observed` evidence, not a trace of a flow. |
 | 2026-12-13 | First written, with the tracer of design 29. |

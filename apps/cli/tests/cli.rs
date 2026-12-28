@@ -133,7 +133,7 @@ fn validate_checks_every_document_of_a_folder_and_passes_with_warnings() {
     assert!(text.contains("warning[LCL-S011]"), "{text}");
     assert!(text.contains("warning[LCL-L002]"), "{text}");
     assert!(
-        text.ends_with("Checked 55 files: 0 errors, 28 warnings, 6 info.\n"),
+        text.ends_with("Checked 57 files: 0 errors, 28 warnings, 6 info.\n"),
         "{text}"
     );
 }
@@ -2589,4 +2589,88 @@ fn validate_and_fmt_read_both_spellings_of_a_folder() {
     assert_eq!(output.status.code(), Some(0), "{}", stdout(&output));
     assert!(Path::new(&folder).join("b.plan.json").is_file());
     assert!(Path::new(&folder).join("a.plan.json").is_file());
+}
+
+#[test]
+fn init_creates_an_editable_story_and_never_replaces_one() {
+    let story = Path::new(env!("CARGO_TARGET_TMPDIR")).join("initialized-story");
+    let _ = std::fs::remove_dir_all(&story);
+    let args = [
+        "init",
+        "examples/repositories/payment-platform",
+        "--out",
+        story.to_str().unwrap(),
+        "--revision",
+        "076d833c88aebe2da6ed245dddd7b36daf2badcd",
+        "--form",
+        "overview",
+    ];
+    let output = run(&args);
+    assert!(output.status.success(), "{}", stderr(&output));
+    let author = story.join("document.lcl.xml");
+    let layer = story.join("generated/payment-platform.lcl.xml");
+    assert!(
+        story
+            .join("generated/payment-platform.inventory.json")
+            .is_file()
+    );
+    assert!(
+        story
+            .join("generated/payment-platform/sequence-capture.mmd")
+            .is_file()
+    );
+    assert!(
+        std::fs::read_to_string(&layer)
+            .unwrap()
+            .contains("Overview at revision")
+    );
+    let original = std::fs::read_to_string(&author).unwrap();
+    assert!(original.contains("<layer repository=\"payment-platform\"/>"));
+    let edited = original.replace("</lcl>", "  <!-- Keep this edit. -->\n</lcl>");
+    std::fs::write(&author, &edited).unwrap();
+    assert!(!run(&args).status.success());
+    assert_eq!(std::fs::read_to_string(&author).unwrap(), edited);
+    let built = run(&["build", author.to_str().unwrap()]);
+    assert!(built.status.success(), "{}", stderr(&built));
+    assert!(story.join("document.plan.json").is_file());
+}
+
+#[test]
+fn a_bundle_plays_all_three_hook_images_without_the_original_folder_or_location() {
+    let folder = copy_fixture("valid/137-hook-opens-an-image", "bundle-hook-images");
+    std::fs::copy(
+        root().join("tests/fixtures/invalid/138-image-refused-or-cleaned/screens/located.jpg"),
+        folder.join("screens/receipt.jpg"),
+    )
+    .unwrap();
+    let file = folder.join("document.lcl.xml");
+    let build = run(&["build", "--package", file.to_str().unwrap()]);
+    assert!(build.status.success(), "{}", stdout(&build));
+    let bundle = folder.join("document.lcpkg");
+    let elsewhere = folder.join("elsewhere");
+    std::fs::create_dir_all(&elsewhere).unwrap();
+    let moved = elsewhere.join("alone.lcpkg");
+    std::fs::copy(&bundle, &moved).unwrap();
+    let validate = run(&["validate", moved.to_str().unwrap()]);
+    assert!(validate.status.success(), "{}", stdout(&validate));
+    let extracted = elsewhere.join("unpacked");
+    let result = run(&[
+        "unpack",
+        moved.to_str().unwrap(),
+        extracted.to_str().unwrap(),
+    ]);
+    assert!(
+        result.status.success(),
+        "{} {}",
+        stdout(&result),
+        stderr(&result)
+    );
+    for path in [
+        "screens/refund-form.png",
+        "screens/receipt.jpg",
+        "screens/ledger.webp",
+    ] {
+        let bytes = std::fs::read(extracted.join(path)).unwrap();
+        assert!(lcl::image::check(path, &bytes).unwrap().removed.is_empty());
+    }
 }

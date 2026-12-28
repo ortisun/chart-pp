@@ -51,6 +51,44 @@ fn every_valid_fixture_has_a_plan_and_every_invalid_one_has_none() {
 }
 
 #[test]
+fn a_roundoff_only_formula_is_numerical_and_not_claimed_as_verified() {
+    let folder =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/golden/essence-of-derivatives");
+    let source = document_in(&folder)
+        .expect("the golden document exists")
+        .replacen(
+            "terms=\"h + h^2/2\"",
+            "terms=\"h + h^2/2.000000000000004\"",
+            1,
+        );
+    let compilation = lcl::compile_in(&source, &lcl::resolution::Folder(folder));
+    let plan = compilation
+        .plan
+        .unwrap_or_else(|| panic!("{:?}", compilation.diagnostics));
+    assert_eq!(
+        plan.views[0].math.as_ref().unwrap().formulas[1].status,
+        "numerical"
+    );
+}
+
+#[test]
+fn a_mathematics_axis_cannot_make_more_than_256_tick_intervals() {
+    let folder =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/golden/essence-of-derivatives");
+    let source = document_in(&folder)
+        .expect("the golden document exists")
+        .replacen("x-range=\"-1 4 1\"", "x-range=\"-1 4 0.01\"", 1);
+    let compilation = lcl::compile_in(&source, &lcl::resolution::Folder(folder));
+    assert!(compilation.plan.is_none());
+    assert!(
+        compilation
+            .diagnostics
+            .iter()
+            .any(|finding| finding.code == "LCL-R097")
+    );
+}
+
+#[test]
 fn properties_take_the_order_of_the_schema_so_formatting_never_changes_a_plan() {
     // Found by the fuzzer: the same appearance with `shape` last gave other bytes than its
     // canonical form, where `shape` comes after `entity`.
@@ -366,4 +404,64 @@ fn every_transition_has_a_reduced_form_in_which_nothing_moves() {
         reduced,
         [(Effect::Cut, 0), (Effect::Crossfade, REDUCED_DURATION_MS)]
     );
+}
+
+#[test]
+fn powers_cost_terms_instead_of_their_degree() {
+    let folder =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/valid/155-high-powers");
+    let source = document_in(&folder).unwrap();
+    let compile = |text: &str| lcl::compile_in(text, &lcl::resolution::Folder(folder.clone()));
+    for degree in [9, 12, 64, 1024, 1_000_000] {
+        let text = source
+            .replace("^ 64", &format!("^ {degree}"))
+            .replace("^64", &format!("^{degree}"))
+            .replace("^63", &format!("^{}", degree - 1));
+        let plan = compile(&text).plan.unwrap();
+        let study = plan.views[0].math.as_ref().unwrap();
+        assert_eq!(study.formulas[2].status, "conditional");
+        assert!(plan.to_json().len() < 30_000);
+        assert!(compile(&text.replace("1 + h^", "2 + h^")).plan.is_none());
+    }
+    for curve in [
+        "x ^ 0.5",
+        "x ^ (-2)",
+        "x ^ x",
+        "x ^ 9007199254740992",
+        "(1+x)^1000000",
+        "x + x ^ 64 + 2 ^ 1024",
+        "x + x ^ 64 + (x ^ 9007199254740991 * x)",
+    ] {
+        let invalid = source.replace("x + x ^ 64", curve);
+        assert!(compile(&invalid).plan.is_none(), "{curve}");
+    }
+    assert!(
+        compile(
+            &source
+                .replace("64", "2000")
+                .replace("63", "1999")
+                .replace("-1, 1", "-1, 2")
+                .replace("-1 1 0.5", "-1 2 0.5")
+        )
+        .plan
+        .is_none()
+    );
+}
+
+#[test]
+fn a_shifted_millionth_power_stays_sparse_and_checks_the_numerator() {
+    let folder =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/valid/155-high-powers");
+    let source = document_in(&folder)
+        .unwrap()
+        .replace("x + x ^ 64", "x ^ 1000000")
+        .replace("at-x=\"0\"", "at-x=\"-1\"")
+        .replace("(h+h^64) - 0", "(h - 1)^1000000-1")
+        .replace("h + h^64", "(h - 1)^1000000-1")
+        .replace("1 + h^63", "((h - 1)^1000000-1)/h");
+    let compile = |text: &str| lcl::compile_in(text, &lcl::resolution::Folder(folder.clone()));
+    let plan = compile(&source).plan.unwrap();
+    let study = plan.views[0].math.as_ref().unwrap();
+    assert_eq!(study.formulas[2].status, "conditional");
+    assert!(compile(&source.replace("-1)/h", "-2)/h")).plan.is_none());
 }

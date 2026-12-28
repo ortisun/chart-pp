@@ -203,6 +203,34 @@ describe.skipIf(chromePath === undefined && !required)("the OSI model in Google 
     await page.close();
   });
 
+  test("draws the checked mathematics terms and its zero-run control in Chrome", async () => {
+    const path = inject("pages")["essence-of-derivatives"];
+    if (!path) throw new Error("no offline file essence-of-derivatives");
+    const page = await chrome.page(WIDTH, HEIGHT);
+    await page.beforeEveryDocument(CLOCK);
+    await page.open(`file://${path}`);
+    await page.until(`document.querySelector(".lc-stage svg")?.textContent.includes("(1+h)^2/2")`, 5000);
+    await page.evaluate(PROBES);
+    await page.evaluate(`__probe.endOf(2)`);
+    expect(await page.evaluate<string>(`document.querySelector(".lc-stage svg").textContent`)).toContain("h/2");
+    expect(await page.evaluate<string>(`document.querySelector(".lc-stage svg").textContent`)).toContain("This step requires h ≠ 0.");
+    await page.evaluate(`
+      const input = document.querySelector(".lc-study input");
+      input.value = "0";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    `);
+    expect(await page.evaluate<string>(`document.querySelector(".lc-stage svg").textContent`)).toContain("Tangent at x = 1");
+    expect(await page.evaluate<string>(`document.querySelector(".lc-study output").textContent`)).toContain("1.000");
+    const problems = page.events.filter(
+      (event) =>
+        event.method === "Runtime.exceptionThrown" ||
+        (event.method === "Log.entryAdded" && ["error", "warning"].includes((event.params.entry as { level: string }).level)) ||
+        (event.method === "Runtime.consoleAPICalled" && ["error", "warning", "assert"].includes(event.params.type as string)),
+    );
+    expect(problems).toEqual([]);
+    await page.close();
+  });
+
   test("plays to its end and back on Chrome's own frames, ending where a jump lands", async () => {
     const page = await opened();
     const start = await page.evaluate<string>("__probe.canvas()");
@@ -301,8 +329,12 @@ describe.skipIf(chromePath === undefined && !required)("the OSI model in Google 
   });
 
   // The sizes of a frame inside a page of text: a wide column, a common column and a phone.
-  for (const [width, height] of [[1120, 700], [720, 480], [390, 300], [320, 260]] as const) {
-    test(`plays inside a frame of ${width} by ${height}, sandboxed, with its stage in view and no control over another`, async () => {
+  // The last one has letters 1.5 pixels wider, as the font of another machine may be: on
+  // Linux the names of the controls are wider than on macOS, and the row of the smallest
+  // frame was 9 pixels wider than the frame.
+  for (const [width, height, wider] of [[1120, 700, 0], [720, 480, 0], [390, 300, 0], [320, 260, 0], [320, 260, 1.5]] as const) {
+    const letters = wider ? `, with letters ${wider} pixels wider` : "";
+    test(`plays inside a frame of ${width} by ${height}${letters}, sandboxed, with its stage in view and no control over another`, async () => {
       const page = await chrome.page(WIDTH, HEIGHT);
       const folder = mkdtempSync(join(tmpdir(), "lonely-chart-embed-"));
       const host = join(folder, "host.html");
@@ -312,6 +344,8 @@ describe.skipIf(chromePath === undefined && !required)("the OSI model in Google 
       );
       const frame = await frameOf(page, `file://${host}`);
       await frame.until("document.querySelectorAll('.lc-stage svg [data-key]').length > 0", 20_000);
+      // A button does not take the spacing of the page, so each control is given it.
+      if (wider) await frame.evaluate(`document.querySelectorAll(".lc-controls *").forEach((each) => { each.style.letterSpacing = "${wider}px"; })`);
       type Box = { left: number; top: number; right: number; bottom: number };
       type Measured = { stage: Box; side: Box | null; drawn: number; controls: Array<Box & { name: string }>; scrolls: boolean[] };
       const measure = () =>

@@ -48,6 +48,7 @@ test-typescript:
 	pnpm -s typecheck
 	pnpm -s test
 	pnpm -s showroom
+	node --test apps/api/test/*.test.mjs apps/teams/client-tests/*.test.mjs
 
 actions: ## Check that every action of the workflows is pinned by the hash of a commit
 	uv run python tools/check_actions.py
@@ -107,6 +108,7 @@ boundaries: ## Check that the compiler and its WebAssembly build depend on no cr
 	else echo "The compiler and its WebAssembly build depend on no crate of discovery."; fi
 
 repositories: ## Run the tests of the sample repositories under examples/repositories/ and check their types
+	cd examples/repositories/parcel-service && python3 -B -m unittest
 	cd examples/repositories/payment-platform && node --test
 	pnpm exec tsc -p examples/repositories/payment-platform/tsconfig.json
 	cd examples/repositories/lending-library && node --test
@@ -123,6 +125,7 @@ assets: ## Check the manifests and files of the asset sets under libraries/asset
 # tests, so `make check` does; this runs it alone.
 agent-kit: ## Check the kit for agents against its rules and the tools the server offers
 	cargo test -p lonely-chart --test agent_kit
+	cargo test -p lonely-chart --test mcp audien
 
 hooks: ## Install the hook that checks commit messages
 	git config core.hooksPath .githooks

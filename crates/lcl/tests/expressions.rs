@@ -91,11 +91,64 @@ fn the_cases_the_runtime_evaluates_again_are_the_compilers() {
     if std::env::var_os("LCL_WRITE_CASES").is_some() {
         std::fs::write(&file, &generated).expect("the cases are written");
     }
-    let committed = std::fs::read_to_string(&file).unwrap_or_default();
+    let committed: Vec<Value> =
+        serde_json::from_str(&std::fs::read_to_string(&file).unwrap_or_default())
+            .unwrap_or_default();
     assert!(
-        committed == generated,
+        committed.len() == cases.len()
+            && committed
+                .iter()
+                .zip(&cases)
+                .all(|(kept, made)| same_case(kept, made)),
         "packages/visual-runtime/test/expressions.json differs from the evaluation of the compiler. Write it again with LCL_WRITE_CASES=1 cargo test -p lcl --test expressions, and review the change."
     );
+}
+
+/// Whether a case of the file is the case the compiler makes: the same expression, signals
+/// and tree, and the same value. The sine, the tangent and the other functions are the ones
+/// of the library of the machine, and two libraries may differ in the last digit, as
+/// `tan(1)` does between macOS and Linux, so two numbers are the same within 12 digits, which
+/// is also what the test of the runtime asks of its own evaluation.
+fn same_case(kept: &Value, made: &Value) -> bool {
+    let apart = |name: &str| (kept.get(name), made.get(name));
+    let same_value = match apart("value") {
+        (Some(Value::Number(kept)), Some(Value::Number(made))) => {
+            match (kept.as_f64(), made.as_f64()) {
+                (Some(kept), Some(made)) => {
+                    (kept - made).abs() <= 1e-12 * kept.abs().max(made.abs()).max(1.0)
+                }
+                _ => kept == made,
+            }
+        }
+        (kept, made) => kept == made,
+    };
+    same_value
+        && ["expression", "signals", "tree"].iter().all(|name| {
+            let (kept, made) = apart(name);
+            kept.is_some() && kept == made
+        })
+}
+
+#[test]
+fn a_case_is_the_same_when_only_the_last_digit_of_its_value_differs() {
+    let case = |value: Value| json!({"expression": "tan(1)", "signals": {}, "tree": {"op": "tan"}, "value": value});
+    // What macOS and Linux give for the tangent of 1.
+    assert!(same_case(
+        &case(json!(1.557_407_724_654_902_f64)),
+        &case(json!(1.557_407_724_654_902_3_f64))
+    ));
+    assert!(!same_case(
+        &case(json!(1.557_407_7_f64)),
+        &case(json!(1.557_407_8_f64))
+    ));
+    assert!(same_case(&case(json!("NaN")), &case(json!("NaN"))));
+    assert!(!same_case(
+        &case(json!("Infinity")),
+        &case(json!("-Infinity"))
+    ));
+    assert!(!same_case(&case(json!(1.0)), &case(json!("NaN"))));
+    let other = json!({"expression": "tan(2)", "signals": {}, "tree": {"op": "tan"}, "value": 1.0});
+    assert!(!same_case(&other, &case(json!(1.0))));
 }
 
 /// A document of expressions in YAML: a derived signal that compares, functions whose commas

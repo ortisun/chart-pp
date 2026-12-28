@@ -143,6 +143,9 @@ The compiler checks how a record is written, never whether it still holds.
 | `kind` | string | `canvas`, `mermaid`, `drawio`, `excalidraw`, `bpmn` or `image` |
 | `size` | array of two whole numbers, absent for a view of 1920 by 1080 | The size of a Mermaid or a Draw.io view whose drawing does not fit 1920 by 1080 with a margin of 40: the drawing and its margins at 16:9, in scene units. The player reads it when `properties` has no `size` ([design 23](../architecture/designs/23-mermaid-views.md), decision 14). Example: `[2304, 1296]` |
 | `properties` | object of [values](#a-value) | The other keys of the view as written, such as `size`, `background`, `layout` or `source`, in the order of the schema, then the keys it does not know in the order written: the order of [the canonical form](../guide/language/format-a-document.md), so formatting a document never changes its plan. The view of a drill-down has the `source` of the view it comes from, the subprocess as its `diagram`, and the subprocess's name as its `title` |
+| `math` | object, absent | A declarative [mathematics study](#studies-on-a-canvas) lowered from the official `lonely-chart/math` components |
+| `derivative` | object, absent | A [quadratic study](#studies-on-a-canvas) |
+| `market` | object, absent | A [synthetic replay](#studies-on-a-canvas) |
 | `appearances` | array of [appearances](#an-appearance) | The appearances, in the order they are drawn |
 | `hooks` | array of [hooks](#a-hook), absent when the view has none | The hooks of the view, in the order written, then its drill-downs: the places of the drawing that open another view |
 
@@ -217,6 +220,74 @@ The images of fixture 137:
   {"path": "screens/refund-form.png", "type": "image/png", "width": 800, "height": 520}
 ]
 ```
+
+### Studies on a canvas
+
+A canvas can carry one study. Use the default size of 1920 by 1080. Drawings use the
+theme and the same marks as the animation engine. A current mathematics study is assembled
+from appearances of the five official components `math.axes`, `math.function`,
+`math.secant`, `math.number` and `math.formula`; the [guide](../guide/language/write-a-mathematics-study.md)
+shows its LCL.
+
+The plan's `math` object holds `axes` (`id`, three-number `x` and `y` ranges, `at`, `size`),
+`function` (`id`, `on`, `variable`, expression `value`, polynomial `coefficients`, optional `sparse`, `domain`,
+`label`), `secant` (`id`, `on`, `curve`, `at`, `run`, `stage`), `number` (`id`, `source`,
+`prefix`, `decimals`) and `formulas`. Each formula has `id`, consecutive `stage`, `checker`,
+`equivalentTo`, checked expression `value`, compiler-produced `status`, optional `condition`
+and `terms`; each term has stable `id` and displayed `text`.
+
+A dense curve stores 1 to 1,024 coefficients in ascending order starting with the
+constant. The zero curve stores `[0]`. A sparse curve has `coefficients: []` and
+`sparse` holds 1 to 1,024 pairs of power and nonzero coefficient in strictly increasing
+power order. For example, `[[1, 1], [64, 1]]` describes `x + x^64`. Powers are nonnegative
+safe integers. Each curve coefficient is finite with magnitude at most one billion.
+For a radius equal to the larger of one and both absolute domain endpoints, the sum
+of each absolute coefficient times the radius to its power times the larger of one and
+that power must be finite. This bounds the height and slope before drawing.
+
+The compiler compares all coefficients
+with the rise or, under a stated nonzero condition, its quotient by the run. Exact equality
+is `verified`, or `conditional` for the quotient. A difference within 64 floating-point
+epsilons at the coefficient's scale is `numerical`; it is not called an exact proof.
+`unverified` is refused, so it never occurs in a valid plan. The runtime independently keeps
+the same ranges, no more than 256 tick intervals on an axis, 1 to 8 formulas and 1 to 24
+terms a formula when it receives a plan directly.
+
+The older `derivative` object below remains readable for existing plans. New documents use
+the official components.
+
+```xml
+<derivative run="h" stage="step" coefficient="0.5" point="1"/>
+```
+
+For a quadratic `f(x) = ax²`, `coefficient` gives a from 0.01 to 10 and `point` gives
+the fixed x from 0 to 2. The identifiers `run` and `stage` name distinct input signals
+with initial values. Both are clamped to the interval from 0 to 2. Stage 0 shows the
+rise over h, 1 expands the numerator and 2 cancels h. The runtime builds terms with
+identifiers from these parameters. The checker **Polynomial coefficients** expands
+addition and multiplication into coefficient arrays and compares each coefficient
+within 10⁻¹². After cancellation it multiplies by h before comparing. The result is
+conditional on h being nonzero. At zero the line uses the limit `2ax`.
+
+The [market example](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/market-structure-and-trading)
+writes `market` with the following fields. In XML each `candle` is inside `candles`.
+
+| Key | Meaning |
+|---|---|
+| `clock` | Input signal with an initial value. Its whole part counts completed bars, starting at one |
+| `instrument`, `venue`, `currency`, `calendar`, `license` | Nonempty text of up to 32 characters each |
+| `source`, `zone` | Only `synthetic` and `UTC` respectively |
+| `interval` | Whole seconds between closes, 1 to 86,400 |
+| `risk`, `reward` | Positive distances to the stop and target, up to one million |
+| `fee`, `slippage` | Costs of one fill, zero to one million |
+| `candles` | 4 to 120 bars. Each has `time` in whole UTC seconds since 1970 through year 9999 and `open`, `high`, `low`, `close` between the positive low and high of at most one billion |
+
+A close above the highest of the previous three highs when flat at the start of the
+bar signals entry at the next open. The lowest of the three lows is support. An open
+through the target fills at the target. A gap below the stop fills at the open. When
+both levels are touched within one candle, the stop takes precedence. A closed result
+is exit less entry less twice the fee and slippage. Only **Hindsight** reveals the
+entire series before the clock reaches its end.
 
 ### An appearance
 
@@ -362,6 +433,7 @@ A number without a fraction is written as an integer: `560`, not `560.0`.
 |---|---|---|
 | `id` | string | The identifier of the scene, which is also the checkpoint at its end |
 | `title` | string or null | What a viewer reads as the scene's name, as the document writes it; `null` when it writes none, and the player then names the scene after its identifier |
+| `description` | string, absent | Plain text the author supplies for [Read](../guide/player/play-a-story.md#read-the-text-beside-the-scenes). Omitted when the scene has no description |
 | `view` | string or null | The view the scene starts in: the one it names, otherwise the one every path into it leaves it in. `null` when the paths disagree, and the player then keeps the view it shows |
 | `durationMs` | integer | The time from the start of the scene to its end |
 | `steps` | array of [steps](#a-step) | The actions, each placed on the timeline of the scene |
@@ -438,6 +510,9 @@ with a migration of stored plans
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Describe sparse powers, the dense form and bounds on both. |
+| 2026-12-26 | Describe a derivative and the inputs and fill rules of a market. |
+| 2026-12-26 | A scene can carry a description for reading beside the diagram. |
 | 2026-12-15 | A container, a group with `at`, `size` and `text` in its `properties`, and `locked` kept as the string `"true"`, with fixture 147. |
 | 2026-12-14 | The `via` of a connector, an array of bends in units of the scene, and its `from-side` and `to-side`, which replace the `route` of the layout, with fixture 143. |
 | 2026-12-14 | The `points` of a line drawn by hand, an array of pairs from its `at`, with fixture 141. |

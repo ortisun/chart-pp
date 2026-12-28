@@ -17,32 +17,33 @@ apps/agent-kit/
   .claude-plugin/plugin.json     the manifest of the plugin, for Claude Code
   .mcp.json                      starts `lonely-chart mcp` over the folder of the project
   skills/
+    present-the-flows/SKILL.md    present the flows
+    fit-an-audience/SKILL.md    fit an audience
+    resolve-a-gap/SKILL.md    resolve a gap
     write-a-story/SKILL.md       from a subject to the offline file a person opens
     review-the-deck/SKILL.md     read a story as it plays, and report what to change
     name-and-explain/SKILL.md    titles, labels and descriptions of a discovered story, from facts
-    correct-a-drawing/SKILL.md   rename or hide a box of a generated drawing, by overrides
+    correct-a-drawing/SKILL.md   rename, hide, merge or classify boxes, by overrides
 ```
 
 | Skill | Use it when | Tools it calls |
 |---|---|---|
+| `present-the-flows` | A person asks for a presentation of the flows of a repository | `sweep`, `flows`, `discover`, `storyboard`, `validate`, `build` |
+| `fit-an-audience` | A person needs a short overview or a walkthrough for a particular audience | `sweep`, `flows`, `discover` |
+| `resolve-a-gap` | A traced flow stops at an unresolved call, a cycle or a coverage limit | `flows`, `facts`, `sweep`, `propose` |
 | `write-a-story` | A person asks to explain or present a subject, and no document of it exists | `guide`, `draft`, `validate`, `storyboard`, `build`, `propose` |
 | `review-the-deck` | A story exists and must be checked for its audience | `validate`, `storyboard`, `guide`, `build`, `propose` |
 | `name-and-explain` | A discovered story shows names of the code where a person needs words | `flows`, `facts`, `storyboard`, `propose`, `validate`, `discover` |
-| `correct-a-drawing` | A generated drawing shows a wrong name, or a part the audience does not need | `storyboard`, `facts`, `propose`, `validate` |
+| `correct-a-drawing` | A generated drawing groups code incorrectly, shows a wrong name or shows too much | `storyboard`, `facts`, `propose`, `validate` |
 
-## What is not written yet
+## Limits
 
-Three skills of [design 29, Contract 6](../../docs/architecture/designs/29-presentations-of-the-flows.md#contract-6-the-kit-for-agents)
-wait for what they need:
+`resolve-a-gap` can document a gap and propose an evidence note. A traced step
+changes only when the facts change.
 
-| Skill | What it waits for |
-|---|---|
-| `present-the-flows` | The pattern of slides, which orders the flows of a repository into a presentation |
-| `fit-an-audience` | The two forms of that pattern, and its rule for raising or lowering a flow |
-| `resolve-a-gap` | A place in a document for a step a person adds to a flow: today a flow is traced, and nothing can add to it |
-
-`correct-a-drawing` renames and hides. Merging two boxes and saying that a class is a store
-are not in the language yet, and the skill says so to the person.
+`correct-a-drawing` renames and hides, merges generated entities into one visible box and
+draws a generated class as a store. A merge keeps both discovered entities and their
+evidence while the drawing and its actions use the receiving identifier.
 
 ## The four rules
 
@@ -76,7 +77,8 @@ claude --plugin-dir /path/to/lonely-chart/apps/agent-kit
 ```
 
 The skills are then offered as `/lonely-chart:write-a-story`, `/lonely-chart:review-the-deck`,
-`/lonely-chart:name-and-explain` and `/lonely-chart:correct-a-drawing`, and the agent also
+`/lonely-chart:name-and-explain`, `/lonely-chart:correct-a-drawing`,
+`/lonely-chart:present-the-flows`, `/lonely-chart:fit-an-audience` and `/lonely-chart:resolve-a-gap`, and the agent also
 loads one by itself when a request fits its description. The server starts with the folder
 of your project as its root: `${CLAUDE_PROJECT_DIR}` in `.mcp.json` is the folder Claude
 Code was started in, so no tool reads or writes outside it.
@@ -109,6 +111,23 @@ server and reads the kit. It refuses:
 
 Run it alone with `make agent-kit`.
 
+The MCP test `three_audiences_can_reach_their_diagram_and_its_evidence_offline` replays
+three choices against the payment sample. A product overview of eight slides includes
+the states of a payment. An operations walkthrough of twelve includes the shared request
+path. A development walkthrough of twenty includes the decision on capture. The counts
+are limits on the main path. The test checks each storyboard, the evidence in its offline
+file and the absence of the planted instruction and canary. The same test checks the
+sentences in [the recorded answers](evaluations/answers.json) against the compiled
+records, including the test behind repeat capture.
+
+To evaluate an agent, give it [the questions](evaluations/questions.json) and the sample
+payment platform. Ask it to follow `fit-an-audience` and `present-the-flows` with the
+three budgets above and return JSON in the form of the recorded answers. Keep each
+sentence and its record together. Save the response outside the repository and run
+`LCL_AUDIENCE_ANSWERS=/absolute/path/to/answers.json make agent-kit`. The path must be
+absolute because Cargo runs the tests inside the CLI crate. This command starts no model.
+Review whether the cited lines actually support the words.
+
 The kit carries a version of its own, in `plugin.json`, raised by hand when a skill or a
 manifest changes, as a content library's is
 ([the versions](../../docs/contributing/development.md#the-versions)).
@@ -117,6 +136,7 @@ manifest changes, as a content library's is
 
 | Version | Date | What changed |
 |---|---|---|
+| 0.2.0 | 2026-12-26 | Present flows, choose a form and investigate a gap. |
 | 0.1.0 | 2026-12-24 | First version, with `write-a-story`, `review-the-deck`, `name-and-explain` and `correct-a-drawing`, and the check. |
 
 ## License

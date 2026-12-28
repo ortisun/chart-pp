@@ -9,7 +9,7 @@ summary: "Run lonely-chart discover on a repository, read the inventory of every
 # Discover a repository
 
 `lonely-chart discover` sweeps every file of a repository, reads the ones it understands,
-TypeScript, an OpenAPI description, the build manifests and the documents in Markdown today,
+TypeScript, Python, an OpenAPI description, the build manifests and the documents in Markdown today,
 and writes a document of LCL that maps its
 code: each exported function and class becomes a box, and each call between them
 an arrow. Every box and every arrow cites the evidence it rests on: the lines of the source,
@@ -32,7 +32,7 @@ interface description, build manifest, infrastructure, configuration, migration,
 asset, binary, pointer of Git LFS, generated, or unknown
 ([the inventory](../../reference/inventory.md#kinds)).
 
-Then the **analyzers** read the files they claim: each file of TypeScript with Tree-sitter,
+Then the **analyzers** read the files they claim: each file of TypeScript or Python with Tree-sitter,
 the interface description `openapi.json`, the manifests such as `package.json` and
 `Cargo.toml`, and the documents in Markdown ([the analyzers](../../reference/facts.md#the-analyzers)).
 Every other file stays in the inventory with the reason it was not read, so a reader of the
@@ -48,8 +48,8 @@ story knows what the story does not cover
     class; an `interface` record for each operation of `openapi.json`, cited by the function
     whose name is the operation's `operationId`, or by an entity of its own; a `test` record
     for each test with a literal name, cited by every exported function it calls.
-*   **A canvas view** laid out by the compiler, and **a story** that reveals the boxes in
-    order, each arrow once both its ends are shown, at most seven new things a scene.
+*   **A map of the code and a presentation.** With an operation and a module map,
+    the story follows the flows. Otherwise it reveals the code in groups of seven.
 
 Nothing of the repository is run, and its comments are never read. Every record is
 `unverified`, except the operations, which are `documented`: a parser read the code, and no
@@ -111,6 +111,32 @@ lonely-chart validate payment-platform.lcl.xml
 ```text
 Checked 1 file: no problems.
 ```
+
+## Trace a parcel in Python
+
+From the root of the checkout, choose an empty output folder and run the following commands.
+
+```sh
+mkdir parcel-tour
+lonely-chart discover examples/repositories/parcel-service --pattern flows --form overview \
+  --facts parcel-tour/facts.json --flows parcel-tour/flows.json --out parcel-tour/document.lcl.xml
+lonely-chart build --html parcel-tour/document.lcl.xml
+```
+
+The sample has five Python files. Discovery reads all five and writes 12 entities, nine
+relations and 14 records of evidence. Open `parcel-tour/document.html` and follow
+`POST /deliver`. The sequence goes from the route in `parcels/api.py` through
+`parcels/service.py` to `find` in `parcels/store.py`. The decision shows why an unknown
+number or an attempt to deliver a second time fails. The helper `lookup` contributes a
+condition to the service step. Look in `facts.json` for its individual call site.
+
+In the other route, `accept` is the local spelling of `register`. The import links the
+two names. A computed decorator path or a dynamically chosen receiver can leave a gap.
+Check the file and line in the facts before using a slide as evidence of behavior.
+Discovery never imports the modules. To exercise this specific sample, run
+`python3 -B -m unittest` inside `examples/repositories/parcel-service`. Its three tests
+exercise success, an unknown number and a duplicate. A local test run leaves the
+generated records marked `unverified`.
 
 ## Read the inventory
 
@@ -296,9 +322,8 @@ keeps them. The second sample, the lending library, gets 42 views from the recip
 of `status` for each of its books, loans and members, and a sequence for each of its routes
 that passes through 3 modules.
 
-The story of the layer still reveals the view `code` alone: the pattern that orders these
-views into the slides of a presentation is not built yet
-([design 29](../../architecture/designs/29-presentations-of-the-flows.md), Build step 7).
+The story plays these views in a walkthrough. [Present the flows](present-the-flows.md)
+shows how to choose a shorter path and open the other sequences as detours.
 
 ## Read what it wrote
 
@@ -345,7 +370,7 @@ of `payments.test.ts`.
 Build the offline file and open it in a browser:
 
 ```bash
-lonely-chart build --html payment-platform.lcl
+lonely-chart build --html payment-platform.lcl.xml
 ```
 
 ```text
@@ -353,6 +378,8 @@ Wrote `payment-platform.plan.json`.
 Wrote `payment-platform.html`.
 Checked 1 file: no problems. Built 1 plan.
 ```
+
+For the call graph shown here, add `--pattern code` when running discovery in a fresh folder.
 
 ![The last scene of the discovered story in the light theme: createPaymentServer calls PaymentStore and route; route calls createPayment, capturePayment, refundPayment and authorizePayment; those call money, checkAmount, checkCurrency, PaymentError and askIssuer, which calls signRequest; checkAmount and checkCurrency call MoneyError; the operation GET /payments/{id} stands alone at the bottom left. The side panel lists what is shown and the five scenes.](../../assets/repository/discovered-light.jpg)
 
@@ -408,8 +435,8 @@ document over a file; the Mermaid files, the inventory, the facts and the flows 
 
 ## Limits
 
-*   **TypeScript, one interface description, manifests and Markdown are read.** Files
-    ending in `.ts`, `.mts` and `.cts`, not `.d.ts`, `.tsx` or JavaScript; `openapi.json`
+*   **TypeScript, Python, one interface description, manifests and Markdown are read.** Files
+    ending in `.py`, `.ts`, `.mts` and `.cts`, not `.d.ts`, `.tsx` or JavaScript; `openapi.json`
     in JSON; `package.json`, `Cargo.toml`, `pyproject.toml` and `go.mod`; `.md`. Every other
     file is swept and listed in the inventory, not read.
 *   **The document draws direct calls by name only.** A call through an object, a
@@ -448,6 +475,8 @@ document over a file; the Mermaid files, the inventory, the facts and the flows 
 
 | Date | What changed |
 |---|---|
+| 2026-12-26 | Trace a delivery through three Python modules and inspect its refusal paths. |
+| 2026-12-26 | Describe the flow presentation and how to keep the call graph. |
 | 2026-12-15 | "Read the views it draws": the six recipes draw a map, a record, the states, every request, a sequence and a decision of each flow, and write their Mermaid files in `generated/<repository>/`. |
 | 2026-12-14 | The facts are the same with and without the planted instruction, by a test. |
 | 2026-12-13 | The facts follow a call through a value a function returns and through the fields of a class or an interface. |

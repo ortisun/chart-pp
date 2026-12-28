@@ -182,3 +182,13 @@ describe("a container", () => {
     expect(node(frameAt(company, at(end)).nodes, "process/legend")).toMatchObject({ x: 120, y: 900, opacity: 1 });
   });
 });
+
+test("an outer frame surrounds the inner frame even when written before it", () => {
+  const nodes = frameAt(load("nested-layout"), { story: "main", path: ["from-request-to-receipt"], timeMs: 1000 }).nodes;
+  const outer = node(nodes, "flow/service")!;
+  const inner = node(nodes, "flow/work")!;
+  expect(inner.y - outer.y).toBe(20);
+  expect(outer.y + outer.height - inner.y - inner.height).toBe(20);
+  expect(outer.x + outer.width - inner.x - inner.width).toBe(20);
+  expect(node(nodes, "receipt")!.x - outer.x - outer.width).toBe(80);
+});

@@ -111,7 +111,7 @@ fn a_library_with_no_close_name_is_reported_with_the_list_of_libraries() {
     assert_eq!(diagnostic.code, "LCL-R005");
     assert_eq!(
         diagnostic.message,
-        "There is no library `databases`. The libraries are `lonely-chart/kubernetes` and `lonely-chart/networking`."
+        "There is no library `databases`. The libraries are `lonely-chart/kubernetes`, `lonely-chart/math` and `lonely-chart/networking`."
     );
     assert_eq!(diagnostic.fix, None);
 }

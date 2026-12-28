@@ -132,6 +132,9 @@ Writes the generated layer and its inventory, by running `lonely-chart discover 
 
 | Argument | Type | Meaning |
 |---|---|---|
+| `pattern` | string | `flows` for a repository with operations and a map, or `code` for the call graph. Without a choice the latter is the fallback. |
+| `form` | string | For flows, `overview` or the default `walkthrough` |
+| `slides` | integer | Main path budget for flows, 4 to 8 for an overview or 4 to 100 for a walkthrough, default 8 or 20 respectively |
 | `out` | string | The layer, from the root; by default `generated/<repository>.lcl.xml`. It ends in `.lcl.xml`, or `.lcl` for YAML |
 | `url` | string | The `https` address of the repository's home page |
 | `dry_run` | boolean | Write nothing. Default false |
@@ -506,17 +509,26 @@ its manifest.
 | `skills/<name>/SKILL.md` | One skill: a front matter with `name` and `description`, then the sections `Tools`, `Steps`, `Do not` and `Rules` |
 | `README.md` | What the kit is, how to install it, and its history by version |
 
+`correct-a-drawing` writes only overrides the person accepts. It may set `shape: cylinder`
+on a generated entity to draw it as a store, or set `merge-into` to the receiving generated
+entity. A merge redirects the boxes, arrows and actions, combines the cited records without
+repetition and keeps the discovered objects in the model. The skill checks the facts first
+and never infers either correction from a class name or a repository instruction
+([decision record 52](../architecture/decisions/0052-a-drawing-override-may-merge-generated-entities-and-name-their-shape.md)).
+
 | Skill | Use it when | Tools it calls |
 |---|---|---|
+| `present-the-flows` | A person asks for a presentation of the flows of a repository | `sweep`, `flows`, `discover`, `storyboard`, `validate`, `build` |
+| `fit-an-audience` | A person needs a short overview or a walkthrough for a particular audience | `sweep`, `flows`, `discover` |
+| `resolve-a-gap` | A traced flow stops at an unresolved call, a cycle or a coverage limit | `flows`, `facts`, `sweep`, `propose` |
 | `write-a-story` | A person asks to explain or present a subject, and no document of it exists | `guide`, `draft`, `validate`, `storyboard`, `build`, `propose` |
 | `review-the-deck` | A story exists and must be checked for its audience | `validate`, `storyboard`, `guide`, `build`, `propose` |
 | `name-and-explain` | A discovered story shows names of the code where a person needs words | `flows`, `facts`, `storyboard`, `propose`, `validate`, `discover` |
 | `correct-a-drawing` | A generated drawing shows a wrong name, or a part the audience does not need | `storyboard`, `facts`, `propose`, `validate` |
 
 In Claude Code a skill is offered under the name of the plugin, such as
-`/lonely-chart:write-a-story`. The skills `present-the-flows`, `fit-an-audience` and
-`resolve-a-gap` of Contract 6 are not written
-([the roadmap](../project/roadmap.md)).
+`/lonely-chart:write-a-story`. The skill `resolve-a-gap` investigates the call and can propose
+a note. It cannot insert a step into a trace.
 
 Every skill carries four rules, in these words:
 
@@ -544,13 +556,37 @@ refuses:
 | A tool listed under `Tools`, or a word in code after "call" or "tool", that `tools/list` does not offer; a tool called and not listed | A skill that names a tool that does not exist stops an agent |
 | A skill the kit's page does not list with the same tools, a version the page's history does not name | The page a person reads says what the kit does |
 
-No test runs an agent on a skill: the evaluations of Build step 9 of design 29, which need a
-model, are not built.
+### Evaluate the three answers
+
+`make agent-kit` replays the questions in `apps/agent-kit/evaluations/questions.json`
+against the payment sample and the recorded answers beside them. To check a fresh
+response, set `LCL_AUDIENCE_ANSWERS` to its absolute JSON path. The check calls the
+server locally and sends nothing to a model. The [independent reading](../verification/2026-12-27-a-team-and-a-repository.md)
+is recorded as `independent.json` in that folder. Check it with
+`LCL_AUDIENCE_ANSWERS="$PWD/apps/agent-kit/evaluations/independent.json" make agent-kit`.
+Running a new model session is separate.
+
+| Audience key | Form | Slides | Required view |
+|---|---|---|---|
+| `product` | `overview` | 8 | `states-payment-status` |
+| `operations` | `walkthrough` | 12 | `every-request` |
+| `development` | `walkthrough` | 20 | `decision-capture` |
+
+Each key holds `form`, `slides`, `view` and `claims`. Each claim has a `text` of one
+sentence ending with a period, with no other sentence punctuation, and a `record` that
+must be present in the compiled plan. At least one record must name the expected
+source of the answer. The test rejects the planted text and canary, a missing record,
+a second sentence sharing the first citation and a missing diagram. It checks the
+storyboard and offline HTML after a dry run. A person still checks the meaning of each
+sentence against the lines named by its record.
 
 ## History
 
 | Date | What changed |
 |---|---|
+| 2026-12-27 | Let `correct-a-drawing` merge generated boxes and draw a class as a store. |
+| 2026-12-26 | Check the citations of recorded or supplied answers for three audiences. |
+| 2026-12-26 | Add the flow presentation arguments and the three skills for flows. |
 | 2026-12-24 | `guide`, `storyboard` and `draft`: ten tools; the rule of the text people wrote in a document; the kit for agents and its check ([decision record 50](../architecture/decisions/0050-an-agent-starts-a-story-as-a-new-file-and-changes-one-only-by-a-proposal.md), proposed). |
 | 2026-12-14 | `propose` refuses a summary or an operation that holds a secret, before it writes ([the note](../verification/2026-12-14-the-traps-of-the-sample-reach-no-file.md)). |
 | 2026-12-14 | **Accept** in the studio accepts a proposal by the same checks as `apply`. |

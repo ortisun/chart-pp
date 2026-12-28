@@ -56,8 +56,11 @@ describe("the golden documents the pages compile", () => {
     expect(goldenDocuments(repository)).toEqual([join(golden, "both", "document.lcl.xml"), join(golden, "yaml", "document.lcl")]);
     const ours = goldenDocuments(resolve(player, "../.."));
     expect(ours.map((document) => document.split(/[\\/]/).slice(-2).join("/"))).toEqual([
+      "essence-of-derivatives/document.lcl.xml",
       "kubernetes-internals/document.lcl.xml",
+      "market-structure-and-trading/document.lcl.xml",
       "osi-model/document.lcl.xml",
+      "payment-lifecycle/document.lcl.xml",
       "refund-journey/document.lcl.xml",
     ]);
   });

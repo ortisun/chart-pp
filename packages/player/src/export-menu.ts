@@ -1,16 +1,17 @@
-// The menu "Export frame" of the player: a menu button of the WAI-ARIA Authoring Practices,
+// The menu "Export" of the player: a menu button of the WAI-ARIA Authoring Practices,
 // with one item for each format, and a status line that says what was made (design 22). It
 // keeps its keys: while the menu is open, the arrows, Home, End, Escape, Enter and Space move
 // in it and never reach the keys of the player.
 
 /** A format the frame on screen exports to. */
-export type ExportFormat = "svg" | "png" | "pdf";
+export type ExportFormat = "svg" | "png" | "pdf" | "webm";
 
 /** The items of the menu, in their order, with the words that say what each one makes. */
 export const EXPORT_ITEMS: ReadonlyArray<{ readonly format: ExportFormat; readonly label: string }> = [
   { format: "svg", label: "SVG, vector" },
   { format: "png", label: "PNG, image" },
   { format: "pdf", label: "PDF, light, for printing" },
+  { format: "webm", label: "WebM, main story without sound" },
 ];
 
 /** The parts of the menu that the player places and reads. */
@@ -40,7 +41,7 @@ export function exportMenu(document: Document, actions: { open(): void; choose(f
   const button = document.createElement("button");
   button.type = "button";
   button.id = "lc-export-button";
-  button.textContent = "Export frame";
+  button.textContent = "Export";
   button.setAttribute("aria-haspopup", "menu");
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-controls", "lc-export-menu");
@@ -156,6 +157,7 @@ export function exportName(parts: {
   readonly dark: boolean;
   readonly format: ExportFormat;
 }): string {
+  if (parts.format === "webm") return `${slug(parts.title) || "story"}${parts.dark ? "-dark" : ""}.webm`;
   const words = [slug(parts.title) || "story", slug(parts.scene)];
   if (!parts.atEnd) words.push(`at-${((parts.timeMs ?? 0) / 1000).toFixed(1).replace(".", "-")}s`);
   if (parts.exploring !== null) words.push("exploring", slug(parts.exploring));

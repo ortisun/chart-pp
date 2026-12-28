@@ -29,6 +29,8 @@ export interface PathMark {
 export interface TextMark {
   readonly kind: "text";
   readonly key: string;
+  /** The origin of a line is its middle by default, or its start in a column of labels. */
+  readonly anchor?: "start" | "middle";
   readonly text: string;
   /** Places the text: its origin is the left end of its baseline, with y going down. */
   readonly matrix: Affine;
