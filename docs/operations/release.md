@@ -15,6 +15,10 @@ check at each step. The owner makes every release. An agent may run the commands
 read, such as `next` and `notes`, and never creates the branch, the merge or the tag
 ([the roadmap](../project/roadmap.md#how-the-work-is-done)).
 
+## Release artifacts
+
+The [0.1.0 release](https://github.com/ortisun/chart-pp/releases/tag/v0.1.0) provides the source archive and the [Kubernetes chart](kubernetes.md). For each release, set the application and chart versions in `deploy/helm/chart-pp/Chart.yaml`, refresh workspace packages, regenerate the embedded compiler with `pnpm studio` and run the checks. Package the chart with `helm package deploy/helm/chart-pp` from the tagged tree and attach the archive and its SHA-256 checksum to the GitHub release. Build the container in the destination registry's environment.
+
 ## How the version is computed
 
 The version follows Semantic Versioning 2.0.0, by the rules of

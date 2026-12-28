@@ -10,6 +10,8 @@ made is in [the release guide](docs/operations/release.md).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-28
+
 ### Added
 
 - Install chart++ on Kubernetes with a Helm chart, persistent storage and optional TLS Ingress.
@@ -36,4 +38,5 @@ made is in [the release guide](docs/operations/release.md).
 - Keep the browser compiler within the input buffer when splitting large byte ranges.
 - Validate the changelog before updating the release version and reject empty notes.
 
-[Unreleased]: https://github.com/ortisun/chart-pp/commits/develop
+[Unreleased]: https://github.com/ortisun/chart-pp/compare/v0.1.0...develop
+[0.1.0]: https://github.com/ortisun/chart-pp/releases/tag/v0.1.0

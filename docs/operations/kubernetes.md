@@ -37,7 +37,7 @@ umask 077
 printf 'LC_TEAM_KEYS={"alice":"%s"}\n' "$(openssl rand -hex 32)" > "$HOME/chart-pp.env"
 ```
 
-Keep Alice's key in a password manager. Give each person only their own key. For single sign-on, configure the [trusted proxy](run-a-team-server.md#put-the-service-behind-single-sign-on) and store `LC_PROXY_SECRET` in the file instead. A plain Ingress does not verify a user.
+Keep Alice's key in a password manager. Give each person only their own key. For single sign-on, configure the [trusted proxy](run-a-team-server.md#put-the-service-behind-single-sign-on) and store `LC_PROXY_SECRET` in the file instead. An OIDC proxy can authenticate users through [Hodor](https://ortisun.github.io/hodor/). The proxy must verify the user and set the trusted headers before forwarding requests to chart++.
 
 SQLite stores the workspace on the claim by default. To use a dedicated PostgreSQL database, add `LC_DATABASE_URL` to the file before the first start. Changing the URL does not move existing data.
 
@@ -74,7 +74,7 @@ kubectl -n knowledge get pods,pvc,service,ingress
 
 You can replace the local chart path with the downloaded [Helm package](https://github.com/ortisun/chart-pp/releases/download/v0.1.0/chart-pp-0.1.0.tgz). The application image is built separately.
 
-Open the public address, sign in with the individual key and create a workspace. Verify that an unauthenticated call to `/api/workspaces` returns HTTP 401.
+Open the public address, sign in with the individual key and create a workspace. Verify that an unauthenticated call to `/api/session` returns HTTP 401.
 
 ## Upgrade or remove
 
