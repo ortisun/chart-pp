@@ -661,7 +661,10 @@ mod tests {
                 r#"<a href="play/golden/{slug}/document.lcl.xml">{title}</a>"#
             )));
         }
-        assert!(body.contains("6 documents. Choose one to play it, or open it in the studio."));
+        assert!(
+            body.contains(r#"<a href="play/motion-gallery/document.lcl.xml">Motion gallery</a>"#)
+        );
+        assert!(body.contains("7 documents. Choose one to play it, or open it in the studio."));
         assert!(body.contains("<a href=\"studio/\">Open the studio</a> to start a story"));
         assert!(reply.policy.contains("default-src 'none'"));
     }

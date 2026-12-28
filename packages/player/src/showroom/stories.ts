@@ -26,7 +26,7 @@ export const LAYOUT_FIXTURES: readonly string[] = [
  * `tests/fixtures/valid/`: a canvas whose boxes are drawn by assets of an imported set
  * (decision record 35), compiled when the page is built.
  */
-export const ASSET_FIXTURES: readonly string[] = ["60-asset-on-a-canvas", "100-product-mark", "103-name-badges", "108-product-logos", "116-cloud-icons", "156-motion-gallery"];
+export const ASSET_FIXTURES: readonly string[] = ["60-asset-on-a-canvas", "100-product-mark", "103-name-badges", "108-product-logos", "116-cloud-icons"];
 
 /**
  * The fixtures of the language that the showroom shows in its section Signals and bindings,
@@ -150,6 +150,9 @@ export function storyFeatures(plan: Plan): string[] {
   const steps = plan.stories.flatMap((story) => story.scenes.flatMap((scene) => scene.steps));
   const scenes = plan.stories.flatMap((story) => story.scenes);
   const actions = new Set(steps.map((step) => step.action));
+  const motions = new Set(steps.flatMap((step) =>
+    (step.action === "reveal" || step.action === "hide") && step.motion ? [step.motion] : [],
+  ));
   const effects = new Set(steps.flatMap((step) => (step.action === "transition" ? [step.effect] : [])));
   return [
     ...(plan.views.some((view) => view.math || view.derivative) ? ["a secant and its limit"] : []),
@@ -164,6 +167,7 @@ export function storyFeatures(plan: Plan): string[] {
     ...(plan.views.some((view) => view.appearances.some((appearance) => appearance.members)) ? ["groups"] : []),
     ...(plan.views.some((view) => view.appearances.some((appearance) => Object.values(appearance.properties).some(bindingIn))) ? ["bindings"] : []),
     ...(plan.views.some((view) => (view.hooks ?? []).length > 0) ? ["hooks"] : []),
+    ...(motions.size ? [`${motions.size} motion ${motions.size === 1 ? "preset" : "presets"}`] : []),
     ...ACTIONS.filter(([action]) => actions.has(action as never)).map(([, words]) => words),
     ...(["morph", "crossfade", "zoom", "cut", "dive", "rise"] as const).filter((effect) => effects.has(effect)).map((effect) => (effect === "zoom" ? "zoom between views" : effect)),
     ...(scenes.some((scene) => scene.checkpoints.length > 0) ? ["checkpoints"] : []),

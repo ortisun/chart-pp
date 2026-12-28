@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 ../../packages/contracts/lcl-1.0.xsd"
+     version="1.0">
+  <document id="motion-gallery" title="Motion gallery" language="en"/>
+  <imports>
+    <import assets="lonely-chart/brands" version="0.1.0"/>
+    <import assets="lonely-chart/devicon" version="0.1.0"/>
+    <import assets="lonely-chart/stencils" version="0.1.0"/>
+  </imports>
+  <views>
+    <canvas id="travel" size="1200, 675">
+      <appearances>
+        <appearance id="travel-heading" shape="text" at="200, 40" size="800, 60" text="Travel  /  Motion gallery" font-size="36"/>
+        <appearance id="item-rise" asset="brands.salesforce" at="90, 158" size="108, 108"/>
+        <appearance id="label-rise" shape="text" at="36, 294" size="216, 46" text="Rise" font-size="24"/>
+        <appearance id="item-drop" asset="brands.jira" at="318, 158" size="108, 108"/>
+        <appearance id="label-drop" shape="text" at="264, 294" size="216, 46" text="Drop" font-size="24"/>
+        <appearance id="item-slide-left" asset="brands.slack-icon" at="546, 158" size="108, 108"/>
+        <appearance id="label-slide-left" shape="text" at="492, 294" size="216, 46" text="Slide left" font-size="24"/>
+        <appearance id="item-slide-right" asset="devicon.python" at="774, 158" size="108, 108"/>
+        <appearance id="label-slide-right" shape="text" at="720, 294" size="216, 46" text="Slide right" font-size="24"/>
+        <appearance id="item-north-east" asset="brands.gitlab-icon" at="1002, 158" size="108, 108"/>
+        <appearance id="label-north-east" shape="text" at="948, 294" size="216, 46" text="North east" font-size="24"/>
+        <appearance id="item-north-west" asset="brands.figma" at="90, 404" size="108, 108"/>
+        <appearance id="label-north-west" shape="text" at="36, 540" size="216, 46" text="North west" font-size="24"/>
+        <appearance id="item-south-east" asset="devicon.docker" at="318, 404" size="108, 108"/>
+        <appearance id="label-south-east" shape="text" at="264, 540" size="216, 46" text="South east" font-size="24"/>
+        <appearance id="item-south-west" asset="brands.kubernetes" at="546, 404" size="108, 108"/>
+        <appearance id="label-south-west" shape="text" at="492, 540" size="216, 46" text="South west" font-size="24"/>
+        <appearance id="item-glide" asset="stencils.chevron" at="774, 404" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-glide" shape="text" at="720, 540" size="216, 46" text="Glide" font-size="24"/>
+        <appearance id="item-launch" asset="stencils.shield" at="1002, 404" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-launch" shape="text" at="948, 540" size="216, 46" text="Launch" font-size="24"/>
+      </appearances>
+    </canvas>
+    <canvas id="scale" size="1200, 675">
+      <appearances>
+        <appearance id="scale-heading" shape="text" at="200, 40" size="800, 60" text="Scale  /  Motion gallery" font-size="36"/>
+        <appearance id="item-pop" asset="stencils.mobile" at="90, 158" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-pop" shape="text" at="36, 294" size="216, 46" text="Pop" font-size="24"/>
+        <appearance id="item-zoom" asset="stencils.laptop" at="318, 158" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-zoom" shape="text" at="264, 294" size="216, 46" text="Zoom" font-size="24"/>
+        <appearance id="item-grow" asset="stencils.cluster" at="546, 158" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-grow" shape="text" at="492, 294" size="216, 46" text="Grow" font-size="24"/>
+        <appearance id="item-flip-x" asset="stencils.package" at="774, 158" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-flip-x" shape="text" at="720, 294" size="216, 46" text="Flip X" font-size="24"/>
+        <appearance id="item-flip-y" asset="stencils.load-balancer" at="1002, 158" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-flip-y" shape="text" at="948, 294" size="216, 46" text="Flip Y" font-size="24"/>
+        <appearance id="item-stretch-x" asset="stencils.browser" at="90, 404" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-stretch-x" shape="text" at="36, 540" size="216, 46" text="Stretch X" font-size="24"/>
+        <appearance id="item-stretch-y" asset="stencils.bucket" at="318, 404" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-stretch-y" shape="text" at="264, 540" size="216, 46" text="Stretch Y" font-size="24"/>
+        <appearance id="item-corner" asset="stencils.rack" at="546, 404" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-corner" shape="text" at="492, 540" size="216, 46" text="Corner" font-size="24"/>
+        <appearance id="item-unfold" asset="stencils.warehouse" at="774, 404" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-unfold" shape="text" at="720, 540" size="216, 46" text="Unfold" font-size="24"/>
+        <appearance id="item-squeeze" asset="stencils.container" at="1002, 404" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-squeeze" shape="text" at="948, 540" size="216, 46" text="Squeeze" font-size="24"/>
+      </appearances>
+    </canvas>
+    <canvas id="rotation" size="1200, 675">
+      <appearances>
+        <appearance id="rotation-heading" shape="text" at="200, 40" size="800, 60" text="Rotation  /  Motion gallery" font-size="36"/>
+        <appearance id="item-spin" asset="stencils.actor" at="90, 158" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-spin" shape="text" at="36, 294" size="216, 46" text="Spin" font-size="24"/>
+        <appearance id="item-spiral" asset="stencils.component" at="318, 158" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-spiral" shape="text" at="264, 294" size="216, 46" text="Spiral" font-size="24"/>
+        <appearance id="item-roll" asset="stencils.turn" at="546, 158" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-roll" shape="text" at="492, 294" size="216, 46" text="Roll" font-size="24"/>
+        <appearance id="item-swing" asset="stencils.off-page" at="774, 158" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-swing" shape="text" at="720, 294" size="216, 46" text="Swing" font-size="24"/>
+        <appearance id="item-tilt" asset="stencils.node" at="1002, 158" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-tilt" shape="text" at="948, 294" size="216, 46" text="Tilt" font-size="24"/>
+        <appearance id="item-hinge" asset="stencils.loop" at="90, 404" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-hinge" shape="text" at="36, 540" size="216, 46" text="Hinge" font-size="24"/>
+        <appearance id="item-cartwheel" asset="stencils.interface" at="318, 404" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-cartwheel" shape="text" at="264, 540" size="216, 46" text="Cartwheel" font-size="24"/>
+        <appearance id="item-pendulum" asset="stencils.fork" at="546, 404" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-pendulum" shape="text" at="492, 540" size="216, 46" text="Pendulum" font-size="24"/>
+        <appearance id="item-tumble" asset="stencils.manual-input" at="774, 404" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-tumble" shape="text" at="720, 540" size="216, 46" text="Tumble" font-size="24"/>
+        <appearance id="item-corkscrew" asset="stencils.document" at="1002, 404" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-corkscrew" shape="text" at="948, 540" size="216, 46" text="Corkscrew" font-size="24"/>
+      </appearances>
+    </canvas>
+    <canvas id="elastic" size="1200, 675">
+      <appearances>
+        <appearance id="elastic-heading" shape="text" at="200, 40" size="800, 60" text="Elastic  /  Motion gallery" font-size="36"/>
+        <appearance id="item-bounce" asset="stencils.star-5" at="90, 158" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-bounce" shape="text" at="36, 294" size="216, 46" text="Bounce" font-size="24"/>
+        <appearance id="item-spring" asset="stencils.star-7" at="318, 158" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-spring" shape="text" at="264, 294" size="216, 46" text="Spring" font-size="24"/>
+        <appearance id="item-rubber" asset="stencils.star-8" at="546, 158" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-rubber" shape="text" at="492, 294" size="216, 46" text="Rubber" font-size="24"/>
+        <appearance id="item-jelly" asset="stencils.polygon-5" at="774, 158" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-jelly" shape="text" at="720, 294" size="216, 46" text="Jelly" font-size="24"/>
+        <appearance id="item-shake" asset="stencils.star-9" at="1002, 158" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-shake" shape="text" at="948, 294" size="216, 46" text="Shake" font-size="24"/>
+        <appearance id="item-wobble" asset="stencils.star-10" at="90, 404" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-wobble" shape="text" at="36, 540" size="216, 46" text="Wobble" font-size="24"/>
+        <appearance id="item-pulse" asset="stencils.polygon-8" at="318, 404" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-pulse" shape="text" at="264, 540" size="216, 46" text="Pulse" font-size="24"/>
+        <appearance id="item-heartbeat" asset="stencils.star-12" at="546, 404" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-heartbeat" shape="text" at="492, 540" size="216, 46" text="Heartbeat" font-size="24"/>
+        <appearance id="item-ricochet" asset="stencils.star-16" at="774, 404" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-ricochet" shape="text" at="720, 540" size="216, 46" text="Ricochet" font-size="24"/>
+        <appearance id="item-snap" asset="stencils.polygon-7" at="1002, 404" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-snap" shape="text" at="948, 540" size="216, 46" text="Snap" font-size="24"/>
+      </appearances>
+    </canvas>
+    <canvas id="paths" size="1200, 675">
+      <appearances>
+        <appearance id="paths-heading" shape="text" at="200, 40" size="800, 60" text="Paths  /  Motion gallery" font-size="36"/>
+        <appearance id="item-arc" asset="stencils.message-event" at="90, 158" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-arc" shape="text" at="36, 294" size="216, 46" text="Arc" font-size="24"/>
+        <appearance id="item-vault" asset="stencils.timer-event" at="318, 158" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-vault" shape="text" at="264, 294" size="216, 46" text="Vault" font-size="24"/>
+        <appearance id="item-orbit" asset="stencils.signal-event" at="546, 158" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-orbit" shape="text" at="492, 294" size="216, 46" text="Orbit" font-size="24"/>
+        <appearance id="item-wave" asset="stencils.link-event" at="774, 158" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-wave" shape="text" at="720, 294" size="216, 46" text="Wave" font-size="24"/>
+        <appearance id="item-zigzag" asset="stencils.conditional-event" at="1002, 158" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-zigzag" shape="text" at="948, 294" size="216, 46" text="Zigzag" font-size="24"/>
+        <appearance id="item-loop" asset="stencils.cancel-event" at="90, 404" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-loop" shape="text" at="36, 540" size="216, 46" text="Loop" font-size="24"/>
+        <appearance id="item-drift" asset="stencils.parallel-gateway" at="318, 404" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-drift" shape="text" at="264, 540" size="216, 46" text="Drift" font-size="24"/>
+        <appearance id="item-float" asset="stencils.exclusive-gateway" at="546, 404" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-float" shape="text" at="492, 540" size="216, 46" text="Float" font-size="24"/>
+        <appearance id="item-swoop" asset="stencils.complex-gateway" at="774, 404" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-swoop" shape="text" at="720, 540" size="216, 46" text="Swoop" font-size="24"/>
+        <appearance id="item-boomerang" asset="stencils.escalation-event" at="1002, 404" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-boomerang" shape="text" at="948, 540" size="216, 46" text="Boomerang" font-size="24"/>
+      </appearances>
+    </canvas>
+    <canvas id="wipes" size="1200, 675">
+      <appearances>
+        <appearance id="wipes-heading" shape="text" at="200, 40" size="800, 60" text="Wipes  /  Motion gallery" font-size="36"/>
+        <appearance id="item-wipe-left" asset="stencils.multi-document" at="90, 158" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-wipe-left" shape="text" at="36, 294" size="216, 46" text="Wipe left" font-size="24"/>
+        <appearance id="item-wipe-right" asset="stencils.class" at="318, 158" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-wipe-right" shape="text" at="264, 294" size="216, 46" text="Wipe right" font-size="24"/>
+        <appearance id="item-wipe-up" asset="stencils.internal-storage" at="546, 158" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-wipe-up" shape="text" at="492, 294" size="216, 46" text="Wipe up" font-size="24"/>
+        <appearance id="item-wipe-down" asset="stencils.firewall" at="774, 158" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-wipe-down" shape="text" at="720, 294" size="216, 46" text="Wipe down" font-size="24"/>
+        <appearance id="item-iris" asset="stencils.swimlanes" at="1002, 158" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-iris" shape="text" at="948, 294" size="216, 46" text="Iris" font-size="24"/>
+        <appearance id="item-diamond" asset="stencils.queue" at="90, 404" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-diamond" shape="text" at="36, 540" size="216, 46" text="Diamond" font-size="24"/>
+        <appearance id="item-curtain" asset="stencils.tape" at="318, 404" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-curtain" shape="text" at="264, 540" size="216, 46" text="Curtain" font-size="24"/>
+        <appearance id="item-shutter" asset="stencils.sort" at="546, 404" size="108, 108" stroke="orange" stroke-width="4"/>
+        <appearance id="label-shutter" shape="text" at="492, 540" size="216, 46" text="Shutter" font-size="24"/>
+        <appearance id="item-diagonal" asset="stencils.collate" at="774, 404" size="108, 108" stroke="#078479" stroke-width="4"/>
+        <appearance id="label-diagonal" shape="text" at="720, 540" size="216, 46" text="Diagonal" font-size="24"/>
+        <appearance id="item-pinhole" asset="stencils.stored-data" at="1002, 404" size="108, 108" stroke="blue" stroke-width="4"/>
+        <appearance id="label-pinhole" shape="text" at="948, 540" size="216, 46" text="Pinhole" font-size="24"/>
+      </appearances>
+    </canvas>
+  </views>
+  <stories>
+    <story id="main" title="Motion gallery">
+      <scenes>
+        <scene id="show-travel" title="Travel" view="travel">
+          <actions>
+            <reveal target="travel-heading label-rise label-drop label-slide-left label-slide-right label-north-east label-north-west label-south-east label-south-west label-glide label-launch" duration="100ms"/>
+            <together>
+              <reveal target="item-rise" duration="1600ms" motion="rise" easing="linear"/>
+              <reveal target="item-drop" duration="1600ms" motion="drop" easing="linear"/>
+              <reveal target="item-slide-left" duration="1600ms" motion="slide-left" easing="linear"/>
+              <reveal target="item-slide-right" duration="1600ms" motion="slide-right" easing="linear"/>
+              <reveal target="item-north-east" duration="1600ms" motion="north-east" easing="linear"/>
+              <reveal target="item-north-west" duration="1600ms" motion="north-west" easing="linear"/>
+              <reveal target="item-south-east" duration="1600ms" motion="south-east" easing="linear"/>
+              <reveal target="item-south-west" duration="1600ms" motion="south-west" easing="linear"/>
+              <reveal target="item-glide" duration="1600ms" motion="glide" easing="linear"/>
+              <reveal target="item-launch" duration="1600ms" motion="launch" easing="linear"/>
+            </together>
+            <wait duration="800ms"/>
+            <together>
+              <hide target="item-rise" duration="1600ms" motion="rise" easing="linear"/>
+              <hide target="item-drop" duration="1600ms" motion="drop" easing="linear"/>
+              <hide target="item-slide-left" duration="1600ms" motion="slide-left" easing="linear"/>
+              <hide target="item-slide-right" duration="1600ms" motion="slide-right" easing="linear"/>
+              <hide target="item-north-east" duration="1600ms" motion="north-east" easing="linear"/>
+              <hide target="item-north-west" duration="1600ms" motion="north-west" easing="linear"/>
+              <hide target="item-south-east" duration="1600ms" motion="south-east" easing="linear"/>
+              <hide target="item-south-west" duration="1600ms" motion="south-west" easing="linear"/>
+              <hide target="item-glide" duration="1600ms" motion="glide" easing="linear"/>
+              <hide target="item-launch" duration="1600ms" motion="launch" easing="linear"/>
+            </together>
+          </actions>
+        </scene>
+        <scene id="show-scale" title="Scale" view="scale">
+          <actions>
+            <reveal target="scale-heading label-pop label-zoom label-grow label-flip-x label-flip-y label-stretch-x label-stretch-y label-corner label-unfold label-squeeze" duration="100ms"/>
+            <together>
+              <reveal target="item-pop" duration="1600ms" motion="pop" easing="linear"/>
+              <reveal target="item-zoom" duration="1600ms" motion="zoom" easing="linear"/>
+              <reveal target="item-grow" duration="1600ms" motion="grow" easing="linear"/>
+              <reveal target="item-flip-x" duration="1600ms" motion="flip-x" easing="linear"/>
+              <reveal target="item-flip-y" duration="1600ms" motion="flip-y" easing="linear"/>
+              <reveal target="item-stretch-x" duration="1600ms" motion="stretch-x" easing="linear"/>
+              <reveal target="item-stretch-y" duration="1600ms" motion="stretch-y" easing="linear"/>
+              <reveal target="item-corner" duration="1600ms" motion="corner" easing="linear"/>
+              <reveal target="item-unfold" duration="1600ms" motion="unfold" easing="linear"/>
+              <reveal target="item-squeeze" duration="1600ms" motion="squeeze" easing="linear"/>
+            </together>
+            <wait duration="800ms"/>
+            <together>
+              <hide target="item-pop" duration="1600ms" motion="pop" easing="linear"/>
+              <hide target="item-zoom" duration="1600ms" motion="zoom" easing="linear"/>
+              <hide target="item-grow" duration="1600ms" motion="grow" easing="linear"/>
+              <hide target="item-flip-x" duration="1600ms" motion="flip-x" easing="linear"/>
+              <hide target="item-flip-y" duration="1600ms" motion="flip-y" easing="linear"/>
+              <hide target="item-stretch-x" duration="1600ms" motion="stretch-x" easing="linear"/>
+              <hide target="item-stretch-y" duration="1600ms" motion="stretch-y" easing="linear"/>
+              <hide target="item-corner" duration="1600ms" motion="corner" easing="linear"/>
+              <hide target="item-unfold" duration="1600ms" motion="unfold" easing="linear"/>
+              <hide target="item-squeeze" duration="1600ms" motion="squeeze" easing="linear"/>
+            </together>
+          </actions>
+        </scene>
+        <scene id="show-rotation" title="Rotation" view="rotation">
+          <actions>
+            <reveal target="rotation-heading label-spin label-spiral label-roll label-swing label-tilt label-hinge label-cartwheel label-pendulum label-tumble label-corkscrew" duration="100ms"/>
+            <together>
+              <reveal target="item-spin" duration="1600ms" motion="spin" easing="linear"/>
+              <reveal target="item-spiral" duration="1600ms" motion="spiral" easing="linear"/>
+              <reveal target="item-roll" duration="1600ms" motion="roll" easing="linear"/>
+              <reveal target="item-swing" duration="1600ms" motion="swing" easing="linear"/>
+              <reveal target="item-tilt" duration="1600ms" motion="tilt" easing="linear"/>
+              <reveal target="item-hinge" duration="1600ms" motion="hinge" easing="linear"/>
+              <reveal target="item-cartwheel" duration="1600ms" motion="cartwheel" easing="linear"/>
+              <reveal target="item-pendulum" duration="1600ms" motion="pendulum" easing="linear"/>
+              <reveal target="item-tumble" duration="1600ms" motion="tumble" easing="linear"/>
+              <reveal target="item-corkscrew" duration="1600ms" motion="corkscrew" easing="linear"/>
+            </together>
+            <wait duration="800ms"/>
+            <together>
+              <hide target="item-spin" duration="1600ms" motion="spin" easing="linear"/>
+              <hide target="item-spiral" duration="1600ms" motion="spiral" easing="linear"/>
+              <hide target="item-roll" duration="1600ms" motion="roll" easing="linear"/>
+              <hide target="item-swing" duration="1600ms" motion="swing" easing="linear"/>
+              <hide target="item-tilt" duration="1600ms" motion="tilt" easing="linear"/>
+              <hide target="item-hinge" duration="1600ms" motion="hinge" easing="linear"/>
+              <hide target="item-cartwheel" duration="1600ms" motion="cartwheel" easing="linear"/>
+              <hide target="item-pendulum" duration="1600ms" motion="pendulum" easing="linear"/>
+              <hide target="item-tumble" duration="1600ms" motion="tumble" easing="linear"/>
+              <hide target="item-corkscrew" duration="1600ms" motion="corkscrew" easing="linear"/>
+            </together>
+          </actions>
+        </scene>
+        <scene id="show-elastic" title="Elastic" view="elastic">
+          <actions>
+            <reveal target="elastic-heading label-bounce label-spring label-rubber label-jelly label-shake label-wobble label-pulse label-heartbeat label-ricochet label-snap" duration="100ms"/>
+            <together>
+              <reveal target="item-bounce" duration="1600ms" motion="bounce" easing="linear"/>
+              <reveal target="item-spring" duration="1600ms" motion="spring" easing="linear"/>
+              <reveal target="item-rubber" duration="1600ms" motion="rubber" easing="linear"/>
+              <reveal target="item-jelly" duration="1600ms" motion="jelly" easing="linear"/>
+              <reveal target="item-shake" duration="1600ms" motion="shake" easing="linear"/>
+              <reveal target="item-wobble" duration="1600ms" motion="wobble" easing="linear"/>
+              <reveal target="item-pulse" duration="1600ms" motion="pulse" easing="linear"/>
+              <reveal target="item-heartbeat" duration="1600ms" motion="heartbeat" easing="linear"/>
+              <reveal target="item-ricochet" duration="1600ms" motion="ricochet" easing="linear"/>
+              <reveal target="item-snap" duration="1600ms" motion="snap" easing="linear"/>
+            </together>
+            <wait duration="800ms"/>
+            <together>
+              <hide target="item-bounce" duration="1600ms" motion="bounce" easing="linear"/>
+              <hide target="item-spring" duration="1600ms" motion="spring" easing="linear"/>
+              <hide target="item-rubber" duration="1600ms" motion="rubber" easing="linear"/>
+              <hide target="item-jelly" duration="1600ms" motion="jelly" easing="linear"/>
+              <hide target="item-shake" duration="1600ms" motion="shake" easing="linear"/>
+              <hide target="item-wobble" duration="1600ms" motion="wobble" easing="linear"/>
+              <hide target="item-pulse" duration="1600ms" motion="pulse" easing="linear"/>
+              <hide target="item-heartbeat" duration="1600ms" motion="heartbeat" easing="linear"/>
+              <hide target="item-ricochet" duration="1600ms" motion="ricochet" easing="linear"/>
+              <hide target="item-snap" duration="1600ms" motion="snap" easing="linear"/>
+            </together>
+          </actions>
+        </scene>
+        <scene id="show-paths" title="Paths" view="paths">
+          <actions>
+            <reveal target="paths-heading label-arc label-vault label-orbit label-wave label-zigzag label-loop label-drift label-float label-swoop label-boomerang" duration="100ms"/>
+            <together>
+              <reveal target="item-arc" duration="1600ms" motion="arc" easing="linear"/>
+              <reveal target="item-vault" duration="1600ms" motion="vault" easing="linear"/>
+              <reveal target="item-orbit" duration="1600ms" motion="orbit" easing="linear"/>
+              <reveal target="item-wave" duration="1600ms" motion="wave" easing="linear"/>
+              <reveal target="item-zigzag" duration="1600ms" motion="zigzag" easing="linear"/>
+              <reveal target="item-loop" duration="1600ms" motion="loop" easing="linear"/>
+              <reveal target="item-drift" duration="1600ms" motion="drift" easing="linear"/>
+              <reveal target="item-float" duration="1600ms" motion="float" easing="linear"/>
+              <reveal target="item-swoop" duration="1600ms" motion="swoop" easing="linear"/>
+              <reveal target="item-boomerang" duration="1600ms" motion="boomerang" easing="linear"/>
+            </together>
+            <wait duration="800ms"/>
+            <together>
+              <hide target="item-arc" duration="1600ms" motion="arc" easing="linear"/>
+              <hide target="item-vault" duration="1600ms" motion="vault" easing="linear"/>
+              <hide target="item-orbit" duration="1600ms" motion="orbit" easing="linear"/>
+              <hide target="item-wave" duration="1600ms" motion="wave" easing="linear"/>
+              <hide target="item-zigzag" duration="1600ms" motion="zigzag" easing="linear"/>
+              <hide target="item-loop" duration="1600ms" motion="loop" easing="linear"/>
+              <hide target="item-drift" duration="1600ms" motion="drift" easing="linear"/>
+              <hide target="item-float" duration="1600ms" motion="float" easing="linear"/>
+              <hide target="item-swoop" duration="1600ms" motion="swoop" easing="linear"/>
+              <hide target="item-boomerang" duration="1600ms" motion="boomerang" easing="linear"/>
+            </together>
+          </actions>
+        </scene>
+        <scene id="show-wipes" title="Wipes" view="wipes">
+          <actions>
+            <reveal target="wipes-heading label-wipe-left label-wipe-right label-wipe-up label-wipe-down label-iris label-diamond label-curtain label-shutter label-diagonal label-pinhole" duration="100ms"/>
+            <together>
+              <reveal target="item-wipe-left" duration="1600ms" motion="wipe-left" easing="linear"/>
+              <reveal target="item-wipe-right" duration="1600ms" motion="wipe-right" easing="linear"/>
+              <reveal target="item-wipe-up" duration="1600ms" motion="wipe-up" easing="linear"/>
+              <reveal target="item-wipe-down" duration="1600ms" motion="wipe-down" easing="linear"/>
+              <reveal target="item-iris" duration="1600ms" motion="iris" easing="linear"/>
+              <reveal target="item-diamond" duration="1600ms" motion="diamond" easing="linear"/>
+              <reveal target="item-curtain" duration="1600ms" motion="curtain" easing="linear"/>
+              <reveal target="item-shutter" duration="1600ms" motion="shutter" easing="linear"/>
+              <reveal target="item-diagonal" duration="1600ms" motion="diagonal" easing="linear"/>
+              <reveal target="item-pinhole" duration="1600ms" motion="pinhole" easing="linear"/>
+            </together>
+            <wait duration="800ms"/>
+            <together>
+              <hide target="item-wipe-left" duration="1600ms" motion="wipe-left" easing="linear"/>
+              <hide target="item-wipe-right" duration="1600ms" motion="wipe-right" easing="linear"/>
+              <hide target="item-wipe-up" duration="1600ms" motion="wipe-up" easing="linear"/>
+              <hide target="item-wipe-down" duration="1600ms" motion="wipe-down" easing="linear"/>
+              <hide target="item-iris" duration="1600ms" motion="iris" easing="linear"/>
+              <hide target="item-diamond" duration="1600ms" motion="diamond" easing="linear"/>
+              <hide target="item-curtain" duration="1600ms" motion="curtain" easing="linear"/>
+              <hide target="item-shutter" duration="1600ms" motion="shutter" easing="linear"/>
+              <hide target="item-diagonal" duration="1600ms" motion="diagonal" easing="linear"/>
+              <hide target="item-pinhole" duration="1600ms" motion="pinhole" easing="linear"/>
+            </together>
+          </actions>
+        </scene>
+      </scenes>
+    </story>
+  </stories>
+</lcl>

@@ -110,9 +110,12 @@ export function layoutDocuments(repository: string): string[] {
   return LAYOUT_FIXTURES.map((name) => fixtureDocument(repository, name));
 }
 
-/** The documents of the fixtures the section Assets shows placed, in the order of `ASSET_FIXTURES`. */
+/** The placement fixtures followed by the complete, reusable motion gallery. */
 export function assetDocuments(repository: string): string[] {
-  return ASSET_FIXTURES.map((name) => fixtureDocument(repository, name));
+  return [
+    ...ASSET_FIXTURES.map((name) => fixtureDocument(repository, name)),
+    join(repository, "examples", "motion-gallery", "document.lcl.xml"),
+  ];
 }
 
 /** The documents of the fixtures the section Signals and bindings plays, in the order of `BINDING_FIXTURES`. */

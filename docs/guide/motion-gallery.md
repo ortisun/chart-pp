@@ -110,13 +110,13 @@ Choose `linear` for even progress. The original `ease-in`, `ease-out` and `ease-
 Open **Assets → Motion gallery** in the [showroom](player/browse-the-showroom.md) or run this command from the repository root after the [quick start](quick-start.md).
 
 ```bash
-chart-pp serve tests/fixtures/valid/156-motion-gallery
+chart-pp serve examples
 ```
 
-Use the arrow keys to compare scenes. Find marks under **Assets → Logos** and diagrams under **Assets → Shapes**. The [asset drawer guide](studio/place-an-asset-from-the-drawer.md) covers search and placement. Follow each owner's usage guidelines when publishing a diagram that includes a mark.
+Open **Motion gallery** in the browser. The [source document](https://github.com/ortisun/chart-pp/blob/develop/examples/motion-gallery/document.lcl.xml) is ready to copy. Use the arrow keys to compare scenes. Find marks under **Assets → Logos** and diagrams under **Assets → Shapes**. The [asset drawer guide](studio/place-an-asset-from-the-drawer.md) covers search and placement. Follow each owner's usage guidelines when publishing a diagram that includes a mark.
 
 ## History
 
 | Date | What changed |
 |---|---|
-| 2026-12-28 | Added six scenes, sixty presets and nine additional timing curves. |
+| 2026-12-28 | Added a reusable six-scene example, sixty presets and nine additional timing curves. |
