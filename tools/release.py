@@ -194,7 +194,10 @@ def section_of(changelog: str, version: str) -> str:
             if not section["date"]:
                 raise ReleaseError(f"the section of {version} in {CHANGELOG} has no date")
             end = sections[index + 1].start() if index + 1 < len(sections) else len(text)
-            return text[section.end() : end].strip()
+            body = text[section.end() : end].strip()
+            if not body:
+                raise ReleaseError(f"the section of {version} in {CHANGELOG} is empty")
+            return body
     raise ReleaseError(f"{CHANGELOG} has no section `## [{version}] - <date>`")
 
 
@@ -209,13 +212,16 @@ def prepare(version: str, day: str, branch: str) -> list[str]:
     if branch not in (f"release/{version}", f"hotfix/{version}"):
         raise ReleaseError(f"prepare {version} on `release/{version}` or `hotfix/{version}`, not on `{branch}`")
     cargo = CARGO.read_text(encoding="utf-8")
-    CARGO.write_text(WORKSPACE_VERSION.sub(rf"\g<1>{version}\g<3>", cargo, count=1), encoding="utf-8")
+    original = read_version(cargo)
     changelog = CHANGELOG.read_text(encoding="utf-8")
     previous = released if tag else None
     updated = with_section(changelog, version, day, notes(changes), previous, repository_of(cargo))
+    # Validate both inputs before touching either file.
+    section_of(updated, version)
+    CARGO.write_text(WORKSPACE_VERSION.sub(rf"\g<1>{version}\g<3>", cargo, count=1), encoding="utf-8")
     CHANGELOG.write_text(updated, encoding="utf-8")
     return [
-        f"{CARGO}: version {read_version(cargo)} -> {version}",
+        f"{CARGO}: version {original} -> {version}",
         f"{CHANGELOG}: section {version} - {day}, drafted from {len(changes)} commits since {tag or 'the start'}",
         "Next: edit the section for a reader, run `make check`, and commit it as `build: release <version>`.",
     ]

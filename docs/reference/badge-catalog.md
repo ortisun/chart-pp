@@ -15,7 +15,7 @@ The names and colors come from the data of [Simple Icons](https://simpleicons.or
 under CC0 1.0; the badges whose color is `none` name products Simple Icons does not hold, and
 are drawn in the theme's colors. The list is complete: `make assets` compares its rows with
 the set's manifest, in the same order. How a document places a badge, and the rules every set
-follows, are in [the asset sets](assets.md#chart++badges-a-product-by-its-name).
+follows, are in [the asset sets](assets.md#lonely-chartbadges-a-product-by-its-name).
 
 ## How to read an entry
 

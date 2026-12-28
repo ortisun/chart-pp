@@ -66,7 +66,7 @@ A square button of one icon, 32 pixels, with a tooltip.
 |---|---|---|
 | `label` | `string` | Its accessible name and the text of its tooltip |
 | `icon` | `LucideIcon` | An icon of Lucide, such as `Undo2`, drawn at 16 pixels and hidden from screen readers |
-| `keys` | `readonly string[]`, optional | The keys of its shortcut, shown in the tooltip ([`keyLabel`](#keylabel)) |
+| `keys` | `readonly string[]`, optional | The keys of its shortcut, shown in the tooltip ([`keyLabel`](#keys-and-keylabel)) |
 | React Aria's props | `ButtonProps` | Apart from `aria-label`, which `label` gives |
 
 States: rest, hovered, pressed, focused, disabled.
@@ -283,8 +283,7 @@ States: one chosen, none chosen, hovered, focused.
 
 A `ChoiceGroup` of the options used most and a button **More** after them, which opens every
 option in a popover beside it, as the arrowheads of Excalidraw. When the value
-is not one of the row, the button shows it, pressed, and its name says "<moreLabel>:
-<option>". A choice in the popover closes it.
+is not one of the row, the button shows it, pressed, and its name says `<moreLabel>: <option>`. A choice in the popover closes it.
 
 | Prop | Type | What it is |
 |---|---|---|

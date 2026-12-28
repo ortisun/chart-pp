@@ -423,7 +423,7 @@ and a BPMN process, played in Chrome and on a phone.
 
 ## Related pages
 
-*   [A refund, from the sketch to the process](../../../examples/golden/refund-journey/README.md):
+*   [A refund, from the sketch to the process](https://github.com/ortisun/chart-pp/blob/develop/examples/golden/refund-journey/README.md):
     a whole story told over hooks, from one sketch to a process two levels deep, to read or
     copy from.
 

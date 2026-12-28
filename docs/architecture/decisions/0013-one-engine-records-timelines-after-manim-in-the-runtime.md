@@ -17,7 +17,7 @@ accepted the same day with the changes below, by the owner's delegation of the p
 decisions ([the brief](../../project/briefs/2026-12-11-the-owner-delegates-the-pending-decisions.md)). It changes one sentence of
 [the runtime and the player](../runtime-and-player.md), "not a general animation library",
 and brings forward two rows of the technology choices of
-[the architecture](../architecture.md#the-technology-choices): the D3 modules, planned for
+[the architecture](../architecture.md#dependencies-and-their-state): the D3 modules, planned for
 Phase 1, and MathJax, planned for Phase 3.
 
 **Context.** The runtime computes the frame of a story from a compiled plan and a time, and

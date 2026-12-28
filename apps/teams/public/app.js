@@ -6,7 +6,7 @@ const byId = (id) => document.getElementById(id);
 const refs = Object.fromEntries([
   "main", "workspace-select", "new-workspace", "connection-state", "identity", "workspace-grid", "workspace-role", "workspace-title",
   "new-story", "stories", "stories-empty", "presence", "presence-count", "story-revision", "story-title", "scene-select",
-  "follow-presenter", "present", "history", "preview-tab", "source-tab", "preview-panel", "story-frame", "stage-empty",
+  "follow-presenter", "present", "history", "preview-tab", "source-tab", "preview-panel", "source-panel", "story-frame", "stage-empty",
   "source-form", "source-title", "source-text", "source-help", "save-state", "download-source", "comment-count", "comment-form",
   "comment-text", "comments", "members", "member-form", "member-user", "member-role", "audit-section", "audit", "repositories",
   "repository-form", "repository-name", "repository-url", "repository-revision", "libraries", "library-form", "library-name",
@@ -508,16 +508,41 @@ async function inspectLibrary(library) {
 }
 
 function switchStoryView(source) {
-  refs["preview-tab"].setAttribute("aria-selected", String(!source));
-  refs["source-tab"].setAttribute("aria-selected", String(source));
+  [refs["preview-tab"], refs["source-tab"]].forEach((tab) => {
+    const selected = tab === (source ? refs["source-tab"] : refs["preview-tab"]);
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+  });
   refs["preview-panel"].hidden = source;
-  refs["source-form"].hidden = !source;
-  if (source) refs["source-text"].focus();
+  refs["source-panel"].hidden = !source;
 }
 
 function switchDetail(name) {
-  document.querySelectorAll("[data-detail]").forEach((button) => button.setAttribute("aria-selected", String(button.dataset.detail === name)));
+  document.querySelectorAll("[data-detail]").forEach((button) => {
+    const selected = button.dataset.detail === name;
+    button.setAttribute("aria-selected", String(selected));
+    button.tabIndex = selected ? 0 : -1;
+  });
   document.querySelectorAll(".team-detail-panel").forEach((panel) => { panel.hidden = panel.id !== `detail-${name}`; });
+}
+
+function moveTab(event) {
+  const keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"];
+  if (!keys.includes(event.key)) return;
+  const tabs = [...event.currentTarget.querySelectorAll("[role=tab]")];
+  const current = event.target.closest?.("[role=tab]");
+  const at = tabs.indexOf(current);
+  if (at < 0) return;
+
+  let next = at;
+  if (event.key === "Home") next = 0;
+  else if (event.key === "End") next = tabs.length - 1;
+  else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (at - 1 + tabs.length) % tabs.length;
+  else next = (at + 1) % tabs.length;
+
+  event.preventDefault();
+  tabs[next].click();
+  tabs[next].focus();
 }
 
 async function openHistory() {
@@ -680,6 +705,7 @@ refs["trace-form"].addEventListener("submit", async (event) => {
 });
 
 document.querySelectorAll("[data-detail]").forEach((button) => button.addEventListener("click", () => switchDetail(button.dataset.detail)));
+document.querySelectorAll("[role=tablist]").forEach((tablist) => tablist.addEventListener("keydown", moveTab));
 document.querySelectorAll("[data-mobile-panel]").forEach((button) => button.addEventListener("click", () => {
   if (!button.closest(".team-mobile-nav")) return;
   refs["workspace-grid"].dataset.mobilePanel = button.dataset.mobilePanel;

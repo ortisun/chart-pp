@@ -780,7 +780,7 @@ and architecture. What each changed:
     sketch to the process", `examples/golden/refund-journey`, in eight scenes, with its
     tests in `crates/lcl` and `packages/visual-runtime`; it enters the showroom with the
     other golden presentations, and the tile of hooks by hand shows what the outline says
-    when a story dives ([the presentation](../../../examples/golden/refund-journey/README.md),
+    when a story dives ([the presentation](https://github.com/ortisun/chart-pp/blob/develop/examples/golden/refund-journey/README.md),
     [the note](../../verification/2026-12-14-the-refund-journey.md)). It changed four
     things:
     *   **The drawings are written by a script, in the form each tool saves.** Decision 23

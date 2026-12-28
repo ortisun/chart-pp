@@ -116,7 +116,7 @@ would.
 
 ## Related pages
 
-*   [The refund journey](../../examples/golden/refund-journey/README.md)
+*   [The refund journey](https://github.com/ortisun/chart-pp/blob/develop/examples/golden/refund-journey/README.md)
 *   [Design 30](../architecture/designs/30-drawings-with-hooks.md), decision 23
 *   [Hooks opened by hand](2026-12-14-hooks-by-hand.md)
 *   [The drill-downs of a BPMN view](2026-12-14-bpmn-drill-downs.md)

@@ -151,3 +151,19 @@ def test_the_last_tag_starts_the_next_range(repository: Path, capsys) -> None:
     subprocess.run(["git", "commit", "--allow-empty", "-m", "fix(lcl): keep a comment"], cwd=repository, check=True, capture_output=True)
     assert release.main(["next"]) == 0
     assert "0.1.1 (from 0.1.0, 1 commits since v0.1.0)" in capsys.readouterr().out
+
+
+def test_invalid_changelog_leaves_the_workspace_version_untouched(repository: Path) -> None:
+    changelog = repository / "CHANGELOG.md"
+    changelog.write_text("# Missing section\n", encoding="utf-8")
+    assert release.main(["prepare", "0.1.0"]) == 1
+    assert (repository / "Cargo.toml").read_text(encoding="utf-8") == CARGO
+    assert changelog.read_text(encoding="utf-8") == "# Missing section\n"
+
+
+def test_empty_notes_cannot_be_published(repository: Path) -> None:
+    assert release.main(["prepare", "0.1.0"]) == 0
+    changelog = repository / "CHANGELOG.md"
+    text = changelog.read_text(encoding="utf-8").replace("### Added\n\n- cli: validate a document", "")
+    changelog.write_text(text, encoding="utf-8")
+    assert release.main(["check", "0.1.0"]) == 1

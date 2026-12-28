@@ -10,4 +10,30 @@ made is in [the release guide](docs/operations/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- Install chart++ on Kubernetes with a Helm chart, persistent storage and optional TLS Ingress.
+
+- Build, validate and play interactive stories from LCL in XML or YAML. Share a
+  self-contained offline presentation, a portable package or an exported diagram.
+- Edit a story visually or in its source in Studio. Explore diagrams, timelines,
+  formula steps and code in the same presentation.
+- Use reusable components and asset sets, including the mathematics library for
+  polynomial studies with high powers.
+- Trace claims back to repository evidence. Review an agent's proposed edits through
+  MCP before applying them.
+- Work together in a team workspace with roles, comments and revision history.
+
+### Changed
+
+- The project is now **chart++**. Use `chart-pp` for the command and MCP server and
+  `@chart-pp` for package imports. Existing XML namespaces and library names still work.
+
+### Fixed
+
+- Navigate the team workspace tabs with the keyboard and identify the active panel
+  with a screen reader.
+- Keep the browser compiler within the input buffer when splitting large byte ranges.
+- Validate the changelog before updating the release version and reject empty notes.
+
 [Unreleased]: https://github.com/ortisun/chart-pp/commits/develop

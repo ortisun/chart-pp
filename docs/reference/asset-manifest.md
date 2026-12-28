@@ -68,7 +68,7 @@ the order a tool writes the attributes in.
 
 ## The root
 
-### `<manifest>`
+### `<manifest>` {#manifest}
 
 The set: its name, its version and its license, then one entry for each asset. Every entry
 is of one kind, all `<asset>`, all `<badge>` or all `<logo>`. The XSD takes a manifest
@@ -87,7 +87,7 @@ may be written, and no other namespace or prefix.
 
 ## The entries
 
-### `<asset>`
+### `<asset>` {#asset}
 
 A drawing: one SVG file of the set's folder, which takes its color from the theme. With a
 `<mark>` inside, it is the mark of a product, drawn in its owner's color
@@ -108,7 +108,7 @@ A drawing: one SVG file of the set's folder, which takes its color from the them
 An asset comes from outside when its license is not `CC0-1.0` or when it gives a `source`.
 Then `make assets` asks for its `source` and `author`.
 
-### `<mark>`
+### `<mark>` {#mark}
 
 Inside an `<asset>`, once: the drawing is the mark of a product, a trademark of its owner. It
 is drawn in its owner's color, never the theme's, and takes no `stroke` (`LCL-R061`). A mark
@@ -130,7 +130,7 @@ The mark of Apache Kafka in `lonely-chart/messaging`:
   </asset>
 ```
 
-### `<badge>`
+### `<badge>` {#badge}
 
 A product shown by its name on its brand color, with no file
 ([decision record 41](../architecture/decisions/0041-a-product-without-a-licensed-logo-is-named-by-a-badge.md)).
@@ -148,7 +148,7 @@ A product shown by its name on its brand color, with no file
   <badge id="postgresql" title="PostgreSQL" color="#4169E1"/>
 ```
 
-### `<logo>`
+### `<logo>` {#logo}
 
 The logo of a product in `lonely-chart/logos`: one SVG file, a trademark of its owner held
 outside the project's licenses, drawn in its color

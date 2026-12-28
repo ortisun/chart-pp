@@ -1,5 +1,7 @@
 # chart++
 
+Every implementation change must update the relevant Markdown documentation under `docs/` in the same pull request. Include the steps to use or verify the change and any affected defaults, permissions or migration steps. A changelog entry alone is insufficient. See [docs/contributing/development.md](docs/contributing/development.md).
+
 A tool for explaining complex things as stories over one model. The repository holds the plan,
 the checks, the language fixtures in `tests/fixtures/`, the compiler of LCL in `crates/lcl/`
 (every pass, the formatter and transactions), its browser build in `crates/lcl-wasm/` loaded by

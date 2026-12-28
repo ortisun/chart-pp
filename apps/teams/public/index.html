@@ -57,11 +57,11 @@
               <button class="team-quiet" id="history" type="button" disabled>History</button>
             </div>
           </header>
-          <nav class="team-tabs" aria-label="Story view">
-            <button type="button" id="preview-tab" aria-selected="true">Preview</button>
-            <button type="button" id="source-tab" aria-selected="false">Source</button>
-          </nav>
-          <div class="team-preview" id="preview-panel">
+          <div class="team-tabs" aria-label="Story view" role="tablist">
+            <button type="button" id="preview-tab" role="tab" aria-controls="preview-panel" aria-selected="true">Preview</button>
+            <button type="button" id="source-tab" role="tab" aria-controls="source-panel" aria-selected="false" tabindex="-1">Source</button>
+          </div>
+          <div class="team-preview" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab">
             <iframe id="story-frame" title="Shared story preview" sandbox="allow-scripts"></iframe>
             <div class="team-stage-empty" id="stage-empty">
               <span aria-hidden="true">◇</span>
@@ -69,32 +69,34 @@
               <p>Its current scene will play here without access to this page.</p>
             </div>
           </div>
-          <form class="team-source" id="source-form" hidden>
-            <div class="team-field-row">
-              <label>Title <input id="source-title" maxlength="160" required></label>
-              <span class="team-save-state" id="save-state">Saved</span>
-            </div>
-            <label class="team-code-label">XML source
-              <textarea id="source-text" spellcheck="false" aria-describedby="source-help"></textarea>
-            </label>
-            <p class="team-help" id="source-help">Saving checks the revision first. A conflict keeps your text in this editor.</p>
-            <div class="team-form-actions">
-              <button class="team-primary" type="submit">Save changes</button>
-              <button class="team-quiet" id="download-source" type="button">Download source</button>
-            </div>
-          </form>
+          <div id="source-panel" role="tabpanel" aria-labelledby="source-tab" hidden>
+            <form class="team-source" id="source-form">
+              <div class="team-field-row">
+                <label>Title <input id="source-title" maxlength="160" required></label>
+                <span class="team-save-state" id="save-state">Saved</span>
+              </div>
+              <label class="team-code-label">XML source
+                <textarea id="source-text" spellcheck="false" aria-describedby="source-help"></textarea>
+              </label>
+              <p class="team-help" id="source-help">Saving checks the revision first. A conflict keeps your text in this editor.</p>
+              <div class="team-form-actions">
+                <button class="team-primary" type="submit">Save changes</button>
+                <button class="team-quiet" id="download-source" type="button">Download source</button>
+              </div>
+            </form>
+          </div>
         </section>
 
         <aside class="team-details" aria-label="Workspace details">
-          <nav class="team-detail-tabs" aria-label="Details">
-            <button type="button" aria-selected="true" data-detail="review">Review <span id="comment-count">0</span></button>
-            <button type="button" aria-selected="false" data-detail="team">Team</button>
-            <button type="button" aria-selected="false" data-detail="sources">Sources</button>
-            <button type="button" aria-selected="false" data-detail="registry">Registry</button>
-            <button type="button" aria-selected="false" data-detail="traces">Traces</button>
-          </nav>
+          <div class="team-detail-tabs" aria-label="Details" role="tablist">
+            <button type="button" id="detail-tab-review" role="tab" aria-controls="detail-review" aria-selected="true" data-detail="review">Review <span id="comment-count">0</span></button>
+            <button type="button" id="detail-tab-team" role="tab" aria-controls="detail-team" aria-selected="false" data-detail="team" tabindex="-1">Team</button>
+            <button type="button" id="detail-tab-sources" role="tab" aria-controls="detail-sources" aria-selected="false" data-detail="sources" tabindex="-1">Sources</button>
+            <button type="button" id="detail-tab-registry" role="tab" aria-controls="detail-registry" aria-selected="false" data-detail="registry" tabindex="-1">Registry</button>
+            <button type="button" id="detail-tab-traces" role="tab" aria-controls="detail-traces" aria-selected="false" data-detail="traces" tabindex="-1">Traces</button>
+          </div>
 
-          <section class="team-detail-panel" id="detail-review" aria-labelledby="review-heading">
+          <section class="team-detail-panel" id="detail-review" role="tabpanel" aria-labelledby="detail-tab-review">
             <h2 id="review-heading">Review this scene</h2>
             <form id="comment-form">
               <label>Comment <textarea id="comment-text" maxlength="4000" placeholder="Ask a question or leave a precise note"></textarea></label>
@@ -103,7 +105,7 @@
             <ul class="team-comments" id="comments"></ul>
           </section>
 
-          <section class="team-detail-panel" id="detail-team" aria-labelledby="team-heading" hidden>
+          <section class="team-detail-panel" id="detail-team" role="tabpanel" aria-labelledby="detail-tab-team" hidden>
             <h2 id="team-heading">People and permissions</h2>
             <ul class="team-people" id="members"></ul>
             <form class="team-inline-form" id="member-form">
@@ -114,7 +116,7 @@
             <details id="audit-section"><summary>Recent workspace activity</summary><ol class="team-audit" id="audit"></ol></details>
           </section>
 
-          <section class="team-detail-panel" id="detail-sources" aria-labelledby="sources-heading" hidden>
+          <section class="team-detail-panel" id="detail-sources" role="tabpanel" aria-labelledby="detail-tab-sources" hidden>
             <h2 id="sources-heading">Repository revisions</h2>
             <p class="team-help">A story can cite several repositories at exact revisions.</p>
             <ul class="team-records" id="repositories"></ul>
@@ -126,7 +128,7 @@
             </form>
           </section>
 
-          <section class="team-detail-panel" id="detail-registry" aria-labelledby="registry-heading" hidden>
+          <section class="team-detail-panel" id="detail-registry" role="tabpanel" aria-labelledby="detail-tab-registry" hidden>
             <h2 id="registry-heading">Libraries</h2>
             <ul class="team-records" id="libraries"></ul>
             <form class="team-inline-form" id="library-form">
@@ -139,7 +141,7 @@
             <output class="team-json-output" id="library-output" aria-live="polite"></output>
           </section>
 
-          <section class="team-detail-panel" id="detail-traces" aria-labelledby="traces-heading" hidden>
+          <section class="team-detail-panel" id="detail-traces" role="tabpanel" aria-labelledby="detail-tab-traces" hidden>
             <h2 id="traces-heading">Observed traces</h2>
             <p class="team-help">Import OTLP JSON. Partial and failed spans stay visibly marked.</p>
             <div id="traces"></div>
