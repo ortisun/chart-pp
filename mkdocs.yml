@@ -168,6 +168,7 @@ nav:
   - Operations:
       - operations/README.md
       - "Run a team server": operations/run-a-team-server.md
+      - Kubernetes: operations/kubernetes.md
       - "Run the usability sessions": operations/run-the-usability-sessions.md
       - "Release a version": operations/release.md
   - Architecture:

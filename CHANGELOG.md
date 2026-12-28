@@ -12,6 +12,8 @@ made is in [the release guide](docs/operations/release.md).
 
 ### Added
 
+- Install chart++ on Kubernetes with a Helm chart, persistent storage and optional TLS Ingress.
+
 - Build, validate and play interactive stories from LCL in XML or YAML. Share a
   self-contained offline presentation, a portable package or an exported diagram.
 - Edit a story visually or in its source in Studio. Explore diagrams, timelines,

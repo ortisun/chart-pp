@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "chart-pp.name" . }}
+  labels:
+    {{- include "chart-pp.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "chart-pp.selector" . | nindent 4 }}
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
