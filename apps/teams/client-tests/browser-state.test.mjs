@@ -35,6 +35,25 @@ test("changing to an empty workspace clears the previous source and preview imme
   try {
     await import(`../public/app.js?state-test=${Date.now()}`);
     await until(() => dom.window.document.getElementById("source-text").value === "<secret/>");
+
+    const previewTab = dom.window.document.getElementById("preview-tab");
+    const sourceTab = dom.window.document.getElementById("source-tab");
+    previewTab.focus();
+    previewTab.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    assert.equal(dom.window.document.activeElement, sourceTab);
+    assert.equal(sourceTab.getAttribute("aria-selected"), "true");
+    assert.equal(sourceTab.tabIndex, 0);
+    assert.equal(previewTab.tabIndex, -1);
+    assert.equal(dom.window.document.getElementById("source-panel").hidden, false);
+
+    const reviewTab = dom.window.document.getElementById("detail-tab-review");
+    const tracesTab = dom.window.document.getElementById("detail-tab-traces");
+    reviewTab.focus();
+    reviewTab.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "End", bubbles: true }));
+    assert.equal(dom.window.document.activeElement, tracesTab);
+    assert.equal(tracesTab.getAttribute("aria-selected"), "true");
+    assert.equal(dom.window.document.getElementById("detail-traces").hidden, false);
+
     const select = dom.window.document.getElementById("workspace-select");
     select.value = "two";
     select.dispatchEvent(new dom.window.Event("change"));

@@ -34,6 +34,12 @@ the whole map. Store production credentials in a secret manager. Restart with a 
 map to rotate or remove a key. Each key must be unique and use 32 to 256 visible ASCII
 characters. Without a map or proxy secret the service refuses to start.
 
+## Navigate a story by keyboard
+
+Tab to the selected view or detail tab. Use the left and right arrows to move between
+tabs, Home to select the first or End to select the last. Press Tab again to leave the
+tab list. In the source view, this lets you reach the editor without switching views.
+
 ## Put the service behind single sign-on
 
 1.  Set `LC_ORIGIN` to the public HTTPS origin without a path. Keep the listener on
