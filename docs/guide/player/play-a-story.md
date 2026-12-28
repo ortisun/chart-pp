@@ -467,11 +467,17 @@ The checker compares all coefficients, including sparse high powers. A false
 formula does not compile. The gallery and the story use the same frame constructor, so the
 marks also stay equal after seeking backward and recording the gallery again.
 
+[![A secant line and its slope on the canvas, with the Horizontal step h slider at the right.](../../assets/tour/slope-player.jpg)](../../assets/tour/slope-player.jpg)
+
 In **Market Structure and Trading**, move **Completed candles** to 5. A dot above the
 candle marks a close above the three preceding highs. No trade has opened. At 6 the
 hypothetical entry is 104, the stop is 102 and the target is 108. At 7 the stop has
 been reached. Two fills cost 0.50 in total, leaving a loss of 2.50. At 12 the next trade
 has reached its target. Its result after costs is 3.50. These are synthetic examples.
+
+![A synthetic series of thirteen candles shows an initial breakout, a reversal and a second attempt.](../../assets/tour/candles.png)
+
+[Download GIF](../../assets/tour/candles.gif)
 
 Choose **Hindsight** for the whole series. The heading changes and the slider is disabled.
 Choose it again to return to the selected candle. Seeking restores the candle at the
@@ -496,6 +502,7 @@ See [the plan](../../reference/plan.md#studies-on-a-canvas) for the fields and f
 
 | Date | What changed |
 |---|---|
+| 2026-12-28 | Show the slope control and a replay of the synthetic candle series. |
 | 2026-12-27 | Include the check of high powers in a mathematics study. |
 | 2026-12-26 | Inspect a quadratic and replay a synthetic market from an offline story. |
 | 2026-12-26 | Read a scene description beside the live player. |
