@@ -5,7 +5,7 @@
 // What is selected is kept by the editor's core as paths: the cursor of the code selects the
 // thing it is in, a click on the canvas selects a node and shows its text in the code, and the
 // canvas outlines whatever is selected (design 2, decision 6).
-import type { AssetImports, Described, OfferedAsset, OfferedDrawing, OfferedSet, Operation, Plan, Reported } from "@chart-pp/contracts";
+import type { AssetImports, Motion, Described, OfferedAsset, OfferedDrawing, OfferedSet, Operation, Plan, Reported } from "@chart-pp/contracts";
 import { Banner, type SaveStatus } from "@chart-pp/design-system";
 import { type CompilerSession, type Editor, createEditor } from "@chart-pp/editor";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -1625,8 +1625,9 @@ export function Studio({ address, fetcher, session, tokens, theme, storage = glo
       offered: [
         ...offered.map((each) => ({
         label: each.label,
-        run: () => {
-          void run(() => editor.edit([addOperation(insertion, each)], { origin: "inspector", keepValid: true })).then((outcome) => {
+        visibility: each.visibility?.action,
+        run: (motion?: Motion) => {
+          void run(() => editor.edit([addOperation(insertion, each, motion)], { origin: "inspector", keepValid: true })).then((outcome) => {
             if (!outcome.applied) {
               setSpoken(`Not added: ${outcome.message}`);
               return;

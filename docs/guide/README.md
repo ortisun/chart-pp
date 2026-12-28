@@ -14,6 +14,7 @@ its first page in the milestone of [the roadmap](../project/roadmap.md) that bui
 | Page | What you learn |
 |---|---|
 | [Visual tour](visual-tour.md) | Follow a packet, inspect the studio and watch four animations |
+| [Motion gallery](motion-gallery.md) | Compare 60 entrances and exits in six GIFs and try them in the inspector |
 | [Quick start](quick-start.md) | Build the command line and share your first story |
 | [The language](language/README.md) | Writing a story in LCL and checking it |
 | [Check a document](language/check-a-document.md) | Run `chart-pp validate`, read what it reports, and use its exit status |

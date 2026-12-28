@@ -994,7 +994,11 @@ in YAML `reveal: {target: message, duration: 300ms}`. The status line names the 
 
 Under the list, or alone with one box selected, a group named "Add an action" says where a
 new action goes, "New actions go after <action>." or "New actions go at the end of the
-scene.", and holds one button an action:
+scene.", and holds one button per action.
+
+For **Show it** and **Hide it**, choose **Fade only** for the short form below. Selecting a
+family and preset also writes `motion` and a duration of 900 ms. **Preview** replays the
+movement before insertion. See [Motion gallery](../guide/motion-gallery.md).
 
 | Selected | Button | The item added to `actions` | Offered when |
 |---|---|---|---|
@@ -1243,8 +1247,8 @@ document imports. A tile whose drawing has not come yet shows its frame empty
 | **Assets** and **Close the assets** | The title, and a button that closes the drawer; "Replace <words of the box>" while it is open to [replace a box](#replace-a-box) |
 | **Search** | Keeps the drawings that have a word of their title, identifier, tags or set beginning with each word typed, case aside; a screen reader hears how many match |
 | The hint | "Press a drawing to place it in the middle of the view, or drag it onto the canvas." Every drawing names it as its description. Open to replace a box: "Press a drawing to draw <words> with it. Its name, its words and its connections stay." |
-| **Your library** | First, above the sets, except while the drawer replaces a box: [the author's library](#the-library) |
-| A set | Its name and version, then its drawings in the order of its manifest. A set of more than 200 drawings shows its first 60 until a word is typed, then "And <n> more. Type a name to find one." |
+| **Your library** | First in **All**, except while the drawer replaces a box: [the author's library](#the-library) |
+| A set | Its name and version, then its drawings in the order of its manifest. Results above 200 use pages of 60 with **Previous** and **Next**. Select **All**, **Shapes**, **Logos**, **Cloud**, **Icons** or **Badges** to filter the sets. |
 | A drawing | A button with the drawing in the text color and its title under it, or for a badge only the product's name on its color, in white or black, at the drawer's size, outlined where the drawer's surface would hide it, the badges of a set wrapping as words do; pointed at, it shows the name a document writes, such as `infrastructure.server`, and its license, with ", a badge" for a badge. Pressed, or Enter, it places the drawing; dragged, it carries `application/x-lonely-chart-asset`, which only the canvas takes |
 | "Reading the asset sets…" | Until the catalog comes. The first time, the worker fetches the sets the document does not import and gives them to the compiler, about 200 ms in Chrome on the same computer when the pointer rested on **Assets** first; after that the drawer opens in under 10 ms |
 | "The set … did not arrive. Reload the page, and if this stays, start chart-pp serve again." | Above the sets, when the bundle of a set did not reach the compiler, such as when `serve` stopped; that set shows no drawing |
@@ -1616,6 +1620,7 @@ The other keys of design 10, decision 12, arrive with the parts they act on.
 
 | Date | What changed |
 |---|---|
+| 2026-12-28 | Documented motion previews, category filters and paging. |
 | 2026-12-15 | The rows Fill, Sloppiness and Font family of the style panel ([design 14](../architecture/designs/14-the-drawn-look.md)). |
 | 2026-12-15 | "The modes": only viewing takes away the ports of the box under the pointer. |
 | 2026-12-15 | "The connection": a box pulls a connector from 24 pixels, the middle of a side fixes it, the line drawn is its route, and a drop on no box adds a connected copy, as Ctrl with an arrow does; the end of a route is pulled the same way ([the note](../verification/2026-12-15-the-magnet-of-a-connector.md)). |

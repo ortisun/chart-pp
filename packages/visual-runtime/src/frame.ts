@@ -1,3 +1,4 @@
+import type { Entrance } from "./motion.ts";
 import { studyMarks } from "./studies.ts";
 import type { Appearance, Badge, Drawing, Mark as ProductMark, PropertyValue } from "@chart-pp/contracts";
 
@@ -116,6 +117,7 @@ export const HEAD_STYLES: readonly HeadStyle[] = [
 
 /** One thing to draw. Its key stays the same from frame to frame while it is on screen. */
 export interface NodeFrame {
+  readonly motion?: Entrance;
   readonly key: string;
   /**
    * A `frame` is the rectangle drawn around the members of a group, or a container of a
@@ -742,6 +744,12 @@ function viewNodes(index: PlanIndex, state: WorldState, viewId: string | null): 
       ...handOf(appearance),
       ...fontOf(appearance),
     });
+  }
+  if (state.motion) {
+    for (const [key, motion] of Object.entries(state.motion)) {
+      const node = nodes.get(key);
+      if (node && node.shape !== "connector" && node.shape !== "line") nodes.set(key, { ...node, motion });
+    }
   }
   return nodes;
 }

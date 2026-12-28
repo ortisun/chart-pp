@@ -90,9 +90,13 @@ them when all have arrived: about 865 ms for a document that imports none, most 
 logos of `logos` and `brands`, and about 455 ms for fixture 116, which imports the four sets
 in color, on the computer of [the note](../../verification/2026-12-13-the-icons-of-the-clouds.md).
 The next openings take about 20 ms.
-A set of more than 200 drawings shows only its first 60 until you type, and then the line
-"And 3,477 more. Type a name to find one.": the sets hold 12,188 drawings,
-which the drawer would take too long to draw at once. A word finds any of them. A badge is
+The drawer covers 13,044 items across 13 sets. Choose **Logos** and try **Salesforce** or **Jira**.
+Use **Shapes** for flowcharts, BPMN, UML and network diagrams. **All** restores the library.
+A search applies to every page of the selected category.
+
+[![The BPMN filter finds event and gateway symbols in Shapes.](../../assets/tour/bpmn.jpg)](../../assets/tour/bpmn.jpg)
+
+To animate a placed drawing, see the [motion gallery](../motion-gallery.md). A badge is
 placed 48 pixels high and as wide as its name needs, so PostgreSQL is 182 by 48.
 
 ## Place a drawing with a press
@@ -168,8 +172,8 @@ and the import it added back together, and the file is again what it was.
     lands near the middle of the view; zoom out to see it, or drag instead.
 *   **The reveal goes at the end of the scene.** Choose its moment in "In this scene" later
     ([Tell the story in the storyboard](tell-the-story-in-the-storyboard.md)).
-*   **A large set shows 60 drawings until a word is typed.** Scrolling does not bring the
-    others; type a word.
+*   **Results above 200 use pages of 60.** Use **Previous** and **Next** above the tiles.
+    Changing your search or category takes you back to the first page.
 *   **One drawing a placement.** Place several by pressing several times.
 *   **The first opening waits for every set.** Until the last one has arrived, the drawer
     says "Reading the asset sets..." and shows none, which takes most of a second when the
@@ -194,6 +198,7 @@ the golden file ([the note](../../verification/2026-12-12-the-asset-drawer.md)).
 
 | Date | Change |
 |---|---|
+| 2026-12-28 | Added categories, paging, stencils and Devicon. |
 | 2026-12-13 | The drawer shows the icons of the three clouds and the logos in color, each in its owner's colors, and its first opening takes about 865 ms ([decision record 46](../../architecture/decisions/0046-the-icons-of-the-clouds-and-the-logos-in-color-keep-their-owners-colors.md)). |
 | 2026-12-12 | The drawer shows `lonely-chart/logos`, a logo as a trademark of its owner, and its first opening takes about 400 ms ([decision record 44](../../architecture/decisions/0044-the-logos-of-products-are-held-as-trademarks-outside-the-projects-licenses.md)). |
 | 2026-12-12 | The drawer fetches the sets the first time it opens, and names a set that did not arrive ([decision record 42](../../architecture/decisions/0042-asset-sets-reach-the-browser-as-bundles-loaded-on-demand.md)). |

@@ -4,7 +4,7 @@
 // moves by one `transform`. It writes text as text, never as markup (the threat model).
 import { bracketPath, innerInset, notation, pagePath } from "./bpmn.ts";
 import { type Outline, hatchOf, hatchPath, outlineOf, roughPath } from "./rough.ts";
-import { badgeEdge, badgeInk, type Frame, documentPaint, imageAddress, type Mark, MARK_MARGIN, markPlate, keptColors, keptPlate, mixPaint, type NodeFrame, type Paint, type Rect, resolvePaint, SPOTLIGHT_DIM } from "@chart-pp/visual-runtime";
+import { motionClip, motionTransform, badgeEdge, badgeInk, type Frame, documentPaint, imageAddress, type Mark, MARK_MARGIN, markPlate, keptColors, keptPlate, mixPaint, type NodeFrame, type Paint, type Rect, resolvePaint, SPOTLIGHT_DIM } from "@chart-pp/visual-runtime";
 
 const SVG = "http://www.w3.org/2000/svg";
 
@@ -1200,7 +1200,11 @@ export function createRenderer(svg: SVGSVGElement, initial: Theme): Renderer {
       : `translate(${node.x} ${node.y})${node.rotate ? ` rotate(${node.rotate} ${node.width / 2} ${node.height / 2})` : ""}`;
     // A node of another view, in a callout or a dive, is placed by its own matrix first.
     const placed = node.place ? `matrix(${node.place[0]} 0 0 ${node.place[0]} ${node.place[1]} ${node.place[2]})` : "";
-    const transform = [placed, own].filter((part) => part !== "").join(" ");
+    const motion = node.motion ? motionTransform(node.motion, node.width, node.height) : "";
+    const clip = node.motion ? motionClip(node.motion) : "";
+    if (clip) setAttribute(group, "clip-path", clip);
+    else group.removeAttribute("clip-path");
+    const transform = [placed, own, motion].filter((part) => part !== "").join(" ");
     setAttribute(group, "transform", transform);
     // The opacity a canvas writes multiplies how far the node is revealed, so a thing drawn at
     // 0 is still in the scene, where an editor can select it.

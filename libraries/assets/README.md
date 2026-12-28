@@ -26,6 +26,8 @@ receives a set's files as a bundle when a document imports it
 | [`aws/`](aws/README.md) | 0.1.0 | 763 icons of the AWS Architecture Icons, the services, categories, groups and resources, each in its owner's colors, trademarks of Amazon Web Services **outside the project's licenses**; listed in [the catalog of the clouds' icons](../../docs/reference/cloud-catalog.md) |
 | [`azure/`](azure/README.md) | 0.1.0 | 644 icons of the Azure Public Service Icons, in their colors, trademarks of Microsoft **outside the project's licenses** |
 | [`gcp/`](gcp/README.md) | 0.1.0 | 216 icons of the Google Cloud products, in their colors, trademarks of Google **outside the project's licenses** |
+| [`stencils/`](stencils/README.md) | 0.1.0 | 68 original shapes for diagrams, licensed CC0 |
+| [`devicon/`](devicon/README.md) | 0.1.0 | 788 technology marks with the [MIT notice](devicon/LICENSE), trademarks of their owners |
 | [`brands/`](brands/README.md) | 0.1.0 | 2,085 logos of products in all their colors, from gilbarbara/logos, trademarks of their owners **outside the project's licenses** |
 | [`icons/`](icons/README.md) | 0.1.0 | 1,430 technology icons of Tabler Icons under MIT: computers and devices, development, databases, systems, version control, charts, electricity and logic, listed in [the icon catalog](../../docs/reference/icon-catalog.md) |
 | [`shapes/`](shapes/README.md) | 0.1.0 | Geometric and diagram shapes: boxes, an ellipse, a diamond, a cylinder, a page, block arrows |
@@ -51,10 +53,10 @@ in [the manifest of an asset set](../../docs/reference/asset-manifest.md), and h
 *   a reference page that does not list the sets, their versions and their assets: the
     reference of the asset sets, the icon catalog for `icons`, the badge catalog for
     `badges`, the logo catalog for `logos` and the catalog of the clouds' icons for `aws`,
-    `azure`, `gcp` and `brands`;
+    `azure`, `gcp`, `brands` and `devicon`;
 *   in `logos`, a license other than `LicenseRef-Trademark`, an entry that is not a mark, a
     logo over 64 KiB, or a folder without its notice; and `LicenseRef-Trademark` anywhere
-    else but `aws`, `azure`, `gcp` and `brands`;
+    else but `aws`, `azure`, `gcp`, `brands` and `devicon`;
 *   `colors="kept"` on a manifest that holds no `<logo>` or outside those five folders, and
     in a set that keeps its colors, a fill or a stroke not written as `#RRGGBB` or a file
     over 128 KiB;

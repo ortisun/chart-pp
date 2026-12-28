@@ -15,7 +15,7 @@ tables of this page with the manifests and fails when they differ. The 1,430 tec
 of `lonely-chart/icons` are listed on a page of their own, [the icon catalog](icon-catalog.md),
 the 3,537 badges of `lonely-chart/badges` on another, [the badge catalog](badge-catalog.md),
 the 3,477 logos of `lonely-chart/logos` on a third, [the logo catalog](logo-catalog.md),
-and the 3,708 drawings of `lonely-chart/aws`, `azure`, `gcp` and `brands`, the icons of the
+and the 4,496 drawings of `lonely-chart/aws`, `azure`, `gcp`, `brands` and `devicon`, the icons of the
 clouds and the logos in color, on a fourth, [the catalog of the clouds' icons](cloud-catalog.md),
 which the same check compares. The logos and the drawings in color are trademarks of their
 owners, outside the project's licenses ([decision record 44](../architecture/decisions/0044-the-logos-of-products-are-held-as-trademarks-outside-the-projects-licenses.md),
@@ -150,10 +150,10 @@ asset, all of one kind:
 
 | Entry | What it is | Sets |
 |---|---|---|
-| `<asset>` | A drawing, one SVG file | `annotations`, `icons`, `infrastructure`, `messaging`, `shapes` |
+| `<asset>` | A drawing, one SVG file | `annotations`, `icons`, `infrastructure`, `messaging`, `shapes`, `stencils` |
 | `<asset>` with a `<mark>` | The mark of a product, drawn in its owner's color | `messaging` |
 | `<badge>` | A product by its name, with no file | `badges` |
-| `<logo>` | The logo of a product or the icon of a service, its owner's trademark | `aws`, `azure`, `brands`, `gcp`, `logos` |
+| `<logo>` | The logo of a product or the icon of a service, its owner's trademark | `aws`, `azure`, `brands`, `devicon`, `gcp`, `logos` |
 
 A drawing of the project gives its `id`, `file`, `title`, `tags` and `sha256` and takes the
 set's license:
@@ -237,9 +237,9 @@ since its owner is not recorded).
 
 ## The sets that keep their owners' colors
 
-`lonely-chart/aws`, `lonely-chart/azure`, `lonely-chart/gcp` and `lonely-chart/brands` hold
+`lonely-chart/aws`, `lonely-chart/azure`, `lonely-chart/gcp`, `lonely-chart/brands` and `lonely-chart/devicon` hold
 drawings in several colors, as their owners draw them: the icon of each service of the three
-clouds, and the logos of gilbarbara/logos in all their colors, listed in
+clouds, and logos from gilbarbara/logos and Devicon, listed in
 [the catalog of the clouds' icons](cloud-catalog.md). Like the logos, they are trademarks of
 their owners under `LicenseRef-Trademark`, outside the project's licenses, and every entry is
 a `<logo>`. The owner of the project chose to hold them and took the risk of their owners'
@@ -499,7 +499,7 @@ Icons gives in the owner's own words, `custom`, is written as the logo's `guidel
 
 ## The importer of the clouds' icons
 
-`tools/import_cloud.py` writes the folders `aws`, `azure`, `gcp` and `brands` whole, each from
+`tools/import_cloud.py` writes the folders `aws`, `azure`, `gcp`, `brands` and `devicon` whole, each from
 its owner's package: a drawing of each icon or logo, brought by `tools/svg_colors.py` to the
 shapes a drawing in color may hold, its entry, the README, the notice in `LICENSE`, and the
 rows of [the catalog of the clouds' icons](cloud-catalog.md) between their markers.
@@ -519,8 +519,10 @@ lonely-chart/brands: 2085 drawings, 12 files left out.
   ...
 ```
 
-The first argument is the set, `aws`, `azure`, `gcp` or `brands`, and the second the folder
-the owner's package was unpacked in.
+The first argument is the set, `aws`, `azure`, `gcp`, `brands` or `devicon`, and the second the folder
+the owner's package was unpacked in. For Devicon, unpack `@iconify-json/devicon@1.2.96` and run
+`uv run python tools/import_cloud.py devicon package --version 1.2.96 --catalog docs/reference/cloud-catalog.md`.
+The importer uses the compact icons in `icons.json` and includes Devicon's MIT notice.
 
 The normalizer resolves style sheets, classes and inherited paint onto each shape, composes
 the transforms of its groups into one matrix, draws a gradient in the mean color of its
@@ -528,10 +530,12 @@ stops, reads `var(--name, fallback)` as its fallback, leaves out clipping, masks
 and rounds the numbers of the paths to a hundredth of a unit in a frame of 64 or more. It
 refuses, and the import leaves out and names in the README, a file that holds text, an
 image or a `use`, and one larger than 100 KiB once its shapes are written out: 12 files of
-gilbarbara/logos. What the import changed in the drawings, and the terms of each owner, are
+gilbarbara/logos and four of Devicon. What the import changed in the drawings, and the terms of each owner, are
 in [the catalog](cloud-catalog.md#what-the-import-changed-in-the-drawings).
 
 ## The sets
+
+`devicon` adds 788 developer and platform marks. `stencils` adds 68 original diagram symbols.
 
 `aws`, `azure`, `gcp` and `brands` hold the 763 icons of the AWS Architecture Icons of
 2026-07-31, the 644 of the Azure Public Service Icons V25, the 216 of the Google Cloud icons
@@ -551,6 +555,81 @@ Apache Kafka under `Apache-2.0`.
 The pictures of the first two, in the light and the dark theme, are in
 [the note on the first asset sets](../verification/2026-12-11-the-first-asset-sets.md), and
 those of the third in [the note on Excalidraw libraries](../verification/2026-12-12-excalidraw-libraries.md).
+
+### lonely-chart/stencils 0.1.0
+
+Diagram symbols drawn for chart++ in the theme color.
+
+| Identifier | Drawing | Tags |
+|---|---|---|
+| `terminator` | Terminator | flowchart, process |
+| `subprocess` | Subprocess | flowchart, process |
+| `manual-operation` | Manual operation | flowchart, process |
+| `manual-input` | Manual input | flowchart, process |
+| `preparation` | Preparation | flowchart, process |
+| `delay` | Delay | flowchart, process |
+| `display` | Display | flowchart, process |
+| `document` | Document | flowchart, process |
+| `multi-document` | Multi document | flowchart, process |
+| `tape` | Tape | flowchart, process |
+| `off-page` | Off page | flowchart, process |
+| `internal-storage` | Internal storage | flowchart, process |
+| `sort` | Sort | flowchart, process |
+| `merge` | Merge | flowchart, process |
+| `extract` | Extract | flowchart, process |
+| `collate` | Collate | flowchart, process |
+| `card` | Card | flowchart, process |
+| `stored-data` | Stored data | flowchart, process |
+| `exclusive-gateway` | Exclusive gateway | bpmn, decision, workflow |
+| `parallel-gateway` | Parallel gateway | bpmn, decision, workflow |
+| `inclusive-gateway` | Inclusive gateway | bpmn, decision, workflow |
+| `complex-gateway` | Complex gateway | bpmn, decision, workflow |
+| `message-event` | Message event | bpmn, event, workflow |
+| `timer-event` | Timer event | bpmn, event, workflow |
+| `signal-event` | Signal event | bpmn, event, workflow |
+| `cancel-event` | Cancel event | bpmn, event, workflow |
+| `link-event` | Link event | bpmn, event, workflow |
+| `error-event` | Error event | bpmn, event, workflow |
+| `escalation-event` | Escalation event | bpmn, event, workflow |
+| `conditional-event` | Conditional event | bpmn, event, workflow |
+| `actor` | Actor | uml, software |
+| `class` | Class | uml, software |
+| `component` | Component | uml, software |
+| `package` | Package | uml, software |
+| `node` | Node | uml, software |
+| `interface` | Interface | uml, software |
+| `swimlanes` | Swimlanes | uml, software |
+| `firewall` | Firewall | network, architecture |
+| `rack` | Rack | network, architecture |
+| `load-balancer` | Load balancer | network, architecture |
+| `cluster` | Cluster | network, architecture |
+| `queue` | Queue | network, architecture |
+| `warehouse` | Warehouse | network, architecture |
+| `bucket` | Bucket | network, architecture |
+| `container` | Container | network, architecture |
+| `browser` | Browser | network, architecture |
+| `mobile` | Mobile | network, architecture |
+| `laptop` | Laptop | network, architecture |
+| `shield` | Shield | network, architecture |
+| `chevron` | Chevron | arrow, direction |
+| `fork` | Fork | arrow, direction |
+| `turn` | Turn | arrow, direction |
+| `loop` | Loop | arrow, direction |
+| `bidirectional` | Bidirectional | arrow, direction |
+| `star-5` | Star 5 | geometry, burst |
+| `polygon-5` | Polygon 5 | geometry, pentagon |
+| `star-7` | Star 7 | geometry, burst |
+| `polygon-7` | Polygon 7 | geometry, heptagon |
+| `star-8` | Star 8 | geometry, burst |
+| `polygon-8` | Polygon 8 | geometry, octagon |
+| `star-9` | Star 9 | geometry, burst |
+| `polygon-9` | Polygon 9 | geometry, nonagon |
+| `star-10` | Star 10 | geometry, burst |
+| `polygon-10` | Polygon 10 | geometry, decagon |
+| `star-12` | Star 12 | geometry, burst |
+| `polygon-12` | Polygon 12 | geometry, dodecagon |
+| `star-16` | Star 16 | geometry, burst |
+| `polygon-16` | Polygon 16 | geometry, hexadecagon |
 
 ### lonely-chart/shapes 0.1.0
 
@@ -636,6 +715,7 @@ and why, are in the set's README and in
 
 | Date | What changed |
 |---|---|
+| 2026-12-28 | Added the stencils and Devicon sets and the Devicon import procedure. |
 | 2026-12-13 | A drawing takes no `line`, `head` or `tail` either (`LCL-S017`). |
 | 2026-12-13 | `lonely-chart/aws`, `azure`, `gcp` and `brands` 0.1.0, which keep their owners' colors: the section on them, `colors="kept"`, the importer of the clouds' icons, their bundles and the drawer's first opening ([decision record 46](../architecture/decisions/0046-the-icons-of-the-clouds-and-the-logos-in-color-keep-their-owners-colors.md)). |
 | 2026-12-13 | The manifests are `manifest.xml`, checked by their own XSD: the section on the manifest, the examples, the messages of the check in XML, the sizes of the bundles, and the importers run without ruamel.yaml ([decision record 45](../architecture/decisions/0045-the-manifest-of-an-asset-set-is-xml-checked-by-an-xsd-of-its-own.md)). |

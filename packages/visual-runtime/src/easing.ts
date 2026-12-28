@@ -1,7 +1,7 @@
 import type { Easing } from "@chart-pp/contracts";
 
 /** The control points of the CSS easing curves, `cubic-bezier(x1, y1, x2, y2)`. */
-const CURVES: Record<Exclude<Easing, "linear">, readonly [number, number, number, number]> = {
+const CURVES: Record<"ease-in" | "ease-out" | "ease-in-out", readonly [number, number, number, number]> = {
   "ease-in": [0.42, 0, 1, 1],
   "ease-out": [0, 0, 0.58, 1],
   "ease-in-out": [0.42, 0, 0.58, 1],
@@ -12,6 +12,17 @@ export function ease(easing: Easing, progress: number): number {
   const t = clamp01(progress);
   if (easing === "linear" || t === 0 || t === 1) {
     return t;
+  }
+  switch (easing) {
+    case "sine-in": return 1 - Math.cos(t * Math.PI / 2);
+    case "sine-out": return Math.sin(t * Math.PI / 2);
+    case "sine-in-out": return (1 - Math.cos(t * Math.PI)) / 2;
+    case "cubic-in": return t ** 3;
+    case "cubic-out": return 1 - (1 - t) ** 3;
+    case "cubic-in-out": return t < 0.5 ? 4 * t ** 3 : 1 - 4 * (1 - t) ** 3;
+    case "quint-in": return t ** 5;
+    case "quint-out": return 1 - (1 - t) ** 5;
+    case "quint-in-out": return t < 0.5 ? 16 * t ** 5 : 1 - 16 * (1 - t) ** 5;
   }
   const [x1, y1, x2, y2] = CURVES[easing];
   return bezier(y1, y2, solveX(x1, x2, t));

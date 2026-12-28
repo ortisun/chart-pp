@@ -45,7 +45,20 @@ export type Step = {
   /**
    * How the action moves through its duration.
    */
-  easing: "linear" | "ease-in" | "ease-out" | "ease-in-out";
+  easing:
+    | "linear"
+    | "ease-in"
+    | "ease-out"
+    | "ease-in-out"
+    | "sine-in"
+    | "sine-out"
+    | "sine-in-out"
+    | "cubic-in"
+    | "cubic-out"
+    | "cubic-in-out"
+    | "quint-in"
+    | "quint-out"
+    | "quint-in-out";
   /**
    * The path of the action of the document that wrote this step, as a transaction names
    * it: `stories/main/scenes/two-hosts/actions/#2`, or
@@ -63,12 +76,20 @@ export type Step1 =
   | {
       action: "reveal";
       /**
+       * Optional entrance, reversed for a hide.
+       */
+      motion?: Motion | null;
+      /**
        * What appears.
        */
       targets: string[];
     }
   | {
       action: "hide";
+      /**
+       * Optional entrance, reversed for a hide.
+       */
+      motion?: Motion | null;
       /**
        * What disappears.
        */
@@ -193,6 +214,73 @@ export type Step1 =
       to: number | Binding | string | PropertyValue[];
     };
 /**
+ * A local entrance or exit around the centre of each target.
+ *
+ * This interface was referenced by `Plan`'s JSON-Schema
+ * via the `definition` "Motion".
+ */
+export type Motion =
+  | "rise"
+  | "drop"
+  | "slide-left"
+  | "slide-right"
+  | "north-east"
+  | "north-west"
+  | "south-east"
+  | "south-west"
+  | "glide"
+  | "launch"
+  | "pop"
+  | "zoom"
+  | "grow"
+  | "flip-x"
+  | "flip-y"
+  | "stretch-x"
+  | "stretch-y"
+  | "corner"
+  | "unfold"
+  | "squeeze"
+  | "spin"
+  | "spiral"
+  | "roll"
+  | "swing"
+  | "tilt"
+  | "hinge"
+  | "cartwheel"
+  | "pendulum"
+  | "tumble"
+  | "corkscrew"
+  | "bounce"
+  | "spring"
+  | "rubber"
+  | "jelly"
+  | "shake"
+  | "wobble"
+  | "pulse"
+  | "heartbeat"
+  | "ricochet"
+  | "snap"
+  | "arc"
+  | "vault"
+  | "orbit"
+  | "wave"
+  | "zigzag"
+  | "loop"
+  | "drift"
+  | "float"
+  | "swoop"
+  | "boomerang"
+  | "wipe-left"
+  | "wipe-right"
+  | "wipe-up"
+  | "wipe-down"
+  | "iris"
+  | "diamond"
+  | "curtain"
+  | "shutter"
+  | "diagonal"
+  | "pinhole";
+/**
  * The value of a property of a view or an appearance, typed by the schema of LCL: a number (an angle in degrees, a duration in milliseconds), an expression with its tree, a text (a color, a choice or a text), or a list (a point, a size, a region or a range).
  *
  * This interface was referenced by `Plan`'s JSON-Schema
@@ -214,7 +302,20 @@ export type Claim =
  * This interface was referenced by `Plan`'s JSON-Schema
  * via the `definition` "Easing".
  */
-export type Easing = "linear" | "ease-in" | "ease-out" | "ease-in-out";
+export type Easing =
+  | "linear"
+  | "ease-in"
+  | "ease-out"
+  | "ease-in-out"
+  | "sine-in"
+  | "sine-out"
+  | "sine-in-out"
+  | "cubic-in"
+  | "cubic-out"
+  | "cubic-in-out"
+  | "quint-in"
+  | "quint-out"
+  | "quint-in-out";
 /**
  * How a transition between two views is drawn.
  *

@@ -10,6 +10,8 @@ summary: "Watch a packet cross a network, open the story in Studio, inspect a ta
 
 Watch four stories from the example collection. Each GIF shows a short part of the player. Stop an animation to inspect the still image or download the GIF for a presentation. If your device requests reduced motion, choose **Play animation** to start one.
 
+Want to animate your own canvas? [Compare sixty effects in the motion gallery](motion-gallery.md).
+
 ## Follow a message
 
 Open **The OSI model, and what TCP/IP implements**. In **Down the sender** each layer adds information to the message. Watch it cross the cable as bits. At the receiver, the layers remove the information in reverse order.
@@ -74,4 +76,5 @@ Open the first address printed in your terminal. Choose a title to play it or **
 
 | Date | What changed |
 |---|---|
+| 2026-12-28 | Linked the motion gallery. |
 | 2026-12-28 | Add four animated examples and compare the OSI player with Studio. |

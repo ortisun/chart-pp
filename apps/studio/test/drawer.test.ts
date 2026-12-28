@@ -49,12 +49,14 @@ describe("the sets of the drawer", () => {
       ["lonely-chart/azure", "azure", false, 644],
       ["lonely-chart/badges", "badges", false, 3537],
       ["lonely-chart/brands", "brands", false, 2085],
+      ["lonely-chart/devicon", "devicon", false, 788],
       ["lonely-chart/gcp", "gcp", false, 216],
       ["lonely-chart/icons", "icons", false, 1430],
       ["lonely-chart/infrastructure", "infrastructure", false, 8],
       ["lonely-chart/logos", "logos", false, 3477],
       ["lonely-chart/messaging", "messaging", false, 8],
       ["lonely-chart/shapes", "shapes", false, 11],
+      ["lonely-chart/stencils", "stencils", false, 68],
     ]);
     expect(named(setsFor(PLACED), "lonely-chart/infrastructure").imported).toBe(true);
     const server = named(sets, "lonely-chart/infrastructure").assets.find((each) => each.id === "server");
@@ -63,7 +65,7 @@ describe("the sets of the drawer", () => {
 
   test("a search finds by the beginning of a word of the title, identifier, tags or set", () => {
     const sets = setsFor(OSI);
-    expect(searchAssets(sets, "").flatMap((found) => found.assets).length).toBe(12188);
+    expect(searchAssets(sets, "").flatMap((found) => found.assets).length).toBe(13044);
     expect(searchAssets(sets, "data").flatMap((found) => found.assets.map((asset) => asset.id))).toContain("cylinder");
     expect(searchAssets(sets, "ROUNDED call").flatMap((found) => found.assets.map((asset) => asset.id))).toEqual(["callout-rounded"]);
     expect(searchAssets(sets, "infra").map((found) => found.set.name)).toContain("lonely-chart/infrastructure");
@@ -100,14 +102,15 @@ describe("the sets of the drawer", () => {
     expect(searchAssets([badges], "amazon web").flatMap((found) => found.assets.map((asset) => asset.id))).toContain("aws");
   });
 
-  test("show the first drawings of a large set until a word is typed", () => {
+  test("page through every drawing in a large set", () => {
     const sets = setsFor(OSI);
     const badges = named(sets, "lonely-chart/badges");
     const all = { set: badges, assets: badges.assets };
-    expect(shownAssets(all, "")).toEqual({ shown: badges.assets.slice(0, SAMPLE), more: 3537 - SAMPLE });
-    expect(shownAssets(all, "post").more).toBe(0);
+    expect(shownAssets(all)).toEqual({ shown: badges.assets.slice(0, SAMPLE), more: 3537 - SAMPLE });
+    expect(shownAssets(all, 1).shown).toEqual(badges.assets.slice(SAMPLE, SAMPLE * 2));
+    expect(shownAssets(all, 58)).toEqual({ shown: badges.assets.slice(3480), more: 0 });
     const shapes = named(sets, "lonely-chart/shapes");
-    expect(shownAssets({ set: shapes, assets: shapes.assets }, "").more).toBe(0);
+    expect(shownAssets({ set: shapes, assets: shapes.assets }).more).toBe(0);
   });
 
   test("offer the mark of a product with its owner and color, and a concept without", () => {

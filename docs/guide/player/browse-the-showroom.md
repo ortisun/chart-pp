@@ -33,7 +33,7 @@ flowchart TB
     page --> components["Components<br/>components with their states"]
     page --> studio["Studio controls<br/>the shell, the home page, 20 controls, both themes"]
     page --> teams["Teams<br/>one shared workspace"]
-    page --> assets["Assets<br/>5 canvases drawn with assets,<br/>12,188 assets in 11 sets"]
+    page --> assets["Assets<br/>6 examples drawn with assets,<br/>13,044 assets in 13 sets"]
     page --> themes["Themes<br/>33 color tokens, light and dark"]
 ```
 
@@ -41,6 +41,8 @@ The asset count includes both the SVG drawings and the text badges.
 The diagram lists the fourteen sections of the page with what they held when this page was
 written. The counts change by themselves when a golden presentation, a component, an asset
 or a token is added, and the line under the title of the page gives the counts of the day.
+
+See [Motion gallery](../motion-gallery.md) for the 60 effects in the sixth asset example.
 
 ## Open the showroom
 
@@ -356,6 +358,7 @@ or the rest of a studio window. The rest of the page stays in place.
 
 | Date | What changed |
 |---|---|
+| 2026-12-28 | Added the motion gallery and two asset sets. |
 | 2026-12-27 | Show the degree 64 study beside the quadratic binding. |
 | 2026-12-27 | Fit the showroom to small screens and keep wide comparisons scrollable inside their tiles. |
 | 2026-12-27 | Show the shared workspace with presence, follow the presenter and scene review. |

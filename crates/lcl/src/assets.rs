@@ -1337,7 +1337,7 @@ mod tests {
     #[test]
     fn every_official_set_reads() {
         check_official().unwrap();
-        assert_eq!(OFFICIAL.len(), 11);
+        assert_eq!(OFFICIAL.len(), 13);
     }
 
     #[test]

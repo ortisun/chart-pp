@@ -11,7 +11,7 @@ another such license without its ``LICENSE``, a key it does not know, and an SVG
 code, reach the network or ignore the theme. A set of badges, ``<badge>`` or
 ``kind: badges``, holds no files: each entry is a product's name and, when it has one, its brand
 color, which the renderer draws as a badge (decision record 41). The folders of
-``TRADEMARK_SETS``, ``logos`` alone, hold the trademarks of their owners outside the project's
+``TRADEMARK_SETS``, hold the trademarks of their owners outside the project's
 licenses (decision record 44): their set is under ``LicenseRef-Trademark``, every entry is a
 mark with its source and color, ``<logo>`` in XML, records the
 license its source gives whatever it is, may weigh 64 KiB, and the folder carries its notice in
@@ -64,7 +64,7 @@ LARGEST = 16 * 1024
 # The folders whose drawings are trademarks of their owners, outside the project's licenses
 # (decision record 44): the set's license is this one, every entry is a mark and records the
 # license its source gives, if any, and a logo may be as large as its owner draws it.
-TRADEMARK_SETS = ("logos", "aws", "azure", "gcp", "brands")
+TRADEMARK_SETS = ("logos", "aws", "azure", "gcp", "brands", "devicon")
 TRADEMARK_LICENSE = "LicenseRef-Trademark"
 TRADEMARK_LARGEST = 64 * 1024
 SPDX = re.compile(r"^[A-Za-z0-9.+-]+$")

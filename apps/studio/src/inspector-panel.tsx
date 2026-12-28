@@ -7,7 +7,8 @@
 // A key that holds parts is a list of its items: a row opens an item on its own fields, with
 // the buttons that move it, copy it and remove it, and "Edit as text" shows the whole key as
 // the document writes it, an element of XML or lines of YAML, to change in place.
-import type { Described } from "@chart-pp/contracts";
+import { MotionPicker } from "./motion-picker.tsx";
+import type { Described, Motion } from "@chart-pp/contracts";
 import { Button, ChoiceField, Field, IconButton } from "@chart-pp/design-system";
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Copy, Group, Trash2, Ungroup } from "lucide-react";
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
@@ -27,7 +28,7 @@ export interface SceneMoments {
 export interface SceneAdding {
   /** Where a new action goes, said above the buttons: "New actions go after Reveal Transport." */
   readonly where: string;
-  readonly offered: readonly { readonly label: string; readonly run: () => void }[];
+  readonly offered: readonly { readonly label: string; readonly visibility?: "hide" | "reveal" | undefined; readonly run: (motion?: Motion) => void }[];
 }
 
 /** The word a choice shows for a key the document does not write. */
@@ -100,12 +101,15 @@ type FieldActions = Pick<InspectorProps, "onCommit" | "onShowInCode" | "onDescri
 
 /** The buttons that add an action, with where it goes. */
 function Adding({ where, offered }: SceneAdding) {
+  const [motion, choose] = useState<Motion>();
+  const visibility = offered.find((each) => each.visibility)?.visibility;
   return (
     <div className="studio-adding" role="group" aria-label="Add an action">
       <p className="studio-muted">{where}</p>
+      {visibility ? <MotionPicker hide={visibility === "hide"} value={motion} onChange={choose} /> : null}
       <div className="studio-adding-buttons">
         {offered.map((each) => (
-          <Button key={each.label} variant="secondary" onPress={each.run}>
+          <Button key={each.label} variant="secondary" onPress={() => each.run(each.visibility ? motion : undefined)}>
             {each.label}
           </Button>
         ))}
