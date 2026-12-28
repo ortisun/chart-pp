@@ -1,0 +1,2336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plan",
+  "description": "The compiled plan of a Lonely Chart Language document: the scene description and the execution plan.",
+  "type": "object",
+  "properties": {
+    "assets": {
+      "description": "The drawings of the asset sets that appearances place, each once; absent when none\ndoes (decision record 35).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Asset"
+      }
+    },
+    "document": {
+      "description": "What the document is.",
+      "$ref": "#/$defs/Document"
+    },
+    "evidence": {
+      "description": "The records of evidence that entities and relations cite, in the order written.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      }
+    },
+    "images": {
+      "description": "The images the hooks show, each once, by path: what each is, never its bytes; absent\nwhen none does (design 30, decision 18).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Image"
+      }
+    },
+    "model": {
+      "description": "The entities, relations and components that the views show.",
+      "$ref": "#/$defs/Model"
+    },
+    "plan": {
+      "description": "The version of the form of the plan.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "repositories": {
+      "description": "The repositories the evidence points into, in the order written.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Repository"
+      }
+    },
+    "stories": {
+      "description": "The stories of the document, in the order written.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Story"
+      }
+    },
+    "views": {
+      "description": "The views of the document, in the order written.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/View"
+      }
+    }
+  },
+  "required": [
+    "plan",
+    "document",
+    "repositories",
+    "evidence",
+    "model",
+    "views",
+    "stories"
+  ],
+  "$defs": {
+    "Appearance": {
+      "description": "One showing of an entity, a relation or a shape of its own, inside one view.",
+      "type": "object",
+      "properties": {
+        "entity": {
+          "description": "The entity it shows, if any.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "members": {
+          "description": "For a group, the names of its members in the order written: references to other\nappearances of the same view (design 6). Absent for every other appearance.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "description": "The name a reference gives it after the view's identifier and a slash: its own `id`,\notherwise its entity, otherwise its relation.",
+          "type": "string"
+        },
+        "part": {
+          "description": "The part of a Mermaid file or of a drawing it draws (designs 23 and 30). Absent for\nevery appearance of a canvas or an image view.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiagramPart"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "placed": {
+          "description": "Where automatic layout put it, for a box of a canvas view that writes no `at`\n(design 8). Absent for every other appearance, so `properties` keeps only what the\ndocument wrote.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Placed"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "properties": {
+          "description": "Its other fields, such as `at` or `text`, typed by the schema, in the order of the\nschema, then the keys it does not know in the order written: the order of the canonical\nform, so formatting a document never changes its plan.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/PropertyValue"
+          }
+        },
+        "relation": {
+          "description": "The relation it shows, if any.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "route": {
+          "description": "The points a connector passes through, for a relation of a laid-out view whose two\nboxes automatic layout placed (design 8): an orthogonal line from the side of the box\nof its `from` to the side of the box of its `to`, in scene units. Absent for every\nother appearance, and the player draws such a connector from edge to edge.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "maxItems": 2,
+            "minItems": 2
+          }
+        }
+      },
+      "required": [
+        "name",
+        "properties"
+      ]
+    },
+    "Asset": {
+      "description": "The drawing of an asset that an appearance places with `asset` (decision record 35): its\nname as the document writes it, where it comes from, and its paths, which the renderer\nfits into the box of the appearance.",
+      "type": "object",
+      "properties": {
+        "attribution": {
+          "description": "The text a story that shows it must show, for an asset under CC BY 4.0.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "badge": {
+          "description": "For a badge, the name it shows and its color, drawn by the renderer in the frame of\nthe drawing, which has no paths (decision record 41); absent for a drawing.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Badge"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "drawing": {
+          "description": "Its frame and its paths.",
+          "$ref": "#/$defs/Drawing"
+        },
+        "id": {
+          "description": "The name the appearances write, `alias.identifier`, such as `infrastructure.server`.",
+          "type": "string"
+        },
+        "license": {
+          "description": "Its license, as an SPDX identifier.",
+          "type": "string"
+        },
+        "mark": {
+          "description": "For the mark of a product, its owner and the color the player draws it in, never the\ntheme's (decision record 38); absent for a drawing in the theme's color.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Mark"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "set": {
+          "description": "The asset set it comes from, such as `lonely-chart/infrastructure`.",
+          "type": "string"
+        },
+        "title": {
+          "description": "What it shows, which the outline and a screen reader read.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The version of the set the compiler holds.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "set",
+        "version",
+        "title",
+        "license",
+        "drawing"
+      ]
+    },
+    "AssetPath": {
+      "description": "One path of a drawing, in the coordinates of its `viewBox`.\n\nA drawing of a set whose manifest says `colors=\"kept\"` gives each path its own paint, as\nits file writes it (decision record 46): `fill` and `stroke` then hold its colors, and the\npath is drawn in them rather than in the color of the drawing.",
+      "type": "object",
+      "properties": {
+        "d": {
+          "description": "The path data, in the absolute commands `M`, `L`, `C` and `Z` only.",
+          "type": "string"
+        },
+        "even_odd": {
+          "description": "True when it is filled by the rule `evenodd` rather than `nonzero`.",
+          "type": "boolean"
+        },
+        "fill": {
+          "description": "The color it is filled with, `#` and six uppercase hexadecimal digits, in a drawing\nthat keeps its colors.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fill_opacity": {
+          "description": "The opacity of its fill, from 0 to 1, when less than 1.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "filled": {
+          "description": "True when the path is filled with the color of the drawing.",
+          "type": "boolean"
+        },
+        "stroke": {
+          "description": "The color it is stroked with, in a drawing that keeps its colors.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stroke_opacity": {
+          "description": "The opacity of its stroke, from 0 to 1, when less than 1.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "stroke_width": {
+          "description": "The width of its stroke in the units of the `viewBox`, in a drawing that keeps its\ncolors; the width of the drawing otherwise.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "stroked": {
+          "description": "True when the path is stroked with the color of the drawing.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "d",
+        "filled",
+        "stroked"
+      ]
+    },
+    "Badge": {
+      "description": "A badge: a product shown by its name, in the theme's typeface, on its brand color, which\ndraws no logo (decision record 41). The renderer fills the frame of the badge's drawing\nwith the color and writes the name in black or white, whichever reads on it.",
+      "type": "object",
+      "properties": {
+        "color": {
+          "description": "The product's brand color, `#` and six uppercase hexadecimal digits; absent for a\nproduct the project names without a color, which is drawn in the theme's colors.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The name the badge shows, such as `PostgreSQL`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "Binding": {
+      "description": "A binding as the plan carries it: the expression as written, and its tree.",
+      "type": "object",
+      "properties": {
+        "expression": {
+          "description": "The expression as the document writes it, with its `=`.",
+          "type": "string"
+        },
+        "tree": {
+          "$ref": "#/$defs/Expression"
+        }
+      },
+      "required": [
+        "expression",
+        "tree"
+      ]
+    },
+    "Candle": {
+      "description": "A completed price interval, identified by its closing Unix second.",
+      "type": "object",
+      "properties": {
+        "close": {
+          "description": "Close.",
+          "type": "number",
+          "format": "double"
+        },
+        "high": {
+          "description": "High.",
+          "type": "number",
+          "format": "double"
+        },
+        "low": {
+          "description": "Low.",
+          "type": "number",
+          "format": "double"
+        },
+        "open": {
+          "description": "Open.",
+          "type": "number",
+          "format": "double"
+        },
+        "time": {
+          "description": "UTC closing time in seconds.",
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close"
+      ]
+    },
+    "Checkpoint": {
+      "description": "A checkpoint inside a scene: a state the player can restore exactly.",
+      "type": "object",
+      "properties": {
+        "atMs": {
+          "description": "Its time from the start of the scene, in milliseconds.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "id": {
+          "description": "The identifier of the checkpoint.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "atMs"
+      ]
+    },
+    "Choice": {
+      "description": "A choice offered at the end of a scene.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "description": "What the viewer reads.",
+          "type": "string"
+        },
+        "scene": {
+          "description": "The scene it leads to.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "scene"
+      ]
+    },
+    "Claim": {
+      "description": "How strong a claim is. The player says that a claim is cited as such, never that it is\nverified: the compiler checks the form of evidence, not its truth.",
+      "oneOf": [
+        {
+          "description": "Backed by a symbol of the source.",
+          "type": "string",
+          "const": "source-backed"
+        },
+        {
+          "description": "Backed by a test that asserts it and passed in a recorded run.",
+          "type": "string",
+          "const": "test-backed"
+        },
+        {
+          "description": "Stated by a written page, a comment or an interface description.",
+          "type": "string",
+          "const": "documented"
+        },
+        {
+          "description": "Inferred from what the evidence points at, by a person or a program.",
+          "type": "string",
+          "const": "inferred"
+        },
+        {
+          "description": "Pointed at, and not checked.",
+          "type": "string",
+          "const": "unverified"
+        },
+        {
+          "description": "Seen in a capture of the running application.",
+          "type": "string",
+          "const": "observed"
+        }
+      ]
+    },
+    "Component": {
+      "description": "A component: a kind of thing with states, such as a packet that gains headers.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The identifier of the component.",
+          "type": "string"
+        },
+        "initial": {
+          "description": "The state an entity starts in: the one the component names, otherwise its first.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "states": {
+          "description": "Its states, in the order written.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ComponentState"
+          }
+        },
+        "title": {
+          "description": "Its title.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "states"
+      ]
+    },
+    "ComponentState": {
+      "description": "One state of a component.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The name of the state.",
+          "type": "string"
+        },
+        "text": {
+          "description": "The text an entity shows in this state.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "Derivative": {
+      "description": "A quadratic at one point, driven by the run and the derivation stage.",
+      "type": "object",
+      "properties": {
+        "coefficient": {
+          "description": "Coefficient of x squared.",
+          "type": "number",
+          "format": "double"
+        },
+        "point": {
+          "description": "Fixed abscissa of the secant.",
+          "type": "number",
+          "format": "double"
+        },
+        "run": {
+          "description": "Input signal for the horizontal displacement.",
+          "type": "string"
+        },
+        "stage": {
+          "description": "Signal for expansion and cancellation.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run",
+        "stage",
+        "coefficient",
+        "point"
+      ]
+    },
+    "DiagramPart": {
+      "description": "The part of a Mermaid file or of a drawing an appearance draws (designs 23 and 30): what\nit is, its address in the file, and how it is drawn. Its place is in\n[`Appearance::placed`] for a box, and in [`Appearance::route`] for a link.",
+      "type": "object",
+      "properties": {
+        "address": {
+          "description": "Its address in the file: in a Mermaid file the name of a node or a participant,\n`from>to` or `from>to#n` for an edge or a message, `note-n` for the n-th note; in a\ndrawing the identifier its file gives it.",
+          "type": "string"
+        },
+        "backdrop": {
+          "description": "True for a part no appearance of the document names: it is drawn from the first frame\nof its view, and no action reaches it. A part the document names starts hidden, as\nany appearance does, until a scene reveals it.",
+          "type": "boolean"
+        },
+        "border": {
+          "description": "For a box whose notation gives its outline a meaning, as BPMN does: `thin`, `thick`,\n`double`, `dashed`, `dotted` or `dashed-double`; absent for the theme's outline.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "head": {
+          "description": "For a link, what its last end is drawn with: `arrow`, `open`, `triangle`,\n`hollow-triangle`, `diamond`, `hollow-diamond`, `circle`, `hollow-circle`, `bar`,\n`slash`, `cross` or `none`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "joins": {
+          "description": "For a link, the names of the two appearances of this view it joins, from and to.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "kind": {
+          "description": "`node`, `edge`, `participant`, `message` or `note`.",
+          "type": "string"
+        },
+        "label": {
+          "description": "For a link of a drawing whose label stands along it, or a BPMN event, gateway or data\nwhose label stands under it, the box of its label.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Placed"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lifeline": {
+          "description": "For a participant, the length of its lifeline under its box, in scene units.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64"
+        },
+        "line": {
+          "description": "For a link, how its line is drawn: `solid`, `dashed`, `dotted` or `thick`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "markers": {
+          "description": "The markers of BPMN the part carries, in the order they are drawn, such as\n`message-catch`, `exclusive`, `user-task` or `collapsed`; absent when it has none.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shape": {
+          "description": "The shape of a box: `rectangle`, `rounded`, `ellipse`, `diamond`, `note`, `text`,\n`frame`, `cylinder`, `circle`, `page` or `bracket`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tags": {
+          "description": "The tags the drawing gives the part, in lowercase (design 30, decision 8); absent\nwhen it has none.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tail": {
+          "description": "For a link of a drawing, what its first end is drawn with, in the words of `head`;\nabsent when it is drawn with nothing.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "The text it shows: its label in the file, cleaned, otherwise its name. Absent for a\nlink with no label.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "For a frame of a BPMN view, where it writes its title: `left`, along its left side, as\na pool or a lane, or `top`, as an expanded subprocess or a group, at the size of the\ndiagram's other labels. Absent for a frame of another drawing, titled at its top.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "address",
+        "backdrop"
+      ]
+    },
+    "Document": {
+      "description": "What the document is: its identifier, its title and its language.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The identifier of the document.",
+          "type": "string"
+        },
+        "language": {
+          "description": "The language of its text, such as `en`, when it names one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "The title of the document.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ]
+    },
+    "Drawing": {
+      "description": "A drawing read from an SVG: its frame and its paths.",
+      "type": "object",
+      "properties": {
+        "paths": {
+          "description": "Its paths, in the order of the file.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssetPath"
+          }
+        },
+        "stroke_width": {
+          "description": "The width of its strokes in the file, which keeps them that wide at any size.",
+          "type": "number",
+          "format": "double"
+        },
+        "view_box": {
+          "description": "The `viewBox` of the file: `[x, y, width, height]`.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 4,
+          "minItems": 4
+        }
+      },
+      "required": [
+        "view_box",
+        "stroke_width",
+        "paths"
+      ]
+    },
+    "Easing": {
+      "description": "How an action moves through its duration.",
+      "oneOf": [
+        {
+          "description": "The same speed throughout, for continuous things such as a clock or a flow.",
+          "type": "string",
+          "const": "linear"
+        },
+        {
+          "description": "Slow at the start, for what leaves.",
+          "type": "string",
+          "const": "ease-in"
+        },
+        {
+          "description": "Slow at the end, for what enters.",
+          "type": "string",
+          "const": "ease-out"
+        },
+        {
+          "description": "Slow at both ends, for what moves on screen.",
+          "type": "string",
+          "const": "ease-in-out"
+        }
+      ]
+    },
+    "Effect": {
+      "description": "How a transition between two views is drawn.",
+      "oneOf": [
+        {
+          "description": "Each appearance of an entity both views show moves to its place in the new view.",
+          "type": "string",
+          "const": "morph"
+        },
+        {
+          "description": "The old view fades out as the new one fades in.",
+          "type": "string",
+          "const": "crossfade"
+        },
+        {
+          "description": "The camera zooms into the new view.",
+          "type": "string",
+          "const": "zoom"
+        },
+        {
+          "description": "The new view replaces the old one at once.",
+          "type": "string",
+          "const": "cut"
+        },
+        {
+          "description": "The camera dives into the region of a hook, out of which the new view grows. Opened\nby `open` on a hook of kind `dive`, never written as an effect.",
+          "type": "string",
+          "const": "dive"
+        },
+        {
+          "description": "The reverse of a dive: the view shrinks back into the region of its hook in the view\nit was entered from. Played by `close` after a dive.",
+          "type": "string",
+          "const": "rise"
+        }
+      ]
+    },
+    "Entity": {
+      "description": "A thing the model describes.",
+      "type": "object",
+      "properties": {
+        "component": {
+          "description": "The component it is drawn with, whose states `set-state` changes.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Its description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "description": "The identifiers of the records of evidence it rests on, empty when it cites none.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "id": {
+          "description": "The identifier of the entity.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Its title, which the outline of a scene reads.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "evidence"
+      ]
+    },
+    "Evidence": {
+      "description": "A record of evidence: what it points at, in which repository, and how strong a claim it\nbacks.",
+      "type": "object",
+      "properties": {
+        "claim": {
+          "description": "How strong a claim it backs.",
+          "$ref": "#/$defs/Claim"
+        },
+        "id": {
+          "description": "The identifier of the record.",
+          "type": "string"
+        },
+        "image": {
+          "description": "The picture of a capture, relative to the folder of the document that reads it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "description": "What it points at.",
+          "$ref": "#/$defs/EvidenceKind"
+        },
+        "lines": {
+          "description": "The first and the last line, from 1.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "note": {
+          "description": "A note for the reader.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "The operation of an interface, such as `POST /payments`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path": {
+          "description": "The path of the file, relative to the repository's root.",
+          "type": "string"
+        },
+        "region": {
+          "description": "Where the element is in the picture, `[x, y, width, height]` in its pixels.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0
+          },
+          "maxItems": 4,
+          "minItems": 4
+        },
+        "repository": {
+          "description": "The identifier of the repository it points into.",
+          "type": "string"
+        },
+        "requests": {
+          "description": "The operations that acting on the element sent, in order.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "revision": {
+          "description": "The revision it was read at, when it is not the repository's.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "route": {
+          "description": "The page of a capture, as an operation, such as `GET /`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selector": {
+          "description": "How a capture finds its element in the page, such as `[data-test=\"pay\"]`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stale": {
+          "description": "The last revision where it held, when it no longer does.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "symbol": {
+          "description": "The symbol of a source, such as `PaymentStore.save`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "test": {
+          "description": "The names of a test, from the outermost group to the test.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "claim",
+        "repository",
+        "path"
+      ]
+    },
+    "EvidenceKind": {
+      "description": "What a record of evidence points at.",
+      "oneOf": [
+        {
+          "description": "A symbol of the source, and perhaps its lines.",
+          "type": "string",
+          "const": "source"
+        },
+        {
+          "description": "An operation of an interface description.",
+          "type": "string",
+          "const": "interface"
+        },
+        {
+          "description": "A test, by its names.",
+          "type": "string",
+          "const": "test"
+        },
+        {
+          "description": "A written page of the repository.",
+          "type": "string",
+          "const": "document"
+        },
+        {
+          "description": "A capture of the running application: a picture, the page and an element of it.",
+          "type": "string",
+          "const": "capture"
+        }
+      ]
+    },
+    "Expression": {
+      "description": "An expression as the plan carries it: a number, a signal, or an operator or a function applied to values, which the runtime evaluates at the time of each frame.",
+      "anyOf": [
+        {
+          "description": "A number written in the expression.",
+          "type": "object",
+          "properties": {
+            "number": {
+              "description": "Its value.",
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "number"
+          ]
+        },
+        {
+          "description": "The value of a signal at the time of the frame.",
+          "type": "object",
+          "properties": {
+            "signal": {
+              "description": "The identifier of the signal.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "signal"
+          ]
+        },
+        {
+          "description": "An operator or a function applied to values.",
+          "type": "object",
+          "properties": {
+            "args": {
+              "description": "The values it is applied to, in order.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Expression"
+              }
+            },
+            "op": {
+              "description": "`+`, `-`, `*`, `/`, `%`, `^`, `neg` for a minus sign before a value, `<`, `<=`,\n`>`, `>=`, `==`, `!=`, or the name of a function of [`FUNCTIONS`].",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ]
+        }
+      ]
+    },
+    "Hook": {
+      "description": "A hook of a view: a region of it that opens another view, beside it in a callout or by a\ndive into it (design 30, decisions 11 and 14).",
+      "type": "object",
+      "properties": {
+        "callout": {
+          "description": "For a hook of kind `image` or `view`, where its callout stands, `[x, y, width, height]`\nin scene units of its view, at the proportions of the image or the view it shows\n(design 30, decision 15).",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "maxItems": 4,
+          "minItems": 4
+        },
+        "caption": {
+          "description": "The words written over the callout, if any.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Its name, which `open` writes: its `id`, or the tag, part or appearance it hangs on.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "How it opens its view.",
+          "$ref": "#/$defs/HookKind"
+        },
+        "region": {
+          "description": "The region it hangs on, `[x, y, width, height]` in scene units of its view: the\nsmallest rectangle that holds every part it names.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "maxItems": 4,
+          "minItems": 4
+        },
+        "target": {
+          "description": "The view it opens, or for a hook of kind `image` the path of the image it shows.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "target",
+        "region"
+      ]
+    },
+    "HookKind": {
+      "description": "How a hook opens its view.",
+      "oneOf": [
+        {
+          "description": "An image of the package is shown in a callout beside the region.",
+          "type": "string",
+          "const": "image"
+        },
+        {
+          "description": "The view is drawn whole in a callout beside the region, over the view on screen.",
+          "type": "string",
+          "const": "view"
+        },
+        {
+          "description": "The camera dives into the region, and the view grows out of it to fill the screen.",
+          "type": "string",
+          "const": "dive"
+        }
+      ]
+    },
+    "Image": {
+      "description": "An image a hook shows: its path in the package, its type and its size in pixels, read\nfrom its header by the compiler (design 30, decision 17).",
+      "type": "object",
+      "properties": {
+        "height": {
+          "description": "Its height, in pixels.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "path": {
+          "description": "The path of the file, relative to the document's folder, as the hook writes it.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Its type: `image/png`, `image/jpeg` or `image/webp`.",
+          "type": "string"
+        },
+        "width": {
+          "description": "Its width, in pixels.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "path",
+        "type",
+        "width",
+        "height"
+      ]
+    },
+    "Mark": {
+      "description": "The mark of a product, a trademark of its owner, which is drawn as its owner draws it: in\nthe owner's color, never in the theme's (decision record 38).",
+      "type": "object",
+      "properties": {
+        "color": {
+          "description": "The color the mark is drawn in: `#` and six uppercase hexadecimal digits.",
+          "type": "string"
+        },
+        "guidelines": {
+          "description": "The address of the owner's rules for the mark, when it publishes them.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "description": "The company or foundation that owns the mark, such as `The Apache Software Foundation`,\nwhen its set records it. The logos of `lonely-chart/logos` do not: Simple Icons, where\nthey come from, does not say who owns each (decision record 44).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "color"
+      ]
+    },
+    "Market": {
+      "description": "A synthetic market clock, provenance and execution assumptions.",
+      "type": "object",
+      "properties": {
+        "calendar": {
+          "description": "Calendar.",
+          "type": "string"
+        },
+        "candles": {
+          "description": "Candles in strictly increasing time order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Candle"
+          }
+        },
+        "clock": {
+          "description": "Input signal counting completed candles.",
+          "type": "string"
+        },
+        "currency": {
+          "description": "Currency.",
+          "type": "string"
+        },
+        "fee": {
+          "description": "Fee per fill.",
+          "type": "number",
+          "format": "double"
+        },
+        "instrument": {
+          "description": "Instrument.",
+          "type": "string"
+        },
+        "interval": {
+          "description": "Seconds per candle.",
+          "type": "number",
+          "format": "double"
+        },
+        "license": {
+          "description": "License.",
+          "type": "string"
+        },
+        "reward": {
+          "description": "Distance to the target.",
+          "type": "number",
+          "format": "double"
+        },
+        "risk": {
+          "description": "Distance to the stop.",
+          "type": "number",
+          "format": "double"
+        },
+        "slippage": {
+          "description": "Adverse price movement per fill.",
+          "type": "number",
+          "format": "double"
+        },
+        "source": {
+          "description": "Only explicitly synthetic data is supported.",
+          "type": "string"
+        },
+        "venue": {
+          "description": "Venue.",
+          "type": "string"
+        },
+        "zone": {
+          "description": "Zone.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "clock",
+        "instrument",
+        "venue",
+        "currency",
+        "zone",
+        "calendar",
+        "interval",
+        "license",
+        "source",
+        "risk",
+        "reward",
+        "fee",
+        "slippage",
+        "candles"
+      ]
+    },
+    "Math": {
+      "description": "A declarative mathematics canvas made from the official `lonely-chart/math` components.",
+      "type": "object",
+      "properties": {
+        "axes": {
+          "description": "Coordinate axes.",
+          "$ref": "#/$defs/MathAxes"
+        },
+        "formulas": {
+          "description": "Formula stages with stable occurrence identifiers.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MathFormula"
+          }
+        },
+        "function": {
+          "description": "The function plotted on the axes.",
+          "$ref": "#/$defs/MathFunction"
+        },
+        "number": {
+          "description": "The number that reads the secant's slope.",
+          "$ref": "#/$defs/MathNumber"
+        },
+        "secant": {
+          "description": "The secant driven by an input signal.",
+          "$ref": "#/$defs/MathSecant"
+        }
+      },
+      "required": [
+        "axes",
+        "function",
+        "secant",
+        "number",
+        "formulas"
+      ]
+    },
+    "MathAxes": {
+      "description": "Coordinate ranges and the rectangle in which they are drawn.",
+      "type": "object",
+      "properties": {
+        "at": {
+          "description": "Top-left corner in scene units.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "id": {
+          "description": "Entity identifier.",
+          "type": "string"
+        },
+        "size": {
+          "description": "Width and height in scene units.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "x": {
+          "description": "Lowest value, highest value and tick interval of x.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "y": {
+          "description": "Lowest value, highest value and tick interval of y.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "at",
+        "size"
+      ]
+    },
+    "MathFormula": {
+      "description": "A displayed formula, its identified terms and the compiler's check.",
+      "type": "object",
+      "properties": {
+        "checker": {
+          "description": "Name of the checker that produced `status`.",
+          "type": "string"
+        },
+        "condition": {
+          "description": "Condition of a conditional step.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "equivalentTo": {
+          "description": "`rise` or `slope`, the polynomial this formula is equivalent to.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Entity identifier.",
+          "type": "string"
+        },
+        "stage": {
+          "description": "Formula stage from zero through seven.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "status": {
+          "description": "`verified`, `conditional`, `numerical` or `unverified`.",
+          "type": "string"
+        },
+        "terms": {
+          "description": "Displayed terms in order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MathTerm"
+          }
+        },
+        "value": {
+          "description": "Expression assembled from the identified terms and checked by the compiler.",
+          "$ref": "#/$defs/Binding"
+        }
+      },
+      "required": [
+        "id",
+        "stage",
+        "checker",
+        "equivalentTo",
+        "value",
+        "status",
+        "terms"
+      ]
+    },
+    "MathFunction": {
+      "description": "One bounded polynomial function of one variable.",
+      "type": "object",
+      "properties": {
+        "coefficients": {
+          "description": "Coefficients from the constant upward, empty for a sparse polynomial.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "domain": {
+          "description": "Lowest and highest sampled input.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "id": {
+          "description": "Entity identifier.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Label beside the curve.",
+          "type": "string"
+        },
+        "on": {
+          "description": "Identifier of its axes.",
+          "type": "string"
+        },
+        "sparse": {
+          "description": "Nonzero (power, coefficient) pairs in strictly ascending order, only for sparse curves.",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer",
+                "format": "uint64",
+                "minimum": 0
+              },
+              {
+                "type": "number",
+                "format": "double"
+              }
+            ]
+          }
+        },
+        "value": {
+          "description": "Source expression and tree. Playback uses the checked coefficients.",
+          "$ref": "#/$defs/Binding"
+        },
+        "variable": {
+          "description": "Bound variable.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "on",
+        "variable",
+        "value",
+        "coefficients",
+        "domain",
+        "label"
+      ]
+    },
+    "MathNumber": {
+      "description": "A numeric readout of another mathematical object.",
+      "type": "object",
+      "properties": {
+        "decimals": {
+          "description": "Decimal places from zero through six.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "id": {
+          "description": "Entity identifier.",
+          "type": "string"
+        },
+        "prefix": {
+          "description": "Words before the number.",
+          "type": "string"
+        },
+        "source": {
+          "description": "Mathematical object whose value it shows.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "prefix",
+        "decimals"
+      ]
+    },
+    "MathSecant": {
+      "description": "A secant that becomes the limiting tangent at a zero run.",
+      "type": "object",
+      "properties": {
+        "at": {
+          "description": "Input at which the derivative is studied.",
+          "type": "number",
+          "format": "double"
+        },
+        "curve": {
+          "description": "Identifier of the function.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Entity identifier.",
+          "type": "string"
+        },
+        "on": {
+          "description": "Identifier of the axes.",
+          "type": "string"
+        },
+        "run": {
+          "description": "Input signal for the horizontal displacement.",
+          "type": "string"
+        },
+        "stage": {
+          "description": "Input signal that chooses the formula stage.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "on",
+        "curve",
+        "at",
+        "run",
+        "stage"
+      ]
+    },
+    "MathTerm": {
+      "description": "One occurrence of a term in a formula.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Identifier that survives a morph between formulas.",
+          "type": "string"
+        },
+        "text": {
+          "description": "Text drawn for this occurrence.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ]
+    },
+    "Model": {
+      "description": "The model of the document, which every view shows a part of.",
+      "type": "object",
+      "properties": {
+        "components": {
+          "description": "The components the document declares, in the order written, then the components of\nimported libraries that an entity uses, named `alias.identifier`, in the order of the\nimports.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Component"
+          }
+        },
+        "entities": {
+          "description": "The entities, in the order written.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Entity"
+          }
+        },
+        "relations": {
+          "description": "The relations, in the order written.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Relation"
+          }
+        },
+        "signals": {
+          "description": "The signals, in the order written: the values a `set` animates and an expression\nreads.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Signal"
+          }
+        }
+      },
+      "required": [
+        "entities",
+        "relations",
+        "components",
+        "signals"
+      ]
+    },
+    "Placed": {
+      "description": "The place and the size automatic layout gave a box (design 8), in scene units.",
+      "type": "object",
+      "properties": {
+        "at": {
+          "description": "Its top-left corner.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "size": {
+          "description": "Its width and height: its own `size`, or the default of 200 by 80.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        }
+      },
+      "required": [
+        "at",
+        "size"
+      ]
+    },
+    "PropertyValue": {
+      "description": "The value of a property of a view or an appearance, typed by the schema of LCL: a number (an angle in degrees, a duration in milliseconds), an expression with its tree, a text (a color, a choice or a text), or a list (a point, a size, a region or a range).",
+      "anyOf": [
+        {
+          "description": "A number.",
+          "type": "number",
+          "format": "double"
+        },
+        {
+          "$ref": "#/$defs/Binding"
+        },
+        {
+          "description": "A text, a color or a word of a choice.",
+          "type": "string"
+        },
+        {
+          "description": "The items of a point, a size, a region, a range or another list.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PropertyValue"
+          }
+        }
+      ]
+    },
+    "Reduced": {
+      "description": "The form of a transition that the player plays when the viewer, or the system, asks for\nreduced motion (design 2, decision 7).\n\nNothing moves in it: a cut stays a cut, and every other effect becomes a short crossfade\nthat highlights the entities a morph would have moved, so the viewer still sees what\nbecomes what.",
+      "type": "object",
+      "properties": {
+        "durationMs": {
+          "description": "How long it lasts, in milliseconds: 0 for a cut, [`REDUCED_DURATION_MS`] otherwise.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "effect": {
+          "description": "[`Effect::Cut`] or [`Effect::Crossfade`].",
+          "$ref": "#/$defs/Effect"
+        },
+        "highlight": {
+          "description": "The entities to highlight in the new view.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "effect",
+        "durationMs",
+        "highlight"
+      ]
+    },
+    "Relation": {
+      "description": "A relation between two entities.",
+      "type": "object",
+      "properties": {
+        "evidence": {
+          "description": "The identifiers of the records of evidence it rests on, empty when it cites none.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "from": {
+          "description": "The entity it starts from.",
+          "type": "string"
+        },
+        "id": {
+          "description": "The identifier of the relation.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The label drawn on it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "to": {
+          "description": "The entity it leads to.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to",
+        "evidence"
+      ]
+    },
+    "Repository": {
+      "description": "A repository the evidence points into, at the revision its claims were read at.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The identifier of the repository.",
+          "type": "string"
+        },
+        "revision": {
+          "description": "The full hash of the commit its claims were read at.",
+          "type": "string"
+        },
+        "root": {
+          "description": "The folder of the repository that the paths of its evidence start from.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Its title.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "description": "The `https` address of its home page.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ]
+    },
+    "Scene": {
+      "description": "One scene of a story, placed on its own timeline that starts at zero.",
+      "type": "object",
+      "properties": {
+        "checkpoints": {
+          "description": "The checkpoints the scene declares, besides the one at its end.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Checkpoint"
+          }
+        },
+        "choices": {
+          "description": "The choices the viewer is offered at its end, in the order written.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Choice"
+          }
+        },
+        "description": {
+          "description": "Plain text a reader sees beside this scene in reading mode.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "durationMs": {
+          "description": "The time from the start of the scene to its end, in milliseconds.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "fromCheckpoint": {
+          "description": "The scene whose end this scene starts from, instead of the end of the scene before\nit, when it names one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "The identifier of the scene, which is also the checkpoint at its end.",
+          "type": "string"
+        },
+        "next": {
+          "description": "The scenes this scene leads to: its `next`, its choices, or the scene after it.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "steps": {
+          "description": "The actions, each with its start and duration.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Step"
+          }
+        },
+        "title": {
+          "description": "What a viewer reads as the scene's name, when it names one. The player names a scene\nwithout a title after its identifier.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "view": {
+          "description": "The view the scene starts in: the one it names, otherwise the one every path into it\nleaves it in, when they agree.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "durationMs",
+        "steps",
+        "checkpoints",
+        "next",
+        "choices"
+      ]
+    },
+    "Signal": {
+      "description": "A value that changes while a story plays: an input, which a `set` animates from its\ninitial value, or a derived signal, whose value is an expression of other signals.\n\n```\nlet source = \"lcl: 1.0\\ndocument: {id: x, title: y}\\nmodel:\\n  signals:\\n    - {id: h, initial: 1, range: [0.05, 1]}\\n    - {id: twice, value: =h * 2}\\n\";\nlet plan = lcl::compile(source).plan.expect(\"no error\");\nlet [h, twice] = &plan.model.signals[..] else { panic!(\"two signals\") };\nassert_eq!((h.initial, h.range), (Some(1.0), Some([0.05, 1.0])));\nassert_eq!(twice.value.as_ref().map(|value| value.expression.as_str()), Some(\"=h * 2\"));\n```",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The identifier of the signal, which an expression reads it by.",
+          "type": "string"
+        },
+        "initial": {
+          "description": "The value of an input signal before any `set`; 0 when it writes none.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "range": {
+          "description": "The lowest and the highest value it is meant to take, as a slider would offer them.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "value": {
+          "description": "The expression of a derived signal.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Binding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "Step": {
+      "description": "An action placed on the timeline of its scene.",
+      "type": "object",
+      "properties": {
+        "durationMs": {
+          "description": "How long the action lasts, in milliseconds.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "easing": {
+          "description": "How the action moves through its duration.",
+          "$ref": "#/$defs/Easing"
+        },
+        "source": {
+          "description": "The path of the action of the document that wrote this step, as a transaction names\nit: `stories/main/scenes/two-hosts/actions/#2`, or\n`stories/main/scenes/two-hosts/actions/#3/together/actions/#1` inside a group. The\ncompiler always gives it; a step that no text wrote, such as one an engine timeline\nstages, has none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "startMs": {
+          "description": "The time the action starts, from the start of the scene, in milliseconds.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "oneOf": [
+        {
+          "description": "Show the targets.",
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "reveal"
+            },
+            "targets": {
+              "description": "What appears.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "action",
+            "targets"
+          ]
+        },
+        {
+          "description": "Hide the targets.",
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "hide"
+            },
+            "targets": {
+              "description": "What disappears.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "action",
+            "targets"
+          ]
+        },
+        {
+          "description": "Draw attention to the targets and dim the rest.",
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "spotlight"
+            },
+            "targets": {
+              "description": "What is drawn attention to.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "action",
+            "targets"
+          ]
+        },
+        {
+          "description": "Change the opacity of the targets.",
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "fade"
+            },
+            "targets": {
+              "description": "What fades.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "to": {
+              "description": "The opacity at the end, from 0 to 1.",
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "action",
+            "targets",
+            "to"
+          ]
+        },
+        {
+          "description": "Move the targets.",
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "move"
+            },
+            "targets": {
+              "description": "What moves.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "to": {
+              "description": "The point it moves to, in scene units.",
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "double"
+              },
+              "maxItems": 2,
+              "minItems": 2
+            }
+          },
+          "required": [
+            "action",
+            "targets",
+            "to"
+          ]
+        },
+        {
+          "description": "Move the camera to frame the targets, or the whole view when there are none, framing\nthem where they are when the zoom ends.",
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "zoom"
+            },
+            "targets": {
+              "description": "What the camera frames.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "action",
+            "targets"
+          ]
+        },
+        {
+          "description": "Move the camera at the scale it has, so that its middle goes to the middle of the\ntargets where they are when the pan ends, kept inside the view (design 6).",
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "pan"
+            },
+            "targets": {
+              "description": "What the camera moves to.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "action",
+            "targets"
+          ]
+        },
+        {
+          "description": "Change the view.",
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "transition"
+            },
+            "anchor": {
+              "description": "For a dive or a rise, the region of the hook, `[x, y, width, height]` in scene\nunits of the view the dive starts from and the rise returns to.",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "maxItems": 4,
+              "minItems": 4
+            },
+            "effect": {
+              "description": "How the change is drawn.",
+              "$ref": "#/$defs/Effect"
+            },
+            "from": {
+              "description": "The view before, when it is known when compiling.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "matched": {
+              "description": "For a morph, the entities that both views show, in the order of the new view.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reduced": {
+              "description": "What the player plays instead when the viewer asks for reduced motion.",
+              "$ref": "#/$defs/Reduced"
+            },
+            "to": {
+              "description": "The view after.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "to",
+            "effect",
+            "matched",
+            "reduced"
+          ]
+        },
+        {
+          "description": "Open the callout of a hook of kind `view`: the view it names, drawn whole beside the\nregion, with the camera framing both (design 30, decision 15). Written `open` in a\ndocument.",
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "open-hook"
+            },
+            "hook": {
+              "description": "The hook.",
+              "type": "string"
+            },
+            "view": {
+              "description": "The view the hook belongs to.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "view",
+            "hook"
+          ]
+        },
+        {
+          "description": "Close the callout of a hook: it shrinks back into its region, and the camera stays.\nWritten `close` in a document.",
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "close-hook"
+            },
+            "hook": {
+              "description": "The hook.",
+              "type": "string"
+            },
+            "view": {
+              "description": "The view the hook belongs to.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "view",
+            "hook"
+          ]
+        },
+        {
+          "description": "Change the state of an entity that has a component.",
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "set-state"
+            },
+            "state": {
+              "description": "The state it takes.",
+              "type": "string"
+            },
+            "target": {
+              "description": "The entity.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "state"
+          ]
+        },
+        {
+          "description": "Change the value of a signal.",
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "set"
+            },
+            "signal": {
+              "description": "The signal.",
+              "type": "string"
+            },
+            "to": {
+              "description": "The value it takes: a number, or an expression evaluated when the step starts.",
+              "$ref": "#/$defs/PropertyValue"
+            }
+          },
+          "required": [
+            "action",
+            "signal",
+            "to"
+          ]
+        }
+      ],
+      "required": [
+        "startMs",
+        "durationMs",
+        "easing"
+      ]
+    },
+    "Story": {
+      "description": "The execution plan of one story.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The identifier of the story.",
+          "type": "string"
+        },
+        "scenes": {
+          "description": "The scenes of the story, in the order written. The first one starts the story.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Scene"
+          }
+        },
+        "title": {
+          "description": "Its title, when it names one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "scenes"
+      ]
+    },
+    "View": {
+      "description": "A view of the scene description.",
+      "type": "object",
+      "properties": {
+        "appearances": {
+          "description": "The appearances of the view, in the order written, which is the order they are drawn.\nA Mermaid view lists the parts of its file instead (design 23): its boxes, then its\nlinks, each either an appearance the document wrote or a part of the backdrop.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Appearance"
+          }
+        },
+        "derivative": {
+          "description": "A quadratic study, when the canvas declares one.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Derivative"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hooks": {
+          "description": "The hooks of the view, in the order written (design 30, decision 11): what `open`\nopens on it. Absent when it has none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Hook"
+          }
+        },
+        "id": {
+          "description": "The identifier of the view.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "`canvas`, `mermaid` or `image`.",
+          "type": "string"
+        },
+        "market": {
+          "description": "A candle replay, when the canvas declares one.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Market"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "math": {
+          "description": "Declarative objects of `lonely-chart/math`, when the canvas uses that library.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Math"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "properties": {
+          "description": "Its other fields, such as `size` or `background`, typed by the schema, in the order of\nthe schema, then the keys it does not know in the order written.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/PropertyValue"
+          }
+        },
+        "size": {
+          "description": "The size a Mermaid view takes when its diagram needs more room than 1920 by 1080, in\nscene units, sixteen by nine. Absent for every other view, which is 1920 by 1080 or the\n`size` it writes.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "properties",
+        "appearances"
+      ]
+    }
+  }
+}

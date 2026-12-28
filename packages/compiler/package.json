@@ -1,0 +1,14 @@
+{
+  "name": "@chart-pp/compiler",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./folder": "./src/folder.ts"
+  },
+  "dependencies": {
+    "@chart-pp/contracts": "workspace:*"
+  }
+}

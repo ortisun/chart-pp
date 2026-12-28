@@ -1,0 +1,598 @@
+/* The showroom reads the same tokens as the players, set as variables by showroom-main.ts. */
+/* The page scrolls as a document, unlike the players, which fill the window. */
+#app.sr-page {
+  display: block;
+  height: auto;
+  min-height: 100vh;
+}
+
+.sr-header,
+.sr-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.sr-header {
+  padding-top: 40px;
+  padding-bottom: 8px;
+}
+
+.sr-header h1 {
+  margin: 0 0 8px;
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.sr-lead {
+  max-width: 75ch;
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.sr-muted {
+  max-width: 75ch;
+  margin: 0 0 16px;
+  color: var(--lc-muted);
+}
+
+.sr-contents ul,
+.sr-areas ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sr-contents a,
+.sr-areas a {
+  display: inline-block;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--lc-border);
+  border-radius: 8px;
+  color: var(--lc-text);
+  text-decoration: none;
+}
+
+.sr-contents a:hover,
+.sr-areas a:hover {
+  border-color: var(--lc-accent);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--lc-focus);
+  outline-offset: 2px;
+}
+
+.sr-section {
+  overflow-wrap: anywhere;
+  padding-top: 40px;
+  scroll-margin-top: 16px;
+}
+
+.sr-section h2 {
+  margin: 0 0 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lc-border);
+  font-size: 28px;
+}
+
+.sr-area {
+  padding-top: 24px;
+  scroll-margin-top: 16px;
+}
+
+.sr-area h3 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.sr-areas {
+  margin-bottom: 8px;
+}
+
+.sr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sr-grid > li {
+  min-width: 0;
+}
+
+#teams .sr-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#team-workspace .team-specimen {
+  min-width: 820px;
+}
+
+@media (max-width: 760px) {
+  #team-workspace .team-specimen {
+    min-width: 0;
+  }
+  #team-workspace .team-sidebar,
+  #team-workspace .team-details {
+    min-height: 0;
+  }
+}
+
+.sr-tile {
+  min-width: 0;
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  border: 1px solid var(--lc-border);
+  border-radius: 12px;
+}
+
+.sr-tile h3 {
+  margin: 8px 0 4px;
+  font-size: 18px;
+}
+
+.sr-tile .sr-muted {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+/* What the didactic pass found in a story: one line a finding, in the muted color. */
+.sr-findings {
+  margin: 0 0 8px;
+  padding-left: 20px;
+  color: var(--lc-muted);
+  font-size: 15px;
+}
+
+/* A canvas in the proportion of the view, 16 by 9. */
+.sr-canvas {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--lc-canvas);
+}
+
+.sr-canvas svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sr-canvas[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.sr-caption {
+  /* Two lines of words are kept, so a tile does not grow while it plays. */
+  min-height: 3em;
+  margin: 6px 0 0;
+  color: var(--lc-muted);
+  font-size: 14px;
+}
+
+.sr-shows {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.sr-shows code {
+  padding: 2px 6px;
+  border: 1px solid var(--lc-border);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.sr-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.sr-actions button[disabled] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.sr-assets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sr-assets figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 8px;
+  border: 1px solid var(--lc-border);
+  border-radius: 12px;
+  background: var(--lc-canvas);
+}
+
+.sr-assets img,
+.sr-concept {
+  width: 96px;
+  height: 96px;
+}
+
+/* A concept is a mask the theme's text shows through, so it follows the theme. */
+.sr-concept {
+  display: block;
+  background: var(--lc-text);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+/* A mark keeps its clear space, an eighth of its side, with or without a plate. */
+.sr-mark {
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+/* The owner of a product mark, under the name a document writes. */
+/* A badge: a product's name on its color, as the canvas draws it (decision record 41). */
+.sr-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sr-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.sr-badge-plain,
+.sr-badge-edged {
+  border-color: var(--lc-text);
+}
+
+.sr-badge-plain {
+  color: var(--lc-text);
+}
+
+.sr-mark-owner {
+  display: block;
+  margin-top: 4px;
+  color: var(--lc-muted);
+  font-size: 12px;
+}
+
+/* The name a document writes, `set.asset`, breaks at its dot or hyphen rather than overflow. */
+.sr-assets figcaption {
+  max-width: 100%;
+  font-size: 13px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.sr-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 32px;
+  padding-bottom: 64px;
+}
+
+.sr-themes > * {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.sr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.sr-table caption {
+  margin-bottom: 8px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.sr-table th,
+.sr-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--lc-border);
+  text-align: left;
+}
+
+.sr-table .sr-number {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.sr-swatch {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  border: 1px solid var(--lc-border);
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+/* The label a thing of a component shows, drawn as a node: a box with the muted border,
+   which keeps 3:1 or more against the panel in both themes. */
+.sr-state {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--lc-muted);
+  border-radius: 6px;
+  background: var(--lc-panel);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The dialog holds a full player, which fills it as it fills a window. */
+.sr-dialog {
+  width: min(1400px, 96vw);
+  max-width: none;
+  height: min(900px, 92vh);
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--lc-border);
+  border-radius: 12px;
+  background: var(--lc-panel);
+  color: var(--lc-text);
+}
+
+.sr-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.sr-dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.sr-close {
+  align-self: flex-end;
+  margin: 8px 8px 0;
+}
+
+.sr-player {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+@media (max-width: 720px) {
+  .sr-header,
+  .sr-main {
+    padding: 0 16px;
+  }
+  .sr-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* An edit: the same scene before and after its patch, side by side. */
+.sr-edit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sr-edit-still {
+  margin: 0;
+}
+
+/* The editor of a presentation: across the grid, each state the code beside the frame. */
+.sr-grid > li:has(> .sr-presentation-edit) {
+  grid-column: 1 / -1;
+}
+
+.sr-presentation-states {
+  display: grid;
+  gap: 16px;
+}
+
+.sr-presentation-state {
+  margin: 0;
+}
+
+.sr-presentation-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.sr-presentation-pair .sr-canvas {
+  width: 100%;
+}
+
+.sr-presentation-code {
+  min-height: 200px;
+  border: 1px solid var(--lc-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* The controls of the studio: one table a control, a row a state, the control in the light
+   and the dark theme. Each cell takes the panel of its theme from the design system's tokens. */
+.sr-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr));
+  gap: 24px;
+}
+
+.sr-controls-wide {
+  grid-column: 1 / -1;
+}
+
+.sr-controls table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sr-controls th {
+  padding: 8px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sr-controls thead th {
+  border-bottom: 1px solid var(--lc-border);
+}
+
+.sr-control {
+  padding: 16px;
+  background: var(--lc-color-panel);
+  color: var(--lc-color-text-default);
+  vertical-align: middle;
+}
+
+.sr-control.lc-dark {
+  border-left: 1px solid var(--lc-border);
+}
+
+/* The two panes around a splitter's specimen. */
+.ds-specimen-split {
+  display: flex;
+  height: 64px;
+  border: 1px solid var(--lc-color-divider);
+}
+
+.ds-specimen-pane {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  color: var(--lc-color-text-muted);
+  font: var(--lc-font-size-xs) / 1 var(--lc-font-family-sans);
+}
+
+/* A state of the studio's shell: a window of 1440 by 900 shown at less than half its size, so
+   that the tools and the panels over the canvas leave it in sight, as they do for an author.
+   The table is fixed, so a long title is cut inside its frame instead of widening the row. */
+/* Two complete scaled windows and the row label stay in their own scrollable tile. */
+.sr-shell-table {
+  min-width: 1320px;
+  table-layout: fixed;
+}
+
+.sr-shell-table thead th:first-child {
+  width: 160px;
+}
+
+.sr-shell {
+  padding: 8px;
+}
+
+.sr-shell-frame {
+  display: flex;
+  flex-direction: column;
+  width: 1440px;
+  height: 900px;
+  overflow: hidden;
+  border: 1px solid var(--lc-color-divider);
+  background: var(--lc-color-canvas);
+  zoom: 0.39;
+}
+
+.sr-shell-table tbody th {
+  white-space: normal;
+}
+
+/* A state of the shell with a dialog drawn open over it, such as the proposals of an agent
+   reviewed, holds the dialog, as the home page does. */
+.sr-shell-frame:has(.ds-overlay) {
+  position: relative;
+  contain: paint;
+}
+
+/* The home page of the studio is a page of text, so its frame shows it at its own size, and
+   holds the dialog drawn open over it. */
+.sr-shell-frame.sr-home-frame {
+  position: relative;
+  width: auto;
+  height: 420px;
+  contain: paint;
+  zoom: 1;
+}
+
+/* A state of the slide show: a screen of 1280 by 720 shown at less than half its size, so the
+   toolbar, the overlay and the words keep the proportions a presenter sees. */
+.sr-show-frame.lc-presenting {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  display: flex;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  zoom: 0.44;
+}
+
+.sr-show-frame .lc-stage {
+  flex: 1;
+  min-width: 0;
+}
+
+/* A frame of a page of text with the player in it, at two thirds of its size. */
+.sr-embedded-frame {
+  overflow: hidden;
+  border: 1px solid var(--lc-border);
+  background: var(--lc-panel);
+  color: var(--lc-text);
+  zoom: 0.66;
+}
+
+.sr-embedded-frame h2 {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* The page's own headings and tables keep out of the overlay. */
+.sr-show-frame .lc-show-help h2 {
+  padding-top: 0;
+  border-top: 0;
+  font-size: 20px;
+}
+
+.sr-show-frame .lc-show-help th {
+  padding: 6px 8px;
+  white-space: normal;
+}
+
+/* The page keeps its pointer over a frame whose show would hide it. */
+.sr-show-frame.lc-show-no-pointer,
+.sr-show-frame.lc-show-no-pointer * {
+  cursor: auto;
+}
+
+/* A white screen is told from the white of the page by the frame's edge. */
+.sr-show-frame.lc-presenting {
+  outline: 2px solid var(--lc-border);
+}

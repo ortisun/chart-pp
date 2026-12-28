@@ -1,0 +1,26 @@
+{
+  "name": "@chart-pp/player",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-xml": "6.1.0",
+    "@codemirror/lang-yaml": "6.1.3",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/lint": "6.9.8",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.3",
+    "@lezer/highlight": "1.2.5",
+    "@chart-pp/compiler": "workspace:*",
+    "@chart-pp/contracts": "workspace:*",
+    "@chart-pp/renderer-svg": "workspace:*",
+    "@chart-pp/visual-runtime": "workspace:*",
+    "style-mod": "4.1.5"
+  },
+  "devDependencies": {
+    "@chart-pp/design-system": "workspace:*",
+    "@chart-pp/studio": "workspace:*"
+  }
+}

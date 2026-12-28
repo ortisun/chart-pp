@@ -1,0 +1,25 @@
+{
+  "summary": "An expression calls only the functions of its library, and a misspelled one gets the nearest.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-R071",
+      "severity": "error",
+      "message": "`sqr` is not a function of an expression. Did you mean `sqrt`? The functions are `abs`, `atan2`, `ceil`, `clamp`, `cos`, `exp`, `floor`, `if`, `lerp`, `ln`, `max`, `min`, `round`, `sin`, `sqrt`, `tan`.",
+      "span": {
+        "start": {
+          "line": 12,
+          "column": 33
+        },
+        "end": {
+          "line": 12,
+          "column": 36
+        },
+        "text": "sqr"
+      },
+      "fix": {
+        "replacement": "sqrt"
+      }
+    }
+  ]
+}

@@ -1,0 +1,832 @@
+/* The controls of the studio. Every value is a token of libraries/themes/, through the
+   variables of tokens.css; a state is a data attribute of React Aria Components, such as
+   data-hovered, data-pressed, data-focus-visible, data-disabled and data-selected. */
+
+@import "./tokens.css";
+
+/* React Aria's own rule for what can be pressed, which it would insert as a <style> element:
+   a page under a policy without inline styles, such as the studio's, carries it here and
+   names React Aria's element in its head, so React Aria finds it and inserts nothing. The
+   test of the controls checks that the rule and the name are React Aria's. */
+@layer {
+  [data-react-aria-pressable] {
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+}
+
+.ds-button,
+.ds-icon-button,
+.ds-tool,
+.ds-problems,
+.ds-input,
+.ds-splitter {
+  transition:
+    background-color var(--lc-motion-duration-quick) var(--lc-motion-easing-standard),
+    border-color var(--lc-motion-duration-quick) var(--lc-motion-easing-standard),
+    color var(--lc-motion-duration-quick) var(--lc-motion-easing-standard);
+}
+
+.ds-icon {
+  width: var(--lc-size-icon);
+  height: var(--lc-size-icon);
+  flex: none;
+}
+
+.ds-icon-rail {
+  width: var(--lc-size-icon-rail);
+  height: var(--lc-size-icon-rail);
+}
+
+/* Buttons. */
+
+.ds-button {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lc-space-1);
+  min-height: var(--lc-size-control);
+  padding: 0 var(--lc-space-3);
+  border: var(--lc-stroke-divider) solid var(--lc-color-border);
+  border-radius: var(--lc-radius-control);
+  background: var(--lc-color-panel);
+  color: var(--lc-color-text-default);
+  font: var(--lc-font-weight-regular) var(--lc-font-size-sm) / var(--lc-font-line-height-tight) var(--lc-font-family-sans);
+  cursor: default;
+  outline: none;
+}
+
+.ds-button[data-hovered] {
+  background: var(--lc-color-hover);
+}
+
+.ds-button[data-pressed] {
+  background: var(--lc-color-pressed);
+}
+
+.ds-button[data-variant="primary"] {
+  border-color: var(--lc-color-accent);
+  background: var(--lc-color-accent);
+  color: var(--lc-color-text-on-accent);
+  font-weight: var(--lc-font-weight-strong);
+}
+
+.ds-button[data-variant="primary"][data-hovered] {
+  border-color: var(--lc-color-accent-hover);
+  background: var(--lc-color-accent-hover);
+}
+
+.ds-button[data-variant="primary"][data-pressed] {
+  border-color: var(--lc-color-accent-pressed);
+  background: var(--lc-color-accent-pressed);
+}
+
+.ds-button[data-variant="quiet"] {
+  border-color: transparent;
+  background: transparent;
+}
+
+.ds-button[data-variant="quiet"][data-hovered] {
+  background: var(--lc-color-hover);
+}
+
+.ds-button[data-variant="quiet"][data-pressed] {
+  background: var(--lc-color-pressed);
+}
+
+.ds-icon-button,
+.ds-tool {
+  display: inline-grid;
+  place-items: center;
+  width: var(--lc-size-control);
+  height: var(--lc-size-control);
+  padding: 0;
+  border: var(--lc-stroke-divider) solid transparent;
+  border-radius: var(--lc-radius-control);
+  background: transparent;
+  color: var(--lc-color-text-default);
+  cursor: default;
+  outline: none;
+}
+
+.ds-tool {
+  width: calc(var(--lc-size-control) + var(--lc-space-2));
+  height: calc(var(--lc-size-control) + var(--lc-space-2));
+}
+
+.ds-icon-button[data-hovered],
+.ds-tool[data-hovered] {
+  background: var(--lc-color-hover);
+}
+
+.ds-icon-button[data-pressed],
+.ds-tool[data-pressed] {
+  background: var(--lc-color-pressed);
+}
+
+/* The chosen tool: the background of the current item, the accent on its icon and a bar at
+   its side, so it differs by shape as well as by color. */
+.ds-tool[data-selected] {
+  background: var(--lc-color-selected);
+  color: var(--lc-color-accent);
+  box-shadow: inset var(--lc-space-1) 0 0 0 var(--lc-color-accent);
+}
+
+/* A row of tools: the bar of the tool in use stands under it. */
+.ds-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lc-space-1);
+}
+
+.ds-tools .ds-tool[data-selected] {
+  box-shadow: inset 0 calc(-1 * var(--lc-space-1)) 0 0 var(--lc-color-accent);
+}
+
+.ds-tools-divider {
+  align-self: stretch;
+  width: var(--lc-stroke-divider);
+  margin: var(--lc-space-1) var(--lc-space-1);
+  border: 0;
+  /* The border of a control, not the faint divider of panels: on a floating row it must show. */
+  background: var(--lc-color-border);
+}
+
+/* The rows of a style panel: a small label over buttons of the size of a control, the chosen
+   one on the background of the current item with a ring of the accent, so it differs by
+   shape as well as by color. */
+.ds-choices {
+  display: grid;
+  gap: var(--lc-space-1);
+}
+
+.ds-choices-label {
+  color: var(--lc-color-text-muted);
+  font-size: var(--lc-font-size-sm);
+}
+
+.ds-option-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lc-space-1);
+}
+
+.ds-option {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--lc-size-control);
+  height: var(--lc-size-control);
+  padding: 0 var(--lc-space-1);
+  border: var(--lc-stroke-divider) solid transparent;
+  border-radius: var(--lc-radius-control);
+  background: var(--lc-color-hover);
+  color: var(--lc-color-text-default);
+  font: inherit;
+  font-size: var(--lc-font-size-sm);
+  cursor: default;
+  outline: none;
+}
+
+.ds-option[data-hovered] {
+  background: var(--lc-color-pressed);
+}
+
+.ds-option[data-selected] {
+  background: var(--lc-color-selected);
+  color: var(--lc-color-accent);
+  box-shadow: inset 0 0 0 var(--lc-stroke-ring) var(--lc-color-accent);
+}
+
+.ds-option-swatch {
+  background: transparent;
+}
+
+.ds-swatch {
+  display: block;
+  width: var(--lc-size-icon-rail);
+  height: var(--lc-size-icon-rail);
+  box-sizing: border-box;
+  border: var(--lc-stroke-divider) solid var(--lc-color-border);
+  border-radius: var(--lc-radius-control);
+}
+
+/* No color: a swatch of the panel crossed from corner to corner. */
+.ds-swatch-none {
+  background: linear-gradient(to top right, transparent calc(50% - var(--lc-stroke-divider)), var(--lc-color-text-muted) calc(50% - var(--lc-stroke-divider)), var(--lc-color-text-muted) calc(50% + var(--lc-stroke-divider)), transparent calc(50% + var(--lc-stroke-divider))), var(--lc-color-panel);
+}
+
+.ds-quick-choice {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--lc-space-1);
+}
+
+/* The button More, apart from the quick options by a gap and a line before it. */
+.ds-quick-choice > .ds-option-more {
+  margin-left: var(--lc-space-1);
+  box-shadow: calc(-1 * var(--lc-space-1)) 0 0 calc(-1 * var(--lc-space-1) + var(--lc-stroke-divider)) var(--lc-color-divider);
+}
+
+.ds-quick-choice > .ds-option-more[data-chosen] {
+  background: var(--lc-color-selected);
+  color: var(--lc-color-accent);
+  box-shadow: inset 0 0 0 var(--lc-stroke-ring) var(--lc-color-accent);
+}
+
+.ds-more-dialog {
+  display: grid;
+  gap: var(--lc-space-3);
+  width: calc(8 * var(--lc-size-control));
+  padding: var(--lc-space-3);
+  outline: none;
+}
+
+/* The picker of a color, as Excalidraw's: a grid of five colors a row, each with its key in
+   its tooltip, the shades of the hue chosen under it, and the field of a hex code. */
+.ds-color-dialog {
+  width: calc(6 * var(--lc-size-control) + 4 * var(--lc-space-1) + 2 * var(--lc-space-3));
+}
+
+.ds-color-grid {
+  display: grid;
+  grid-template-columns: repeat(5, var(--lc-size-control));
+  gap: var(--lc-space-1);
+}
+
+.ds-color-keys-help {
+  margin: 0;
+  color: var(--lc-color-text-muted);
+  font-size: var(--lc-font-size-xs);
+}
+
+.ds-shades-none {
+  color: var(--lc-color-text-muted);
+  font-size: var(--lc-font-size-sm);
+}
+
+/* A slider: the label and its value over a track of the height of a stroke, filled in the
+   accent up to a thumb of the size of an icon, with the ring of focus on the thumb. */
+.ds-slider {
+  display: grid;
+  gap: var(--lc-space-1);
+}
+
+.ds-slider-head {
+  display: flex;
+  justify-content: space-between;
+}
+
+.ds-slider-output {
+  color: var(--lc-color-text-default);
+  font-size: var(--lc-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-slider-track {
+  position: relative;
+  height: var(--lc-size-control);
+}
+
+.ds-slider-track::before,
+.ds-slider-fill {
+  position: absolute;
+  top: 50%;
+  height: var(--lc-stroke-ring);
+  border-radius: var(--lc-stroke-ring);
+  transform: translateY(-50%);
+  content: "";
+}
+
+.ds-slider-track::before {
+  right: 0;
+  left: 0;
+  background: var(--lc-color-border);
+}
+
+.ds-slider-fill {
+  left: 0;
+  background: var(--lc-color-accent);
+}
+
+.ds-slider-thumb {
+  top: 50%;
+  width: var(--lc-size-icon-rail);
+  height: var(--lc-size-icon-rail);
+  border: var(--lc-stroke-ring) solid var(--lc-color-accent);
+  border-radius: 50%;
+  background: var(--lc-color-floating);
+}
+
+.ds-slider-thumb[data-focus-visible] {
+  outline: var(--lc-stroke-ring) solid var(--lc-color-focus);
+  outline-offset: var(--lc-stroke-ring);
+}
+
+.ds-visually-hidden {
+  position: absolute;
+  width: var(--lc-stroke-divider);
+  height: var(--lc-stroke-divider);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ds-button[data-focus-visible],
+.ds-icon-button[data-focus-visible],
+.ds-option[data-focus-visible],
+.ds-tool[data-focus-visible],
+.ds-problems[data-focus-visible],
+.ds-menu-item[data-focus-visible],
+.ds-splitter:focus-visible,
+.ds-splitter[data-focus-visible] {
+  outline: var(--lc-stroke-ring) solid var(--lc-color-focus);
+  outline-offset: var(--lc-stroke-ring);
+}
+
+.ds-button[data-disabled],
+.ds-icon-button[data-disabled],
+.ds-tool[data-disabled] {
+  border-color: var(--lc-color-divider);
+  background: transparent;
+  color: var(--lc-color-text-muted);
+}
+
+.ds-button[data-variant="primary"][data-disabled] {
+  border-color: var(--lc-color-divider);
+  background: var(--lc-color-hover);
+  color: var(--lc-color-text-muted);
+  font-weight: var(--lc-font-weight-regular);
+}
+
+/* Keys, tooltips, menus and dialogs. */
+
+.ds-keys {
+  color: var(--lc-color-text-muted);
+  font: var(--lc-font-size-xs) / var(--lc-font-line-height-tight) var(--lc-font-family-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ds-tooltip,
+.ds-popover,
+.ds-dialog {
+  border: var(--lc-stroke-divider) solid var(--lc-color-border);
+  background: var(--lc-color-floating);
+  color: var(--lc-color-text-default);
+  box-shadow: var(--lc-shadow-floating);
+  font: var(--lc-font-size-sm) / var(--lc-font-line-height-tight) var(--lc-font-family-sans);
+}
+
+.ds-tooltip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lc-space-2);
+  padding: var(--lc-space-1) var(--lc-space-2);
+  border-radius: var(--lc-radius-control);
+}
+
+.ds-popover {
+  min-width: var(--lc-size-menu);
+  border-radius: var(--lc-radius-floating);
+  padding: var(--lc-space-1);
+}
+
+.ds-menu {
+  outline: none;
+}
+
+.ds-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lc-space-5);
+  min-height: var(--lc-size-control);
+  padding: 0 var(--lc-space-2);
+  border-radius: var(--lc-radius-control);
+  outline: none;
+  cursor: default;
+}
+
+.ds-menu-item[data-hovered],
+.ds-menu-item[data-focused] {
+  background: var(--lc-color-hover);
+}
+
+.ds-menu-item[data-disabled] {
+  color: var(--lc-color-text-muted);
+}
+
+/* A dialog covers every layer of the page it opens over, the floating tools of the canvas
+   included, whose layers go up to 2; the popovers and tooltips of React Aria stand higher still,
+   so a menu opened in a dialog shows over it. */
+.ds-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: var(--lc-color-overlay);
+}
+
+.ds-dialog {
+  display: grid;
+  gap: var(--lc-space-4);
+  /* The padding counts, so a narrow or short window holds the whole dialog, which scrolls. */
+  width: min(var(--lc-size-dialog), calc(100vw - var(--lc-space-6) - 2 * var(--lc-space-5)));
+  max-height: calc(100vh - var(--lc-space-6) - 2 * var(--lc-space-5));
+  overflow-y: auto;
+  padding: var(--lc-space-5);
+  border-radius: var(--lc-radius-floating);
+  outline: none;
+}
+
+.ds-dialog .ds-dialog-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--lc-font-size-lg);
+  font-weight: var(--lc-font-weight-strong);
+}
+
+.ds-dialog-content {
+  font-size: var(--lc-font-size-md);
+  line-height: var(--lc-font-line-height-normal);
+}
+
+.ds-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--lc-space-2);
+}
+
+/* Fields. */
+
+.ds-field {
+  display: grid;
+  gap: var(--lc-space-1);
+  color: var(--lc-color-text-default);
+  font: var(--lc-font-size-sm) / var(--lc-font-line-height-tight) var(--lc-font-family-sans);
+}
+
+.ds-label {
+  font-weight: var(--lc-font-weight-strong);
+}
+
+.ds-input {
+  min-height: var(--lc-size-control);
+  padding: 0 var(--lc-space-2);
+  border: var(--lc-stroke-divider) solid var(--lc-color-border);
+  border-radius: var(--lc-radius-control);
+  background: var(--lc-color-panel);
+  color: var(--lc-color-text-default);
+  font: inherit;
+  outline: none;
+}
+
+/* A field of several lines: the same box, its lines spaced like the text around it, made
+   taller by the person who needs more. */
+.ds-textarea {
+  padding: var(--lc-space-1) var(--lc-space-2);
+  line-height: var(--lc-font-line-height-normal);
+  resize: vertical;
+}
+
+.ds-input::placeholder {
+  color: var(--lc-color-text-muted);
+  opacity: 1;
+}
+
+.ds-input[data-hovered] {
+  border-color: var(--lc-color-text-muted);
+}
+
+.ds-input[data-focused] {
+  border-color: var(--lc-color-focus);
+  box-shadow: 0 0 0 var(--lc-stroke-divider) var(--lc-color-focus);
+}
+
+.ds-input[data-invalid] {
+  border-color: var(--lc-color-status-danger);
+}
+
+.ds-input[data-disabled] {
+  border-color: var(--lc-color-divider);
+  background: var(--lc-color-hover);
+  color: var(--lc-color-text-muted);
+}
+
+.ds-help {
+  color: var(--lc-color-text-muted);
+}
+
+/* The button of a choice looks like a field, with the word chosen and a chevron. */
+
+.ds-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lc-space-2);
+  cursor: default;
+  text-align: start;
+}
+
+.ds-choice-value[data-placeholder] {
+  color: var(--lc-color-text-muted);
+}
+
+.ds-error {
+  display: flex;
+  align-items: center;
+  gap: var(--lc-space-1);
+  color: var(--lc-color-status-danger);
+}
+
+/* The save state, the count of problems and banners. */
+
+.ds-save,
+.ds-save-word,
+.ds-problems,
+.ds-problem,
+.ds-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lc-space-1);
+}
+
+.ds-save {
+  gap: var(--lc-space-2);
+  font: var(--lc-font-size-sm) / var(--lc-font-line-height-tight) var(--lc-font-family-sans);
+  color: var(--lc-color-text-muted);
+}
+
+.ds-save[data-status="saved"] .ds-icon {
+  color: var(--lc-color-status-success);
+}
+
+.ds-save[data-status="saving"] .ds-icon {
+  animation: ds-turn var(--lc-motion-duration-turn) linear infinite;
+}
+
+.ds-save[data-status="not-saved"] .ds-save-word {
+  color: var(--lc-color-status-danger);
+  font-weight: var(--lc-font-weight-strong);
+}
+
+@keyframes ds-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.ds-problems {
+  gap: var(--lc-space-3);
+  min-height: var(--lc-size-control);
+  padding: 0 var(--lc-space-2);
+  border: none;
+  border-radius: var(--lc-radius-control);
+  background: transparent;
+  color: var(--lc-color-text-default);
+  font: var(--lc-font-size-sm) / var(--lc-font-line-height-tight) var(--lc-font-family-sans);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  cursor: default;
+}
+
+.ds-problems[data-hovered] {
+  background: var(--lc-color-hover);
+}
+
+.ds-problems[data-pressed] {
+  background: var(--lc-color-pressed);
+}
+
+.ds-problem[data-kind="none"] .ds-icon {
+  color: var(--lc-color-status-success);
+}
+
+.ds-problem[data-kind="error"] .ds-icon {
+  color: var(--lc-color-status-danger);
+}
+
+.ds-problem[data-kind="warning"] .ds-icon {
+  color: var(--lc-color-status-warning);
+}
+
+.ds-banner {
+  display: flex;
+  gap: var(--lc-space-2);
+  min-height: var(--lc-size-control);
+  padding: var(--lc-space-1) var(--lc-space-3);
+  border-block: var(--lc-stroke-divider) solid var(--lc-color-divider);
+  background: var(--lc-color-panel);
+  color: var(--lc-color-text-default);
+  font: var(--lc-font-size-sm) / var(--lc-font-line-height-tight) var(--lc-font-family-sans);
+}
+
+.ds-banner-message {
+  flex: 1;
+}
+
+.ds-banner[data-tone="info"] > .ds-icon {
+  color: var(--lc-color-accent);
+}
+
+.ds-banner[data-tone="warning"] {
+  border-inline-start: var(--lc-space-1) solid var(--lc-color-status-warning);
+}
+
+.ds-banner[data-tone="warning"] > .ds-icon {
+  color: var(--lc-color-status-warning);
+}
+
+.ds-banner[data-tone="danger"] {
+  border-inline-start: var(--lc-space-1) solid var(--lc-color-status-danger);
+}
+
+.ds-banner[data-tone="danger"] > .ds-icon {
+  color: var(--lc-color-status-danger);
+}
+
+/* The splitter: a line of the divider color in a target of 8 pixels, the accent while it is
+   under the pointer or held. */
+
+.ds-splitter {
+  position: relative;
+  flex: none;
+  background: transparent;
+  touch-action: none;
+}
+
+.ds-splitter[data-orientation="vertical"] {
+  width: var(--lc-space-2);
+  cursor: col-resize;
+}
+
+.ds-splitter[data-orientation="horizontal"] {
+  height: var(--lc-space-2);
+  cursor: row-resize;
+}
+
+.ds-splitter::after {
+  content: "";
+  position: absolute;
+  background: var(--lc-color-divider);
+}
+
+.ds-splitter[data-orientation="vertical"]::after {
+  inset: 0 calc(50% - var(--lc-stroke-divider) / 2);
+}
+
+.ds-splitter[data-orientation="horizontal"]::after {
+  inset: calc(50% - var(--lc-stroke-divider) / 2) 0;
+}
+
+.ds-splitter:hover::after,
+.ds-splitter[data-hovered]::after {
+  background: var(--lc-color-accent);
+}
+
+.ds-splitter[data-orientation="vertical"]:hover::after,
+.ds-splitter[data-orientation="vertical"][data-hovered]::after {
+  inset: 0 calc(50% - var(--lc-stroke-ring) / 2);
+}
+
+.ds-splitter[data-orientation="horizontal"]:hover::after,
+.ds-splitter[data-orientation="horizontal"][data-hovered]::after {
+  inset: calc(50% - var(--lc-stroke-ring) / 2) 0;
+}
+
+/* With reduced motion nothing eases or turns: a change is shown at once (design 2,
+   decision 7). */
+@media (prefers-reduced-motion: reduce) {
+  .ds-button,
+  .ds-icon-button,
+  .ds-tool,
+  .ds-problems,
+  .ds-input,
+  .ds-splitter {
+    transition: none;
+  }
+
+  .ds-save[data-status="saving"] .ds-icon {
+    animation: none;
+  }
+}
+
+/* The panel of a popover button: rows of controls apart by a step of space. */
+.ds-popover-panel {
+  display: grid;
+  gap: var(--lc-space-3);
+  padding: var(--lc-space-3);
+  outline: none;
+}
+
+/* A line between two groups of commands of a menu. */
+.ds-menu-divider {
+  height: var(--lc-stroke-divider);
+  margin: var(--lc-space-1) 0;
+  border: none;
+  background: var(--lc-color-divider);
+}
+
+/* The point a context menu opens at: no size, so the menu starts at the pointer. */
+.ds-context-anchor {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* The command palette (design 10, decision 13): a field over the commands it finds, in the
+   upper part of the page where the eye starts, each command with its group and its keys. */
+.ds-palette-overlay {
+  place-items: start center;
+  padding-top: calc(var(--lc-space-6) * 3);
+}
+
+.ds-palette {
+  display: grid;
+  gap: var(--lc-space-2);
+  width: min(calc(var(--lc-size-dialog) * 1.25), calc(100vw - var(--lc-space-6)));
+  padding: var(--lc-space-3);
+  border: var(--lc-stroke-divider) solid var(--lc-color-border);
+  border-radius: var(--lc-radius-floating);
+  background: var(--lc-color-floating);
+  color: var(--lc-color-text-default);
+  box-shadow: var(--lc-shadow-floating);
+  font: var(--lc-font-size-sm) / var(--lc-font-line-height-tight) var(--lc-font-family-sans);
+  outline: none;
+}
+
+.ds-palette-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--lc-size-control) * 1.25);
+  padding: 0 var(--lc-space-3);
+  border: var(--lc-stroke-divider) solid var(--lc-color-border);
+  border-radius: var(--lc-radius-control);
+  background: var(--lc-color-panel);
+  color: var(--lc-color-text-default);
+  font: var(--lc-font-size-md) / var(--lc-font-line-height-tight) var(--lc-font-family-sans);
+}
+
+.ds-palette-input:focus-visible,
+.ds-palette-input[data-focused] {
+  outline: var(--lc-stroke-ring) solid var(--lc-color-focus);
+  outline-offset: 0;
+}
+
+.ds-palette-count {
+  color: var(--lc-color-text-muted);
+  font: var(--lc-font-size-xs) / var(--lc-font-line-height-tight) var(--lc-font-family-sans);
+}
+
+.ds-palette-list {
+  max-height: calc(var(--lc-size-control) * 10);
+  overflow: auto;
+  outline: none;
+}
+
+.ds-palette-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  column-gap: var(--lc-space-3);
+  min-height: var(--lc-size-control);
+  padding: var(--lc-space-1) var(--lc-space-2);
+  border-radius: var(--lc-radius-control);
+  outline: none;
+  cursor: default;
+}
+
+.ds-palette-item[data-hovered],
+.ds-palette-item[data-focused] {
+  background: var(--lc-color-hover);
+}
+
+.ds-palette-item[data-focus-visible] {
+  outline: var(--lc-stroke-ring) solid var(--lc-color-focus);
+}
+
+.ds-palette-item[data-disabled] {
+  color: var(--lc-color-text-muted);
+}
+
+.ds-palette-reason {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--lc-color-text-muted);
+  font: var(--lc-font-size-xs) / var(--lc-font-line-height-tight) var(--lc-font-family-sans);
+}
+
+.ds-palette-group {
+  color: var(--lc-color-text-muted);
+  font: var(--lc-font-size-xs) / var(--lc-font-line-height-tight) var(--lc-font-family-sans);
+}
+
+.ds-palette-empty {
+  margin: 0;
+  padding: var(--lc-space-2);
+  color: var(--lc-color-text-muted);
+}

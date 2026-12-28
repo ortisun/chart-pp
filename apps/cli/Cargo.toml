@@ -1,0 +1,25 @@
+[package]
+name = "chart-pp"
+description = "Explain complex things as stories over one model."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "chart-pp"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+getrandom = "0.4"
+lcl = { path = "../../crates/lcl" }
+lcl-discover = { path = "../../crates/lcl-discover" }
+lcl-package = { path = "../../crates/lcl-package" }
+serde_json = "1"
+tiny_http = "0.12"
+
+[lints]
+workspace = true

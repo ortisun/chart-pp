@@ -1,0 +1,38 @@
+{
+  "summary": "A path is relative to the document's folder and stays inside the package. A path that climbs out and an absolute path are refused before any file is read.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-R003",
+      "severity": "error",
+      "message": "`../../secrets/payment.mmd` leaves the package. A path is relative to the document's folder and stays inside it.",
+      "span": {
+        "start": {
+          "line": 9,
+          "column": 32
+        },
+        "end": {
+          "line": 9,
+          "column": 57
+        },
+        "text": "../../secrets/payment.mmd"
+      }
+    },
+    {
+      "code": "LCL-R003",
+      "severity": "error",
+      "message": "`/etc/hosts` is an absolute path. A path is relative to the document's folder and stays inside it.",
+      "span": {
+        "start": {
+          "line": 10,
+          "column": 32
+        },
+        "end": {
+          "line": 10,
+          "column": 42
+        },
+        "text": "/etc/hosts"
+      }
+    }
+  ]
+}

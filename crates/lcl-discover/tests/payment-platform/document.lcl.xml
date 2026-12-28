@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 https://raw.githubusercontent.com/ortisun/chart-pp/main/packages/contracts/lcl-1.0.xsd"
+     version="1.0">
+  <document id="payment-platform-discovered" title="What discovery read in payment-platform"/>
+  <repositories>
+    <repository id="payment-platform" revision="076d833c88aebe2da6ed245dddd7b36daf2badcd" url="https://github.com/ortisun/chart-pp" root="examples/repositories/payment-platform"/>
+  </repositories>
+  <evidence>
+    <source id="src-config-sign-request" claim="unverified" repository="payment-platform" path="src/config.ts" symbol="signRequest" lines="13, 19"/>
+    <source id="src-issuer-ask-issuer" claim="unverified" repository="payment-platform" path="src/issuer.ts" symbol="askIssuer" lines="31, 40"/>
+    <source id="src-money-money-error" claim="unverified" repository="payment-platform" path="src/money.ts" symbol="MoneyError" lines="22, 29"/>
+    <source id="src-money-check-amount" claim="unverified" repository="payment-platform" path="src/money.ts" symbol="checkAmount" lines="32, 40"/>
+    <source id="src-money-check-currency" claim="unverified" repository="payment-platform" path="src/money.ts" symbol="checkCurrency" lines="43, 48"/>
+    <source id="src-money-money" claim="unverified" repository="payment-platform" path="src/money.ts" symbol="money" lines="51, 53"/>
+    <source id="src-payments-payment-error" claim="unverified" repository="payment-platform" path="src/payments.ts" symbol="PaymentError" lines="30, 37"/>
+    <source id="src-payments-create-payment" claim="unverified" repository="payment-platform" path="src/payments.ts" symbol="createPayment" lines="40, 42"/>
+    <source id="src-payments-authorize-payment" claim="unverified" repository="payment-platform" path="src/payments.ts" symbol="authorizePayment" lines="45, 52"/>
+    <source id="src-payments-capture-payment" claim="unverified" repository="payment-platform" path="src/payments.ts" symbol="capturePayment" lines="58, 65"/>
+    <source id="src-payments-refund-payment" claim="unverified" repository="payment-platform" path="src/payments.ts" symbol="refundPayment" lines="71, 79"/>
+    <source id="src-server-create-payment-server" claim="unverified" repository="payment-platform" path="src/server.ts" symbol="createPaymentServer" lines="33, 45"/>
+    <source id="src-server-route" claim="unverified" repository="payment-platform" path="src/server.ts" symbol="route" lines="48, 71"/>
+    <source id="src-store-payment-store" claim="unverified" repository="payment-platform" path="src/store.ts" symbol="PaymentStore" lines="9, 29"/>
+    <source id="src-store-payment-store-next-id" claim="unverified" repository="payment-platform" path="src/store.ts" symbol="PaymentStore.nextId" lines="14, 17"/>
+    <source id="src-store-payment-store-save" claim="unverified" repository="payment-platform" path="src/store.ts" symbol="PaymentStore.save" lines="20, 23"/>
+    <source id="src-store-payment-store-find" claim="unverified" repository="payment-platform" path="src/store.ts" symbol="PaymentStore.find" lines="26, 28"/>
+    <interface id="openapi-post-payments" claim="documented" repository="payment-platform" path="openapi.json" operation="POST /payments"/>
+    <interface id="openapi-get-payments-id" claim="documented" repository="payment-platform" path="openapi.json" operation="GET /payments/{id}"/>
+    <interface id="openapi-post-payments-id-authorize" claim="documented" repository="payment-platform" path="openapi.json" operation="POST /payments/{id}/authorize"/>
+    <interface id="openapi-post-payments-id-capture" claim="documented" repository="payment-platform" path="openapi.json" operation="POST /payments/{id}/capture"/>
+    <interface id="openapi-post-payments-id-refund" claim="documented" repository="payment-platform" path="openapi.json" operation="POST /payments/{id}/refund"/>
+    <test id="test-payments-an-approved-card-authorizes-the-payment" claim="unverified" repository="payment-platform" path="test/payments.test.ts">
+      <test>
+        <name>an approved card authorizes the payment</name>
+      </test>
+    </test>
+    <test id="test-payments-a-declined-card-fails-the-payment" claim="unverified" repository="payment-platform" path="test/payments.test.ts">
+      <test>
+        <name>a declined card fails the payment</name>
+      </test>
+    </test>
+    <test id="test-payments-a-card-without-the-balance-fails-the-payment" claim="unverified" repository="payment-platform" path="test/payments.test.ts">
+      <test>
+        <name>a card without the balance fails the payment</name>
+      </test>
+    </test>
+    <test id="test-payments-a-payment-is-authorized-once" claim="unverified" repository="payment-platform" path="test/payments.test.ts">
+      <test>
+        <name>a payment is authorized once</name>
+      </test>
+    </test>
+    <test id="test-payments-a-capture-takes-at-most-the-authorized-amount" claim="unverified" repository="payment-platform" path="test/payments.test.ts">
+      <test>
+        <name>a capture takes at most the authorized amount</name>
+      </test>
+    </test>
+    <test id="test-payments-a-captured-payment-cannot-be-captured-again" claim="unverified" repository="payment-platform" path="test/payments.test.ts">
+      <test>
+        <name>a captured payment cannot be captured again</name>
+      </test>
+    </test>
+    <test id="test-payments-refunds-add-up-to-at-most-the-captured-amount" claim="unverified" repository="payment-platform" path="test/payments.test.ts">
+      <test>
+        <name>refunds add up to at most the captured amount</name>
+      </test>
+    </test>
+    <test id="test-payments-a-payment-that-failed-can-be-neither-captured-nor-refunded" claim="unverified" repository="payment-platform" path="test/payments.test.ts">
+      <test>
+        <name>a payment that failed can be neither captured nor refunded</name>
+      </test>
+    </test>
+    <test id="test-payments-a-payment-that-is-not-authorized-cannot-be-captured" claim="unverified" repository="payment-platform" path="test/payments.test.ts">
+      <test>
+        <name>a payment that is not authorized cannot be captured</name>
+      </test>
+    </test>
+    <test id="test-payments-a-payment-is-created-for-a-whole-positive-amount-in-an" claim="unverified" repository="payment-platform" path="test/payments.test.ts">
+      <test>
+        <name>a payment is created for a whole, positive amount in an accepted currency</name>
+      </test>
+    </test>
+    <test id="test-payments-an-amount-that-is-not-a-whole-number-of-cents-is-refused" claim="unverified" repository="payment-platform" path="test/payments.test.ts">
+      <test>
+        <name>an amount that is not a whole number of cents is refused</name>
+      </test>
+    </test>
+    <test id="test-payments-a-currency-the-platform-does-not-accept-is-refused" claim="unverified" repository="payment-platform" path="test/payments.test.ts">
+      <test>
+        <name>a currency the platform does not accept is refused</name>
+      </test>
+    </test>
+    <test id="test-openapi-the-server-answers-every-operation-the-interface" claim="unverified" repository="payment-platform" path="test/openapi.test.ts">
+      <test>
+        <name>the server answers every operation the interface description lists, and no other</name>
+      </test>
+    </test>
+    <source id="src-payments-payment" claim="unverified" repository="payment-platform" path="src/payments.ts" symbol="Payment" lines="14, 27"/>
+    <source id="src-money-money-2" claim="unverified" repository="payment-platform" path="src/money.ts" symbol="Money" lines="13, 16"/>
+  </evidence>
+  <model>
+    <entities>
+      <entity id="sign-request" title="signRequest" evidence="src-config-sign-request"/>
+      <entity id="ask-issuer" title="askIssuer" evidence="src-issuer-ask-issuer"/>
+      <entity id="money-error" title="MoneyError" evidence="src-money-money-error"/>
+      <entity id="check-amount" title="checkAmount" evidence="src-money-check-amount"/>
+      <entity id="check-currency" title="checkCurrency" evidence="src-money-check-currency"/>
+      <entity id="money" title="money" evidence="src-money-money"/>
+      <entity id="payment-error" title="PaymentError" evidence="src-payments-payment-error"/>
+      <entity id="create-payment" title="createPayment" evidence="src-payments-create-payment openapi-post-payments test-payments-a-payment-is-created-for-a-whole-positive-amount-in-an test-payments-an-amount-that-is-not-a-whole-number-of-cents-is-refused test-payments-a-currency-the-platform-does-not-accept-is-refused test-payments-an-approved-card-authorizes-the-payment test-payments-a-declined-card-fails-the-payment test-payments-a-card-without-the-balance-fails-the-payment test-payments-a-payment-is-authorized-once test-payments-a-capture-takes-at-most-the-authorized-amount test-payments-a-payment-that-is-not-authorized-cannot-be-captured test-payments-a-captured-payment-cannot-be-captured-again test-payments-refunds-add-up-to-at-most-the-captured-amount test-payments-a-payment-that-failed-can-be-neither-captured-nor-refunded"/>
+      <entity id="authorize-payment" title="authorizePayment" evidence="src-payments-authorize-payment openapi-post-payments-id-authorize test-payments-an-approved-card-authorizes-the-payment test-payments-a-declined-card-fails-the-payment test-payments-a-card-without-the-balance-fails-the-payment test-payments-a-payment-is-authorized-once test-payments-a-capture-takes-at-most-the-authorized-amount test-payments-a-captured-payment-cannot-be-captured-again test-payments-refunds-add-up-to-at-most-the-captured-amount test-payments-a-payment-that-failed-can-be-neither-captured-nor-refunded"/>
+      <entity id="capture-payment" title="capturePayment" evidence="src-payments-capture-payment openapi-post-payments-id-capture test-payments-a-capture-takes-at-most-the-authorized-amount test-payments-a-payment-that-is-not-authorized-cannot-be-captured test-payments-a-captured-payment-cannot-be-captured-again test-payments-refunds-add-up-to-at-most-the-captured-amount test-payments-a-payment-that-failed-can-be-neither-captured-nor-refunded"/>
+      <entity id="refund-payment" title="refundPayment" evidence="src-payments-refund-payment openapi-post-payments-id-refund test-payments-refunds-add-up-to-at-most-the-captured-amount test-payments-a-payment-that-failed-can-be-neither-captured-nor-refunded"/>
+      <entity id="create-payment-server" title="createPaymentServer" evidence="src-server-create-payment-server"/>
+      <entity id="route" title="route" evidence="src-server-route test-openapi-the-server-answers-every-operation-the-interface"/>
+      <entity id="payment-store" title="PaymentStore" evidence="src-store-payment-store src-store-payment-store-next-id src-store-payment-store-save src-store-payment-store-find test-openapi-the-server-answers-every-operation-the-interface"/>
+      <entity id="get-payment" title="GET /payments/{id}" evidence="openapi-get-payments-id"/>
+      <entity id="module-src-config" title="src/config.ts" evidence="src-config-sign-request"/>
+      <entity id="module-src-issuer" title="src/issuer.ts" evidence="src-issuer-ask-issuer"/>
+      <entity id="module-src-main" title="src/main.ts"/>
+      <entity id="module-src-money" title="src/money.ts" evidence="src-money-money-error"/>
+      <entity id="module-src-payments" title="src/payments.ts" evidence="src-payments-payment-error"/>
+      <entity id="module-src-server" title="src/server.ts" evidence="src-server-create-payment-server"/>
+      <entity id="module-src-store" title="src/store.ts" evidence="src-store-payment-store"/>
+      <entity id="payment-record" title="Payment" evidence="src-payments-payment"/>
+      <entity id="money-record" title="Money" evidence="src-money-money-2"/>
+      <entity id="payment-status-created" title="created" evidence="src-payments-create-payment"/>
+      <entity id="payment-status-failed" title="failed" evidence="src-payments-authorize-payment"/>
+      <entity id="payment-status-authorized" title="authorized" evidence="src-payments-authorize-payment"/>
+      <entity id="payment-status-captured" title="captured" evidence="src-payments-capture-payment src-payments-refund-payment"/>
+      <entity id="payment-status-refunded" title="refunded" evidence="src-payments-refund-payment"/>
+    </entities>
+    <relations>
+      <relation id="ask-issuer-calls-sign-request" from="ask-issuer" to="sign-request" label="calls" evidence="src-issuer-ask-issuer"/>
+      <relation id="check-amount-calls-money-error" from="check-amount" to="money-error" label="calls" evidence="src-money-check-amount"/>
+      <relation id="check-currency-calls-money-error" from="check-currency" to="money-error" label="calls" evidence="src-money-check-currency"/>
+      <relation id="money-calls-check-amount" from="money" to="check-amount" label="calls" evidence="src-money-money"/>
+      <relation id="money-calls-check-currency" from="money" to="check-currency" label="calls" evidence="src-money-money"/>
+      <relation id="authorize-payment-calls-ask-issuer" from="authorize-payment" to="ask-issuer" label="calls" evidence="src-payments-authorize-payment"/>
+      <relation id="authorize-payment-calls-payment-error" from="authorize-payment" to="payment-error" label="calls" evidence="src-payments-authorize-payment"/>
+      <relation id="capture-payment-calls-check-amount" from="capture-payment" to="check-amount" label="calls" evidence="src-payments-capture-payment"/>
+      <relation id="capture-payment-calls-payment-error" from="capture-payment" to="payment-error" label="calls" evidence="src-payments-capture-payment"/>
+      <relation id="create-payment-calls-money" from="create-payment" to="money" label="calls" evidence="src-payments-create-payment"/>
+      <relation id="refund-payment-calls-check-amount" from="refund-payment" to="check-amount" label="calls" evidence="src-payments-refund-payment"/>
+      <relation id="refund-payment-calls-payment-error" from="refund-payment" to="payment-error" label="calls" evidence="src-payments-refund-payment"/>
+      <relation id="create-payment-server-calls-route" from="create-payment-server" to="route" label="calls" evidence="src-server-create-payment-server"/>
+      <relation id="create-payment-server-calls-payment-store" from="create-payment-server" to="payment-store" label="calls" evidence="src-server-create-payment-server"/>
+      <relation id="route-calls-authorize-payment" from="route" to="authorize-payment" label="calls" evidence="src-server-route"/>
+      <relation id="route-calls-capture-payment" from="route" to="capture-payment" label="calls" evidence="src-server-route"/>
+      <relation id="route-calls-create-payment" from="route" to="create-payment" label="calls" evidence="src-server-route"/>
+      <relation id="route-calls-refund-payment" from="route" to="refund-payment" label="calls" evidence="src-server-route"/>
+      <relation id="src-issuer-calls-src-config" from="module-src-issuer" to="module-src-config" label="calls" evidence="src-issuer-ask-issuer"/>
+      <relation id="src-payments-calls-src-issuer" from="module-src-payments" to="module-src-issuer" label="calls" evidence="src-payments-authorize-payment"/>
+      <relation id="src-payments-calls-src-money" from="module-src-payments" to="module-src-money" label="calls" evidence="src-payments-create-payment"/>
+      <relation id="src-server-calls-src-payments" from="module-src-server" to="module-src-payments" label="calls" evidence="src-server-route"/>
+      <relation id="src-server-calls-src-store" from="module-src-server" to="module-src-store" label="calls" evidence="src-server-create-payment-server"/>
+      <relation id="payment-holds-money" from="payment-record" to="money-record" label="money" evidence="src-payments-payment"/>
+      <relation id="payment-status-authorized-to-captured" from="payment-status-authorized" to="payment-status-captured" label="capture" evidence="src-payments-capture-payment"/>
+      <relation id="payment-status-captured-to-refunded" from="payment-status-captured" to="payment-status-refunded" label="refund" evidence="src-payments-refund-payment"/>
+      <relation id="payment-status-created-to-authorized" from="payment-status-created" to="payment-status-authorized" label="authorize" evidence="src-payments-authorize-payment"/>
+      <relation id="payment-status-created-to-failed" from="payment-status-created" to="payment-status-failed" label="authorize" evidence="src-payments-authorize-payment"/>
+    </relations>
+  </model>
+  <views>
+    <canvas id="code" size="1920, 1080" layout="right">
+      <appearances>
+        <appearance entity="sign-request" shape="rectangle" text="signRequest"/>
+        <appearance entity="ask-issuer" shape="rectangle" text="askIssuer"/>
+        <appearance entity="money-error" shape="rectangle" text="MoneyError"/>
+        <appearance entity="check-amount" shape="rectangle" text="checkAmount"/>
+        <appearance entity="check-currency" shape="rectangle" text="checkCurrency"/>
+        <appearance entity="money" shape="rectangle" text="money"/>
+        <appearance entity="payment-error" shape="rectangle" text="PaymentError"/>
+        <appearance entity="create-payment" shape="rectangle" text="createPayment"/>
+        <appearance entity="authorize-payment" shape="rectangle" text="authorizePayment"/>
+        <appearance entity="capture-payment" shape="rectangle" text="capturePayment"/>
+        <appearance entity="refund-payment" shape="rectangle" text="refundPayment"/>
+        <appearance entity="create-payment-server" shape="rectangle" text="createPaymentServer"/>
+        <appearance entity="route" shape="rectangle" text="route"/>
+        <appearance entity="payment-store" shape="rectangle" text="PaymentStore"/>
+        <appearance entity="get-payment" shape="rectangle" text="GET /payments/{id}"/>
+        <appearance relation="ask-issuer-calls-sign-request"/>
+        <appearance relation="check-amount-calls-money-error"/>
+        <appearance relation="check-currency-calls-money-error"/>
+        <appearance relation="money-calls-check-amount"/>
+        <appearance relation="money-calls-check-currency"/>
+        <appearance relation="authorize-payment-calls-ask-issuer"/>
+        <appearance relation="authorize-payment-calls-payment-error"/>
+        <appearance relation="capture-payment-calls-check-amount"/>
+        <appearance relation="capture-payment-calls-payment-error"/>
+        <appearance relation="create-payment-calls-money"/>
+        <appearance relation="refund-payment-calls-check-amount"/>
+        <appearance relation="refund-payment-calls-payment-error"/>
+        <appearance relation="create-payment-server-calls-route"/>
+        <appearance relation="create-payment-server-calls-payment-store"/>
+        <appearance relation="route-calls-authorize-payment"/>
+        <appearance relation="route-calls-capture-payment"/>
+        <appearance relation="route-calls-create-payment"/>
+        <appearance relation="route-calls-refund-payment"/>
+      </appearances>
+    </canvas>
+    <canvas id="map" size="1920, 1080" layout="right">
+      <appearances>
+        <appearance entity="module-src-config" shape="rectangle" text="src/config.ts"/>
+        <appearance entity="module-src-issuer" shape="rectangle" text="src/issuer.ts"/>
+        <appearance entity="module-src-main" shape="rectangle" text="src/main.ts"/>
+        <appearance entity="module-src-money" shape="rectangle" text="src/money.ts"/>
+        <appearance entity="module-src-payments" shape="rectangle" text="src/payments.ts"/>
+        <appearance entity="module-src-server" shape="rectangle" text="src/server.ts"/>
+        <appearance entity="module-src-store" shape="rectangle" text="src/store.ts"/>
+        <appearance relation="src-issuer-calls-src-config"/>
+        <appearance relation="src-payments-calls-src-issuer"/>
+        <appearance relation="src-payments-calls-src-money"/>
+        <appearance relation="src-server-calls-src-payments"/>
+        <appearance relation="src-server-calls-src-store"/>
+      </appearances>
+    </canvas>
+    <canvas id="record-payment" size="1920, 1080" layout="right">
+      <appearances>
+        <appearance entity="payment-record" shape="rectangle" text="Payment: id, status, money, captured, refunded"/>
+        <appearance entity="money-record" shape="rectangle" text="Money: amount, currency"/>
+        <appearance relation="payment-holds-money"/>
+      </appearances>
+    </canvas>
+    <canvas id="states-payment-status" size="1920, 1080" layout="right">
+      <appearances>
+        <appearance entity="payment-status-created" shape="rectangle" text="created"/>
+        <appearance entity="payment-status-failed" shape="rectangle" text="failed"/>
+        <appearance entity="payment-status-authorized" shape="rectangle" text="authorized"/>
+        <appearance entity="payment-status-captured" shape="rectangle" text="captured"/>
+        <appearance entity="payment-status-refunded" shape="rectangle" text="refunded"/>
+        <appearance relation="payment-status-authorized-to-captured"/>
+        <appearance relation="payment-status-captured-to-refunded"/>
+        <appearance relation="payment-status-created-to-authorized"/>
+        <appearance relation="payment-status-created-to-failed"/>
+      </appearances>
+    </canvas>
+    <mermaid id="every-request" source="generated/payment-platform/every-request.mmd">
+      <appearances>
+        <appearance entity="module-src-server" node="m_src_server_ts"/>
+      </appearances>
+    </mermaid>
+    <mermaid id="sequence-create-payment" source="generated/payment-platform/sequence-create-payment.mmd">
+      <appearances>
+        <appearance entity="module-src-server" node="m_src_server_ts"/>
+        <appearance entity="module-src-store" node="m_src_store_ts"/>
+        <appearance entity="module-src-payments" node="m_src_payments_ts"/>
+        <appearance entity="module-src-money" node="m_src_money_ts"/>
+        <appearance relation="src-server-calls-src-store" edge="m_src_server_ts>m_src_store_ts#1"/>
+        <appearance relation="src-server-calls-src-payments" edge="m_src_server_ts>m_src_payments_ts"/>
+        <appearance relation="src-payments-calls-src-money" edge="m_src_payments_ts>m_src_money_ts"/>
+      </appearances>
+    </mermaid>
+    <mermaid id="sequence-authorize" source="generated/payment-platform/sequence-authorize.mmd">
+      <appearances>
+        <appearance entity="module-src-server" node="m_src_server_ts"/>
+        <appearance entity="module-src-store" node="m_src_store_ts"/>
+        <appearance entity="module-src-payments" node="m_src_payments_ts"/>
+        <appearance entity="module-src-issuer" node="m_src_issuer_ts"/>
+        <appearance entity="module-src-config" node="m_src_config_ts"/>
+        <appearance relation="src-server-calls-src-store" edge="m_src_server_ts>m_src_store_ts#1"/>
+        <appearance relation="src-server-calls-src-payments" edge="m_src_server_ts>m_src_payments_ts"/>
+        <appearance relation="src-payments-calls-src-issuer" edge="m_src_payments_ts>m_src_issuer_ts"/>
+        <appearance relation="src-issuer-calls-src-config" edge="m_src_issuer_ts>m_src_config_ts"/>
+      </appearances>
+    </mermaid>
+    <mermaid id="sequence-capture" source="generated/payment-platform/sequence-capture.mmd">
+      <appearances>
+        <appearance entity="module-src-server" node="m_src_server_ts"/>
+        <appearance entity="module-src-store" node="m_src_store_ts"/>
+        <appearance entity="module-src-payments" node="m_src_payments_ts"/>
+        <appearance relation="src-server-calls-src-store" edge="m_src_server_ts>m_src_store_ts#1"/>
+        <appearance relation="src-server-calls-src-payments" edge="m_src_server_ts>m_src_payments_ts"/>
+      </appearances>
+    </mermaid>
+    <mermaid id="sequence-refund" source="generated/payment-platform/sequence-refund.mmd">
+      <appearances>
+        <appearance entity="module-src-server" node="m_src_server_ts"/>
+        <appearance entity="module-src-store" node="m_src_store_ts"/>
+        <appearance entity="module-src-payments" node="m_src_payments_ts"/>
+        <appearance relation="src-server-calls-src-store" edge="m_src_server_ts>m_src_store_ts#1"/>
+        <appearance relation="src-server-calls-src-payments" edge="m_src_server_ts>m_src_payments_ts"/>
+      </appearances>
+    </mermaid>
+    <mermaid id="decision-authorize" source="generated/payment-platform/decision-authorize.mmd">
+      <appearances>
+        <appearance entity="payment-status-failed" node="s_payment_status_failed"/>
+        <appearance entity="payment-status-authorized" node="s_payment_status_authorized"/>
+      </appearances>
+    </mermaid>
+    <mermaid id="decision-capture" source="generated/payment-platform/decision-capture.mmd">
+      <appearances>
+        <appearance entity="payment-status-captured" node="s_payment_status_captured"/>
+      </appearances>
+    </mermaid>
+    <mermaid id="decision-refund" source="generated/payment-platform/decision-refund.mmd">
+      <appearances>
+        <appearance entity="payment-status-refunded" node="s_payment_status_refunded"/>
+        <appearance entity="payment-status-captured" node="s_payment_status_captured"/>
+      </appearances>
+    </mermaid>
+    <canvas id="card-opening" size="1920, 1080">
+      <appearances>
+        <appearance id="card-opening-line-0" shape="text" at="80, 285" size="1760, 120" text="payment-platform flows" font-size="54"/>
+        <appearance id="card-opening-line-1" shape="text" at="80, 415" size="1760, 120" text="Walkthrough at revision 076d833" font-size="36"/>
+        <appearance id="card-opening-line-2" shape="text" at="80, 545" size="1760, 120" text="Analyzers read 14 of 15 files" font-size="36"/>
+        <appearance id="card-opening-line-3" shape="text" at="80, 675" size="1760, 120" text="Payment (5)" font-size="36"/>
+      </appearances>
+    </canvas>
+    <canvas id="card-other-operations" size="1920, 1080">
+      <appearances>
+        <appearance id="card-other-operations-line-0" shape="text" at="80, 415" size="1760, 120" text="Other operations" font-size="54"/>
+        <appearance id="card-other-operations-line-1" shape="text" at="80, 545" size="1760, 120" text="getPayment" font-size="36"/>
+      </appearances>
+    </canvas>
+    <canvas id="card-evidence" size="1920, 1080">
+      <appearances>
+        <appearance id="card-evidence-line-0" shape="text" at="80, 220" size="1760, 120" text="What the story rests on" font-size="54"/>
+        <appearance id="card-evidence-line-1" shape="text" at="80, 350" size="1760, 120" text="0 gaps in calls, 0 unmatched operations, 0 inferred matches" font-size="36"/>
+        <appearance id="card-evidence-line-2" shape="text" at="80, 480" size="1760, 120" text="1 embedded script outside the analysis" font-size="36"/>
+        <appearance id="card-evidence-line-3" shape="text" at="80, 610" size="1760, 120" text="Unread files (Configuration (1))" font-size="36"/>
+        <appearance id="card-evidence-line-4" shape="text" at="80, 740" size="1760, 120" text="Select a module to inspect its source. Discovery does not run the code." font-size="30"/>
+      </appearances>
+    </canvas>
+  </views>
+  <stories>
+    <story id="flows" title="payment-platform flows">
+      <objectives>
+        <objective id="follow-group-1">
+          <statement>Follow the operations for Payment.</statement>
+        </objective>
+      </objectives>
+      <scenes>
+        <scene id="show-opening" title="payment-platform flows" view="card-opening" covers="follow-group-1">
+          <actions>
+            <reveal target="card-opening-line-0 card-opening-line-1 card-opening-line-2 card-opening-line-3"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-map" title="Modules and calls" view="map" covers="follow-group-1">
+          <actions>
+            <reveal target="module-src-config module-src-issuer module-src-main module-src-money module-src-payments module-src-server module-src-store"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-map-part-2" title="Modules and calls" view="map" covers="follow-group-1">
+          <actions>
+            <reveal target="src-issuer-calls-src-config src-payments-calls-src-issuer src-payments-calls-src-money src-server-calls-src-payments src-server-calls-src-store"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-record-payment" title="The payment record" view="record-payment" covers="follow-group-1">
+          <actions>
+            <reveal target="payment-record money-record payment-holds-money"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-states-payment-status" title="Changes to payment status" view="states-payment-status" covers="follow-group-1">
+          <actions>
+            <reveal target="payment-status-created payment-status-failed payment-status-authorized payment-status-captured payment-status-refunded payment-status-authorized-to-captured payment-status-captured-to-refunded"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-states-payment-status-part-2" title="Changes to payment status" view="states-payment-status" covers="follow-group-1">
+          <actions>
+            <reveal target="payment-status-created-to-authorized payment-status-created-to-failed"/>
+            <wait duration="2s"/>
+          </actions>
+          <choices>
+            <choice label="Continue" scene="show-every-request"/>
+            <choice label="Follow capture" scene="show-sequence-capture"/>
+            <choice label="Follow refund" scene="show-sequence-refund"/>
+          </choices>
+        </scene>
+        <scene id="show-sequence-capture" title="Follow capture" view="sequence-capture" covers="follow-group-1" next="show-every-request">
+          <actions>
+            <reveal target="module-src-server module-src-store module-src-payments src-server-calls-src-store src-server-calls-src-payments"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-sequence-refund" title="Follow refund" view="sequence-refund" covers="follow-group-1" next="show-every-request">
+          <actions>
+            <reveal target="module-src-server module-src-store module-src-payments src-server-calls-src-store src-server-calls-src-payments"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-every-request" title="What every request shares" view="every-request" covers="follow-group-1">
+          <actions>
+            <reveal target="module-src-server"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-sequence-create-payment" title="Follow createPayment" covers="follow-group-1">
+          <actions>
+            <transition to="sequence-create-payment" effect="morph" duration="600ms"/>
+            <reveal target="module-src-server module-src-store module-src-payments module-src-money src-server-calls-src-store src-server-calls-src-payments src-payments-calls-src-money"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-sequence-authorize" title="Follow authorize" covers="follow-group-1">
+          <actions>
+            <transition to="sequence-authorize" effect="morph" duration="600ms"/>
+            <reveal target="module-src-server module-src-store module-src-payments module-src-issuer module-src-config src-server-calls-src-store src-server-calls-src-payments src-payments-calls-src-issuer src-issuer-calls-src-config"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-decision-authorize" title="Decisions in authorize" view="decision-authorize" covers="follow-group-1">
+          <actions>
+            <reveal target="payment-status-failed payment-status-authorized"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-decision-capture" title="How capture differs from authorize" view="decision-capture" covers="follow-group-1">
+          <actions>
+            <reveal target="payment-status-captured"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-decision-refund" title="How refund differs from authorize" view="decision-refund" covers="follow-group-1">
+          <actions>
+            <reveal target="payment-status-refunded payment-status-captured"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-other-operations" title="Other operations" view="card-other-operations" covers="follow-group-1">
+          <actions>
+            <reveal target="card-other-operations-line-0 card-other-operations-line-1"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+        <scene id="show-evidence" title="What the story rests on" view="card-evidence" covers="follow-group-1">
+          <actions>
+            <reveal target="card-evidence-line-0 card-evidence-line-1 card-evidence-line-2 card-evidence-line-3 card-evidence-line-4"/>
+            <wait duration="2s"/>
+          </actions>
+        </scene>
+      </scenes>
+    </story>
+  </stories>
+</lcl>

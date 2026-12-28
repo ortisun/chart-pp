@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/team.css">
+  <title>Teams · chart++</title>
+</head>
+<body>
+  <div class="teams-app" id="app">
+    <header class="team-topbar">
+      <a class="team-brand" href="/" aria-label="chart++ teams home"><span aria-hidden="true">◫</span> chart++</a>
+      <label class="team-workspace-picker">Workspace
+        <select id="workspace-select" aria-label="Choose workspace"></select>
+      </label>
+      <button class="team-quiet" id="new-workspace" type="button">New workspace</button>
+      <span class="team-connection" id="connection-state" data-state="loading">Connecting</span>
+      <span class="team-identity" id="identity"></span>
+    </header>
+
+    <main class="team-main" id="main" hidden>
+      <nav class="team-mobile-nav" aria-label="Workspace panels">
+        <button type="button" aria-pressed="false" data-mobile-panel="stories">Stories</button>
+        <button type="button" aria-pressed="true" data-mobile-panel="canvas">Story</button>
+        <button type="button" aria-pressed="false" data-mobile-panel="details">Details</button>
+      </nav>
+      <div class="team-grid" id="workspace-grid" data-mobile-panel="canvas">
+        <aside class="team-sidebar" aria-labelledby="stories-heading">
+          <div class="team-panel-heading">
+            <div><p class="team-eyebrow" id="workspace-role">Workspace</p><h1 id="workspace-title">Stories</h1></div>
+            <button class="team-icon" id="new-story" type="button" aria-label="Add a story" title="Add a story">+</button>
+          </div>
+          <ul class="team-story-list" id="stories"></ul>
+          <div class="team-empty" id="stories-empty" hidden>
+            <strong>No shared story yet</strong>
+            <span>Add an XML story to start a review.</span>
+          </div>
+          <section class="team-sidebar-section" aria-labelledby="online-heading">
+            <h2 id="online-heading">Here now <span id="presence-count">0</span></h2>
+            <ul class="team-presence" id="presence"></ul>
+          </section>
+        </aside>
+
+        <section class="team-canvas" aria-labelledby="story-title">
+          <header class="team-storybar">
+            <div>
+              <p class="team-eyebrow" id="story-revision">Choose a story</p>
+              <h2 id="story-title">Shared story</h2>
+            </div>
+            <div class="team-story-actions">
+              <label>Scene <select id="scene-select" disabled></select></label>
+              <label class="team-check"><input id="follow-presenter" type="checkbox"> Follow presenter</label>
+              <button class="team-quiet" id="present" type="button" aria-pressed="false" disabled>Present</button>
+              <button class="team-quiet" id="history" type="button" disabled>History</button>
+            </div>
+          </header>
+          <div class="team-tabs" aria-label="Story view" role="tablist">
+            <button type="button" id="preview-tab" role="tab" aria-controls="preview-panel" aria-selected="true">Preview</button>
+            <button type="button" id="source-tab" role="tab" aria-controls="source-panel" aria-selected="false" tabindex="-1">Source</button>
+          </div>
+          <div class="team-preview" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab">
+            <iframe id="story-frame" title="Shared story preview" sandbox="allow-scripts"></iframe>
+            <div class="team-stage-empty" id="stage-empty">
+              <span aria-hidden="true">◇</span>
+              <strong>Choose a shared story</strong>
+              <p>Its current scene will play here without access to this page.</p>
+            </div>
+          </div>
+          <div id="source-panel" role="tabpanel" aria-labelledby="source-tab" hidden>
+            <form class="team-source" id="source-form">
+              <div class="team-field-row">
+                <label>Title <input id="source-title" maxlength="160" required></label>
+                <span class="team-save-state" id="save-state">Saved</span>
+              </div>
+              <label class="team-code-label">XML source
+                <textarea id="source-text" spellcheck="false" aria-describedby="source-help"></textarea>
+              </label>
+              <p class="team-help" id="source-help">Saving checks the revision first. A conflict keeps your text in this editor.</p>
+              <div class="team-form-actions">
+                <button class="team-primary" type="submit">Save changes</button>
+                <button class="team-quiet" id="download-source" type="button">Download source</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <aside class="team-details" aria-label="Workspace details">
+          <div class="team-detail-tabs" aria-label="Details" role="tablist">
+            <button type="button" id="detail-tab-review" role="tab" aria-controls="detail-review" aria-selected="true" data-detail="review">Review <span id="comment-count">0</span></button>
+            <button type="button" id="detail-tab-team" role="tab" aria-controls="detail-team" aria-selected="false" data-detail="team" tabindex="-1">Team</button>
+            <button type="button" id="detail-tab-sources" role="tab" aria-controls="detail-sources" aria-selected="false" data-detail="sources" tabindex="-1">Sources</button>
+            <button type="button" id="detail-tab-registry" role="tab" aria-controls="detail-registry" aria-selected="false" data-detail="registry" tabindex="-1">Registry</button>
+            <button type="button" id="detail-tab-traces" role="tab" aria-controls="detail-traces" aria-selected="false" data-detail="traces" tabindex="-1">Traces</button>
+          </div>
+
+          <section class="team-detail-panel" id="detail-review" role="tabpanel" aria-labelledby="detail-tab-review">
+            <h2 id="review-heading">Review this scene</h2>
+            <form id="comment-form">
+              <label>Comment <textarea id="comment-text" maxlength="4000" placeholder="Ask a question or leave a precise note"></textarea></label>
+              <button class="team-primary" type="submit">Add comment</button>
+            </form>
+            <ul class="team-comments" id="comments"></ul>
+          </section>
+
+          <section class="team-detail-panel" id="detail-team" role="tabpanel" aria-labelledby="detail-tab-team" hidden>
+            <h2 id="team-heading">People and permissions</h2>
+            <ul class="team-people" id="members"></ul>
+            <form class="team-inline-form" id="member-form">
+              <label>Email or user <input id="member-user" type="text" autocomplete="off" required></label>
+              <label>Role <select id="member-role"><option value="editor">Editor</option><option value="viewer">Viewer</option><option value="remove">Remove</option></select></label>
+              <button class="team-primary" type="submit">Update member</button>
+            </form>
+            <details id="audit-section"><summary>Recent workspace activity</summary><ol class="team-audit" id="audit"></ol></details>
+          </section>
+
+          <section class="team-detail-panel" id="detail-sources" role="tabpanel" aria-labelledby="detail-tab-sources" hidden>
+            <h2 id="sources-heading">Repository revisions</h2>
+            <p class="team-help">A story can cite several repositories at exact revisions.</p>
+            <ul class="team-records" id="repositories"></ul>
+            <form class="team-inline-form" id="repository-form">
+              <label>Name <input id="repository-name" required maxlength="120"></label>
+              <label>HTTPS URL <input id="repository-url" type="url" required pattern="https://.*"></label>
+              <label>Revision <input id="repository-revision" required maxlength="100"></label>
+              <button class="team-primary" type="submit">Add repository</button>
+            </form>
+          </section>
+
+          <section class="team-detail-panel" id="detail-registry" role="tabpanel" aria-labelledby="detail-tab-registry" hidden>
+            <h2 id="registry-heading">Libraries</h2>
+            <ul class="team-records" id="libraries"></ul>
+            <form class="team-inline-form" id="library-form">
+              <label>Name <input id="library-name" required maxlength="120"></label>
+              <label>Version <input id="library-version" required pattern="[0-9]+\.[0-9]+\.[0-9]+"></label>
+              <label>Visibility <select id="library-visibility"><option value="private">Private</option><option value="community">Community</option></select></label>
+              <label>Library JSON <textarea id="library-content" spellcheck="false" required>{}</textarea></label>
+              <button class="team-primary" type="submit">Publish version</button>
+            </form>
+            <output class="team-json-output" id="library-output" aria-live="polite"></output>
+          </section>
+
+          <section class="team-detail-panel" id="detail-traces" role="tabpanel" aria-labelledby="detail-tab-traces" hidden>
+            <h2 id="traces-heading">Observed traces</h2>
+            <p class="team-help">Import OTLP JSON. Partial and failed spans stay visibly marked.</p>
+            <div id="traces"></div>
+            <form class="team-inline-form" id="trace-form">
+              <label>OTLP JSON <textarea id="trace-content" spellcheck="false" required>{"resourceSpans":[]}</textarea></label>
+              <button class="team-primary" type="submit">Import trace</button>
+            </form>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <dialog id="auth-dialog" aria-labelledby="auth-heading">
+      <form method="dialog" id="auth-form">
+        <p class="team-eyebrow">Private server</p>
+        <h2 id="auth-heading">Sign in with a token</h2>
+        <p>The server did not receive a single sign-on session. Paste a bearer token. It stays only in this tab's memory.</p>
+        <label>Bearer token <input id="auth-token" type="password" autocomplete="off" required></label>
+        <div class="team-form-actions"><button class="team-primary" value="submit">Continue</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="workspace-dialog" aria-labelledby="workspace-dialog-heading">
+      <form method="dialog" id="workspace-form">
+        <h2 id="workspace-dialog-heading">Create a workspace</h2>
+        <label>Name <input id="workspace-name" maxlength="120" required></label>
+        <div class="team-form-actions"><button class="team-quiet" value="cancel">Cancel</button><button class="team-primary" value="submit">Create workspace</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="story-dialog" aria-labelledby="story-dialog-heading">
+      <form method="dialog" id="new-story-form">
+        <h2 id="story-dialog-heading">Add a shared story</h2>
+        <label>Title <input id="new-story-title" maxlength="160" required></label>
+        <label>XML source <textarea id="new-story-source" spellcheck="false" required></textarea></label>
+        <div class="team-form-actions"><button class="team-quiet" value="cancel">Cancel</button><button class="team-primary" value="submit">Add story</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="history-dialog" aria-labelledby="history-heading">
+      <form method="dialog" id="history-form">
+        <h2 id="history-heading">Story history</h2>
+        <div class="team-history-layout"><ol id="versions"></ol><label>Source at this revision<textarea id="history-source" readonly></textarea></label></div>
+        <p class="team-help" id="history-help">Choose a revision to inspect it. Restoring creates another revision.</p>
+        <div class="team-form-actions"><button class="team-quiet" value="cancel">Close</button><button class="team-primary" id="restore-version" value="restore" disabled>Restore this revision</button></div>
+      </form>
+    </dialog>
+
+    <div class="team-notice" id="notice" role="status" aria-live="polite" hidden></div>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

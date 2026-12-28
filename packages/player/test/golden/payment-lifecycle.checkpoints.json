@@ -1,0 +1,2276 @@
+[
+ {
+  "checkpoint": "pay at 4500 ms (pay)",
+  "frame": {
+   "view": "containers",
+   "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 1920,
+    "height": 1080
+   },
+   "background": null,
+   "nodes": [
+    {
+     "key": "containers/boundary",
+     "shape": "text",
+     "x": 190,
+     "y": 145,
+     "width": 1540,
+     "height": 90,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "One click sends three requests",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "fontSize": 48
+    },
+    {
+     "key": "checkout-client",
+     "shape": "rectangle",
+     "x": 180,
+     "y": 450,
+     "width": 540,
+     "height": 180,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "Checkout (browser)",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": "pale-blue",
+     "stroke": null,
+     "strokeWidth": null
+    },
+    {
+     "key": "module-src-server",
+     "shape": "rectangle",
+     "x": 1200,
+     "y": 450,
+     "width": 540,
+     "height": 180,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "Payment API (Node.js)",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": "pale-teal",
+     "stroke": null,
+     "strokeWidth": null
+    },
+    {
+     "key": "containers/caption",
+     "shape": "text",
+     "x": 150,
+     "y": 825,
+     "width": 1620,
+     "height": 90,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "Select Checkout to inspect the captured Pay button and its requests.",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "fontSize": 32
+    },
+    {
+     "key": "submits",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       720,
+       540
+      ],
+      [
+       1194,
+       540
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "HTTP",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null
+    }
+   ],
+   "marks": []
+  }
+ },
+ {
+  "checkpoint": "approval at 4500 ms (approval)",
+  "frame": {
+   "view": "process",
+   "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2144,
+    "height": 1206
+   },
+   "background": null,
+   "nodes": [
+    {
+     "key": "process/~Pay",
+     "shape": "circle",
+     "x": 101,
+     "y": 379,
+     "width": 72,
+     "height": 72,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "Pay",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "wrap": true,
+     "labelAt": [
+      137,
+      471
+     ],
+     "border": "thin",
+     "backdrop": true
+    },
+    {
+     "key": "create-payment",
+     "shape": "rounded",
+     "x": 311,
+     "y": 335,
+     "width": 300,
+     "height": 160,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "Create payment",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "wrap": true,
+     "rounding": 0.125
+    },
+    {
+     "key": "authorize-payment",
+     "shape": "rounded",
+     "x": 751,
+     "y": 335,
+     "width": 300,
+     "height": 160,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "Authorize",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "wrap": true,
+     "rounding": 0.125
+    },
+    {
+     "key": "process/~Approval",
+     "shape": "diamond",
+     "x": 1231,
+     "y": 365,
+     "width": 100,
+     "height": 100,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "Approved?",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "wrap": true,
+     "labelAt": [
+      1281,
+      485
+     ],
+     "backdrop": true
+    },
+    {
+     "key": "capture-payment",
+     "shape": "rounded",
+     "x": 1511,
+     "y": 335,
+     "width": 300,
+     "height": 160,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "Capture",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "wrap": true,
+     "rounding": 0.125
+    },
+    {
+     "key": "process/~Paid",
+     "shape": "circle",
+     "x": 1971,
+     "y": 379,
+     "width": 72,
+     "height": 72,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "Captured",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "wrap": true,
+     "labelAt": [
+      2007,
+      471
+     ],
+     "border": "thick",
+     "backdrop": true
+    },
+    {
+     "key": "payment-status-failed",
+     "shape": "circle",
+     "x": 1245,
+     "y": 759,
+     "width": 72,
+     "height": 72,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "Failed",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "wrap": true,
+     "labelAt": [
+      1281,
+      851
+     ],
+     "border": "thick"
+    },
+    {
+     "key": "process/~Flow_0",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       173,
+       415
+      ],
+      [
+       311,
+       415
+      ]
+     ],
+     "rotate": 0,
+     "labels": [],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "process/~Flow_1",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       611,
+       415
+      ],
+      [
+       751,
+       415
+      ]
+     ],
+     "rotate": 0,
+     "labels": [],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "process/~Flow_2",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1051,
+       415
+      ],
+      [
+       1231,
+       415
+      ]
+     ],
+     "rotate": 0,
+     "labels": [],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "process/~Flow_3",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1331,
+       415
+      ],
+      [
+       1511,
+       415
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "Yes",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "process/~Flow_4",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1811,
+       415
+      ],
+      [
+       1971,
+       415
+      ]
+     ],
+     "rotate": 0,
+     "labels": [],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "process/~Flow_5",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1281,
+       465
+      ],
+      [
+       1281,
+       759
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "No",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    }
+   ],
+   "marks": []
+  }
+ },
+ {
+  "checkpoint": "issuer at 4000 ms (issuer)",
+  "frame": {
+   "view": "sequence-authorize",
+   "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2240,
+    "height": 1260
+   },
+   "background": null,
+   "nodes": [
+    {
+     "key": "sequence-authorize/~request",
+     "shape": "ellipse",
+     "x": 40,
+     "y": 222,
+     "width": 360,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "POST /payments/(id)/authorize",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "lifeline": 735,
+     "backdrop": true
+    },
+    {
+     "key": "module-src-server",
+     "shape": "rectangle",
+     "x": 527,
+     "y": 222,
+     "width": 260,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "src/server.ts",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "lifeline": 735
+    },
+    {
+     "key": "module-src-store",
+     "shape": "rectangle",
+     "x": 867,
+     "y": 222,
+     "width": 240,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "src/store.ts",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "lifeline": 735
+    },
+    {
+     "key": "module-src-payments",
+     "shape": "rectangle",
+     "x": 1240,
+     "y": 222,
+     "width": 280,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "src/payments.ts",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "lifeline": 735
+    },
+    {
+     "key": "module-src-issuer",
+     "shape": "rectangle",
+     "x": 1600,
+     "y": 222,
+     "width": 260,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "src/issuer.ts",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "lifeline": 735
+    },
+    {
+     "key": "module-src-config",
+     "shape": "rectangle",
+     "x": 1940,
+     "y": 222,
+     "width": 260,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "src/config.ts",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "lifeline": 735
+    },
+    {
+     "key": "sequence-authorize/~request>m_src_server_ts",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       220,
+       372
+      ],
+      [
+       657,
+       372
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "POST /payments/(id)/authorize",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "sequence-authorize/~m_src_server_ts>m_src_server_ts#1",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       657,
+       442
+      ],
+      [
+       717,
+       442
+      ],
+      [
+       717,
+       476
+      ],
+      [
+       657,
+       476
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "route",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "src-server-calls-src-store",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       657,
+       547
+      ],
+      [
+       987,
+       547
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "PaymentStore.find",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow"
+    },
+    {
+     "key": "sequence-authorize/~m_src_server_ts>m_src_server_ts#2",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       657,
+       617
+      ],
+      [
+       717,
+       617
+      ],
+      [
+       717,
+       651
+      ],
+      [
+       657,
+       651
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "change",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "src-server-calls-src-payments",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       657,
+       722
+      ],
+      [
+       1380,
+       722
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "authorizePayment, only if payment.status is created",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow"
+    },
+    {
+     "key": "src-payments-calls-src-issuer",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1380,
+       792
+      ],
+      [
+       1730,
+       792
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "askIssuer",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow"
+    },
+    {
+     "key": "src-issuer-calls-src-config",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1730,
+       862
+      ],
+      [
+       2070,
+       862
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "signRequest",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow"
+    },
+    {
+     "key": "sequence-authorize/~m_src_server_ts>m_src_store_ts#2",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       657,
+       932
+      ],
+      [
+       987,
+       932
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "PaymentStore.save",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "sequence-authorize/~m_src_server_ts>request",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       657,
+       1002
+      ],
+      [
+       220,
+       1002
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "404, 409, 422 when refused",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "dashed",
+     "head": "arrow",
+     "backdrop": true
+    }
+   ],
+   "marks": []
+  }
+ },
+ {
+  "checkpoint": "outcome at 3500 ms (outcome)",
+  "frame": {
+   "view": "decision-authorize",
+   "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 1920,
+    "height": 1080
+   },
+   "background": null,
+   "nodes": [
+    {
+     "key": "decision-authorize/~n_start",
+     "shape": "rounded",
+     "x": 655,
+     "y": 73,
+     "width": 420,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "POST /payments/(id)/authorize",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-authorize/~g_guard_0",
+     "shape": "diamond",
+     "x": 585,
+     "y": 311,
+     "width": 560,
+     "height": 140,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "payment.status is created?",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-authorize/~r_refused_PaymentError_invalid_transition",
+     "shape": "rectangle",
+     "x": 420,
+     "y": 639,
+     "width": 420,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "refused: PaymentError invalid_transition",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-authorize/~b_branch_src_payments_ts_48_3",
+     "shape": "diamond",
+     "x": 880,
+     "y": 609,
+     "width": 440,
+     "height": 140,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "answer.approved?",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "payment-status-failed",
+     "shape": "ellipse",
+     "x": 740,
+     "y": 907,
+     "width": 320,
+     "height": 100,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "status: failed",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null
+    },
+    {
+     "key": "payment-status-authorized",
+     "shape": "ellipse",
+     "x": 1100,
+     "y": 907,
+     "width": 400,
+     "height": 100,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "status: authorized",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null
+    },
+    {
+     "key": "decision-authorize/~n_start>g_guard_0",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       865,
+       153
+      ],
+      [
+       865,
+       311
+      ]
+     ],
+     "rotate": 0,
+     "labels": [],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-authorize/~g_guard_0>r_refused_PaymentError_invalid_transition",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       771,
+       451
+      ],
+      [
+       771,
+       639
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "no",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-authorize/~g_guard_0>b_branch_src_payments_ts_48_3",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       958,
+       451
+      ],
+      [
+       958,
+       609
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "yes",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-authorize/~b_branch_src_payments_ts_48_3>s_payment_status_failed",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1026,
+       749
+      ],
+      [
+       1026,
+       907
+      ]
+     ],
+     "rotate": 0,
+     "labels": [],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-authorize/~b_branch_src_payments_ts_48_3>s_payment_status_authorized",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1173,
+       749
+      ],
+      [
+       1173,
+       907
+      ]
+     ],
+     "rotate": 0,
+     "labels": [],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    }
+   ],
+   "marks": []
+  }
+ },
+ {
+  "checkpoint": "limit at 3500 ms (limit)",
+  "frame": {
+   "view": "decision-capture",
+   "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2336,
+    "height": 1314
+   },
+   "background": null,
+   "nodes": [
+    {
+     "key": "decision-capture/~n_start",
+     "shape": "rounded",
+     "x": 733,
+     "y": 41,
+     "width": 420,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "POST /payments/(id)/capture",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-capture/~g_guard_0",
+     "shape": "diamond",
+     "x": 663,
+     "y": 279,
+     "width": 560,
+     "height": 140,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "taken at most payment.money.amount?",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-capture/~r_refused_PaymentError_amount_too_large",
+     "shape": "rectangle",
+     "x": 468,
+     "y": 607,
+     "width": 420,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "refused: PaymentError amount_too_large",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-capture/~g_guard_1",
+     "shape": "diamond",
+     "x": 928,
+     "y": 577,
+     "width": 560,
+     "height": 140,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "payment.status is authorized?",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-capture/~r_refused_PaymentError_invalid_transition",
+     "shape": "rectangle",
+     "x": 733,
+     "y": 905,
+     "width": 420,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "refused: PaymentError invalid_transition",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-capture/~g_guard_2",
+     "shape": "diamond",
+     "x": 1193,
+     "y": 875,
+     "width": 560,
+     "height": 140,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "amount at most MAX_AMOUNT?",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-capture/~r_refused_MoneyError_invalid_amount",
+     "shape": "rectangle",
+     "x": 1048,
+     "y": 1183,
+     "width": 420,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "refused: MoneyError invalid_amount",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "payment-status-captured",
+     "shape": "ellipse",
+     "x": 1508,
+     "y": 1173,
+     "width": 360,
+     "height": 100,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "status: captured",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null
+    },
+    {
+     "key": "decision-capture/~n_start>g_guard_0",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       943,
+       121
+      ],
+      [
+       943,
+       279
+      ]
+     ],
+     "rotate": 0,
+     "labels": [],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-capture/~g_guard_0>r_refused_PaymentError_amount_too_large",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       849,
+       419
+      ],
+      [
+       849,
+       607
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "no",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-capture/~g_guard_0>g_guard_1",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1036,
+       419
+      ],
+      [
+       1036,
+       577
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "yes",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-capture/~g_guard_1>r_refused_PaymentError_invalid_transition",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1114,
+       717
+      ],
+      [
+       1114,
+       905
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "no",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-capture/~g_guard_1>g_guard_2",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1301,
+       717
+      ],
+      [
+       1301,
+       875
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "yes",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-capture/~g_guard_2>r_refused_MoneyError_invalid_amount",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1379,
+       1015
+      ],
+      [
+       1379,
+       1183
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "no",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-capture/~g_guard_2>s_payment_status_captured",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1566,
+       1015
+      ],
+      [
+       1566,
+       1173
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "yes",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    }
+   ],
+   "marks": []
+  }
+ },
+ {
+  "checkpoint": "returns at 3500 ms (returns)",
+  "frame": {
+   "view": "decision-refund",
+   "camera": {
+    "x": 0,
+    "y": 0,
+    "width": 2336,
+    "height": 1314
+   },
+   "background": null,
+   "nodes": [
+    {
+     "key": "decision-refund/~n_start",
+     "shape": "rounded",
+     "x": 635,
+     "y": 41,
+     "width": 420,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "POST /payments/(id)/refund",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-refund/~g_guard_0",
+     "shape": "diamond",
+     "x": 565,
+     "y": 279,
+     "width": 560,
+     "height": 140,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "refunded at most payment.captured?",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-refund/~r_refused_PaymentError_amount_too_large",
+     "shape": "rectangle",
+     "x": 370,
+     "y": 607,
+     "width": 420,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "refused: PaymentError amount_too_large",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-refund/~g_guard_1",
+     "shape": "diamond",
+     "x": 830,
+     "y": 577,
+     "width": 560,
+     "height": 140,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "payment.status is captured?",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-refund/~r_refused_PaymentError_invalid_transition",
+     "shape": "rectangle",
+     "x": 635,
+     "y": 905,
+     "width": 420,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "refused: PaymentError invalid_transition",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-refund/~g_guard_2",
+     "shape": "diamond",
+     "x": 1095,
+     "y": 875,
+     "width": 560,
+     "height": 140,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "amount at most MAX_AMOUNT?",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "decision-refund/~r_refused_MoneyError_invalid_amount",
+     "shape": "rectangle",
+     "x": 745,
+     "y": 1183,
+     "width": 420,
+     "height": 80,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "refused: MoneyError invalid_amount",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "backdrop": true
+    },
+    {
+     "key": "payment-status-refunded",
+     "shape": "ellipse",
+     "x": 1205,
+     "y": 1173,
+     "width": 360,
+     "height": 100,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "status: refunded",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null
+    },
+    {
+     "key": "payment-status-captured",
+     "shape": "ellipse",
+     "x": 1605,
+     "y": 1173,
+     "width": 360,
+     "height": 100,
+     "points": [],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "status: captured",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null
+    },
+    {
+     "key": "decision-refund/~n_start>g_guard_0",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       845,
+       121
+      ],
+      [
+       845,
+       279
+      ]
+     ],
+     "rotate": 0,
+     "labels": [],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-refund/~g_guard_0>r_refused_PaymentError_amount_too_large",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       751,
+       419
+      ],
+      [
+       751,
+       607
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "no",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-refund/~g_guard_0>g_guard_1",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       938,
+       419
+      ],
+      [
+       938,
+       577
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "yes",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-refund/~g_guard_1>r_refused_PaymentError_invalid_transition",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1016,
+       717
+      ],
+      [
+       1016,
+       905
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "no",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-refund/~g_guard_1>g_guard_2",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1203,
+       717
+      ],
+      [
+       1203,
+       875
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "yes",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-refund/~g_guard_2>r_refused_MoneyError_invalid_amount",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1235,
+       1015
+      ],
+      [
+       1235,
+       1094
+      ],
+      [
+       955,
+       1094
+      ],
+      [
+       955,
+       1183
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "no",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-refund/~g_guard_2>s_payment_status_refunded",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1375,
+       1015
+      ],
+      [
+       1375,
+       1173
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "yes",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    },
+    {
+     "key": "decision-refund/~g_guard_2>s_payment_status_captured",
+     "shape": "connector",
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "points": [
+      [
+       1515,
+       1015
+      ],
+      [
+       1515,
+       1094
+      ],
+      [
+       1785,
+       1094
+      ],
+      [
+       1785,
+       1173
+      ]
+     ],
+     "rotate": 0,
+     "labels": [
+      {
+       "text": "yes",
+       "opacity": 1
+      }
+     ],
+     "opacity": 1,
+     "dimmed": 0,
+     "focus": false,
+     "fill": null,
+     "stroke": null,
+     "strokeWidth": null,
+     "link": true,
+     "line": "solid",
+     "head": "arrow",
+     "backdrop": true
+    }
+   ],
+   "marks": []
+  }
+ }
+]

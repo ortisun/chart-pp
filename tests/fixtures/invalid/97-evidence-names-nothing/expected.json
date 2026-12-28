@@ -1,0 +1,57 @@
+{
+  "summary": "A record of evidence names a repository the document does not declare, an entity cites a record the document does not hold, both `LCL-R001` as for any identifier; and a record nothing cites is `LCL-R046`, a warning.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-R001",
+      "severity": "error",
+      "message": "Nothing in this document is named `payments-platform`. Did you mean `payment-platform`?",
+      "span": {
+        "start": {
+          "line": 14,
+          "column": 66
+        },
+        "end": {
+          "line": 14,
+          "column": 83
+        },
+        "text": "payments-platform"
+      },
+      "fix": {
+        "replacement": "payment-platform"
+      }
+    },
+    {
+      "code": "LCL-R046",
+      "severity": "warning",
+      "message": "No entity and no relation cites the evidence `store-source`. Name it in the `evidence` of what it backs, or remove it.",
+      "span": {
+        "start": {
+          "line": 16,
+          "column": 17
+        },
+        "end": {
+          "line": 16,
+          "column": 29
+        },
+        "text": "store-source"
+      }
+    },
+    {
+      "code": "LCL-R001",
+      "severity": "error",
+      "message": "Nothing in this document is named `refund-test`.",
+      "span": {
+        "start": {
+          "line": 22,
+          "column": 78
+        },
+        "end": {
+          "line": 22,
+          "column": 89
+        },
+        "text": "refund-test"
+      }
+    }
+  ]
+}

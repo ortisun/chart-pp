@@ -1,0 +1,199 @@
+site_name: chart++
+site_description: Build interactive stories from diagrams, code and equations.
+site_url: https://ortisun.github.io/chart-pp/
+repo_name: ortisun/chart-pp
+repo_url: https://github.com/ortisun/chart-pp
+edit_uri: edit/develop/docs/
+docs_dir: docs
+site_dir: site/build
+theme:
+  name: material
+  custom_dir: site/overrides
+  language: en
+  font: false
+  logo: assets/brand.svg
+  favicon: assets/brand.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Use dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Use light theme
+  features:
+    - content.action.edit
+    - content.code.copy
+    - navigation.footer
+    - navigation.indexes
+    - navigation.sections
+    - navigation.tabs
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.suggest
+    - toc.follow
+plugins:
+  - search:
+      lang: [en, pt]
+extra_css:
+  - assets/manual.css
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - github-callouts
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+validation:
+  nav:
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+nav:
+  - Home: README.md
+  - Overview:
+      - overview/README.md
+      - "The product": overview/product.md
+  - Guide:
+      - guide/README.md
+      - "Quick start": guide/quick-start.md
+      - Language:
+          - guide/language/README.md
+          - "Check a document": guide/language/check-a-document.md
+          - "Format a document": guide/language/format-a-document.md
+          - "Write a document in XML": guide/language/write-a-document-in-xml.md
+          - "Use a component from a library": guide/language/use-a-library.md
+          - "Place an asset on a canvas": guide/language/place-an-asset.md
+          - "Cite the evidence behind a story": guide/language/cite-evidence.md
+          - "Bind a value to a signal": guide/language/bind-a-value-to-a-signal.md
+          - "Write a mathematics study": guide/language/write-a-mathematics-study.md
+          - "Build a plan": guide/language/build-a-plan.md
+          - "Draw a view from a Mermaid file": guide/language/draw-a-view-from-a-mermaid-file.md
+          - "Draw a view from a Draw.io file": guide/language/draw-a-view-from-a-drawio-file.md
+          - "Draw a view from an Excalidraw file": guide/language/draw-a-view-from-an-excalidraw-file.md
+          - "Draw a view from a BPMN file": guide/language/draw-a-view-from-a-bpmn-file.md
+          - "Open a hook of a drawing": guide/language/open-a-hook-of-a-drawing.md
+          - "Move a story to another machine": guide/language/move-a-story-to-another-machine.md
+          - "Write a story with an agent": guide/language/write-a-story-with-an-agent.md
+          - "Compile in the browser": guide/language/compile-in-the-browser.md
+      - Player:
+          - guide/player/README.md
+          - "Play a story": guide/player/play-a-story.md
+          - "Present a story": guide/player/present-a-story.md
+          - "Preview a folder with serve": guide/player/preview-a-folder-with-serve.md
+          - "Share a story as one file": guide/player/share-a-story-as-one-file.md
+          - "Put a story in a page": guide/player/put-a-story-in-a-page.md
+          - "Edit a presentation": guide/player/edit-a-presentation.md
+          - "Export a frame": guide/player/export-a-frame.md
+          - "Play a timeline": guide/player/play-a-timeline.md
+          - "Browse the showroom": guide/player/browse-the-showroom.md
+      - Studio:
+          - guide/studio/README.md
+          - "Work with a team": guide/studio/work-with-a-team.md
+          - "Start a story from the home page": guide/studio/start-a-story-from-the-home-page.md
+          - "Open a document in the studio": guide/studio/open-a-document-in-the-studio.md
+          - "Edit a document in code": guide/studio/edit-a-document-in-code.md
+          - "Add, select, move, resize, turn, delete, copy, connect, route and type on the canvas": guide/studio/select-and-move-on-the-canvas.md
+          - "Change properties in the inspector": guide/studio/change-properties-in-the-inspector.md
+          - "Tell the story in the storyboard": guide/studio/tell-the-story-in-the-storyboard.md
+          - "Place an asset from the drawer": guide/studio/place-an-asset-from-the-drawer.md
+      - Animation engine:
+          - guide/engine/README.md
+          - "Animate with a timeline": guide/engine/animate-with-a-timeline.md
+          - "Coming from Manim": guide/engine/coming-from-manim.md
+      - Repository:
+          - guide/repository/README.md
+          - "Discover a repository": guide/repository/discover-a-repository.md
+          - "Present the flows of a repository": guide/repository/present-the-flows.md
+          - "Correct a generated story": guide/repository/correct-a-generated-story.md
+          - "Explore a repository": guide/repository/explore-a-repository.md
+          - "Work with an agent": guide/repository/work-with-an-agent.md
+      - Libraries:
+          - guide/libraries/README.md
+          - "Start from a reference of the diagram gallery": guide/libraries/start-from-a-diagram-reference.md
+          - "Add an asset to a set": guide/libraries/add-an-asset.md
+          - "Import an Excalidraw library": guide/libraries/import-an-excalidraw-library.md
+          - "Make and share a library of your own": guide/libraries/make-and-share-a-library.md
+  - Reference:
+      - reference/README.md
+      - "Commands": reference/commands.md
+      - "The plan": reference/plan.md
+      - "The compiler in the browser": reference/compiler.md
+      - "The editor's core": reference/editor.md
+      - "The design system": reference/design-system.md
+      - "The studio": reference/studio.md
+      - "Team workspaces": reference/team-workspaces.md
+      - "The player": reference/player.md
+      - "The animation engine": reference/engine.md
+      - "Expressions": reference/expressions.md
+      - "The libraries": reference/libraries.md
+      - "The asset sets": reference/assets.md
+      - "The manifest of an asset set": reference/asset-manifest.md
+      - "The icon catalog": reference/icon-catalog.md
+      - "The badge catalog": reference/badge-catalog.md
+      - "The logo catalog": reference/logo-catalog.md
+      - "The catalog of the clouds' icons": reference/cloud-catalog.md
+      - "The diagram gallery": reference/diagram-gallery.md
+      - "The inventory": reference/inventory.md
+      - "The facts": reference/facts.md
+      - "The flows": reference/flows.md
+      - "The tools for agents": reference/agent-tools.md
+      - "The XML spelling and its XSD": reference/xml.md
+      - "Diagnostics": reference/diagnostics.md
+      - "Glossary": reference/glossary.md
+  - Operations:
+      - operations/README.md
+      - "Run a team server": operations/run-a-team-server.md
+      - Kubernetes: operations/kubernetes.md
+      - "Run the usability sessions": operations/run-the-usability-sessions.md
+      - "Release a version": operations/release.md
+  - Architecture:
+      - architecture/README.md
+      - "The architecture": architecture/architecture.md
+      - "The compiler": architecture/compiler.md
+      - "The runtime and the player": architecture/runtime-and-player.md
+      - "The animation engine": architecture/animation-engine.md
+      - "The editor's core": architecture/editor.md
+      - "The design system": architecture/design-system.md
+      - "The shell of the studio": architecture/studio.md
+      - "Discovery": architecture/discovery.md
+      - "The threat model": architecture/threat-model.md
+      - "The monorepo": architecture/monorepo.md
+      - Designs: architecture/designs/README.md
+      - Decision records: architecture/decisions/README.md
+  - Project:
+      - project/README.md
+      - "The roadmap": project/roadmap.md
+      - "The risks": project/risks.md
+      - Briefs: project/briefs/README.md
+      - Timeline: project/timeline.md
+      - Verification notes: verification/README.md
+  - Contributing:
+      - contributing/README.md
+      - "The development guide": contributing/development.md
+      - "The documentation standard": contributing/documentation-standard.md
+      - Templates: contributing/templates/README.md

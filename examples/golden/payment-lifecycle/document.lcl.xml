@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 ../../../packages/contracts/lcl-1.0.xsd"
+     version="1.0">
+  <document id="payment-lifecycle" title="Payment Lifecycle" language="en"/>
+
+  <generated>
+    <layer repository="payment-platform"/>
+  </generated>
+
+  <overrides>
+    <model>
+      <entities>
+        <entity id="authorize-payment" title="Ask the issuer to hold the amount"/>
+        <entity id="capture-payment" title="Take the authorized funds">
+          <description>Capture takes at most the amount held. A second capture fails.</description>
+        </entity>
+        <entity id="refund-payment" title="Return funds to the customer"/>
+      </entities>
+    </model>
+  </overrides>
+
+  <evidence>
+    <capture id="pay-seen" claim="observed" repository="payment-platform" path="src/page.ts" image="captures/checkout.png" route="GET /" selector="[data-test=&quot;pay&quot;]" region="864, 859, 832, 81">
+      <requests>
+        <operation>POST /payments</operation>
+        <operation>POST /payments/{id}/authorize</operation>
+        <operation>POST /payments/{id}/capture</operation>
+      </requests>
+      <note>Seen by HeadlessChrome/157.0.8103.50 in a sandbox, at 1280 by 800 pixels of the page, 2 pixels of the picture to one.</note>
+    </capture>
+  </evidence>
+
+  <model>
+    <entities>
+      <entity id="checkout-client" title="Checkout in the browser" evidence="pay-seen"/>
+    </entities>
+    <relations>
+      <relation id="submits" from="checkout-client" to="module-src-server" label="HTTP" evidence="pay-seen"/>
+    </relations>
+  </model>
+
+  <views>
+    <canvas id="containers" size="1920, 1080">
+      <appearances>
+        <appearance id="boundary" shape="text" at="190, 145" size="1540, 90" text="One click sends three requests" font-size="48"/>
+        <appearance entity="checkout-client" shape="rectangle" at="180, 450" size="540, 180" text="Checkout (browser)" fill="pale-blue"/>
+        <appearance entity="module-src-server" shape="rectangle" at="1200, 450" size="540, 180" text="Payment API (Node.js)" fill="pale-teal"/>
+        <appearance relation="submits"/>
+        <appearance id="caption" shape="text" at="150, 825" size="1620, 90" text="Select Checkout to inspect the captured Pay button and its requests." font-size="32"/>
+      </appearances>
+    </canvas>
+    <bpmn id="process" source="payment.bpmn">
+      <appearances>
+        <appearance entity="create-payment" part="Create"/>
+        <appearance entity="authorize-payment" part="Authorize"/>
+        <appearance entity="capture-payment" part="Capture"/>
+        <appearance entity="payment-status-failed" part="Declined"/>
+      </appearances>
+    </bpmn>
+  </views>
+
+  <stories>
+    <story id="payment-lifecycle" audience="developer">
+      <objectives>
+        <objective id="follow-payment">
+          <statement>Explain why authorization can fail and how it limits capture and refunds.</statement>
+        </objective>
+      </objectives>
+      <scenes>
+        <scene id="pay" title="From checkout to the payment API" view="containers" covers="follow-payment">
+          <description>The checkout makes three requests when the customer presses Pay. Select Checkout to inspect the observed run. It shows one successful purchase.</description>
+          <actions>
+            <reveal target="boundary"/>
+            <reveal target="checkout-client module-src-server submits"/>
+            <reveal target="caption"/>
+            <wait duration="3s"/>
+          </actions>
+        </scene>
+        <scene id="approval" title="Only an approved payment reaches capture" view="process" covers="follow-payment">
+          <description>Creation records an amount. Authorization asks the issuer to hold it. Follow the two exits from the decision to see where a decline stops the purchase.</description>
+          <actions>
+            <reveal target="create-payment"/>
+            <reveal target="authorize-payment payment-status-failed"/>
+            <reveal target="capture-payment"/>
+            <wait duration="3s"/>
+          </actions>
+        </scene>
+        <scene id="issuer" title="Authorization calls the issuer and saves the result" view="sequence-authorize" covers="follow-payment">
+          <description>The server looks up the payment and passes the card token and amount to the issuer. The store saves the result so the next request can check the status.</description>
+          <actions>
+            <reveal target="module-src-server module-src-store module-src-payments module-src-issuer module-src-config"/>
+            <reveal target="src-server-calls-src-store src-server-calls-src-payments src-payments-calls-src-issuer src-issuer-calls-src-config"/>
+            <wait duration="3s"/>
+          </actions>
+        </scene>
+        <scene id="outcome" title="A decline leaves the payment in the failed state" view="decision-authorize" covers="follow-payment">
+          <description>A refusal records the reason and leaves the payment in the failed state. Only the approved path sets the status to authorized.</description>
+          <actions>
+            <reveal target="payment-status-failed payment-status-authorized"/>
+            <wait duration="3s"/>
+          </actions>
+        </scene>
+        <scene id="limit" title="Capture is allowed once, up to the amount held" view="decision-capture" covers="follow-payment">
+          <description>The merchant can capture all or part of the amount held. A second capture fails because the first one already changed the status to captured.</description>
+          <actions>
+            <reveal target="payment-status-captured"/>
+            <wait duration="3s"/>
+          </actions>
+        </scene>
+        <scene id="returns" title="Only a full refund changes the status to refunded" view="decision-refund" covers="follow-payment">
+          <description>Refunds add up. The payment stays captured until the total returned equals the captured amount. A request above the remaining balance fails.</description>
+          <actions>
+            <reveal target="payment-status-captured payment-status-refunded"/>
+            <wait duration="3s"/>
+          </actions>
+        </scene>
+      </scenes>
+    </story>
+  </stories>
+</lcl>

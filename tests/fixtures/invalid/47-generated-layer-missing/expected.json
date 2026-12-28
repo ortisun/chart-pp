@@ -1,0 +1,22 @@
+{
+  "summary": "A document names a generated layer that its folder does not hold: `LCL-R047` names the file it looked for and how to write it.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-R047",
+      "severity": "error",
+      "message": "The story's folder holds no `generated/payment-platform.lcl.xml`, the generated layer of `payment-platform`. Write it with `chart-pp discover <repository> --id payment-platform --out generated/payment-platform.lcl.xml`, or remove this item.",
+      "span": {
+        "start": {
+          "line": 10,
+          "column": 24
+        },
+        "end": {
+          "line": 10,
+          "column": 40
+        },
+        "text": "payment-platform"
+      }
+    }
+  ]
+}

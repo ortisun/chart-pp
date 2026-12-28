@@ -1,0 +1,19 @@
+{
+  "name": "@chart-pp/editor",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "The core of the studio's editor, apart from any interface: the history, the selection by path, and the plan kept with its patches.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@chart-pp/contracts": "workspace:*",
+    "@chart-pp/visual-runtime": "workspace:*"
+  },
+  "devDependencies": {
+    "@chart-pp/compiler": "workspace:*"
+  }
+}

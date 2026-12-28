@@ -1,0 +1,22 @@
+{
+  "summary": "The run and the expansion stage need independent inputs.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-R097",
+      "severity": "error",
+      "message": "A derivative needs distinct input signals for run and stage, a coefficient from 0.01 to 10 and a point from 0 to 2. Give the market a separate canvas.",
+      "span": {
+        "start": {
+          "line": 17,
+          "column": 7
+        },
+        "end": {
+          "line": 17,
+          "column": 66
+        },
+        "text": "<derivative run=\"h\" stage=\"h\" coefficient=\"0.5\" point=\"1\"/>"
+      }
+    }
+  ]
+}

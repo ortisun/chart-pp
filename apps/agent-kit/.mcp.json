@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "chart-pp": {
+      "command": "chart-pp",
+      "args": ["mcp", "--root", "${CLAUDE_PROJECT_DIR}"]
+    }
+  }
+}

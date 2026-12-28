@@ -1,0 +1,92 @@
+{
+  "summary": "An asset set is asked for at a version the compiler does not hold, an entity takes an asset set as its component, and appearances name a library, a misspelled alias and a bare name as their asset.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-R006",
+      "severity": "error",
+      "message": "`lonely-chart/annotations` 0.2.0 is not available: the asset set is at version 0.1.0. Ask for `0.1.0`, and check the set's history for what changed.",
+      "span": {
+        "start": {
+          "line": 10,
+          "column": 56
+        },
+        "end": {
+          "line": 10,
+          "column": 61
+        },
+        "text": "0.2.0"
+      }
+    },
+    {
+      "code": "LCL-R001",
+      "severity": "error",
+      "message": "`annotations` is an asset set, and `component` takes a component of a library. Draw the entity with the asset in its appearance, as `asset: annotations.callout-rounded`.",
+      "span": {
+        "start": {
+          "line": 15,
+          "column": 36
+        },
+        "end": {
+          "line": 15,
+          "column": 63
+        },
+        "text": "annotations.callout-rounded"
+      }
+    },
+    {
+      "code": "LCL-R001",
+      "severity": "error",
+      "message": "`networking` is a library of components, and `asset` takes an asset of a set. Import the set with `assets:`, or give the entity the component.",
+      "span": {
+        "start": {
+          "line": 22,
+          "column": 42
+        },
+        "end": {
+          "line": 22,
+          "column": 59
+        },
+        "text": "networking.packet"
+      }
+    },
+    {
+      "code": "LCL-R001",
+      "severity": "error",
+      "message": "No asset set of this document is imported as `annotation`. Did you mean `annotations`?",
+      "span": {
+        "start": {
+          "line": 23,
+          "column": 38
+        },
+        "end": {
+          "line": 23,
+          "column": 54
+        },
+        "text": "annotation.check"
+      },
+      "fix": {
+        "replacement": "annotations.check"
+      }
+    },
+    {
+      "code": "LCL-R001",
+      "severity": "error",
+      "message": "`check` names no asset set. Write it after the alias of its set, as `annotations.check`.",
+      "span": {
+        "start": {
+          "line": 24,
+          "column": 38
+        },
+        "end": {
+          "line": 24,
+          "column": 43
+        },
+        "text": "check"
+      },
+      "fix": {
+        "replacement": "annotations.check"
+      }
+    }
+  ]
+}

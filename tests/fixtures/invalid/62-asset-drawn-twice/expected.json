@@ -1,0 +1,102 @@
+{
+  "summary": "An import names a library and an asset set at once, and appearances drawn by an asset also have a shape, a fill and the ends of a line.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-S018",
+      "severity": "error",
+      "message": "An import brings one thing, and this one names `library` and `assets`. Write one import for `library` and another for each of the others.",
+      "span": {
+        "start": {
+          "line": 10,
+          "column": 47
+        },
+        "end": {
+          "line": 10,
+          "column": 53
+        },
+        "text": "assets"
+      }
+    },
+    {
+      "code": "LCL-S017",
+      "severity": "error",
+      "message": "An appearance is drawn by its `shape` or by an `asset`, not both. Remove one.",
+      "span": {
+        "start": {
+          "line": 16,
+          "column": 32
+        },
+        "end": {
+          "line": 16,
+          "column": 37
+        },
+        "text": "shape"
+      }
+    },
+    {
+      "code": "LCL-S017",
+      "severity": "error",
+      "message": "The drawing of an asset decides what it fills, so it has no `fill`. Use `stroke` for its color.",
+      "span": {
+        "start": {
+          "line": 17,
+          "column": 65
+        },
+        "end": {
+          "line": 17,
+          "column": 69
+        },
+        "text": "fill"
+      }
+    },
+    {
+      "code": "LCL-S017",
+      "severity": "error",
+      "message": "An asset is drawn in a box, so it has no `from`, `to`, `connector`, `line`, `head`, `tail`, `via`, `from-side` or `to-side`. Give it `at` and `size`.",
+      "span": {
+        "start": {
+          "line": 18,
+          "column": 59
+        },
+        "end": {
+          "line": 18,
+          "column": 63
+        },
+        "text": "from"
+      }
+    },
+    {
+      "code": "LCL-S017",
+      "severity": "error",
+      "message": "An asset is drawn in a box, so it has no `from`, `to`, `connector`, `line`, `head`, `tail`, `via`, `from-side` or `to-side`. Give it `at` and `size`.",
+      "span": {
+        "start": {
+          "line": 18,
+          "column": 71
+        },
+        "end": {
+          "line": 18,
+          "column": 73
+        },
+        "text": "to"
+      }
+    },
+    {
+      "code": "LCL-S017",
+      "severity": "error",
+      "message": "An asset is drawn in a box, so it has no `from`, `to`, `connector`, `line`, `head`, `tail`, `via`, `from-side` or `to-side`. Give it `at` and `size`.",
+      "span": {
+        "start": {
+          "line": 18,
+          "column": 83
+        },
+        "end": {
+          "line": 18,
+          "column": 86
+        },
+        "text": "via"
+      }
+    }
+  ]
+}

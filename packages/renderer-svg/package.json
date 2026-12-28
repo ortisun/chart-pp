@@ -1,0 +1,14 @@
+{
+  "name": "@chart-pp/renderer-svg",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@chart-pp/contracts": "workspace:*",
+    "@chart-pp/visual-runtime": "workspace:*"
+  }
+}

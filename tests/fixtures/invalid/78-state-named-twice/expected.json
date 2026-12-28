@@ -1,0 +1,38 @@
+{
+  "summary": "A component that names a state twice is an error: an action that asks for the state could mean either. There is no fix, because which one to rename is not certain.",
+  "xsd": "refuses",
+  "diagnostics": [
+    {
+      "code": "LCL-V018",
+      "severity": "error",
+      "message": "The component `packet` already has the state `data`. Give this state another name, or remove it.",
+      "span": {
+        "start": {
+          "line": 13,
+          "column": 22
+        },
+        "end": {
+          "line": 13,
+          "column": 26
+        },
+        "text": "data"
+      },
+      "related": [
+        {
+          "message": "The state `data` is here.",
+          "span": {
+            "start": {
+              "line": 11,
+              "column": 22
+            },
+            "end": {
+              "line": 11,
+              "column": 26
+            },
+            "text": "data"
+          }
+        }
+      ]
+    }
+  ]
+}

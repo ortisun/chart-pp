@@ -1,0 +1,8 @@
+sequenceDiagram
+  actor request as POST /deliver
+  participant m_parcels_api_py as parcels/api.py
+  participant m_parcels_service_py as parcels/service.py
+  participant m_parcels_store_py as parcels/store.py
+  request->>m_parcels_api_py: POST /deliver
+  m_parcels_api_py->>m_parcels_service_py: deliver, only if parcel exists and parcel.status is accepted
+  m_parcels_service_py->>m_parcels_store_py: find

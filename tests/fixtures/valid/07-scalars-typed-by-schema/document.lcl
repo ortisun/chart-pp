@@ -1,0 +1,22 @@
+lcl: 1.0
+# Every value below is text, because each field takes text. A YAML 1.1 reader takes
+# no and on as false and true, and a YAML 1.2 reader 1.0 as a number and null as nothing.
+document:
+  id: typed-by-schema
+  title: no
+  language: no
+
+model:
+  entities:
+    - id: release
+      title: 1.0
+    - id: nothing
+      title: null
+    - id: switch
+      title: on
+    # A title takes no expression, so a leading = is text.
+    - id: energy
+      title: =MC² for beginners
+    # A text that starts with # is quoted, because # after a space starts a comment.
+    - id: first
+      title: '#1 in the list'

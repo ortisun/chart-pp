@@ -1,0 +1,14 @@
+**
+!package.json
+!pnpm-workspace.yaml
+!pnpm-lock.yaml
+!apps/api/package.json
+!apps/api/*.mjs
+!apps/teams/public/**
+!apps/cli/assets/offline-player.html
+!apps/cli/assets/studio/lcl_wasm.wasm
+!packages/compiler/src/index.ts
+!packages/compiler/src/folder.ts
+!packages/player/src/offline.ts
+!packages/design-system/src/tokens.css
+!libraries/assets/**

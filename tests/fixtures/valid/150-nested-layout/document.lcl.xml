@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 ../../../../packages/contracts/lcl-1.0.xsd"
+     version="1.0">
+  <document id="nested-layout" title="From a request to a receipt" language="en"/>
+  <model>
+    <entities>
+      <entity id="request" title="Request"/>
+      <entity id="check" title="Check"/>
+      <entity id="save" title="Save"/>
+      <entity id="receipt" title="Receipt"/>
+    </entities>
+    <relations>
+      <relation id="starts" from="request" to="check"/>
+      <relation id="accepts" from="check" to="save"/>
+      <relation id="answers" from="save" to="receipt"/>
+    </relations>
+  </model>
+  <views>
+    <canvas id="flow" size="1920, 1080" layout="right">
+      <appearances>
+        <appearance id="service" members="request work" shape="rectangle" stroke="muted"/>
+        <appearance id="work" members="check save" shape="rectangle" stroke="accent"/>
+        <appearance entity="request" shape="rectangle"/>
+        <appearance entity="receipt" shape="rectangle"/>
+        <appearance entity="check" shape="rectangle"/>
+        <appearance entity="save" shape="rectangle"/>
+        <appearance relation="starts"/>
+        <appearance relation="accepts"/>
+        <appearance relation="answers"/>
+      </appearances>
+    </canvas>
+  </views>
+  <stories>
+    <story id="main">
+      <scenes>
+        <scene id="from-request-to-receipt" view="flow">
+          <actions>
+            <reveal target="service receipt"/>
+            <reveal target="starts accepts answers"/>
+          </actions>
+        </scene>
+      </scenes>
+    </story>
+  </stories>
+</lcl>

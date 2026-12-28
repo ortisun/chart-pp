@@ -1,0 +1,25 @@
+{
+  "summary": "An import of a library that does not exist is an error that names the closest library, and references through its alias are not reported again.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-R005",
+      "severity": "error",
+      "message": "There is no library `lonely-chart/netwrking`. Did you mean `lonely-chart/networking`?",
+      "span": {
+        "start": {
+          "line": 10,
+          "column": 22
+        },
+        "end": {
+          "line": 10,
+          "column": 44
+        },
+        "text": "lonely-chart/netwrking"
+      },
+      "fix": {
+        "replacement": "lonely-chart/networking"
+      }
+    }
+  ]
+}

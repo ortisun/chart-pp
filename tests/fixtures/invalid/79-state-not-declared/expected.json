@@ -1,0 +1,25 @@
+{
+  "summary": "A transition, or the initial state, that names a state the component does not declare is an error. The fix is the nearest declared state.",
+  "xsd": "refuses",
+  "diagnostics": [
+    {
+      "code": "LCL-V019",
+      "severity": "error",
+      "message": "`segmnet` is not a state of the component `packet`, whose states are `data`, `segment`. End the transition at one of them.",
+      "span": {
+        "start": {
+          "line": 16,
+          "column": 40
+        },
+        "end": {
+          "line": 16,
+          "column": 47
+        },
+        "text": "segmnet"
+      },
+      "fix": {
+        "replacement": "segment"
+      }
+    }
+  ]
+}

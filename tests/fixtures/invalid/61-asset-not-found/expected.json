@@ -1,0 +1,44 @@
+{
+  "summary": "An import names an asset set that does not exist, with the nearest name as its fix, and an appearance names an asset its set does not hold.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-R060",
+      "severity": "error",
+      "message": "There is no asset set `lonely-chart/infrastucture`. Did you mean `lonely-chart/infrastructure`?",
+      "span": {
+        "start": {
+          "line": 9,
+          "column": 21
+        },
+        "end": {
+          "line": 9,
+          "column": 47
+        },
+        "text": "lonely-chart/infrastucture"
+      },
+      "fix": {
+        "replacement": "lonely-chart/infrastructure"
+      }
+    },
+    {
+      "code": "LCL-R001",
+      "severity": "error",
+      "message": "The asset set imported as `shapes` has no asset `cylindr`. Did you mean `cylinder`?",
+      "span": {
+        "start": {
+          "line": 16,
+          "column": 39
+        },
+        "end": {
+          "line": 16,
+          "column": 53
+        },
+        "text": "shapes.cylindr"
+      },
+      "fix": {
+        "replacement": "shapes.cylinder"
+      }
+    }
+  ]
+}

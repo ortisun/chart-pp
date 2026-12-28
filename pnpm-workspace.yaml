@@ -1,0 +1,5 @@
+# The TypeScript packages of the monorepo (docs/architecture/monorepo.md).
+packages:
+  - packages/*
+  - apps/studio
+  - apps/api

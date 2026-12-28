@@ -1,0 +1,25 @@
+/target/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.claude/settings.local.json
+# Plans that `chart-pp build` writes beside their documents.
+*.plan.json
+# Offline files that `chart-pp build --html` writes beside them.
+/examples/**/*.html
+/tests/fixtures/**/*.html
+/node_modules/
+/packages/*/node_modules/
+/apps/studio/node_modules/
+/apps/studio/dist/
+/packages/player/dist/
+# The offline showroom that `pnpm showroom` writes.
+/showroom.html
+# Worktrees that Claude Code makes for agents inside the repository.
+/.claude/worktrees/
+
+/apps/api/node_modules/
+/apps/api/teams.sqlite*
+/site/build/
+/site/.venv/
+/site/__pycache__/

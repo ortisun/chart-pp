@@ -1,0 +1,25 @@
+{
+  "summary": "A component that the imported library does not have is an error that names the closest component of the library, with the alias in the fix.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-R001",
+      "severity": "error",
+      "message": "The library imported as `networking` has no component `pakcet`. Did you mean `packet`?",
+      "span": {
+        "start": {
+          "line": 15,
+          "column": 59
+        },
+        "end": {
+          "line": 15,
+          "column": 76
+        },
+        "text": "networking.pakcet"
+      },
+      "fix": {
+        "replacement": "networking.packet"
+      }
+    }
+  ]
+}

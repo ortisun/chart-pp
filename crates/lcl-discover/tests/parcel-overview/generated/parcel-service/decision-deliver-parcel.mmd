@@ -1,0 +1,12 @@
+flowchart TD
+  n_start(["POST /deliver"])
+  g_guard_0{"parcel exists?"}
+  n_start -->g_guard_0
+  r_refused_ValueError_unknown["refused: ValueError unknown"]
+  g_guard_0 -->|no| r_refused_ValueError_unknown
+  g_guard_1{"parcel.status is accepted?"}
+  g_guard_0 -->|yes| g_guard_1
+  r_refused_ValueError_already_delivered["refused: ValueError already_delivered"]
+  g_guard_1 -->|no| r_refused_ValueError_already_delivered
+  n_done(["deliver_parcel answered"])
+  g_guard_1 -->|yes| n_done

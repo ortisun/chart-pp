@@ -1,0 +1,44 @@
+{
+  "summary": "Each name an expression reads is a signal of the document. A name joined by a hyphen to a number is one name, and the fix puts the spaces of a minus sign around it; a misspelled name gets the nearest signal.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-R070",
+      "severity": "error",
+      "message": "`secant-end-x-10` is not a signal of this document. A minus sign between names has spaces around it, so `secant-end-x-10` is one name. Write `secant-end-x - 10`.",
+      "span": {
+        "start": {
+          "line": 20,
+          "column": 57
+        },
+        "end": {
+          "line": 20,
+          "column": 72
+        },
+        "text": "secant-end-x-10"
+      },
+      "fix": {
+        "replacement": "secant-end-x - 10"
+      }
+    },
+    {
+      "code": "LCL-R070",
+      "severity": "error",
+      "message": "`units` is not a signal of this document. Did you mean `unit`?",
+      "span": {
+        "start": {
+          "line": 22,
+          "column": 54
+        },
+        "end": {
+          "line": 22,
+          "column": 59
+        },
+        "text": "units"
+      },
+      "fix": {
+        "replacement": "unit"
+      }
+    }
+  ]
+}

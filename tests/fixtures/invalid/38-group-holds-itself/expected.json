@@ -1,0 +1,38 @@
+{
+  "summary": "A group that holds itself through another group is an error, reported once, at the first group of the cycle.",
+  "xsd": "accepts",
+  "diagnostics": [
+    {
+      "code": "LCL-V004",
+      "severity": "error",
+      "message": "The group `upper` holds itself, through `lower`. A group cannot hold a group that holds it.",
+      "span": {
+        "start": {
+          "line": 20,
+          "column": 51
+        },
+        "end": {
+          "line": 20,
+          "column": 56
+        },
+        "text": "lower"
+      },
+      "related": [
+        {
+          "message": "The group `lower` holds `upper` here.",
+          "span": {
+            "start": {
+              "line": 21,
+              "column": 49
+            },
+            "end": {
+              "line": 21,
+              "column": 54
+            },
+            "text": "upper"
+          }
+        }
+      ]
+    }
+  ]
+}

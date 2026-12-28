@@ -1,0 +1,1265 @@
+{
+  "$defs": {
+    "Applied": {
+      "description": "A transaction that was applied.",
+      "properties": {
+        "diagnostics": {
+          "description": "The diagnostics of the document as it is now.",
+          "items": {
+            "$ref": "#/$defs/Reported"
+          },
+          "type": "array"
+        },
+        "inverse": {
+          "$ref": "#/$defs/Transaction",
+          "description": "The transaction that undoes it, to send back for an undo."
+        },
+        "patch": {
+          "description": "What changed in the plan since the last plan that compiled, or `null` when the\ndocument has an error and the canvas keeps the last plan.",
+          "items": {
+            "$ref": "#/$defs/PatchChange"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "splices": {
+          "description": "The splices it made, in the order they apply, each on the text the one before left:\na copy of the text that replays them stays equal to the document.",
+          "items": {
+            "$ref": "#/$defs/Operation"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "diagnostics",
+        "inverse",
+        "patch",
+        "splices"
+      ],
+      "type": "object"
+    },
+    "ApplyAnswer": {
+      "description": "The answer of [`Editing::apply`]: exactly one of its two fields is given.",
+      "properties": {
+        "applied": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Applied"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The transaction was applied."
+        },
+        "refused": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Refused"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The transaction was refused, and the document is unchanged."
+        }
+      },
+      "required": [
+        "applied",
+        "refused"
+      ],
+      "type": "object"
+    },
+    "AssetImports": {
+      "description": "The answer of [`asset_imports`]: what the document imports of each official set, without\nthe drawings, so a drawer that keeps the sets learns after each edit which are imported.",
+      "properties": {
+        "sets": {
+          "description": "The sets, in the order of [`AssetSets`].",
+          "items": {
+            "$ref": "#/$defs/SetImport"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "sets"
+      ],
+      "type": "object"
+    },
+    "AssetSets": {
+      "description": "The answer of [`asset_sets`]: every official asset set, for the drawer of a studio.",
+      "properties": {
+        "sets": {
+          "description": "The sets, in the order the compiler holds them.",
+          "items": {
+            "$ref": "#/$defs/OfferedSet"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "sets"
+      ],
+      "type": "object"
+    },
+    "Described": {
+      "description": "The answer of [`Editing::describe`].",
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Description"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What the part may hold, or `null` when the path names no part."
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "type": "object"
+    },
+    "Description": {
+      "description": "What a part of a document may hold: the answer of [`describe`].",
+      "properties": {
+        "keys": {
+          "description": "Every key the part allows, in the order of the canonical form.",
+          "items": {
+            "$ref": "#/$defs/KeyDescription"
+          },
+          "type": "array"
+        },
+        "part": {
+          "description": "The name of the part, as a message says it: `entity`, `appearance`, `scene`, or the\nname of an action, such as `move`.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The path of the part, as it was asked for.",
+          "type": "string"
+        },
+        "spelling": {
+          "$ref": "#/$defs/Syntax",
+          "description": "The spelling of the document, in which every `value` and `example` is written, and in\nwhich a transaction's [`Value::Written`](crate::transaction::Value::Written) is read."
+        }
+      },
+      "required": [
+        "keys",
+        "part",
+        "path",
+        "spelling"
+      ],
+      "type": "object"
+    },
+    "Formatted": {
+      "description": "The answer of [`format()`].",
+      "properties": {
+        "diagnostics": {
+          "description": "The errors of the parse that stop the formatter; empty when `text` is given.",
+          "items": {
+            "$ref": "#/$defs/Reported"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "The document in the canonical form, or `null` when the parser refuses it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "diagnostics",
+        "text"
+      ],
+      "type": "object"
+    },
+    "ItemDescription": {
+      "description": "One item of a list of parts, as [`KeyDescription::items`] gives it.",
+      "properties": {
+        "fields": {
+          "description": "The path whose description gives the item's fields: the path of the item, or for an\naction the path with the action's name, `stories/main/scenes/one/actions/#2/move`.",
+          "type": "string"
+        },
+        "name": {
+          "description": "What names it, in the document's spelling: its `id`, `entity`, `relation`, `name`,\n`label` or `title`; for an action, its target or the value of its first field, such as\n`message` or `1s`; for a text, the text. `null` when nothing names it, as for\n`together`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "part": {
+          "description": "The name of its part, such as `choice` or `appearance`, or of its action, such as\n`move`.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The path of the item, which `move` and `remove` take: `stories/main/scenes/one/choices/#1`.",
+          "type": "string"
+        },
+        "value": {
+          "description": "The item as the document writes it, from column 0: its lines in YAML, its element in\nXML. A transaction's `add` takes it back as a `written` value, to copy the item.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fields",
+        "name",
+        "part",
+        "path",
+        "value"
+      ],
+      "type": "object"
+    },
+    "KeyDescription": {
+      "description": "One key a part allows.",
+      "properties": {
+        "basic": {
+          "description": "Whether it is one of the few keys that matter first, shown before the others. Every\nkey of an action is, since an action has few.",
+          "type": "boolean"
+        },
+        "choices": {
+          "description": "The words a `choice` takes; empty for any other type.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "example": {
+          "description": "A value of its type in the document's spelling, for the help of a field: `[760, 490]`\nin YAML and `760, 490` in XML for a point; `null` for a text, and for a part or a list\nof parts, which has no value of one line.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "items": {
+          "description": "The items of a list of parts, of actions or of texts, in their order, each with its\npath and its name, so a list can be shown one item a row; empty when the part does not\nwrite the list, and `null` for any other key.",
+          "items": {
+            "$ref": "#/$defs/ItemDescription"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "kind": {
+          "description": "The type of its value, in one word: `text`, `identifier`, `reference`, `number`,\n`length`, `angle`, `color`, `boolean`, `point`, `size`, `choice`, `list`, `object` and\nthe others of the schema.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The key, as it is written.",
+          "type": "string"
+        },
+        "required": {
+          "description": "Whether the part needs it.",
+          "type": "boolean"
+        },
+        "value": {
+          "description": "Its value as the document writes it, or `null` when the part does not have it. YAML\ngives the text of the value on its line, such as `[760, 490]` or `\"#1f6feb\"`; XML gives\nthe text of its attribute with its references replaced, such as `760, 490`,\n`application message` or `#1f6feb`, or the text of its element for a sentence. A\ntransaction's `written` value takes the same text back.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "basic",
+        "choices",
+        "example",
+        "items",
+        "kind",
+        "name",
+        "required",
+        "value"
+      ],
+      "type": "object"
+    },
+    "Level": {
+      "description": "The severity of a diagnostic.",
+      "oneOf": [
+        {
+          "const": "error",
+          "description": "The document cannot be compiled.",
+          "type": "string"
+        },
+        {
+          "const": "warning",
+          "description": "The document compiles, but probably not as the author meant.",
+          "type": "string"
+        },
+        {
+          "const": "info",
+          "description": "A fact worth knowing.",
+          "type": "string"
+        }
+      ]
+    },
+    "Located": {
+      "description": "The answer of [`Editing::locate`]: where a path is written, or `null` fields when it\nnames nothing.",
+      "properties": {
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Place"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where it ends."
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Place"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where the key or the item starts."
+        },
+        "text": {
+          "description": "Its text as the value of a transaction writes it, which a copy pastes: the text\nbetween `start` and `end` in a document of YAML, and the same part on one line of\nYAML in a document of XML.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "end",
+        "start",
+        "text"
+      ],
+      "type": "object"
+    },
+    "Missing": {
+      "description": "The answer of [`missing_sets`]: the sets a document imports whose drawings the compiler\ndoes not have yet.",
+      "properties": {
+        "sets": {
+          "description": "The names of the sets, in the order the document imports them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "sets"
+      ],
+      "type": "object"
+    },
+    "OfferedAsset": {
+      "description": "An asset as a drawer offers it: what it shows, its license, and its drawing as paths.",
+      "properties": {
+        "attribution": {
+          "description": "The text a story that shows it must show, or `null`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OfferedBadge"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "For a badge, the name it shows and its color, or `null` for a drawing."
+        },
+        "drawing": {
+          "$ref": "#/$defs/OfferedDrawing",
+          "description": "Its drawing, the same as a plan carries; a badge's holds only its frame."
+        },
+        "id": {
+          "description": "Its identifier in the set; a document writes `<alias>.<id>`.",
+          "type": "string"
+        },
+        "license": {
+          "description": "Its SPDX license.",
+          "type": "string"
+        },
+        "mark": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OfferedMark"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "For the mark of a product, its owner and the color a drawer draws it in, or `null`\nfor a drawing in the theme's color."
+        },
+        "tags": {
+          "description": "The words a search finds it by.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "What it shows, in words.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attribution",
+        "badge",
+        "drawing",
+        "id",
+        "license",
+        "mark",
+        "tags",
+        "title"
+      ],
+      "type": "object"
+    },
+    "OfferedBadge": {
+      "description": "The form of [`lcl::assets::Badge`] in the answers of the compiler, under a name of its own\nfor the reason [`OfferedDrawing`] gives.",
+      "properties": {
+        "color": {
+          "description": "The product's brand color, `#` and six uppercase hexadecimal digits, or absent for a\nbadge drawn in the theme's colors.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The name the badge shows.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "color",
+        "name"
+      ],
+      "type": "object"
+    },
+    "OfferedDrawing": {
+      "description": "The form of [`lcl::assets::Drawing`] in the answers of the compiler, under a name of its own\nso that the TypeScript types of the plan and of the answers, exported together, do not\nboth declare `Drawing`. A test compares the two forms.",
+      "properties": {
+        "paths": {
+          "description": "Its paths, in the order of the file.",
+          "items": {
+            "$ref": "#/$defs/OfferedPath"
+          },
+          "type": "array"
+        },
+        "stroke_width": {
+          "description": "The width of its strokes in the file.",
+          "format": "double",
+          "type": "number"
+        },
+        "view_box": {
+          "description": "The `viewBox` of its file: x, y, width, height.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        }
+      },
+      "required": [
+        "paths",
+        "stroke_width",
+        "view_box"
+      ],
+      "type": "object"
+    },
+    "OfferedMark": {
+      "description": "The form of [`lcl::assets::Mark`] in the answers of the compiler, under a name of its own\nfor the reason [`OfferedDrawing`] gives.",
+      "properties": {
+        "color": {
+          "description": "The color the mark is drawn in: `#` and six uppercase hexadecimal digits.",
+          "type": "string"
+        },
+        "guidelines": {
+          "description": "The address of the owner's rules for the mark, when it publishes them.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "description": "The company or foundation that owns the mark, when its set records it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "color",
+        "guidelines",
+        "owner"
+      ],
+      "type": "object"
+    },
+    "OfferedPath": {
+      "description": "The form of [`lcl::assets::AssetPath`] in the answers of the compiler.",
+      "properties": {
+        "d": {
+          "description": "Path data of the absolute commands `M`, `L`, `C` and `Z` only.",
+          "type": "string"
+        },
+        "even_odd": {
+          "description": "True when it is filled by the rule `evenodd`.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "fill": {
+          "description": "The color it is filled with, in a drawing that keeps its colors (decision record 46).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fill_opacity": {
+          "description": "The opacity of its fill, when less than 1.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "filled": {
+          "description": "True when the path is filled with the color of the drawing.",
+          "type": "boolean"
+        },
+        "stroke": {
+          "description": "The color it is stroked with, in a drawing that keeps its colors.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stroke_opacity": {
+          "description": "The opacity of its stroke, when less than 1.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "stroke_width": {
+          "description": "The width of its stroke in the units of the `viewBox`, in a drawing that keeps its colors.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "stroked": {
+          "description": "True when the path is stroked with the color of the drawing.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "d",
+        "even_odd",
+        "fill",
+        "fill_opacity",
+        "filled",
+        "stroke",
+        "stroke_opacity",
+        "stroke_width",
+        "stroked"
+      ],
+      "type": "object"
+    },
+    "OfferedSet": {
+      "description": "An asset set as a drawer offers it.",
+      "properties": {
+        "alias": {
+          "description": "The alias its assets are written after: the one the document imports it under, otherwise\nthe part of the name after the last `/`.",
+          "type": "string"
+        },
+        "assets": {
+          "description": "Its assets, in the order of its manifest; none while the set is not loaded.",
+          "items": {
+            "$ref": "#/$defs/OfferedAsset"
+          },
+          "type": "array"
+        },
+        "imported": {
+          "description": "True when the document already imports it, so placing an asset adds no import.",
+          "type": "boolean"
+        },
+        "loaded": {
+          "description": "True when the compiler has its drawings. A page gives them with [`crate::provide_set`]\nwhen a document imports the set or a drawer opens; until then `assets` is empty\n(decision record 42).",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Its name, as an import writes it, such as `lonely-chart/shapes`.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The version the compiler holds, which a new import asks for.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alias",
+        "assets",
+        "imported",
+        "loaded",
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "Operation": {
+      "description": "One change of a document.\n\nA path is made of segments joined by `/`. In a mapping, a segment is a key. In a list, it\nis the name of an item (its `id`, or for an appearance its entity or relation, or for a\nlist of names the name itself), or `#n` for the item at position `n`, counted from 1.",
+      "oneOf": [
+        {
+          "description": "Give the value at `path` a new value. A key that does not exist is added, at its place\nin the order of the schema.",
+          "properties": {
+            "op": {
+              "const": "set",
+              "type": "string"
+            },
+            "path": {
+              "description": "What to change, such as `model/entities/pod/title`.",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/Value",
+              "description": "The new value."
+            }
+          },
+          "required": [
+            "op",
+            "path",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Add an item to the list at `path`, at `position` counted from 1, or at its end. When\nthe list does not exist yet, its key is added with the item in it.",
+          "properties": {
+            "op": {
+              "const": "add",
+              "type": "string"
+            },
+            "path": {
+              "description": "The list, such as `model/entities`.",
+              "type": "string"
+            },
+            "position": {
+              "default": null,
+              "description": "Where it goes, counted from 1; at the end when absent.",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "value": {
+              "$ref": "#/$defs/Value",
+              "description": "The item."
+            }
+          },
+          "required": [
+            "op",
+            "path",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Remove the key or the item at `path`, with the comments on the lines just above it.",
+          "properties": {
+            "op": {
+              "const": "remove",
+              "type": "string"
+            },
+            "path": {
+              "description": "What to remove.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "path"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Move the item at `path` into the list at `to`, at `position` or at its end. The list\nmay be the one it is in.",
+          "properties": {
+            "op": {
+              "const": "move",
+              "type": "string"
+            },
+            "path": {
+              "description": "The item.",
+              "type": "string"
+            },
+            "position": {
+              "default": null,
+              "description": "Where it goes, counted from 1; at the end when absent.",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "to": {
+              "description": "The list it goes to.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "path",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Give a thing a new identifier, and change every reference to it.",
+          "properties": {
+            "from": {
+              "description": "The identifier it has.",
+              "type": "string"
+            },
+            "op": {
+              "const": "rename",
+              "type": "string"
+            },
+            "to": {
+              "description": "The identifier it takes.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Replace the bytes from `start` to `end` with `text`. A code editor sends its typing\nthis way, and an inverse is made of these.",
+          "properties": {
+            "end": {
+              "description": "The byte, or the unit, after the last one replaced.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "op": {
+              "const": "splice",
+              "type": "string"
+            },
+            "start": {
+              "description": "The first byte replaced, or the first unit of UTF-16 when the transaction counts\nin units ([`Options::utf16`]).",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "text": {
+              "description": "The text put in their place.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "start",
+            "end",
+            "text"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PatchChange": {
+      "description": "One change of a patch, which replaces a whole part of the plan found by its identifier.\nEach part has the form `plan.schema.json` gives it.",
+      "oneOf": [
+        {
+          "description": "The whole plan, with its version.",
+          "properties": {
+            "change": {
+              "const": "plan",
+              "type": "string"
+            },
+            "plan": {
+              "additionalProperties": true,
+              "description": "The plan.",
+              "type": "object"
+            }
+          },
+          "required": [
+            "change",
+            "plan"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The document's own part.",
+          "properties": {
+            "change": {
+              "const": "document",
+              "type": "string"
+            },
+            "document": {
+              "additionalProperties": true,
+              "description": "The document.",
+              "type": "object"
+            }
+          },
+          "required": [
+            "change",
+            "document"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The model.",
+          "properties": {
+            "change": {
+              "const": "model",
+              "type": "string"
+            },
+            "model": {
+              "additionalProperties": true,
+              "description": "The model.",
+              "type": "object"
+            }
+          },
+          "required": [
+            "change",
+            "model"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A view, found by its `id`.",
+          "properties": {
+            "change": {
+              "const": "view",
+              "type": "string"
+            },
+            "view": {
+              "additionalProperties": true,
+              "description": "The view.",
+              "type": "object"
+            }
+          },
+          "required": [
+            "change",
+            "view"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An appearance of a view, found by its `name`.",
+          "properties": {
+            "appearance": {
+              "additionalProperties": true,
+              "description": "The appearance.",
+              "type": "object"
+            },
+            "change": {
+              "const": "appearance",
+              "type": "string"
+            },
+            "view": {
+              "description": "The view that holds it.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "change",
+            "view",
+            "appearance"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A story, found by its `id`.",
+          "properties": {
+            "change": {
+              "const": "story",
+              "type": "string"
+            },
+            "story": {
+              "additionalProperties": true,
+              "description": "The story.",
+              "type": "object"
+            }
+          },
+          "required": [
+            "change",
+            "story"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A scene of a story, found by its `id`.",
+          "properties": {
+            "change": {
+              "const": "scene",
+              "type": "string"
+            },
+            "scene": {
+              "additionalProperties": true,
+              "description": "The scene.",
+              "type": "object"
+            },
+            "story": {
+              "description": "The story that holds it.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "change",
+            "story",
+            "scene"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PathAt": {
+      "description": "The answer of [`Editing::path_at`].",
+      "properties": {
+        "path": {
+          "description": "The path of the innermost key or item that holds the place, or `null`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "Place": {
+      "description": "A place in the source.",
+      "properties": {
+        "column": {
+          "description": "The column, from 1, in characters.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "index": {
+          "description": "The offset in units of UTF-16, as a JavaScript string counts: `source.slice(index)`.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "The line, from 1.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset": {
+          "description": "The offset in bytes of UTF-8, as the compiler counts.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "column",
+        "index",
+        "line",
+        "offset"
+      ],
+      "type": "object"
+    },
+    "Provided": {
+      "description": "The answer of [`provide_set`]: the name of the set given, or why it was refused.",
+      "properties": {
+        "provided": {
+          "description": "The name of the set the compiler now has, such as `lonely-chart/icons`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "refused": {
+          "description": "Why the bundle was refused, in words for a person.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "provided",
+        "refused"
+      ],
+      "type": "object"
+    },
+    "Refused": {
+      "description": "A transaction that was refused.",
+      "properties": {
+        "message": {
+          "description": "What went wrong and what to do, in words for a person.",
+          "type": "string"
+        },
+        "operation": {
+          "description": "The position of the operation refused, counted from 1, or 0 for the result as a whole.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "problems": {
+          "description": "The messages of the errors of the parse, when the result could not be read.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "message",
+        "operation",
+        "problems"
+      ],
+      "type": "object"
+    },
+    "RelatedPlace": {
+      "description": "A related part of the source, with why it is related.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/Place",
+          "description": "Where it ends."
+        },
+        "message": {
+          "description": "Why it is related.",
+          "type": "string"
+        },
+        "start": {
+          "$ref": "#/$defs/Place",
+          "description": "Where it starts."
+        }
+      },
+      "required": [
+        "end",
+        "message",
+        "start"
+      ],
+      "type": "object"
+    },
+    "Reported": {
+      "description": "A diagnostic, with its places given in the ways an editor needs them.",
+      "properties": {
+        "code": {
+          "description": "The stable code, such as `LCL-P008`.",
+          "type": "string"
+        },
+        "end": {
+          "$ref": "#/$defs/Place",
+          "description": "Where it ends, after its last character."
+        },
+        "fix": {
+          "description": "The text that replaces the part from `start` to `end`, when the repair is certain.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "message": {
+          "description": "What is wrong and what to do.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The path of the innermost key or item that holds the start, as a transaction names\nit, such as `views/cluster/appearances/web-1/at`, so that a canvas and a storyboard can\nmark what it is about; `null` outside every key.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "related": {
+          "description": "Other parts of the source that explain it.",
+          "items": {
+            "$ref": "#/$defs/RelatedPlace"
+          },
+          "type": "array"
+        },
+        "severity": {
+          "$ref": "#/$defs/Level",
+          "description": "How much it matters."
+        },
+        "start": {
+          "$ref": "#/$defs/Place",
+          "description": "Where the part of the source it is about starts."
+        }
+      },
+      "required": [
+        "code",
+        "end",
+        "fix",
+        "message",
+        "path",
+        "related",
+        "severity",
+        "start"
+      ],
+      "type": "object"
+    },
+    "SetImport": {
+      "description": "What a document imports of one official set.",
+      "properties": {
+        "alias": {
+          "description": "The alias its assets are written after, as in [`OfferedSet`].",
+          "type": "string"
+        },
+        "imported": {
+          "description": "True when the document imports it.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Its name, such as `lonely-chart/shapes`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alias",
+        "imported",
+        "name"
+      ],
+      "type": "object"
+    },
+    "Syntax": {
+      "description": "The two spellings of LCL ([decision record 39]). Both read into the same tree.\n\n```\nuse lcl::Syntax;\n\nassert_eq!(Syntax::of_path(\"story/document.lcl.xml\".as_ref()), Some(Syntax::Xml));\nassert_eq!(Syntax::of_path(\"story/document.lcl\".as_ref()), Some(Syntax::Yaml));\nassert_eq!(Syntax::of_path(\"notes.xml\".as_ref()), None);\nassert_eq!(Syntax::of_text(\"\\u{feff}  <lcl/>\"), Syntax::Xml);\nassert_eq!(Syntax::of_text(\"lcl: 1.0\\n\"), Syntax::Yaml);\nassert_eq!(Syntax::Xml.stem(\"document.lcl.xml\"), Some(\"document\"));\n```\n\n[decision record 39]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md",
+      "oneOf": [
+        {
+          "const": "yaml",
+          "description": "The subset of YAML of design 3, in a file `<name>.lcl`. Also accepted.",
+          "type": "string"
+        },
+        {
+          "const": "xml",
+          "description": "XML in the namespace of LCL, checked by its XSD, in a file `<name>.lcl.xml`. The\nprimary spelling: new documents are written in it.",
+          "type": "string"
+        }
+      ]
+    },
+    "Transaction": {
+      "description": "An ordered list of operations, applied whole or not at all.",
+      "properties": {
+        "operations": {
+          "description": "The operations, in the order they apply. Each sees the document as the ones before it\nleft it.",
+          "items": {
+            "$ref": "#/$defs/Operation"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "operations"
+      ],
+      "type": "object"
+    },
+    "TransactionInput": {
+      "description": "A transaction as a studio sends it to [`Editing::apply`]. Every offset of a `splice` is\ncounted in units of UTF-16.",
+      "properties": {
+        "acceptUnparsed": {
+          "description": "Accept a text that does not parse when every operation is a splice, as a code editor\nneeds while its author types (design 10, decision 6). Refused when absent.",
+          "type": "boolean"
+        },
+        "operations": {
+          "description": "The operations, in the order they apply.",
+          "items": {
+            "$ref": "#/$defs/Operation"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "operations"
+      ],
+      "type": "object"
+    },
+    "Value": {
+      "description": "A value an operation writes.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A text, written with quotes only when it needs them, as the formatter writes it.",
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "LCL as written, such as `[960, 540]`, `{id: pod, title: Pod}`, or several lines of a\nblock. Its indentation is adjusted to its place. It is written in YAML in a document\nof either spelling: a document of XML takes it as the same value in XML.",
+          "properties": {
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The value of one field as the document's own spelling writes it, the text that\n[`describe`](crate::schema::describe) gives as the key's `value`: in YAML the same as\n[`Value::Source`], such as `[560, 270]`; in XML the text of the field's attribute, such\nas `560, 270`, `application message` or `#1f6feb`, read as the type of the field at\nthe path splits it. For a field that holds parts it is the field's element in XML,\nsuch as `<choices><choice label=\"Again\" scene=\"one\"/></choices>`, written where the\nfield stands with the comments typed in it. [`Operation::Set`] takes it, and\n[`Operation::Add`] takes one item of a list of parts the same way, such as\n`<choice label=\"On\" scene=\"two\"/>`, the `value` of an item that `describe` gives.",
+          "properties": {
+            "written": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "written"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The answer of [`compile()`], for its schema: [`compile()`] writes it directly, with the\ntext of the plan placed as `chart-pp build` writes it, never parsed again.",
+  "properties": {
+    "diagnostics": {
+      "description": "Every diagnostic of the passes that ran, in the order of their spans.",
+      "items": {
+        "$ref": "#/$defs/Reported"
+      },
+      "type": "array"
+    },
+    "plan": {
+      "description": "The plan, as `chart-pp build` writes it, or `null` when a diagnostic is an error.",
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "diagnostics",
+    "plan"
+  ],
+  "title": "Compiled",
+  "type": "object"
+}
