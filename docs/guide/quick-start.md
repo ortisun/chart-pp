@@ -40,7 +40,7 @@ Newer compatible versions can print different version and build identifiers.
 Clone the repository and build the release form of the command:
 
 ```bash
-git clone https://github.com/ortisun/chart-pp.git
+git clone --branch v0.1.0 https://github.com/ortisun/chart-pp.git
 cd chart-pp
 cargo build --release -p chart-pp
 ```

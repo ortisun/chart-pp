@@ -1,7 +1,7 @@
 {
   "name": "@chart-pp/studio",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "license": "MIT",
   "description": "The studio of chart++: a React shell over the editor's core, the compiler in a worker, and the canvas of the renderer, served by chart-pp serve.",
   "exports": {

@@ -1,7 +1,7 @@
 {
   "name": "@chart-pp/design-system",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "license": "MIT",
   "description": "The controls of the studio, in React with React Aria Components, read from the tokens of the themes: buttons, tools, tooltips, menus, dialogs, fields, the save state, the count of problems, splitters and banners.",
   "type": "module",
