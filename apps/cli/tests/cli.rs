@@ -2395,7 +2395,12 @@ fn explore_capture_writes_a_picture_and_records_the_story_plays_and_packs() {
         "{}",
         stderr(&missing)
     );
-    let page = explore(&["--page", "/a?b"]);
+    let page = explore(&[
+        "--page",
+        "/a?b",
+        "--browser",
+        "/nonexistent/chrome-headless-shell",
+    ]);
     assert_eq!(page.status.code(), Some(2));
     assert!(
         stderr(&page).contains("`--page` takes a path"),
