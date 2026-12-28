@@ -73,6 +73,7 @@ describe("the notices of what a built page bundles", () => {
       "lonely-chart/aws 0.1.0 (LicenseRef-Trademark)",
       "lonely-chart/azure 0.1.0 (LicenseRef-Trademark)",
       "lonely-chart/brands 0.1.0 (LicenseRef-Trademark)",
+      "lonely-chart/devicon 0.1.0 (LicenseRef-Trademark)",
       "lonely-chart/gcp 0.1.0 (LicenseRef-Trademark)",
       "lonely-chart/icons 0.1.0 (MIT)",
       "lonely-chart/logos 0.1.0 (LicenseRef-Trademark)",

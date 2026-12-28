@@ -491,3 +491,4 @@ export {
 } from "./mobject/table.ts";
 export { mathAt, mathMarks } from "./studies.ts";
 export { constructMathStudy } from "./math-timeline.ts";
+export { MOTIONS, MOTION_FAMILIES, motionClip, motionTransform, type Entrance } from "./motion.ts";

@@ -716,6 +716,51 @@
           "description": "Slow at both ends, for what moves on screen.",
           "type": "string",
           "const": "ease-in-out"
+        },
+        {
+          "description": "The `sine-in` preset.",
+          "type": "string",
+          "const": "sine-in"
+        },
+        {
+          "description": "The `sine-out` preset.",
+          "type": "string",
+          "const": "sine-out"
+        },
+        {
+          "description": "The `sine-in-out` preset.",
+          "type": "string",
+          "const": "sine-in-out"
+        },
+        {
+          "description": "The `cubic-in` preset.",
+          "type": "string",
+          "const": "cubic-in"
+        },
+        {
+          "description": "The `cubic-out` preset.",
+          "type": "string",
+          "const": "cubic-out"
+        },
+        {
+          "description": "The `cubic-in-out` preset.",
+          "type": "string",
+          "const": "cubic-in-out"
+        },
+        {
+          "description": "The `quint-in` preset.",
+          "type": "string",
+          "const": "quint-in"
+        },
+        {
+          "description": "The `quint-out` preset.",
+          "type": "string",
+          "const": "quint-out"
+        },
+        {
+          "description": "The `quint-in-out` preset.",
+          "type": "string",
+          "const": "quint-in-out"
         }
       ]
     },
@@ -1585,6 +1630,311 @@
         "signals"
       ]
     },
+    "Motion": {
+      "description": "A local entrance or exit around the centre of each target.",
+      "oneOf": [
+        {
+          "description": "The `rise` preset.",
+          "type": "string",
+          "const": "rise"
+        },
+        {
+          "description": "The `drop` preset.",
+          "type": "string",
+          "const": "drop"
+        },
+        {
+          "description": "The `slide-left` preset.",
+          "type": "string",
+          "const": "slide-left"
+        },
+        {
+          "description": "The `slide-right` preset.",
+          "type": "string",
+          "const": "slide-right"
+        },
+        {
+          "description": "The `north-east` preset.",
+          "type": "string",
+          "const": "north-east"
+        },
+        {
+          "description": "The `north-west` preset.",
+          "type": "string",
+          "const": "north-west"
+        },
+        {
+          "description": "The `south-east` preset.",
+          "type": "string",
+          "const": "south-east"
+        },
+        {
+          "description": "The `south-west` preset.",
+          "type": "string",
+          "const": "south-west"
+        },
+        {
+          "description": "The `glide` preset.",
+          "type": "string",
+          "const": "glide"
+        },
+        {
+          "description": "The `launch` preset.",
+          "type": "string",
+          "const": "launch"
+        },
+        {
+          "description": "The `pop` preset.",
+          "type": "string",
+          "const": "pop"
+        },
+        {
+          "description": "The `zoom` preset.",
+          "type": "string",
+          "const": "zoom"
+        },
+        {
+          "description": "The `grow` preset.",
+          "type": "string",
+          "const": "grow"
+        },
+        {
+          "description": "The `flip-x` preset.",
+          "type": "string",
+          "const": "flip-x"
+        },
+        {
+          "description": "The `flip-y` preset.",
+          "type": "string",
+          "const": "flip-y"
+        },
+        {
+          "description": "The `stretch-x` preset.",
+          "type": "string",
+          "const": "stretch-x"
+        },
+        {
+          "description": "The `stretch-y` preset.",
+          "type": "string",
+          "const": "stretch-y"
+        },
+        {
+          "description": "The `corner` preset.",
+          "type": "string",
+          "const": "corner"
+        },
+        {
+          "description": "The `unfold` preset.",
+          "type": "string",
+          "const": "unfold"
+        },
+        {
+          "description": "The `squeeze` preset.",
+          "type": "string",
+          "const": "squeeze"
+        },
+        {
+          "description": "The `spin` preset.",
+          "type": "string",
+          "const": "spin"
+        },
+        {
+          "description": "The `spiral` preset.",
+          "type": "string",
+          "const": "spiral"
+        },
+        {
+          "description": "The `roll` preset.",
+          "type": "string",
+          "const": "roll"
+        },
+        {
+          "description": "The `swing` preset.",
+          "type": "string",
+          "const": "swing"
+        },
+        {
+          "description": "The `tilt` preset.",
+          "type": "string",
+          "const": "tilt"
+        },
+        {
+          "description": "The `hinge` preset.",
+          "type": "string",
+          "const": "hinge"
+        },
+        {
+          "description": "The `cartwheel` preset.",
+          "type": "string",
+          "const": "cartwheel"
+        },
+        {
+          "description": "The `pendulum` preset.",
+          "type": "string",
+          "const": "pendulum"
+        },
+        {
+          "description": "The `tumble` preset.",
+          "type": "string",
+          "const": "tumble"
+        },
+        {
+          "description": "The `corkscrew` preset.",
+          "type": "string",
+          "const": "corkscrew"
+        },
+        {
+          "description": "The `bounce` preset.",
+          "type": "string",
+          "const": "bounce"
+        },
+        {
+          "description": "The `spring` preset.",
+          "type": "string",
+          "const": "spring"
+        },
+        {
+          "description": "The `rubber` preset.",
+          "type": "string",
+          "const": "rubber"
+        },
+        {
+          "description": "The `jelly` preset.",
+          "type": "string",
+          "const": "jelly"
+        },
+        {
+          "description": "The `shake` preset.",
+          "type": "string",
+          "const": "shake"
+        },
+        {
+          "description": "The `wobble` preset.",
+          "type": "string",
+          "const": "wobble"
+        },
+        {
+          "description": "The `pulse` preset.",
+          "type": "string",
+          "const": "pulse"
+        },
+        {
+          "description": "The `heartbeat` preset.",
+          "type": "string",
+          "const": "heartbeat"
+        },
+        {
+          "description": "The `ricochet` preset.",
+          "type": "string",
+          "const": "ricochet"
+        },
+        {
+          "description": "The `snap` preset.",
+          "type": "string",
+          "const": "snap"
+        },
+        {
+          "description": "The `arc` preset.",
+          "type": "string",
+          "const": "arc"
+        },
+        {
+          "description": "The `vault` preset.",
+          "type": "string",
+          "const": "vault"
+        },
+        {
+          "description": "The `orbit` preset.",
+          "type": "string",
+          "const": "orbit"
+        },
+        {
+          "description": "The `wave` preset.",
+          "type": "string",
+          "const": "wave"
+        },
+        {
+          "description": "The `zigzag` preset.",
+          "type": "string",
+          "const": "zigzag"
+        },
+        {
+          "description": "The `loop` preset.",
+          "type": "string",
+          "const": "loop"
+        },
+        {
+          "description": "The `drift` preset.",
+          "type": "string",
+          "const": "drift"
+        },
+        {
+          "description": "The `float` preset.",
+          "type": "string",
+          "const": "float"
+        },
+        {
+          "description": "The `swoop` preset.",
+          "type": "string",
+          "const": "swoop"
+        },
+        {
+          "description": "The `boomerang` preset.",
+          "type": "string",
+          "const": "boomerang"
+        },
+        {
+          "description": "The `wipe-left` preset.",
+          "type": "string",
+          "const": "wipe-left"
+        },
+        {
+          "description": "The `wipe-right` preset.",
+          "type": "string",
+          "const": "wipe-right"
+        },
+        {
+          "description": "The `wipe-up` preset.",
+          "type": "string",
+          "const": "wipe-up"
+        },
+        {
+          "description": "The `wipe-down` preset.",
+          "type": "string",
+          "const": "wipe-down"
+        },
+        {
+          "description": "The `iris` preset.",
+          "type": "string",
+          "const": "iris"
+        },
+        {
+          "description": "The `diamond` preset.",
+          "type": "string",
+          "const": "diamond"
+        },
+        {
+          "description": "The `curtain` preset.",
+          "type": "string",
+          "const": "curtain"
+        },
+        {
+          "description": "The `shutter` preset.",
+          "type": "string",
+          "const": "shutter"
+        },
+        {
+          "description": "The `diagonal` preset.",
+          "type": "string",
+          "const": "diagonal"
+        },
+        {
+          "description": "The `pinhole` preset.",
+          "type": "string",
+          "const": "pinhole"
+        }
+      ]
+    },
     "Placed": {
       "description": "The place and the size automatic layout gave a box (design 8), in scene units.",
       "type": "object",
@@ -1906,6 +2256,17 @@
               "type": "string",
               "const": "reveal"
             },
+            "motion": {
+              "description": "Optional entrance, reversed for a hide.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Motion"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "targets": {
               "description": "What appears.",
               "type": "array",
@@ -1926,6 +2287,17 @@
             "action": {
               "type": "string",
               "const": "hide"
+            },
+            "motion": {
+              "description": "Optional entrance, reversed for a hide.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Motion"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "targets": {
               "description": "What disappears.",

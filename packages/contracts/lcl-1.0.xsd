@@ -968,6 +968,7 @@
     </xs:annotation>
     <xs:attribute name="target" type="lcl:Targets" use="required"/>
     <xs:attribute name="duration" type="lcl:Duration" use="optional"/>
+    <xs:attribute name="motion" type="lcl:MotionChoice" use="optional"/>
     <xs:attribute name="easing" type="lcl:EasingChoice" use="optional"/>
   </xs:complexType>
 
@@ -977,6 +978,7 @@
     </xs:annotation>
     <xs:attribute name="target" type="lcl:Targets" use="required"/>
     <xs:attribute name="duration" type="lcl:Duration" use="optional"/>
+    <xs:attribute name="motion" type="lcl:MotionChoice" use="optional"/>
     <xs:attribute name="easing" type="lcl:EasingChoice" use="optional"/>
   </xs:complexType>
 
@@ -1675,15 +1677,92 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <xs:simpleType name="MotionChoice">
+    <xs:annotation>
+      <xs:documentation>One of `rise`, `drop`, `slide-left`, `slide-right`, `north-east`, `north-west`, `south-east`, `south-west`, `glide`, `launch`, `pop`, `zoom`, `grow`, `flip-x`, `flip-y`, `stretch-x`, `stretch-y`, `corner`, `unfold`, `squeeze`, `spin`, `spiral`, `roll`, `swing`, `tilt`, `hinge`, `cartwheel`, `pendulum`, `tumble`, `corkscrew`, `bounce`, `spring`, `rubber`, `jelly`, `shake`, `wobble`, `pulse`, `heartbeat`, `ricochet`, `snap`, `arc`, `vault`, `orbit`, `wave`, `zigzag`, `loop`, `drift`, `float`, `swoop`, `boomerang`, `wipe-left`, `wipe-right`, `wipe-up`, `wipe-down`, `iris`, `diamond`, `curtain`, `shutter`, `diagonal`, `pinhole`.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="rise"/>
+      <xs:enumeration value="drop"/>
+      <xs:enumeration value="slide-left"/>
+      <xs:enumeration value="slide-right"/>
+      <xs:enumeration value="north-east"/>
+      <xs:enumeration value="north-west"/>
+      <xs:enumeration value="south-east"/>
+      <xs:enumeration value="south-west"/>
+      <xs:enumeration value="glide"/>
+      <xs:enumeration value="launch"/>
+      <xs:enumeration value="pop"/>
+      <xs:enumeration value="zoom"/>
+      <xs:enumeration value="grow"/>
+      <xs:enumeration value="flip-x"/>
+      <xs:enumeration value="flip-y"/>
+      <xs:enumeration value="stretch-x"/>
+      <xs:enumeration value="stretch-y"/>
+      <xs:enumeration value="corner"/>
+      <xs:enumeration value="unfold"/>
+      <xs:enumeration value="squeeze"/>
+      <xs:enumeration value="spin"/>
+      <xs:enumeration value="spiral"/>
+      <xs:enumeration value="roll"/>
+      <xs:enumeration value="swing"/>
+      <xs:enumeration value="tilt"/>
+      <xs:enumeration value="hinge"/>
+      <xs:enumeration value="cartwheel"/>
+      <xs:enumeration value="pendulum"/>
+      <xs:enumeration value="tumble"/>
+      <xs:enumeration value="corkscrew"/>
+      <xs:enumeration value="bounce"/>
+      <xs:enumeration value="spring"/>
+      <xs:enumeration value="rubber"/>
+      <xs:enumeration value="jelly"/>
+      <xs:enumeration value="shake"/>
+      <xs:enumeration value="wobble"/>
+      <xs:enumeration value="pulse"/>
+      <xs:enumeration value="heartbeat"/>
+      <xs:enumeration value="ricochet"/>
+      <xs:enumeration value="snap"/>
+      <xs:enumeration value="arc"/>
+      <xs:enumeration value="vault"/>
+      <xs:enumeration value="orbit"/>
+      <xs:enumeration value="wave"/>
+      <xs:enumeration value="zigzag"/>
+      <xs:enumeration value="loop"/>
+      <xs:enumeration value="drift"/>
+      <xs:enumeration value="float"/>
+      <xs:enumeration value="swoop"/>
+      <xs:enumeration value="boomerang"/>
+      <xs:enumeration value="wipe-left"/>
+      <xs:enumeration value="wipe-right"/>
+      <xs:enumeration value="wipe-up"/>
+      <xs:enumeration value="wipe-down"/>
+      <xs:enumeration value="iris"/>
+      <xs:enumeration value="diamond"/>
+      <xs:enumeration value="curtain"/>
+      <xs:enumeration value="shutter"/>
+      <xs:enumeration value="diagonal"/>
+      <xs:enumeration value="pinhole"/>
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:simpleType name="EasingChoice">
     <xs:annotation>
-      <xs:documentation>One of `linear`, `ease-in`, `ease-out`, `ease-in-out`.</xs:documentation>
+      <xs:documentation>One of `linear`, `ease-in`, `ease-out`, `ease-in-out`, `sine-in`, `sine-out`, `sine-in-out`, `cubic-in`, `cubic-out`, `cubic-in-out`, `quint-in`, `quint-out`, `quint-in-out`.</xs:documentation>
     </xs:annotation>
     <xs:restriction base="xs:string">
       <xs:enumeration value="linear"/>
       <xs:enumeration value="ease-in"/>
       <xs:enumeration value="ease-out"/>
       <xs:enumeration value="ease-in-out"/>
+      <xs:enumeration value="sine-in"/>
+      <xs:enumeration value="sine-out"/>
+      <xs:enumeration value="sine-in-out"/>
+      <xs:enumeration value="cubic-in"/>
+      <xs:enumeration value="cubic-out"/>
+      <xs:enumeration value="cubic-in-out"/>
+      <xs:enumeration value="quint-in"/>
+      <xs:enumeration value="quint-out"/>
+      <xs:enumeration value="quint-in-out"/>
     </xs:restriction>
   </xs:simpleType>
 

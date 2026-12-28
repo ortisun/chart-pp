@@ -5,14 +5,20 @@
 // on a drawing draws the box with it instead, and the library is not offered. Escape closes the
 // drawer and gives the focus back to the button Assets.
 import type { OfferedAsset, OfferedDrawing, OfferedSet } from "@chart-pp/contracts";
-import { Field, IconButton } from "@chart-pp/design-system";
+import { Button, Field, IconButton } from "@chart-pp/design-system";
 import { themeFromTokens } from "@chart-pp/renderer-svg";
 import { MARK_MARGIN, badgeEdge, badgeInk, keptColors, keptPlate, markPlate } from "@chart-pp/visual-runtime";
 import { X } from "lucide-react";
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 
-import { ASSET_DRAG_TYPE, searchAssets, shownAssets } from "./drawer.ts";
+import { SAMPLE, ASSET_DRAG_TYPE, searchAssets, shownAssets } from "./drawer.ts";
 import { LIBRARY_DRAG_TYPE, type LibraryEntry, type SketchBox, searchLibrary, sketchBounds } from "./library.ts";
+
+const categories: Record<string, readonly string[]> = {
+  All: [], Shapes: ["shapes", "stencils", "annotations", "infrastructure"],
+  Logos: ["brands", "logos", "devicon", "messaging"], Cloud: ["aws", "azure", "gcp"],
+  Icons: ["icons"], Badges: ["badges"],
+};
 
 /** What the drawer shows and what it does. */
 export interface AssetDrawerProps {
@@ -202,12 +208,17 @@ export function AssetDrawer({ sets, onPlace, onClose, tokens = null, initialQuer
   useEffect(() => {
     panel.current?.querySelector("input")?.focus();
   }, []);
-  const found = useMemo(() => (sets ? searchAssets(sets, query) : []), [sets, query]);
+  const [category, select] = useState("All");
+  const [pages, setPages] = useState<Record<string, number>>({});
+  const found = useMemo(() => {
+    const group = categories[category];
+    return searchAssets((sets ?? []).filter((set) => !group?.length || group.includes(set.name.split("/").at(-1) ?? "")), query);
+  }, [sets, query, category]);
   // A set whose bundle did not reach the compiler (decision record 42) holds no asset to show.
   const absent = useMemo(() => (sets ?? []).filter((set) => !set.loaded), [sets]);
   const count = found.reduce((sum, each) => sum + each.assets.length, 0);
-  const shownSets = useMemo(() => found.map((each) => ({ each, ...shownAssets(each, query) })), [found, query]);
-  const offered = replacing === null ? library : undefined;
+  const shownSets = useMemo(() => found.map((each) => ({ each, ...shownAssets(each, pages[each.set.name]) })), [found, pages]);
+  const offered = replacing === null && category === "All" ? library : undefined;
   const entries = useMemo(() => (offered ? searchLibrary(offered, query) : []), [offered, query]);
   // The drawings of the tiles on screen that have not come yet, asked for by set.
   useEffect(() => {
@@ -228,7 +239,20 @@ export function AssetDrawer({ sets, onPlace, onClose, tokens = null, initialQuer
         <h2 className="studio-drawer-title">{replacing === null ? "Assets" : `Replace ${replacing}`}</h2>
         <IconButton label="Close the assets" icon={X} onPress={onClose} />
       </div>
-      <Field label="Search" description="A name or a word, such as server, arrow or note." value={query} onChange={setQuery} />
+      <Field label="Search" description="A name or a word, such as server, arrow or note." value={query} onChange={(value) => { setQuery(value); setPages({}); }} />
+      <div className="studio-adding-buttons" role="group" aria-label="Asset category">
+        {Object.keys(categories).map((name) => (
+          <button type="button" className="studio-category" key={name} aria-pressed={category === name}
+            onClick={() => { select(name); setPages({}); }}>{name}</button>
+        ))}
+      </div>
+      {!query && (category === "Logos" || category === "Shapes") ? (
+        <div className="studio-adding-buttons">
+          {(category === "Logos" ? ["Salesforce", "Jira", "GitHub", "Slack"] : ["Flowchart", "BPMN", "UML", "Network"]).map((name) => (
+            <Button variant="quiet" key={name} onPress={() => { setQuery(name); setPages({}); }}>{name}</Button>
+          ))}
+        </div>
+      ) : null}
       <p id="studio-drawer-hint" className="studio-drawer-hint">
         {replacing === null
           ? "Press a drawing to place it in the middle of the view, or drag it onto the canvas."
@@ -292,11 +316,22 @@ export function AssetDrawer({ sets, onPlace, onClose, tokens = null, initialQuer
           </p>
           {shownSets.map(({ each, shown, more }) => {
             const { set } = each;
+            const page = pages[set.name] ?? 0;
+            const changePage = (next: number) => {
+              setPages((before) => ({ ...before, [set.name]: next }));
+            };
             return (
               <section key={set.name} className="studio-drawer-set" aria-label={set.name}>
                 <h3 className="studio-drawer-set-name">
                   {set.name} <span className="studio-muted">{set.version}</span>
                 </h3>
+                {page > 0 || more > 0 ? (
+                  <div className="studio-drawer-more" role="group" aria-label={`Pages of ${set.name}`}>
+                    <Button variant="quiet" isDisabled={!page} onPress={() => changePage(page - 1)}>Previous</Button>
+                    <span aria-live="polite">{page + 1} / {Math.ceil(each.assets.length / SAMPLE)}</span>
+                    <Button variant="quiet" isDisabled={!more} onPress={() => changePage(page + 1)}>Next</Button>
+                  </div>
+                ) : null}
                 <ul className={shown.every((asset) => asset.badge) ? "studio-drawer-pills" : "studio-drawer-grid"}>
                   {shown.map((asset) => (
                     <li key={asset.id}>
@@ -324,11 +359,6 @@ export function AssetDrawer({ sets, onPlace, onClose, tokens = null, initialQuer
                     </li>
                   ))}
                 </ul>
-                {more > 0 ? (
-                  <p className="studio-drawer-more studio-muted">
-                    And {more.toLocaleString("en")} more. Type a name to find one.
-                  </p>
-                ) : null}
               </section>
             );
           })}

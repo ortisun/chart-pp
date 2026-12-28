@@ -1,3 +1,4 @@
+import type { Entrance } from "./motion.ts";
 import type { Effect, Scene, Step, Story } from "@chart-pp/contracts";
 import { evaluate, isBinding, signalReader } from "./expression.ts";
 
@@ -72,6 +73,8 @@ export interface WorldState {
   view: string | null;
   /** How far each key is revealed, from 0 (hidden) to 1 (shown). Absent is hidden. */
   shown: Record<string, number>;
+  /** Present only during an animated entrance or exit. */
+  motion?: Record<string, Entrance>;
   /** The opacity each key was faded to. Absent is 1. */
   opacity: Record<string, number>;
   /** Where a key was moved to in a view, under `<view>|<key>`. */
@@ -261,6 +264,9 @@ function apply(index: PlanIndex, state: WorldState, step: Step, timeMs: number, 
     case "hide": {
       const target = step.action === "reveal" ? 1 : 0;
       for (const key of keys(index, step.targets, view)) {
+        if (step.motion && progress < 1 && !context.options.reducedMotion && (state.shown[key] ?? 0) !== target) {
+          (state.motion ??= {})[key] = { style: step.motion, progress: target ? progress : 1 - progress };
+        }
         state.shown[key] = lerp(state.shown[key] ?? 0, target, progress);
       }
       return;

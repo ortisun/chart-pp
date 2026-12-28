@@ -3,7 +3,7 @@
 // it; with nothing selected, a wait, a zoom out and a choice. Each is one `add` to the actions of the
 // scene on screen, after the moment the canvas shows, so it plays where the person is looking.
 // This module holds no state: it reads the plan and writes the operation.
-import type { Operation, Plan } from "@chart-pp/contracts";
+import type { Motion, Operation, Plan } from "@chart-pp/contracts";
 import { PlanIndex, frameAt, keyOf, pathTo, sceneTitle } from "@chart-pp/visual-runtime";
 
 import { wayOnOf } from "./storyboard.ts";
@@ -22,6 +22,7 @@ export interface Offered {
   /** The item added to the scene's `actions`, as LCL. */
   readonly source: string;
   readonly done: string;
+  readonly visibility?: { readonly action: "hide" | "reveal"; readonly target: string };
 }
 
 /** Where an action added at a moment goes: the list, the position counted from 1 (the end when null), and the words for it. */
@@ -48,8 +49,11 @@ export function insertionAt(place: Place, moment: string | null, label: string |
 }
 
 /** The operation that adds `offered` where `insertion` says. */
-export function addOperation(insertion: Insertion, offered: Offered): Operation {
-  return { op: "add", path: insertion.list, ...(insertion.position === null ? {} : { position: insertion.position }), value: { source: offered.source } };
+export function addOperation(insertion: Insertion, offered: Offered, motion?: Motion): Operation {
+  const source = motion && offered.visibility
+    ? `${offered.visibility.action}: {target: ${offered.visibility.target}, duration: 900ms, motion: ${motion}}`
+    : offered.source;
+  return { op: "add", path: insertion.list, ...(insertion.position === null ? {} : { position: insertion.position }), value: { source } };
 }
 
 /** The actions offered with nothing selected: a wait of one second and a zoom out to the whole view. */
@@ -87,7 +91,7 @@ export function offeredFor(plan: Plan, place: Place, part: string, timeMs: numbe
   const title = entity?.title ?? name;
   const seen = (frame.nodes.find((node) => node.key === key)?.opacity ?? 0) > 0;
   const offered: Offered[] = [
-    seen ? { label: "Hide it", source: `hide: ${name}`, done: `Added Hide ${title}.` } : { label: "Show it", source: `reveal: ${name}`, done: `Added Reveal ${title}.` },
+    seen ? { label: "Hide it", visibility: { action: "hide", target: name }, source: `hide: ${name}`, done: `Added Hide ${title}.` } : { label: "Show it", visibility: { action: "reveal", target: name }, source: `reveal: ${name}`, done: `Added Reveal ${title}.` },
     { label: "Put it in the spotlight", source: `spotlight: ${name}`, done: `Added Spotlight ${title}.` },
   ];
   const standing = movable(plan, view.id, story.id, scene.id, key, timeMs);

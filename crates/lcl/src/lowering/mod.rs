@@ -729,6 +729,150 @@ pub enum Easing {
     EaseOut,
     /// Slow at both ends, for what moves on screen.
     EaseInOut,
+    /// The `sine-in` preset.
+    SineIn,
+    /// The `sine-out` preset.
+    SineOut,
+    /// The `sine-in-out` preset.
+    SineInOut,
+    /// The `cubic-in` preset.
+    CubicIn,
+    /// The `cubic-out` preset.
+    CubicOut,
+    /// The `cubic-in-out` preset.
+    CubicInOut,
+    /// The `quint-in` preset.
+    QuintIn,
+    /// The `quint-out` preset.
+    QuintOut,
+    /// The `quint-in-out` preset.
+    QuintInOut,
+}
+
+/// A local entrance or exit around the centre of each target.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, JsonSchema)]
+#[serde(rename_all = "kebab-case")]
+pub enum Motion {
+    /// The `rise` preset.
+    Rise,
+    /// The `drop` preset.
+    Drop,
+    /// The `slide-left` preset.
+    SlideLeft,
+    /// The `slide-right` preset.
+    SlideRight,
+    /// The `north-east` preset.
+    NorthEast,
+    /// The `north-west` preset.
+    NorthWest,
+    /// The `south-east` preset.
+    SouthEast,
+    /// The `south-west` preset.
+    SouthWest,
+    /// The `glide` preset.
+    Glide,
+    /// The `launch` preset.
+    Launch,
+    /// The `pop` preset.
+    Pop,
+    /// The `zoom` preset.
+    Zoom,
+    /// The `grow` preset.
+    Grow,
+    /// The `flip-x` preset.
+    FlipX,
+    /// The `flip-y` preset.
+    FlipY,
+    /// The `stretch-x` preset.
+    StretchX,
+    /// The `stretch-y` preset.
+    StretchY,
+    /// The `corner` preset.
+    Corner,
+    /// The `unfold` preset.
+    Unfold,
+    /// The `squeeze` preset.
+    Squeeze,
+    /// The `spin` preset.
+    Spin,
+    /// The `spiral` preset.
+    Spiral,
+    /// The `roll` preset.
+    Roll,
+    /// The `swing` preset.
+    Swing,
+    /// The `tilt` preset.
+    Tilt,
+    /// The `hinge` preset.
+    Hinge,
+    /// The `cartwheel` preset.
+    Cartwheel,
+    /// The `pendulum` preset.
+    Pendulum,
+    /// The `tumble` preset.
+    Tumble,
+    /// The `corkscrew` preset.
+    Corkscrew,
+    /// The `bounce` preset.
+    Bounce,
+    /// The `spring` preset.
+    Spring,
+    /// The `rubber` preset.
+    Rubber,
+    /// The `jelly` preset.
+    Jelly,
+    /// The `shake` preset.
+    Shake,
+    /// The `wobble` preset.
+    Wobble,
+    /// The `pulse` preset.
+    Pulse,
+    /// The `heartbeat` preset.
+    Heartbeat,
+    /// The `ricochet` preset.
+    Ricochet,
+    /// The `snap` preset.
+    Snap,
+    /// The `arc` preset.
+    Arc,
+    /// The `vault` preset.
+    Vault,
+    /// The `orbit` preset.
+    Orbit,
+    /// The `wave` preset.
+    Wave,
+    /// The `zigzag` preset.
+    Zigzag,
+    /// The `loop` preset.
+    Loop,
+    /// The `drift` preset.
+    Drift,
+    /// The `float` preset.
+    Float,
+    /// The `swoop` preset.
+    Swoop,
+    /// The `boomerang` preset.
+    Boomerang,
+    /// The `wipe-left` preset.
+    WipeLeft,
+    /// The `wipe-right` preset.
+    WipeRight,
+    /// The `wipe-up` preset.
+    WipeUp,
+    /// The `wipe-down` preset.
+    WipeDown,
+    /// The `iris` preset.
+    Iris,
+    /// The `diamond` preset.
+    Diamond,
+    /// The `curtain` preset.
+    Curtain,
+    /// The `shutter` preset.
+    Shutter,
+    /// The `diagonal` preset.
+    Diagonal,
+    /// The `pinhole` preset.
+    Pinhole,
 }
 
 /// How a transition between two views is drawn.
@@ -805,11 +949,17 @@ pub enum Action {
     Reveal {
         /// What appears.
         targets: Vec<String>,
+        /// Optional entrance, reversed for a hide.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        motion: Option<Motion>,
     },
     /// Hide the targets.
     Hide {
         /// What disappears.
         targets: Vec<String>,
+        /// Optional entrance, reversed for a hide.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        motion: Option<Motion>,
     },
     /// Draw attention to the targets and dim the rest.
     Spotlight {
@@ -1332,8 +1482,83 @@ impl<'a> Written<'a> {
         milliseconds(&self.field("duration")?.scalar()?.value)
     }
 
+    fn motion(&self) -> Option<Motion> {
+        match self.field("motion")?.scalar()?.value.as_str() {
+            "rise" => Some(Motion::Rise),
+            "drop" => Some(Motion::Drop),
+            "slide-left" => Some(Motion::SlideLeft),
+            "slide-right" => Some(Motion::SlideRight),
+            "north-east" => Some(Motion::NorthEast),
+            "north-west" => Some(Motion::NorthWest),
+            "south-east" => Some(Motion::SouthEast),
+            "south-west" => Some(Motion::SouthWest),
+            "glide" => Some(Motion::Glide),
+            "launch" => Some(Motion::Launch),
+            "pop" => Some(Motion::Pop),
+            "zoom" => Some(Motion::Zoom),
+            "grow" => Some(Motion::Grow),
+            "flip-x" => Some(Motion::FlipX),
+            "flip-y" => Some(Motion::FlipY),
+            "stretch-x" => Some(Motion::StretchX),
+            "stretch-y" => Some(Motion::StretchY),
+            "corner" => Some(Motion::Corner),
+            "unfold" => Some(Motion::Unfold),
+            "squeeze" => Some(Motion::Squeeze),
+            "spin" => Some(Motion::Spin),
+            "spiral" => Some(Motion::Spiral),
+            "roll" => Some(Motion::Roll),
+            "swing" => Some(Motion::Swing),
+            "tilt" => Some(Motion::Tilt),
+            "hinge" => Some(Motion::Hinge),
+            "cartwheel" => Some(Motion::Cartwheel),
+            "pendulum" => Some(Motion::Pendulum),
+            "tumble" => Some(Motion::Tumble),
+            "corkscrew" => Some(Motion::Corkscrew),
+            "bounce" => Some(Motion::Bounce),
+            "spring" => Some(Motion::Spring),
+            "rubber" => Some(Motion::Rubber),
+            "jelly" => Some(Motion::Jelly),
+            "shake" => Some(Motion::Shake),
+            "wobble" => Some(Motion::Wobble),
+            "pulse" => Some(Motion::Pulse),
+            "heartbeat" => Some(Motion::Heartbeat),
+            "ricochet" => Some(Motion::Ricochet),
+            "snap" => Some(Motion::Snap),
+            "arc" => Some(Motion::Arc),
+            "vault" => Some(Motion::Vault),
+            "orbit" => Some(Motion::Orbit),
+            "wave" => Some(Motion::Wave),
+            "zigzag" => Some(Motion::Zigzag),
+            "loop" => Some(Motion::Loop),
+            "drift" => Some(Motion::Drift),
+            "float" => Some(Motion::Float),
+            "swoop" => Some(Motion::Swoop),
+            "boomerang" => Some(Motion::Boomerang),
+            "wipe-left" => Some(Motion::WipeLeft),
+            "wipe-right" => Some(Motion::WipeRight),
+            "wipe-up" => Some(Motion::WipeUp),
+            "wipe-down" => Some(Motion::WipeDown),
+            "iris" => Some(Motion::Iris),
+            "diamond" => Some(Motion::Diamond),
+            "curtain" => Some(Motion::Curtain),
+            "shutter" => Some(Motion::Shutter),
+            "diagonal" => Some(Motion::Diagonal),
+            "pinhole" => Some(Motion::Pinhole),
+            _ => None,
+        }
+    }
+
     fn easing(&self) -> Option<Easing> {
         match self.field("easing")?.scalar()?.value.as_str() {
+            "sine-in" => Some(Easing::SineIn),
+            "sine-out" => Some(Easing::SineOut),
+            "sine-in-out" => Some(Easing::SineInOut),
+            "cubic-in" => Some(Easing::CubicIn),
+            "cubic-out" => Some(Easing::CubicOut),
+            "cubic-in-out" => Some(Easing::CubicInOut),
+            "quint-in" => Some(Easing::QuintIn),
+            "quint-out" => Some(Easing::QuintOut),
+            "quint-in-out" => Some(Easing::QuintInOut),
             "linear" => Some(Easing::Linear),
             "ease-in" => Some(Easing::EaseIn),
             "ease-out" => Some(Easing::EaseOut),
@@ -1941,8 +2166,20 @@ impl<'a> Lowering<'a> {
         let value = written.value;
         let targets = || written.words("target");
         let lowered = match written.name {
-            "reveal" => (Action::Reveal { targets: targets() }, Easing::EaseOut),
-            "hide" => (Action::Hide { targets: targets() }, Easing::EaseIn),
+            "reveal" => (
+                Action::Reveal {
+                    targets: targets(),
+                    motion: written.motion(),
+                },
+                Easing::EaseOut,
+            ),
+            "hide" => (
+                Action::Hide {
+                    targets: targets(),
+                    motion: written.motion(),
+                },
+                Easing::EaseIn,
+            ),
             "spotlight" => (Action::Spotlight { targets: targets() }, Easing::EaseInOut),
             "zoom" => {
                 timeline.camera = Some(true);
