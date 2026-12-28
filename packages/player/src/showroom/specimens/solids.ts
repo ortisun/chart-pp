@@ -36,7 +36,7 @@ import {
   laggedStart,
   rotate,
   transform,
-} from "@lonely-chart/visual-runtime";
+} from "@chart-pp/visual-runtime";
 
 import type { Specimen } from "../entry.ts";
 

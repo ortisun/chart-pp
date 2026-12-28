@@ -3,12 +3,12 @@ title: "The architecture"
 type: concept
 area: architecture
 date: 2026-12-10
-summary: "How lonely-chart is to be built: one compiler, one runtime, one renderer, the clients that change a document through transactions, and the state of each candidate dependency."
+summary: "How chart++ is to be built: one compiler, one runtime, one renderer, the clients that change a document through transactions, and the state of each candidate dependency."
 ---
 
 # The architecture
 
-lonely-chart has one language, one compiler, one runtime and one renderer, and every client
+chart++ has one language, one compiler, one runtime and one renderer, and every client
 changes a document the same way. This page describes those parts, what each one owns, the
 rules that hold between them, and which of the libraries named by
 [the master prompt](../project/briefs/2026-12-10-the-master-product-and-engineering-prompt.md)
@@ -102,7 +102,7 @@ The runtime is TypeScript. It owns everything that changes sixty times a second.
 | Animation engine | Objects made of cubic curves, text and formulas, animations as functions of a progress, a stage that records them into a timeline, and a camera that pans, zooms and projects solids, after Manim |
 
 The state, the clock and the camera of a scene are built, for the player: the package
-`@lonely-chart/visual-runtime` computes the frame at a position of a story from the plan
+`@chart-pp/visual-runtime` computes the frame at a position of a story from the plan
 alone, and the player owns the one clock
 ([the runtime and the player](runtime-and-player.md)). Signals and bindings, text
 measurement, semantic zoom and the interaction dispatcher are not built. The animation engine is
@@ -131,11 +131,11 @@ The studio and the player share the runtime, the renderer and the tokens
 ([design 2](designs/02-the-studio-and-the-player.md)), and are two pages: the player, which
 plays a plan, and the studio, `apps/studio`, which holds a document and its compiler
 ([the shell of the studio](studio.md)). The command line is a native binary that carries
-both and serves them locally. Agents reach lonely-chart through `lonely-chart mcp`, the
+both and serves them locally. Agents reach chart++ through `chart-pp mcp`, the
 same binary serving typed tools over the Model Context Protocol inside one root folder: they
 read a repository, write its generated layer, learn the language, start a story as a new
 file, check and build a story, and change a document that exists only by a proposal, the
-operations of a transaction that the person accepts with `lonely-chart apply`
+operations of a transaction that the person accepts with `chart-pp apply`
 ([decision record 49](decisions/0049-an-agent-proposes-a-change-as-a-file-that-only-a-person-applies.md),
 [the tools for agents](../reference/agent-tools.md)). The skills that tell an agent how to
 use the tools are content, in `apps/agent-kit/`, and never run inside the product. No client touches the scene by another
@@ -170,7 +170,7 @@ a record still holds is a separate key, `stale`, the last revision where it held
 the commands that read the repository; the compiler checks the form of evidence and never
 opens a repository ([decision record 32](decisions/0032-a-story-cites-its-evidence-in-the-document.md),
 [design 26](designs/26-from-a-repository-to-a-story.md)). Built in the language and the plan;
-`lonely-chart discover` writes records for the source, the operations and the tests of a
+`chart-pp discover` writes records for the source, the operations and the tests of a
 repository of TypeScript or Python, each `unverified` or `documented`
 ([decision record 33](decisions/0033-discovery-reads-typescript-with-tree-sitter-in-a-crate-of-its-own.md)),
 `discover --regenerate` writes `stale`, and `explore` runs the tests in the sandbox for
@@ -258,8 +258,8 @@ and the license of each package and version is checked when it is added.
 
 | Dependency | Use | License read at the source | State |
 |---|---|---|---|
-| serde, serde_json, schemars | Writing the plan as JSON and generating its schema, in `crates/lcl`; the answers of the compiler in the browser and their schema, in `crates/lcl-wasm`; serde_json also reads the tokens of the light theme for the pages of `serve`, in `apps/cli` | MIT or Apache-2.0; schemars MIT | Adopted on 2026-12-11 with `lonely-chart build`, for the OSI Model ([decision record 10](decisions/0010-the-compiled-plan-is-versioned-json-generated-from-the-rust-types.md)) |
-| tiny_http, with ascii, chunked_transfer, httpdate and log | The local server of `lonely-chart serve`, in `apps/cli` | MIT or Apache-2.0: each crate carries both texts | Adopted on 2026-12-11 with `serve`, for the OSI Model, whose milestone asks that `serve` work on a project folder. `cargo deny` reports no advisory |
+| serde, serde_json, schemars | Writing the plan as JSON and generating its schema, in `crates/lcl`; the answers of the compiler in the browser and their schema, in `crates/lcl-wasm`; serde_json also reads the tokens of the light theme for the pages of `serve`, in `apps/cli` | MIT or Apache-2.0; schemars MIT | Adopted on 2026-12-11 with `chart-pp build`, for the OSI Model ([decision record 10](decisions/0010-the-compiled-plan-is-versioned-json-generated-from-the-rust-types.md)) |
+| tiny_http, with ascii, chunked_transfer, httpdate and log | The local server of `chart-pp serve`, in `apps/cli` | MIT or Apache-2.0: each crate carries both texts | Adopted on 2026-12-11 with `serve`, for the OSI Model, whose milestone asks that `serve` work on a project folder. `cargo deny` reports no advisory |
 | getrandom | The secret of a `serve` session, from the operating system, in `apps/cli` | MIT or Apache-2.0, both texts carried. It brings r-efi on UEFI targets only, licensed MIT, Apache-2.0 or LGPL-2.1-or-later, taken as MIT | Adopted on 2026-12-11 with `serve` |
 | D3 modules: color, contour, ease, force, hierarchy, interpolate, scale, shape | Mathematics for the animation engine: mixing colors, implicit curves, rate functions, the layout of graphs, ticks and smooth curves. `d3-selection`, `d3-transition` and `d3-timer` stay out: they draw and keep time | ISC, and BSD-3-Clause for d3-ease; d3-interpolate, d3-array, d3-format, d3-time, d3-path, d3-quadtree and their own dependencies come with them, all ISC | Adopted on 2026-12-11 with the animation engine ([decision record 13](decisions/0013-one-engine-records-timelines-after-manim-in-the-runtime.md)). Provisional fixtures of [decision record 7](decisions/0007-a-dependency-enters-when-a-golden-presentation-needs-it.md): the gallery's `derivative` and `formula` for color, ease, scale and shape (Essence of Derivatives), `network` for force and hierarchy, the engine's graph object, which the automatic layout of milestone 2 does not use ([decision record 14](decisions/0014-automatic-layout-runs-in-the-compiler.md)); contour for the implicit curves the owner asked for with every capability of Manim. The offline file of a story bundles `d3-color` and carries its notice |
 | ELK.js | Graph layout | `EPL-2.0 OR GPL-3.0-or-later` on npm; the product would elect EPL-2.0, a weak copyleft | Not adopted on 2026-12-12: the compiler lays out the boxes a view does not position, in the plan ([decision record 14](decisions/0014-automatic-layout-runs-in-the-compiler.md)). Its asynchronous interface, 1.4 MB and file of its own did not fit a plan that holds every place and a story in one file |
@@ -278,7 +278,7 @@ and the license of each package and version is checked when it is added.
 | Adobe's AFM metrics of Helvetica and Helvetica-Bold, read with fontTools | The advance widths that center the labels of a PDF of **Export frame**, kept as data in `packages/renderer-svg/src/core-fonts.ts` and written by `tools/core_font_widths.py`; fontTools runs only in that tool, through `uvx`, and is not a dependency of the product | Adobe's notice: the AFM files and their `readme.txt` "may be used, copied, and distributed for any purpose", with the copyright kept, modifications noted and the paragraph unmodified; fontTools MIT | Adopted on 2026-12-12 with scene export, for the PDF of both golden presentations ([decision record 28](decisions/0028-a-frame-exports-from-the-renderers-svg-and-the-pdf-is-written-by-hand.md)). The module notes what it kept and carries the paragraph byte for byte, and both offline files carry the notice |
 | jsPDF, pdf-lib | Writing PDF in the browser | MIT | Not adopted on 2026-12-12: a writer of about 500 lines draws the renderer's few elements, and no golden presentation needs more ([decision record 28](decisions/0028-a-frame-exports-from-the-renderers-svg-and-the-pdf-is-written-by-hand.md)) |
 | Mermaid | Ingested adapter | MIT | Not adopted on 2026-12-12: the compiler reads the subset of flowcharts and sequence diagrams that fixture 11 and the Kubernetes golden presentation need with a reader of its own, so no Mermaid code runs or ships, where the library would add 1.66 megabytes with gzip to every player ([decision record 29](decisions/0029-a-mermaid-file-is-read-by-a-subset-reader-in-the-compiler.md), [the spike](../verification/2026-12-11-the-mermaid-spike.md)). The notation stays: a Mermaid file is a source a view draws |
-| MathJax (`@mathjax/src` and `@mathjax/mathjax-newcm-font`) | Typesetting TeX into outlines for the animation engine, behind a port, in the module `@lonely-chart/visual-runtime/mathjax` only | Apache-2.0; the font declares Apache-2.0 and carries no license file, and its glyphs come from New Computer Modern under the GUST Font License | Spike of MathJax 4.1.3 run in Phase 0 ([the note](../verification/2026-12-11-the-math-spike.md)); adopted on 2026-12-11 with the animation engine ([decision record 13](decisions/0013-one-engine-records-timelines-after-manim-in-the-runtime.md)), with the gallery's `formula` and `derivative` as provisional fixtures. Kept out of the offline file of a story until the font's license is confirmed with MathJax ([decision record 9](decisions/0009-the-product-is-open-source-under-the-mit-license.md)) |
+| MathJax (`@mathjax/src` and `@mathjax/mathjax-newcm-font`) | Typesetting TeX into outlines for the animation engine, behind a port, in the module `@chart-pp/visual-runtime/mathjax` only | Apache-2.0; the font declares Apache-2.0 and carries no license file, and its glyphs come from New Computer Modern under the GUST Font License | Spike of MathJax 4.1.3 run in Phase 0 ([the note](../verification/2026-12-11-the-math-spike.md)); adopted on 2026-12-11 with the animation engine ([decision record 13](decisions/0013-one-engine-records-timelines-after-manim-in-the-runtime.md)), with the gallery's `formula` and `derivative` as provisional fixtures. Kept out of the offline file of a story until the font's license is confirmed with MathJax ([decision record 9](decisions/0009-the-product-is-open-source-under-the-mit-license.md)) |
 | MathLive, Compute Engine | Math editing, checking | MIT, MIT | Adopt in Phase 3 |
 | Tree-sitter: tree-sitter 0.27, tree-sitter-python 0.25 and tree-sitter-typescript 0.23, with tree-sitter-language, streaming-iterator, regex, regex-automata, regex-syntax, aho-corasick, cc, shlex, find-msvc-tools, indexmap, hashbrown, equivalent and foldhash | Reading TypeScript and Python in discovery, in `crates/lcl-discover` | MIT; the others MIT or Apache-2.0, aho-corasick Unlicense or MIT, foldhash Zlib | Adopted on 2026-12-12 with discovery, for the golden presentation Payment Lifecycle and its sample repository ([decision record 33](decisions/0033-discovery-reads-typescript-with-tree-sitter-in-a-crate-of-its-own.md)). The MIT Python grammar entered for the [parcel service](../guide/repository/discover-a-repository.md#trace-a-parcel-in-python) on 2026-12-26. Compiles C with `cc`, so only the command line depends on it, checked by `make boundaries` |
 | SCIP indexers | Repository analysis with types | Apache-2.0 | Phase 2 |
@@ -339,8 +339,8 @@ Each kind of test guards one rule of this page.
 |---|---|
 | 2026-12-27 | Describe revision storage and the team service. |
 | 2026-12-26 | Add the MIT grammar of Python for the parcel service of design 29. |
-| 2026-12-24 | The clients: an agent learns the language and starts a story as a new file through `lonely-chart mcp`, and the kit of skills is content in `apps/agent-kit/` ([decision record 50](decisions/0050-an-agent-starts-a-story-as-a-new-file-and-changes-one-only-by-a-proposal.md), proposed). |
-| 2026-12-13 | The clients: agents reach the tools through `lonely-chart mcp`, and change a document only by a proposal the person applies ([decision record 49](decisions/0049-an-agent-proposes-a-change-as-a-file-that-only-a-person-applies.md)). |
+| 2026-12-24 | The clients: an agent learns the language and starts a story as a new file through `chart-pp mcp`, and the kit of skills is content in `apps/agent-kit/` ([decision record 50](decisions/0050-an-agent-starts-a-story-as-a-new-file-and-changes-one-only-by-a-proposal.md), proposed). |
+| 2026-12-13 | The clients: agents reach the tools through `chart-pp mcp`, and change a document only by a proposal the person applies ([decision record 49](decisions/0049-an-agent-proposes-a-change-as-a-file-that-only-a-person-applies.md)). |
 | 2026-12-13 | Evidence: the kind `capture` and the class `observed`, written by `explore --capture` with a headless Chromium in the sandbox ([decision record 48](decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md)). |
 | 2026-12-12 | A generated layer is written in XML ([decision record 43](decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)). |
 | 2026-12-12 | The compiler's module holds no drawing of an asset set, with its measured size ([decision record 42](decisions/0042-asset-sets-reach-the-browser-as-bundles-loaded-on-demand.md)). |

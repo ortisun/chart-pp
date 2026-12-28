@@ -1,12 +1,12 @@
 {
-  "name": "lonely-chart",
+  "name": "chart-pp",
   "version": "0.2.0",
-  "description": "Write, check and build stories of lonely-chart with an agent: the skills that say how, and the server of tools they call.",
+  "description": "Write, check and build stories of chart++ with an agent: the skills that say how, and the server of tools they call.",
   "author": {
     "name": "Marcelo Ortiz de Santana"
   },
-  "homepage": "https://github.com/ortisun/lonely-chart",
-  "repository": "https://github.com/ortisun/lonely-chart",
+  "homepage": "https://github.com/ortisun/chart-pp",
+  "repository": "https://github.com/ortisun/chart-pp",
   "license": "CC0-1.0",
-  "keywords": ["lonely-chart", "story", "diagram", "presentation", "mcp"]
+  "keywords": ["chart++", "story", "diagram", "presentation", "mcp"]
 }

@@ -1,5 +1,5 @@
-import type { Math as MathStudy } from "@lonely-chart/contracts";
-import { constructMathStudy } from "@lonely-chart/visual-runtime";
+import type { Math as MathStudy } from "@chart-pp/contracts";
+import { constructMathStudy } from "@chart-pp/visual-runtime";
 
 import type { GalleryEntry } from "./entry.ts";
 

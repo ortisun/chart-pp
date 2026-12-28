@@ -4,9 +4,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { createCompiler } from "@lonely-chart/compiler";
-import { folderSets } from "@lonely-chart/compiler/folder";
-import type { Operation, Plan } from "@lonely-chart/contracts";
+import { createCompiler } from "@chart-pp/compiler";
+import { folderSets } from "@chart-pp/compiler/folder";
+import type { Operation, Plan } from "@chart-pp/contracts";
 import { beforeAll, describe, expect, inject, test } from "vitest";
 
 import { spaceBand } from "../src/canvas.tsx";

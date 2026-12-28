@@ -3,7 +3,7 @@
 // line or dark for words is exactly one that measures so against the tokens of a theme.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { Plan } from "@lonely-chart/contracts";
+import type { Plan } from "@chart-pp/contracts";
 import { describe, expect, test } from "vitest";
 
 import { DARK_UNDER_WORDS, FAINT_FOR_A_LINE, FILL_COLORS, HUES, QUICK_FILLS, QUICK_STROKES, SHADES, STROKE_COLORS, usedColors } from "../src/colors.ts";

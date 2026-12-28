@@ -1,4 +1,4 @@
-"""Compute, prepare and check a release of lonely-chart from its commit messages.
+"""Compute, prepare and check a release of chart++ from its commit messages.
 
 The rules are in ``docs/operations/release.md``. The version follows Semantic Versioning
 2.0.0 and is computed from the Conventional Commits since the last tag ``v<version>``: a
@@ -239,7 +239,7 @@ def check(version: str) -> list[str]:
 
 
 def main(arguments: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Compute, prepare and check a release of lonely-chart.")
+    parser = argparse.ArgumentParser(description="Compute, prepare and check a release of chart++.")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("next", help="print the next version, computed from the commits")
     commands.add_parser("notes", help="print the changelog section drafted from the commits")

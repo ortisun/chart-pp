@@ -5,7 +5,7 @@
 //! `proposals/` of the project: the operations of a [`Transaction`], the
 //! digest of the document they were written against, the digest of the document they give,
 //! and one sentence that says what they do. A person reads its difference and accepts it
-//! with `lonely-chart apply`, which refuses a proposal whose document changed since: the
+//! with `chart-pp apply`, which refuses a proposal whose document changed since: the
 //! operations name things by path, and a path may mean something else in a changed document.
 //!
 //! The digests are the SHA-256 of the bytes, in lowercase hexadecimal, so that a proposal
@@ -79,7 +79,7 @@ impl Proposal {
             .map_err(|error| format!("It is not a proposal: {error}."))?;
         if proposal.version != VERSION {
             return Err(format!(
-                "It is a proposal of version {}, and this version of lonely-chart reads version {VERSION}.",
+                "It is a proposal of version {}, and this version of chart++ reads version {VERSION}.",
                 proposal.version
             ));
         }

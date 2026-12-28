@@ -45,7 +45,7 @@ the characters of an expression:
 | A comma inside the parentheses of a function, in a point, a size or a region | Belongs to the expression: `at="=max(h, 120), 490"` | Ends an element of a list on one line, so the expression is quoted: `at: ["=max(h, 120)", 490]` ([`LCL-S015`](diagnostics.md#lcl-s015)) |
 | `<` of a comparison | Written `&lt;`, since an attribute cannot hold `<` ([`LCL-P018`](diagnostics.md#lcl-p018)): `value="=if(h &lt; 0.5, 1, 0)"` | Written as it is, in a quoted value when the expression holds a comma: `value: "=if(h < 0.5, 1, 0)"` |
 
-`lonely-chart convert` writes each form from the other, and both give the same plan. A
+`chart-pp convert` writes each form from the other, and both give the same plan. A
 diagnostic points at the part of the expression it is about in either spelling, also after
 a reference such as `&lt;`. The inspector of the studio shows an expression as the document
 writes it, with `<` for `&lt;` in XML, and takes one typed the same way
@@ -164,7 +164,7 @@ its tree, so the runtime evaluates the tree and never reads LCL:
 
 The runtime evaluates every binding of a view at the time of each frame, from the value each
 signal has then (`evaluate`, `signalReader` and `bound` of
-[`@lonely-chart/visual-runtime`](player.md#lonely-chartvisual-runtime)):
+[`@chart-pp/visual-runtime`](player.md#chart++visual-runtime)):
 
 | Rule | What it means |
 |---|---|

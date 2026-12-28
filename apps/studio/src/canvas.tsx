@@ -14,10 +14,10 @@
 // where the view is while it is zoomed or moved, and Ctrl F finds things of the scene by their
 // words (the brief of 2026-12-13, wave 5). How the canvas looks at the scene is its own, never
 // the document's.
-import type { Plan } from "@lonely-chart/contracts";
-import { ContextMenu, MenuList } from "@lonely-chart/design-system";
-import { type Connecting, type Handle, labelSize, letterWidth, type HandleKinds, HANDLES, PORT_OFFSET_HANDLED_PIXELS, PORT_OFFSET_PIXELS, PORT_TARGET_PIXELS, PORTS, type Port, type Renderer, SELECTION_GAP_PIXELS, createRenderer, themeFromTokens, wordsAt } from "@lonely-chart/renderer-svg";
-import { type Frame, type NodeFrame, PlanIndex, type Side as RuntimeSide, frameAt, objectsAt, pathTo } from "@lonely-chart/visual-runtime";
+import type { Plan } from "@chart-pp/contracts";
+import { ContextMenu, MenuList } from "@chart-pp/design-system";
+import { type Connecting, type Handle, labelSize, letterWidth, type HandleKinds, HANDLES, PORT_OFFSET_HANDLED_PIXELS, PORT_OFFSET_PIXELS, PORT_TARGET_PIXELS, PORTS, type Port, type Renderer, SELECTION_GAP_PIXELS, createRenderer, themeFromTokens, wordsAt } from "@chart-pp/renderer-svg";
+import { type Frame, type NodeFrame, PlanIndex, type Side as RuntimeSide, frameAt, objectsAt, pathTo } from "@chart-pp/visual-runtime";
 
 import { ARRANGE_KEYS, type Arrangement, DISTRIBUTE_KEYS, type Placed } from "./align.ts";
 import type { Layering } from "./style.ts";

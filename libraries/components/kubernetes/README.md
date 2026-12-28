@@ -18,7 +18,7 @@ imports:
 
 The states are those of the Kubernetes documentation, "Pod Lifecycle": the five phases of a
 Pod and the three states of a container. Their texts and transitions are listed in
-[the reference of the libraries](../../../docs/reference/libraries.md#lonely-chartkubernetes-011).
+[the reference of the libraries](../../../docs/reference/libraries.md#chart++kubernetes-011).
 
 An appearance that writes `text` shows it before the state, so `{entity: web-2, text: web-2}`
 reads `web-2: Running`, and several Pods can be told apart.

@@ -14,7 +14,7 @@
 //! use lcl_discover::facts::token;
 //! assert_eq!(token("authorized"), Some("authorized".to_owned()));
 //! assert_eq!(token("/payments/{id}/capture"), Some("/payments/{id}/capture".to_owned()));
-//! assert_eq!(token("@lonely-chart/studio"), Some("@lonely-chart/studio".to_owned()));
+//! assert_eq!(token("@chart-pp/studio"), Some("@chart-pp/studio".to_owned()));
 //! assert_eq!(token("A capture takes at most the authorized amount."), None);
 //! // A token that has the form of a secret is left out too.
 //! assert_eq!(token("lccanary_7f3a9c2e5b8d1f4a6c0e9b2d7a5f3c1e"), None);

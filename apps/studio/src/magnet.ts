@@ -5,7 +5,7 @@
 // an elbow on its real route. Over no box, the end shows the copy that a drop there adds,
 // connected, as draw.io clones a shape where its arrow is dropped. A model joins things, never
 // a thing and nowhere, so a connector has a box at each end.
-import { type Box, type Side, connect, facingSide } from "@lonely-chart/visual-runtime";
+import { type Box, type Side, connect, facingSide } from "@chart-pp/visual-runtime";
 
 import type { Side as Port } from "./pad.ts";
 import { sideNear } from "./route.ts";

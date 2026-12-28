@@ -4,8 +4,8 @@
 // the commands of what is under the pointer, or of the canvas, as draw.io does. The canvas
 // places the pad beside the box on screen; the showroom places it from the scene, by its data
 // attributes.
-import { ChoiceGroup, IconButton, type MenuEntry, PopoverButton } from "@lonely-chart/design-system";
-import { PORT_OFFSET_HANDLED_PIXELS, PORT_PIXELS, SELECTION_GAP_PIXELS } from "@lonely-chart/renderer-svg";
+import { ChoiceGroup, IconButton, type MenuEntry, PopoverButton } from "@chart-pp/design-system";
+import { PORT_OFFSET_HANDLED_PIXELS, PORT_PIXELS, SELECTION_GAP_PIXELS } from "@chart-pp/renderer-svg";
 import { BetweenHorizontalEnd, Circle, Diamond, Replace, Shapes, Spline, Square, SquarePlus, Trash2 } from "lucide-react";
 
 import { type Modes, OUTWARD_KEYS } from "./modes.ts";

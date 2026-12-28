@@ -59,22 +59,22 @@ importers:
       '@lezer/highlight':
         specifier: 1.2.5
         version: 1.2.5
-      '@lonely-chart/compiler':
+      '@chart-pp/compiler':
         specifier: workspace:*
         version: link:../../packages/compiler
-      '@lonely-chart/contracts':
+      '@chart-pp/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@lonely-chart/design-system':
+      '@chart-pp/design-system':
         specifier: workspace:*
         version: link:../../packages/design-system
-      '@lonely-chart/editor':
+      '@chart-pp/editor':
         specifier: workspace:*
         version: link:../../packages/editor
-      '@lonely-chart/renderer-svg':
+      '@chart-pp/renderer-svg':
         specifier: workspace:*
         version: link:../../packages/renderer-svg
-      '@lonely-chart/visual-runtime':
+      '@chart-pp/visual-runtime':
         specifier: workspace:*
         version: link:../../packages/visual-runtime
       lucide-react:
@@ -99,7 +99,7 @@ importers:
 
   packages/compiler:
     dependencies:
-      '@lonely-chart/contracts':
+      '@chart-pp/contracts':
         specifier: workspace:*
         version: link:../contracts
 
@@ -129,14 +129,14 @@ importers:
 
   packages/editor:
     dependencies:
-      '@lonely-chart/contracts':
+      '@chart-pp/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@lonely-chart/visual-runtime':
+      '@chart-pp/visual-runtime':
         specifier: workspace:*
         version: link:../visual-runtime
     devDependencies:
-      '@lonely-chart/compiler':
+      '@chart-pp/compiler':
         specifier: workspace:*
         version: link:../compiler
 
@@ -166,41 +166,41 @@ importers:
       '@lezer/highlight':
         specifier: 1.2.5
         version: 1.2.5
-      '@lonely-chart/compiler':
+      '@chart-pp/compiler':
         specifier: workspace:*
         version: link:../compiler
-      '@lonely-chart/contracts':
+      '@chart-pp/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@lonely-chart/renderer-svg':
+      '@chart-pp/renderer-svg':
         specifier: workspace:*
         version: link:../renderer-svg
-      '@lonely-chart/visual-runtime':
+      '@chart-pp/visual-runtime':
         specifier: workspace:*
         version: link:../visual-runtime
       style-mod:
         specifier: 4.1.5
         version: 4.1.5
     devDependencies:
-      '@lonely-chart/design-system':
+      '@chart-pp/design-system':
         specifier: workspace:*
         version: link:../design-system
-      '@lonely-chart/studio':
+      '@chart-pp/studio':
         specifier: workspace:*
         version: link:../../apps/studio
 
   packages/renderer-svg:
     dependencies:
-      '@lonely-chart/contracts':
+      '@chart-pp/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@lonely-chart/visual-runtime':
+      '@chart-pp/visual-runtime':
         specifier: workspace:*
         version: link:../visual-runtime
 
   packages/visual-runtime:
     dependencies:
-      '@lonely-chart/contracts':
+      '@chart-pp/contracts':
         specifier: workspace:*
         version: link:../contracts
       '@mathjax/mathjax-newcm-font':

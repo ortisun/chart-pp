@@ -5,8 +5,8 @@
 // entity the document lacks comes with its box, a set it does not import is imported, and an
 // asset is written after the alias the document gives its set. This module holds no state: it
 // reads the plan, the sets and the storage, and writes the operations.
-import type { OfferedSet, Operation, Plan } from "@lonely-chart/contracts";
-import { appearanceAt, appearanceSize } from "@lonely-chart/visual-runtime";
+import type { OfferedSet, Operation, Plan } from "@chart-pp/contracts";
+import { appearanceAt, appearanceSize } from "@chart-pp/visual-runtime";
 
 import { type Clip, type ClipItem, type Paste, pasteOperations } from "./clipboard.ts";
 import { type PlaceTarget, freePlace } from "./drawer.ts";

@@ -1,6 +1,6 @@
 ---
 name: resolve-a-gap
-description: Resolve a gap with lonely-chart and report what the evidence supports. Use when a traced flow stops at an unresolved call, a cycle or a coverage limit.
+description: Resolve a gap with chart++ and report what the evidence supports. Use when a traced flow stops at an unresolved call, a cycle or a coverage limit.
 ---
 
 # Resolve a gap

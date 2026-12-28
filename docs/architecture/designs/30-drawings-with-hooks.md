@@ -470,7 +470,7 @@ the plan holds what the compiler learned of each.
     `lcl::image::check`; `lcl::resolution::Package::bytes`; the bytes of images beside
     the plan in what the compiler gives.
 *   **Contract 5. The browser's compiler.** The fourth argument `images` of `compile` and
-    `open` of `@lonely-chart/compiler`, and the cleaned bytes in its answer.
+    `open` of `@chart-pp/compiler`, and the cleaned bytes in its answer.
 *   **Contract 6. The runtime and the renderer.** `WorldState.callout`, the effects `dive`
     and `rise` of a transition, `Exploration.dives`, the hook marks as objects of the
     cursor, and the renderer's callout, leader line, hook mark, breadcrumb, the BPMN

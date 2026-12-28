@@ -9,8 +9,8 @@ Move the playback clock to return to causal replay. All orders are hypothetical.
 From the repository root, build the standalone file and the editable package.
 
 ```sh
-lonely-chart build --html examples/golden/market-structure-and-trading/document.lcl.xml
-lonely-chart build --package examples/golden/market-structure-and-trading/document.lcl.xml
+chart-pp build --html examples/golden/market-structure-and-trading/document.lcl.xml
+chart-pp build --package examples/golden/market-structure-and-trading/document.lcl.xml
 ```
 
 Open `document.html` and choose **Read** for the accompanying explanation.

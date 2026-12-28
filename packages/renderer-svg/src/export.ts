@@ -3,7 +3,7 @@
 // element of the player is never serialized: its attributes keep the order of the frames
 // played before, and it holds the ring of the keyboard cursor and labels hidden for their size
 // on screen. A fresh render of one frame gives the same bytes every time.
-import type { Frame } from "@lonely-chart/visual-runtime";
+import type { Frame } from "@chart-pp/visual-runtime";
 
 import { type Theme, createRenderer } from "./index.ts";
 

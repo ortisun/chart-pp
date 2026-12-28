@@ -3,12 +3,12 @@ title: "Check a document"
 type: guide
 area: language
 date: 2026-12-11
-summary: "Run lonely-chart validate on a document or a folder, read what it reports, correct the document, and know what its exit status means."
+summary: "Run chart-pp validate on a document or a folder, read what it reports, correct the document, and know what its exit status means."
 ---
 
 # Check a document
 
-`lonely-chart validate` reads documents of LCL, runs the whole compiler on them, and prints
+`chart-pp validate` reads documents of LCL, runs the whole compiler on them, and prints
 each problem where it is, with what to do about it. Run it while you write a story, and in
 continuous integration so that no broken document is merged. This page shows how to run it,
 how to read what it prints, and what its exit status means.
@@ -65,7 +65,7 @@ cargo install --path apps/cli
 Check that it runs:
 
 ```bash
-lonely-chart --version
+chart-pp --version
 ```
 
 ## Run it on a document
@@ -73,7 +73,7 @@ lonely-chart --version
 Run the command in the folder that holds the story, with the path of the document:
 
 ```bash
-lonely-chart validate payment/document.lcl
+chart-pp validate payment/document.lcl
 ```
 
 This document reveals `validaton`, a word with a letter missing:
@@ -125,7 +125,7 @@ Apply the fix: write `validation`. Then run the command on the folder, which che
 document in it:
 
 ```bash
-lonely-chart validate payment
+chart-pp validate payment
 ```
 
 ```text
@@ -142,7 +142,7 @@ a comma is split, and the command says so instead of saying only that the point 
 elements:
 
 ```bash
-lonely-chart validate tests/fixtures/invalid/43-expression-split-by-a-comma
+chart-pp validate tests/fixtures/invalid/43-expression-split-by-a-comma
 ```
 
 ```text
@@ -170,7 +170,7 @@ can take through the choices.
 Fixture 80, written in XML, is a story of a request that breaks three of these rules:
 
 ```bash
-lonely-chart validate tests/fixtures/valid/80-objectives-and-new-things
+chart-pp validate tests/fixtures/valid/80-objectives-and-new-things
 ```
 
 ```text
@@ -262,7 +262,7 @@ file. The plan the compiler makes is not saved: the `build` command will write i
 *   **No machine-readable output.** The output is for people. A format for tools and agents
     comes with the studio's problems panel.
 *   **No color and no fix applied.** The fixes are printed, not written into the file; the
-    transactions of build step 7 will apply them. [`lonely-chart fmt`](format-a-document.md)
+    transactions of build step 7 will apply them. [`chart-pp fmt`](format-a-document.md)
     rewrites the layout of a document, not its mistakes.
 *   **Imports and libraries are not resolved**, because packages are not built; see
     [the roadmap](../../project/roadmap.md).

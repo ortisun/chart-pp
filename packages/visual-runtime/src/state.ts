@@ -1,4 +1,4 @@
-import type { Effect, Scene, Step, Story } from "@lonely-chart/contracts";
+import type { Effect, Scene, Step, Story } from "@chart-pp/contracts";
 import { evaluate, isBinding, signalReader } from "./expression.ts";
 
 import { clamp01, ease, lerp } from "./easing.ts";

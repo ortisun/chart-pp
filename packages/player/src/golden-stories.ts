@@ -142,7 +142,7 @@ function filesBeside(document: string): string[] {
 }
 
 /**
- * Compile every golden presentation with `lonely-chart build`, in a folder of its own outside
+ * Compile every golden presentation with `chart-pp build`, in a folder of its own outside
  * the repository, and give their plans.
  *
  * @throws Error with the diagnostics of the command line when a document does not compile.
@@ -160,7 +160,7 @@ export function compileGoldenStories(repository: string): CompiledStory[] {
  * of the studio's shell (the note of 2026-12-12 on the tests that failed at random).
  */
 export function commandLine(repository: string): string {
-  const messages = execFileSync("cargo", ["build", "-q", "-p", "lonely-chart", "--bin", "lonely-chart", "--message-format=json"], {
+  const messages = execFileSync("cargo", ["build", "-q", "-p", "chart-pp", "--bin", "chart-pp", "--message-format=json"], {
     cwd: repository,
     stdio: ["ignore", "pipe", "pipe"],
     encoding: "utf8",
@@ -169,9 +169,9 @@ export function commandLine(repository: string): string {
   for (const line of messages.split("\n")) {
     if (!line.startsWith("{")) continue;
     const message = JSON.parse(line) as { reason?: string; target?: { name?: string }; executable?: string | null };
-    if (message.reason === "compiler-artifact" && message.target?.name === "lonely-chart" && message.executable) return message.executable;
+    if (message.reason === "compiler-artifact" && message.target?.name === "chart-pp" && message.executable) return message.executable;
   }
-  throw new Error("Cargo built lonely-chart and named no program.");
+  throw new Error("Cargo built chart++ and named no program.");
 }
 
 /**
@@ -182,7 +182,7 @@ export function commandLine(repository: string): string {
  */
 export function compileDocuments(repository: string, documents: readonly string[]): CompiledStory[] {
   const program = commandLine(repository);
-  const scratch = mkdtempSync(join(tmpdir(), "lonely-chart-showroom-"));
+  const scratch = mkdtempSync(join(tmpdir(), "chart-pp-showroom-"));
   try {
     return documents.map((document) => {
       const id = document.split(/[\\/]/).at(-2) as string;
@@ -250,7 +250,7 @@ export function goldenModule(
 export function goldenStories(repository: string): Plugin {
   const resolved = `\0${GOLDEN_MODULE}`;
   return {
-    name: "lonely-chart-golden-stories",
+    name: "chart-pp-golden-stories",
     resolveId: (id) => (id === GOLDEN_MODULE ? resolved : undefined),
     load(id) {
       if (id !== resolved) return undefined;

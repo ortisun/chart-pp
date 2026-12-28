@@ -3,7 +3,7 @@ title: "Operations"
 type: index
 area: operations
 date: 2026-12-11
-summary: "How lonely-chart is released, and later how it is run and repaired."
+summary: "How chart++ is released, and later how it is run and repaired."
 ---
 
 # Operations

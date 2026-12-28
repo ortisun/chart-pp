@@ -8,7 +8,7 @@ summary: "Animating shapes, plots, formulas and solids from a program, after Man
 
 # The animation engine
 
-These pages explain how to write a timeline with the animation engine of lonely-chart: a
+These pages explain how to write a timeline with the animation engine of chart++: a
 program that puts objects on a stage and plays animations, in the manner of Manim, which
 the player plays with the controls of a story. They are in the order a writer needs them.
 

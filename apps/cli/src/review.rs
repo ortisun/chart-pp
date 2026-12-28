@@ -1,9 +1,9 @@
 //! The proposals of a document, read and accepted by the studio through `serve` (design 29,
 //! Decision 7; decision record 49).
 //!
-//! An agent writes a proposal into `proposals/` of the folder through `lonely-chart mcp`; the
+//! An agent writes a proposal into `proposals/` of the folder through `chart-pp mcp`; the
 //! studio shows it beside the document it changes and offers **Accept**, which writes it by
-//! the same rule as `lonely-chart apply`: never when the document changed since.
+//! the same rule as `chart-pp apply`: never when the document changed since.
 //!
 //! `GET /<token>/api/proposals/<path>` gives `{"document", "proposals"}`, each proposal
 //! `{"name", "summary", "operations", "state", "diff", "message", "modified"}`, the most
@@ -169,7 +169,7 @@ fn state_of(
     }
 }
 
-/// Accept the proposal the body names, by the rule of `lonely-chart apply`.
+/// Accept the proposal the body names, by the rule of `chart-pp apply`.
 fn accept(session: &Session, request: &Request, folder: &Path, wanted: &str, file: &Path) -> Reply {
     let allowed = [
         format!("http://127.0.0.1:{}", session.port),

@@ -105,7 +105,7 @@ Nothing leaves the browser: the file goes from the page to the browser's downloa
 
     ```text
     Title:           The OSI model, and what TCP/IP implements: What TCP/IP implements
-    Producer:        lonely-chart
+    Producer:        chart++
     Tagged:          no
     Form:            none
     JavaScript:      no

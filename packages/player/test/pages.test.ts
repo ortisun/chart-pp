@@ -32,9 +32,9 @@ describe("the pages of the player", () => {
 
 describe("the golden documents the pages compile", () => {
   test("a document.lcl that is a link is refused, and a folder that is a link is skipped", () => {
-    const outside = mkdtempSync(join(tmpdir(), "lonely-chart-outside-"));
+    const outside = mkdtempSync(join(tmpdir(), "chart-pp-outside-"));
     writeFileSync(join(outside, "secret.lcl"), "lcl: 1.0\n");
-    const repository = mkdtempSync(join(tmpdir(), "lonely-chart-repository-"));
+    const repository = mkdtempSync(join(tmpdir(), "chart-pp-repository-"));
     const golden = join(repository, "examples", "golden");
     mkdirSync(join(golden, "plain"), { recursive: true });
     writeFileSync(join(golden, "plain", "document.lcl"), "lcl: 1.0\n");
@@ -46,7 +46,7 @@ describe("the golden documents the pages compile", () => {
   });
 
   test("a folder's document in XML is found before one in YAML, and the repository's goldens are in XML", () => {
-    const repository = mkdtempSync(join(tmpdir(), "lonely-chart-repository-"));
+    const repository = mkdtempSync(join(tmpdir(), "chart-pp-repository-"));
     const golden = join(repository, "examples", "golden");
     mkdirSync(join(golden, "both"), { recursive: true });
     mkdirSync(join(golden, "yaml"));
@@ -66,9 +66,9 @@ describe("the golden documents the pages compile", () => {
   });
 
   test("the references of the diagram gallery follow the same rule", () => {
-    const outside = mkdtempSync(join(tmpdir(), "lonely-chart-outside-"));
+    const outside = mkdtempSync(join(tmpdir(), "chart-pp-outside-"));
     writeFileSync(join(outside, "secret.lcl"), "lcl: 1.0\n");
-    const repository = mkdtempSync(join(tmpdir(), "lonely-chart-repository-"));
+    const repository = mkdtempSync(join(tmpdir(), "chart-pp-repository-"));
     const gallery = join(repository, "libraries", "diagrams");
     mkdirSync(join(gallery, "flowchart"), { recursive: true });
     writeFileSync(join(gallery, "flowchart", "document.lcl"), "lcl: 1.0\n");

@@ -4,7 +4,7 @@
 // Excalidraw's free draw. Neither shows a thing of the model, so each is named on its own, and
 // each is revealed at the end of the scene on screen, as a box added is. This module holds no
 // state: it reads the plan and writes the operations.
-import type { Operation, Plan } from "@lonely-chart/contracts";
+import type { Operation, Plan } from "@chart-pp/contracts";
 
 import type { Addition } from "./adding.ts";
 import { freshName, takenNames } from "./clipboard.ts";

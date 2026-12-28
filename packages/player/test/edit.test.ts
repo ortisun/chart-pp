@@ -106,7 +106,7 @@ describe("the storage of a page of serve", () => {
     const storage = servedStorage(fetcher, { root: "/abc/", path: "a.lcl" });
     await storage.open();
     expect(await storage.save("b", "")).toEqual({ kind: "failed", message: "A write must come from a page of this server." });
-    expect(await storage.save("b", "")).toEqual({ kind: "failed", message: "The page cannot reach lonely-chart serve. Start it again, then save again." });
+    expect(await storage.save("b", "")).toEqual({ kind: "failed", message: "The page cannot reach chart-pp serve. Start it again, then save again." });
   });
 });
 
@@ -137,7 +137,7 @@ describe("the copy an editable offline file saves of itself", () => {
     const script = page.querySelector('script[type="module"]');
     if (script) script.textContent = "alert(1)";
     await expect(ownTemplate(page)).rejects.toThrow("no longer holds the script and the style sheet its policy allows");
-    await expect(ownTemplate(new DOMParser().parseFromString("<p>x</p>", "text/html"))).rejects.toThrow("not an offline file of lonely-chart");
+    await expect(ownTemplate(new DOMParser().parseFromString("<p>x</p>", "text/html"))).rejects.toThrow("not an offline file of chart++");
   });
 
   test("gives the sets the file carries, and none it does not", async () => {

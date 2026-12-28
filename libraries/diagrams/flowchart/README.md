@@ -28,7 +28,7 @@ database.
 
 Copy the folder, write your flowchart in `diagrams/request.mmd` or rename it with the
 view's `source`, then bind each part your story tells with `node: <name>` or
-`edge: <from>><to>`. Run `lonely-chart validate` on the folder: a name the file does not have
+`edge: <from>><to>`. Run `chart-pp validate` on the folder: a name the file does not have
 is `LCL-R040`, with the near name as a fix.
 
 ## What it leaves out

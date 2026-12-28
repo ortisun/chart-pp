@@ -1,4 +1,4 @@
-//! The `lonely-chart` command line.
+//! The `chart++` command line.
 
 mod api;
 mod discover;
@@ -20,7 +20,7 @@ use lcl::resolution::Folder;
 
 /// Explain complex things as stories over one model.
 #[derive(Parser)]
-#[command(name = "lonely-chart", version, about, arg_required_else_help = true)]
+#[command(name = "chart-pp", version, about, arg_required_else_help = true)]
 struct Cli {
     #[command(subcommand)]
     command: Command,
@@ -235,7 +235,7 @@ enum Command {
         #[arg(long, requires = "capture")]
         page: Vec<String>,
     },
-    /// Serve the tools of lonely-chart to an agent over the Model Context Protocol, on the
+    /// Serve the tools of chart++ to an agent over the Model Context Protocol, on the
     /// standard input and output.
     ///
     /// A client of the protocol, such as an agent's assistant, starts this command and sends
@@ -405,7 +405,7 @@ fn main() -> ExitCode {
 /// The answer to a command that works on documents, not on a bundle.
 fn not_for_a_bundle(path: &Path, command: &str) -> ExitCode {
     eprintln!(
-        "`{command}` works on documents, `.lcl.xml` and `.lcl`, and `{}` is a bundle. Write its files into a folder with `lonely-chart unpack`, then give the folder.",
+        "`{command}` works on documents, `.lcl.xml` and `.lcl`, and `{}` is a bundle. Write its files into a folder with `chart-pp unpack`, then give the folder.",
         path.display()
     );
     ExitCode::from(UNUSABLE_INPUT)
@@ -553,7 +553,7 @@ fn fmt(path: &Path, check: bool) -> ExitCode {
             Ok(Read::Bytes(bytes)) => String::from_utf8(bytes),
             Ok(Read::TooLarge(_)) => {
                 eprintln!(
-                    "`{}` is not formatted: it is larger than the limit of {} bytes. Run `lonely-chart validate` on it to see its size.",
+                    "`{}` is not formatted: it is larger than the limit of {} bytes. Run `chart-pp validate` on it to see its size.",
                     file.display(),
                     lcl::syntax::MAX_FILE_BYTES
                 );
@@ -567,7 +567,7 @@ fn fmt(path: &Path, check: bool) -> ExitCode {
         };
         let Ok(text) = text else {
             eprintln!(
-                "`{}` is not formatted: it is not UTF-8. Run `lonely-chart validate` on it to see where.",
+                "`{}` is not formatted: it is not UTF-8. Run `chart-pp validate` on it to see where.",
                 file.display()
             );
             refused += 1;
@@ -577,7 +577,7 @@ fn fmt(path: &Path, check: bool) -> ExitCode {
             Ok(formatted) => formatted,
             Err(errors) => {
                 eprintln!(
-                    "`{}` is not formatted: the parser reports {}. Run `lonely-chart validate` on it to see them.",
+                    "`{}` is not formatted: the parser reports {}. Run `chart-pp validate` on it to see them.",
                     file.display(),
                     report::plural(errors.len(), "error", "errors")
                 );
@@ -697,7 +697,7 @@ fn build(path: &Path, html: Html, packing: bool) -> ExitCode {
             .and_then(lcl_package::Bundle::library)
     {
         eprintln!(
-            "`{}` is the bundle of the library `{name}`, which holds no story to build. Unpack it into the folder of a story that imports it: `lonely-chart unpack {} <story folder>`.",
+            "`{}` is the bundle of the library `{name}`, which holds no story to build. Unpack it into the folder of a story that imports it: `chart-pp unpack {} <story folder>`.",
             path.display(),
             path.display()
         );
@@ -843,7 +843,7 @@ pub(crate) fn replace_file(target: &Path, contents: &[u8]) -> std::io::Result<()
     let mut bytes = [0u8; 8];
     getrandom::fill(&mut bytes).map_err(std::io::Error::other)?;
     let name = u64::from_le_bytes(bytes);
-    let temporary = folder.join(format!(".lonely-chart-{name:016x}.tmp"));
+    let temporary = folder.join(format!(".chart-pp-{name:016x}.tmp"));
     let written = (|| {
         // `create_new` refuses a name that exists, a link included, so nothing is followed.
         let mut file = std::fs::OpenOptions::new()
@@ -878,10 +878,7 @@ pub(crate) fn create_file(target: &Path, contents: &[u8]) -> std::io::Result<()>
         .unwrap_or_else(|| Path::new("."));
     let mut bytes = [0u8; 8];
     getrandom::fill(&mut bytes).map_err(std::io::Error::other)?;
-    let temporary = folder.join(format!(
-        ".lonely-chart-{:016x}.tmp",
-        u64::from_le_bytes(bytes)
-    ));
+    let temporary = folder.join(format!(".chart-pp-{:016x}.tmp", u64::from_le_bytes(bytes)));
     let written = (|| {
         let mut file = std::fs::OpenOptions::new()
             .write(true)
@@ -980,7 +977,7 @@ fn convert(file: &Path, to: lcl::Syntax, stdout: bool) -> ExitCode {
     };
     let Ok(text) = text else {
         eprintln!(
-            "`{}` is not converted: it is not UTF-8. Run `lonely-chart validate` on it to see where.",
+            "`{}` is not converted: it is not UTF-8. Run `chart-pp validate` on it to see where.",
             file.display()
         );
         return ExitCode::FAILURE;

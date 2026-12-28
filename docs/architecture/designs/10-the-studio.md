@@ -15,7 +15,7 @@ summary: "How the studio of milestone 2 is built: a React shell over a functiona
     of interaction and visual design ([decision record 16](../decisions/0016-the-studio-is-a-react-shell-over-a-functional-editor-core.md)).
     It specifies build steps 3 to 10 of [design 2](02-the-studio-and-the-player.md), which
     stays the design of the experience; this page is how it is built. Nothing is built yet.
-*   **What works:** nothing of the studio. `lonely-chart serve` plays the documents of a
+*   **What works:** nothing of the studio. `chart-pp serve` plays the documents of a
     folder and reads only.
 *   **Owner's request:** [the brief](../../project/briefs/2026-12-12-the-owner-asks-to-build-everything.md):
     "Seguir e nao parar até ter implementado tudo. Nao me perguntar mais nada. Decida com os
@@ -78,7 +78,7 @@ summary: "How the studio of milestone 2 is built: a React shell over a functiona
     compiled, read only, with a banner that names the line. Operations by path are refused
     while the text does not parse, and the canvas tools say why. This widens design 5,
     decision 4 for splices only.
-*   **Decision 7. Autosave writes through `lonely-chart serve`.** The studio is served by
+*   **Decision 7. Autosave writes through `chart-pp serve`.** The studio is served by
     `serve`, which gains one way to write: `PUT` of a whole document, with `If-Match` of the
     digest last read, written by a temporary file and a rename. It is refused without the
     session's token, from another host or origin, without the header `X-Lonely-Chart: 1`

@@ -1,4 +1,4 @@
-import type { Step } from "@lonely-chart/contracts";
+import type { Step } from "@chart-pp/contracts";
 
 import { compose } from "./frame.ts";
 import { titleOfView } from "./hand.ts";

@@ -77,7 +77,7 @@ pub(crate) fn read(
                     Severity::Warning,
                     span,
                     format!(
-                        "The {tool} file `{path}` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `part` and `tag` are not checked. `lonely-chart validate` reads it."
+                        "The {tool} file `{path}` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `part` and `tag` are not checked. `chart-pp validate` reads it."
                     ),
                 ));
                 sources.insert(id, Source::NotGiven(path.to_owned()));

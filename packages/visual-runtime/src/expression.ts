@@ -1,4 +1,4 @@
-import type { Binding, Expression, PropertyValue, Signal } from "@lonely-chart/contracts";
+import type { Binding, Expression, PropertyValue, Signal } from "@chart-pp/contracts";
 
 /**
  * How deep a tree of an expression may nest before the runtime gives up on it. The compiler

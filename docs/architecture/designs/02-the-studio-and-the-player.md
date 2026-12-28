@@ -246,7 +246,7 @@ Build step 2 belongs to milestone 1, steps 3 to 10 to milestone 2.
     real runtime and tokens, and no usability session has been run on it
     ([the note](../../verification/2026-12-11-the-player-plays-the-osi-model.md)).
 *   **2026-12-11.** The step "Export" of the flow of section 3 is built for the offline HTML file:
-    `lonely-chart build --html` writes the player and a plan in one page that plays with no
+    `chart-pp build --html` writes the player and a plan in one page that plays with no
     network ([decision record 11](../decisions/0011-the-command-line-carries-the-player-as-a-generated-page.md),
     proposed). It changes nothing of the player's layout, so the answer to question 4 stays
     the one above. Exporting from the studio and the bundle are not built
@@ -256,7 +256,7 @@ Build step 2 belongs to milestone 1, steps 3 to 10 to milestone 2.
     1.5× and 2× (keys `<` and `>`), each with a key as contract 5 asks. Backward, the clock
     goes back along the path, so a scene reached by a choice returns to the scene the viewer
     chose it from ([the note](../../verification/2026-12-11-speed-and-reverse.md)).
-*   **2026-12-11.** `lonely-chart serve` plays the documents of a project folder in the
+*   **2026-12-11.** `chart-pp serve` plays the documents of a project folder in the
     player, each compiled when its page is opened; it serves no studio yet. Its pages follow
     contract 4: the list says what to do when the folder holds no document, and a document
     with an error shows its diagnostics and what to do instead of the player

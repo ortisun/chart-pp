@@ -1,4 +1,4 @@
-// The addresses the studio uses. `lonely-chart serve` serves it at `/<secret>/studio/`, with
+// The addresses the studio uses. `chart-pp serve` serves it at `/<secret>/studio/`, with
 // the document in the query, `?path=stories/payment.lcl`; the documents, the player and the
 // list of documents are beside it under the same secret, so every address is made from the
 // root the studio was served under and needs no other knowledge of the server.

@@ -23,7 +23,7 @@ umask 077
 mkdir -p "$HOME/.lonely-chart"
 export LC_DB_FILE="$HOME/.lonely-chart/teams.sqlite"
 export LC_TEAM_KEYS="$(node -e 'console.log(JSON.stringify({alice:crypto.randomUUID(),bob:crypto.randomUUID()}))')"
-pnpm --filter @lonely-chart/api start
+pnpm --filter @chart-pp/api start
 ```
 
 Open <http://127.0.0.1:4781/>. For this local test, use a second terminal tab with the
@@ -56,10 +56,10 @@ compiler and player. It runs as the Node user. Set the public origin to the actu
 origin of your proxy. Export its secret in the shell before starting the container.
 
 ```sh
-docker build -f deploy/teams.Dockerfile -t lonely-chart:teams .
+docker build -f deploy/teams.Dockerfile -t chart-pp:teams .
 docker run --rm --read-only -p 127.0.0.1:4781:4781 \
     -e LC_ORIGIN=https://team.example.com -e LC_PROXY_SECRET \
-    -v lonely-chart-data:/data lonely-chart:teams
+    -v lonely-chart-data:/data chart-pp:teams
 ```
 
 The named volume persists after the container stops. To use PostgreSQL, pass

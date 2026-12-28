@@ -12,8 +12,8 @@ summary: "Build step 8 of design 1: the one canonical form of a document, the ru
 
 *   **Status:** Drafted and built on 2026-12-11, in build step 8 of
     [design 1](01-the-lonely-chart-language.md). The owner has not reviewed it yet.
-*   **What works:** `lonely-chart fmt <path>` rewrites documents in the canonical form, and
-    `lonely-chart fmt --check <path>` lists those that are not; the function
+*   **What works:** `chart-pp fmt <path>` rewrites documents in the canonical form, and
+    `chart-pp fmt --check <path>` lists those that are not; the function
     `lcl::format::format` does the work.
 *   **Owner's request:** [design 1, decision 11](01-the-lonely-chart-language.md): "There is
     one canonical form. The formatter orders keys by the schema, uses one indentation and one
@@ -87,7 +87,7 @@ schema or later error is formatted, because its layout can be written back faith
 **Contract 1. The function.** `lcl::format::format(source: &str) -> Result<String,
 Vec<Diagnostic>>` returns the canonical text, or the errors of the parse.
 
-**Contract 2. The command.** `lonely-chart fmt <path>` formats a file, or every `.lcl` file
+**Contract 2. The command.** `chart-pp fmt <path>` formats a file, or every `.lcl` file
 under a folder, and prints `Formatted <file>.` for each file it changed. With `--check` it
 writes nothing and prints `<file> is not in the canonical form.` instead. It ends with the
 status 0, with 1 when a document is refused or, with `--check`, not canonical, and with 2

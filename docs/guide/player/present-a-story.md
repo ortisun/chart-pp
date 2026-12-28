@@ -57,7 +57,7 @@ Build the offline file of the OSI Model and open it, or open the story in the pl
 repository ([Play a story](play-a-story.md#start-the-player)):
 
 ```bash
-cargo run -q -p lonely-chart -- build --html examples/golden/osi-model
+cargo run -q -p chart-pp -- build --html examples/golden/osi-model
 open examples/golden/osi-model/document.html
 ```
 

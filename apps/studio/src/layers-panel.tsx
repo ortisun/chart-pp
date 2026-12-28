@@ -3,7 +3,7 @@
 // draw.io and Figma list a drawing. A row selects its part; its eye hides the part on the canvas
 // while the author works, which nothing writes; its lock writes `locked`. It floats over the
 // right of the canvas, under the top bar, and Escape or Close gives the focus back to the canvas.
-import { IconButton, ToolButton } from "@lonely-chart/design-system";
+import { IconButton, ToolButton } from "@chart-pp/design-system";
 import { Eye, EyeOff, Frame, Group, Lock, LockOpen, Minus, Spline, Square, Type, X } from "lucide-react";
 
 import type { LayerRow } from "./structure.ts";

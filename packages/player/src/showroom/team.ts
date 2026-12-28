@@ -39,7 +39,7 @@ export function teamWorkspaceTile(): HTMLElement {
   const screen = make(
     "div",
     { class: "teams-app team-specimen lc-light" },
-    make("header", { class: "team-topbar" }, make("strong", { class: "team-brand" }, make("span", { "aria-hidden": "true" }, "◫"), "lonely-chart"), make("span", { class: "team-connection", "data-state": "online" }, "Connected"), make("span", { class: "team-identity" }, "sam@example.test")),
+    make("header", { class: "team-topbar" }, make("strong", { class: "team-brand" }, make("span", { "aria-hidden": "true" }, "◫"), "chart++"), make("span", { class: "team-connection", "data-state": "online" }, "Connected"), make("span", { class: "team-identity" }, "sam@example.test")),
     make("div", { class: "team-grid" }, stories, preview, review),
   );
   return make(

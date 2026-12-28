@@ -3,7 +3,7 @@
 // of link the player knows. Every text of a record is a string the player shows as text,
 // never as markup, since a record comes from a repository the author does not control. A
 // capture also gives what the browser saw, which the player draws over its picture.
-import type { Claim, Evidence, EvidenceKind, Repository } from "@lonely-chart/contracts";
+import type { Claim, Evidence, EvidenceKind, Repository } from "@chart-pp/contracts";
 
 import type { PlanIndex } from "./plan.ts";
 

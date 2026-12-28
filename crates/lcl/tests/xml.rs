@@ -256,7 +256,7 @@ fn every_valid_fixture_means_the_same_in_both_spellings() {
             if twin != xml {
                 let _ = writeln!(
                     failures,
-                    "{label}: its twin is not its YAML in XML; write it again with `lonely-chart convert --to xml`"
+                    "{label}: its twin is not its YAML in XML; write it again with `chart-pp convert --to xml`"
                 );
             }
             twins += 1;
@@ -386,7 +386,7 @@ fn the_compiler_and_the_xsd_agree_on_every_invalid_fixture() {
             } else if written.is_ok() {
                 let _ = writeln!(
                     failures,
-                    "{label}: kept in YAML, and its error has a writing in XML: write it in XML with `lonely-chart convert --to xml`"
+                    "{label}: kept in YAML, and its error has a writing in XML: write it in XML with `chart-pp convert --to xml`"
                 );
             }
             continue;

@@ -109,7 +109,7 @@ pub enum PatchChange<'a> {
     },
 }
 
-/// A whole plan in a patch, written as `lonely-chart build` writes it, every table included.
+/// A whole plan in a patch, written as `chart-pp build` writes it, every table included.
 #[derive(Serialize)]
 pub struct WholePlan<'a> {
     plan: u32,

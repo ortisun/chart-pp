@@ -2,7 +2,7 @@ FROM node:24-alpine AS dependencies
 WORKDIR /srv
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/api/package.json apps/api/package.json
-RUN corepack pnpm install --filter @lonely-chart/api --prod --frozen-lockfile --ignore-scripts
+RUN corepack pnpm install --filter @chart-pp/api --prod --frozen-lockfile --ignore-scripts
 
 FROM node:24-alpine
 WORKDIR /srv

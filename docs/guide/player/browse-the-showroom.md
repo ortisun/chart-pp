@@ -8,7 +8,7 @@ summary: "Open the showroom at the root of the development server or as one offl
 
 # Browse the showroom
 
-The showroom is one page with everything lonely-chart can show today: the golden
+The showroom is one page with everything chart++ can show today: the golden
 presentations, the timelines of the gallery, a specimen of every object, animation and camera
 move of the animation engine, the assets and the colors of both themes. It is the home page
 of the development server and also one offline file. This page opens it,
@@ -313,7 +313,7 @@ a visible scope leave the showroom as it was.
 
 | What you see | Why | What to do |
 |---|---|---|
-| The server stops at start with the diagnostics of a document | A golden presentation does not compile, and the showroom compiles them all | Correct the document; `lonely-chart validate examples/golden` shows the same diagnostics |
+| The server stops at start with the diagnostics of a document | A golden presentation does not compile, and the showroom compiles them all | Correct the document; `chart-pp validate examples/golden` shows the same diagnostics |
 | A tile says "This timeline could not be recorded" and an error | Its program throws, for example with a TeX formula when no TeX renderer was given | Run the test of the showroom, which records every specimen and shows the error with its place |
 | A tile stays faded, its buttons disabled | It is still being recorded, or MathJax is still loading for a TeX tile | Wait a moment; the first tile of TeX waits for MathJax to load |
 

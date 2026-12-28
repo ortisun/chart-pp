@@ -5,8 +5,8 @@
 // what is put on the canvas is seen there, as a paste is. A press puts it at the free place
 // nearest the middle of the view, so it covers nothing already there. This module holds no
 // state: it reads the plan and the sets and writes the operations.
-import type { OfferedAsset, OfferedSet, Operation, Plan } from "@lonely-chart/contracts";
-import { PlanIndex, appearanceAt, appearanceSize, pathTo, storyView } from "@lonely-chart/visual-runtime";
+import type { OfferedAsset, OfferedSet, Operation, Plan } from "@chart-pp/contracts";
+import { PlanIndex, appearanceAt, appearanceSize, pathTo, storyView } from "@chart-pp/visual-runtime";
 
 import { PASTE_OFFSET, freshName, takenNames } from "./clipboard.ts";
 

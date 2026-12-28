@@ -6,8 +6,8 @@
 // studio does, or as a new copy of the offline file when the person asks. The panel is a
 // region, not a dialog: it traps no focus, E opens it, and Close or Escape gives the focus back
 // to Edit.
-import { type Compiler, type CompilerOptions, waitsForSets } from "@lonely-chart/compiler";
-import type { Plan, Reported } from "@lonely-chart/contracts";
+import { type Compiler, type CompilerOptions, waitsForSets } from "@chart-pp/compiler";
+import type { Plan, Reported } from "@chart-pp/contracts";
 
 import { type CodeView, mountCode } from "./code.ts";
 import type { Opened, Saved, Storage } from "./storage.ts";

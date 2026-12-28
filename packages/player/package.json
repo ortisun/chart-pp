@@ -1,5 +1,5 @@
 {
-  "name": "@lonely-chart/player",
+  "name": "@chart-pp/player",
   "private": true,
   "version": "0.0.0",
   "license": "MIT",
@@ -13,14 +13,14 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.44.3",
     "@lezer/highlight": "1.2.5",
-    "@lonely-chart/compiler": "workspace:*",
-    "@lonely-chart/contracts": "workspace:*",
-    "@lonely-chart/renderer-svg": "workspace:*",
-    "@lonely-chart/visual-runtime": "workspace:*",
+    "@chart-pp/compiler": "workspace:*",
+    "@chart-pp/contracts": "workspace:*",
+    "@chart-pp/renderer-svg": "workspace:*",
+    "@chart-pp/visual-runtime": "workspace:*",
     "style-mod": "4.1.5"
   },
   "devDependencies": {
-    "@lonely-chart/design-system": "workspace:*",
-    "@lonely-chart/studio": "workspace:*"
+    "@chart-pp/design-system": "workspace:*",
+    "@chart-pp/studio": "workspace:*"
   }
 }

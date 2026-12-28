@@ -51,7 +51,7 @@ declare module "vitest" {
 }
 
 export default function setup(project: TestProject): void {
-  const folder = mkdtempSync(join(tmpdir(), "lonely-chart-plans-"));
+  const folder = mkdtempSync(join(tmpdir(), "chart-pp-plans-"));
   const plans: Record<string, string> = {};
   const pages: Record<string, string> = {};
   for (const [name, document] of Object.entries(DOCUMENTS)) {
@@ -62,7 +62,7 @@ export default function setup(project: TestProject): void {
       recursive: true,
       filter: (source) => !lstatSync(source).isSymbolicLink() && !source.endsWith(".plan.json"),
     });
-    execFileSync("cargo", ["run", "-q", "-p", "lonely-chart", "--", "build", "--html", target], {
+    execFileSync("cargo", ["run", "-q", "-p", "chart-pp", "--", "build", "--html", target], {
       cwd: repository,
       stdio: ["ignore", "ignore", "inherit"],
     });

@@ -1,5 +1,5 @@
 {
-  "name": "@lonely-chart/editor",
+  "name": "@chart-pp/editor",
   "private": true,
   "version": "0.0.0",
   "license": "MIT",
@@ -10,10 +10,10 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@lonely-chart/contracts": "workspace:*",
-    "@lonely-chart/visual-runtime": "workspace:*"
+    "@chart-pp/contracts": "workspace:*",
+    "@chart-pp/visual-runtime": "workspace:*"
   },
   "devDependencies": {
-    "@lonely-chart/compiler": "workspace:*"
+    "@chart-pp/compiler": "workspace:*"
   }
 }

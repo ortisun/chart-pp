@@ -1,7 +1,7 @@
 {
-  "name": "lonely-chart",
+  "name": "chart-pp",
   "private": true,
-  "description": "The TypeScript workspace of lonely-chart: the contracts, the runtime, the renderer, the player, the editor's core and the design system of the studio.",
+  "description": "The TypeScript workspace of chart++: the contracts, the runtime, the renderer, the player, the editor's core and the design system of the studio.",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@10.26.1",

@@ -3,7 +3,7 @@ title: "Designs"
 type: index
 area: architecture
 date: 2026-12-10
-summary: "The specification of each part of lonely-chart, in the order they were written."
+summary: "The specification of each part of chart++, in the order they were written."
 ---
 
 # Designs

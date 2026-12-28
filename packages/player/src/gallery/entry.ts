@@ -1,6 +1,6 @@
 // One timeline of the gallery: a small program that records a timeline with the animation
 // engine, with the words a page needs to list it and to describe it.
-import type { Stage } from "@lonely-chart/visual-runtime";
+import type { Stage } from "@chart-pp/visual-runtime";
 
 /** A timeline the gallery can play. */
 export interface GalleryEntry {

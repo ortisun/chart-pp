@@ -164,14 +164,12 @@ fn report_tests(exploration: &Exploration) {
     }
 }
 
-/// The browser and the pages of a capture, checked before anything runs: the browser is
-/// found, the repository starts with `node <file>`, and each page is a path.
+/// Check each page before looking for a browser so a bad path is reported even on a
+/// machine without Chrome. The repository must start with `node <file>`.
 fn check_capture(
     prepared: &explore::Prepared,
     capture: Capture,
 ) -> Result<(Browser, Vec<String>), Refusal> {
-    let browser = Browser::find(capture.browser)?;
-    capture::entry(prepared.folder())?;
     let pages = if capture.pages.is_empty() {
         vec!["/".to_owned()]
     } else {
@@ -189,6 +187,8 @@ fn check_capture(
             )));
         }
     }
+    let browser = Browser::find(capture.browser)?;
+    capture::entry(prepared.folder())?;
     Ok((browser, pages))
 }
 

@@ -63,7 +63,7 @@ describe("the words and the requests", () => {
 
   test("an answer without a list of proposals shows none", async () => {
     const other = (async () => new Response(JSON.stringify({ text: "lcl: 1.0\n" }), { status: 200 })) as unknown as typeof fetch;
-    expect(await readProposals(other, ROOT, "tea.lcl")).toEqual({ kind: "failed", message: "lonely-chart serve gave no list of proposals." });
+    expect(await readProposals(other, ROOT, "tea.lcl")).toEqual({ kind: "failed", message: "chart-pp serve gave no list of proposals." });
   });
 
   test("a refusal of serve is said as serve says it, and nothing is written", async () => {
@@ -72,7 +72,7 @@ describe("the words and the requests", () => {
     const lost = (async () => {
       throw new TypeError("Failed to fetch");
     }) as unknown as typeof fetch;
-    expect((await acceptProposal(lost, ROOT, "tea.lcl", ready.name)).message).toBe("The studio cannot reach lonely-chart serve, so nothing was written. Start it again, then accept.");
+    expect((await acceptProposal(lost, ROOT, "tea.lcl", ready.name)).message).toBe("The studio cannot reach chart-pp serve, so nothing was written. Start it again, then accept.");
   });
 });
 

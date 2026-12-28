@@ -5,8 +5,8 @@
 // drawer, becomes one as it is connected: the model takes an entity of its name, and the box
 // shows it, so any two boxes can be joined, as any two shapes of draw.io or Excalidraw can. A scene shows only what it reveals, so the connector is revealed at
 // the end of the scene on screen, as a paste reveals its copies.
-import type { Operation, Plan } from "@lonely-chart/contracts";
-import type { Side } from "@lonely-chart/visual-runtime";
+import type { Operation, Plan } from "@chart-pp/contracts";
+import type { Side } from "@chart-pp/visual-runtime";
 
 import { freshName, takenNames } from "./clipboard.ts";
 import type { Unmovable } from "./move.ts";

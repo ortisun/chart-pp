@@ -3,12 +3,12 @@ title: "Open a document in the studio"
 type: guide
 area: studio
 date: 2026-12-12
-summary: "Start lonely-chart serve, open a document in the studio, watch it follow the file as another editor saves it, read its problems, move between regions with F6, and know each state."
+summary: "Start chart-pp serve, open a document in the studio, watch it follow the file as another editor saves it, read its problems, move between regions with F6, and know each state."
 ---
 
 # Open a document in the studio
 
-The studio is the page where a story is seen while it is written. `lonely-chart serve`
+The studio is the page where a story is seen while it is written. `chart-pp serve`
 carries it inside the binary, so it needs nothing installed and nothing from the network.
 Today it opens one document of the folder, shows its code beside the end of a scene,
 counts its problems, offers Play, saves what you type, and follows the file each time another
@@ -21,7 +21,7 @@ lists every state the studio can be in. Editing in the studio's own code is
 ```mermaid
 flowchart LR
     editor["a text editor"] -- "saves" --> folder["the folder<br/>*.lcl"]
-    folder -- "read every 1.5 s,<br/>304 when unchanged" --> serve["lonely-chart serve"]
+    folder -- "read every 1.5 s,<br/>304 when unchanged" --> serve["chart-pp serve"]
     serve -- "the text, its version,<br/>the files of its folder,<br/>the texts it reads" --> page["the studio's page"]
     page -- "the text and<br/>the texts it reads" --> worker["the compiler<br/>in a worker"]
     worker -- "diagnostics, plan" --> page
@@ -30,7 +30,7 @@ flowchart LR
 The diagram shows the loop. The page asks `serve` for the document every 1.5 seconds, naming
 the version it last read, so an unchanged file costs an empty answer. With the document come
 the texts of the files it reads, such as the Mermaid file of a view. A change goes to the
-compiler, the same code as `lonely-chart validate`, running in a worker of the page, and the
+compiler, the same code as `chart-pp validate`, running in a worker of the page, and the
 canvas and the count of problems show its answer. What you type in the studio's code goes
 the other way, written through `serve`
 ([Edit a document in code](edit-a-document-in-code.md)).
@@ -38,11 +38,11 @@ the other way, written through `serve`
 ## Open a document
 
 Start the server on the folder of your documents. From a clone of the repository, run it as
-`cargo run -q -p lonely-chart -- serve <folder>`. This run, on 2026-12-12, served a folder
+`cargo run -q -p chart-pp -- serve <folder>`. This run, on 2026-12-12, served a folder
 `follow` holding a copy of the OSI Model as `osi/document.lcl`:
 
 ```bash
-lonely-chart serve follow --port 4790
+chart-pp serve follow --port 4790
 ```
 
 ```text
@@ -90,7 +90,7 @@ is typed in the studio, as in this screenshot from
 
 ![The studio with the text broken: a banner says The text does not parse at line 4, with the compiler's message, and The canvas shows the last plan that compiled; the code underlines line 4 and shows the message in a tooltip; the count of problems shows 1 error and Play is gone; the canvas still shows the seven layers](../../assets/studio/last-plan-light.jpg)
 
-The message is the one `lonely-chart validate` prints for the same file:
+The message is the one `chart-pp validate` prints for the same file:
 
 ```text
 error[LCL-P010]: This collection continues on the next line. Close it on its line, or write it as a block with one item a line.
@@ -117,7 +117,7 @@ folder `order` holding fixture 82, `document.lcl` and `diagrams/order.mmd`, and 
 
 Then `diagrams/order.mmd` alone was saved as a flowchart of two boxes, `cart` and `pay`,
 which no longer holds the box `check` and the edge `check>pay` that the document binds. At
-the next read the count of problems said "2 errors", the same two errors `lonely-chart
+the next read the count of problems said "2 errors", the same two errors `chart++
 validate` prints for the folder. Restoring the file gave back "No problems". A change of the
 Mermaid file opens the document again with the new text, once the studio's own text is
 saved, and the history of undo starts over.
@@ -150,7 +150,7 @@ showroom shows each of them in both themes, in its section
 | Not saved | A banner, "Not saved:" and why, with **Retry** beside the save state | A write through `serve` failed |
 | Changed on disk | A banner, "The file changed on disk since the studio read it. Nothing is written until you choose." with **Keep my version** and **Take the file's version** | The file changed on disk while the studio had text it had not saved |
 
-When `serve` stops, a banner says "lonely-chart serve does not answer. Start it again; the
+When `serve` stops, a banner says "chart-pp serve does not answer. Start it again; the
 studio reads the file as soon as it answers." The studio keeps polling and removes the banner
 when the server answers. A server started again has a new secret, so its studio is at the new
 address it prints.
@@ -159,8 +159,8 @@ address it prints.
 
 | What you see | Why, and what to do |
 |---|---|
-| "There is no document drafts/payment.lcl in the folder that lonely-chart serve serves." | The path of the address is not a document of the folder: it was moved, renamed or misspelled. Choose it again from the list |
-| "The studio cannot reach lonely-chart serve. Start it again, then reload this page." | The server stopped before the studio first read the document. Start it, and open the new address it prints |
+| "There is no document drafts/payment.lcl in the folder that chart-pp serve serves." | The path of the address is not a document of the folder: it was moved, renamed or misspelled. Choose it again from the list |
+| "The studio cannot reach chart-pp serve. Start it again, then reload this page." | The server stopped before the studio first read the document. Start it, and open the new address it prints |
 | `There is nothing at this address.` | The address is from an earlier run of `serve`, whose secret is gone. Copy the address again |
 | `LCL-R042` in the studio for a Mermaid view that `validate` draws | The Mermaid file is not one the compiler reads as text: past 1 MiB, not UTF-8, or holding a NUL character. `validate` says which with `LCL-R033` ([Diagnostics](../../reference/diagnostics.md#lcl-r042-the-mermaid-file-of-a-view-was-not-read-here)) |
 | `LCL-R004` in the studio for a file the command line finds | The file is under a folder whose name starts with a dot, or past the first 10,000 files of the document's folder, which the studio is not told of ([Commands, `serve`](../../reference/commands.md#serve)) |

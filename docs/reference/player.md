@@ -10,8 +10,8 @@ summary: "Every address, control, key and message of the player, and every publi
 
 This page lists everything a viewer and a developer can rely on in the player: the address
 it reads, its controls, its keys and its messages, then the public functions of the three
-packages that make it, `@lonely-chart/visual-runtime`, `@lonely-chart/renderer-svg` and
-`@lonely-chart/player`, and the page of timelines that plays the animation engine. The
+packages that make it, `@chart-pp/visual-runtime`, `@chart-pp/renderer-svg` and
+`@chart-pp/player`, and the page of timelines that plays the animation engine. The
 objects and animations of the engine have their own reference,
 [the animation engine](engine.md). The list is complete for the player of 2026-12-16. How to use the
 player is in [Play a story](../guide/player/play-a-story.md), and why it is built this way
@@ -55,7 +55,7 @@ change where the page's relative addresses lead or send a form.
 | **Narrow frames** | Under 640 pixels without the number of the scene, under 480 with smaller buttons, under 400 without **Previous**. The sizes are those of `root`, not of the window |
 | **Keys** | Those typed inside `root` only. In the whole player they are those of the window |
 | **Default** | No `embed`: the whole player |
-| **Limits** | The page around chooses the size. A page of `lonely-chart serve` refuses to be framed (`frame-ancestors 'none'`). Tried in Google Chrome only |
+| **Limits** | The page around chooses the size. A page of `chart-pp serve` refuses to be framed (`frame-ancestors 'none'`). Tried in Google Chrome only |
 | **Since** | 2026-12-16 ([the note](../verification/2026-12-16-the-player-inside-a-page.md)) |
 
 How to write the frame is in [Put a story in a page](../guide/player/put-a-story-in-a-page.md).
@@ -64,7 +64,7 @@ How to write the frame is in [Put a story in a page](../guide/player/put-a-story
 
 | | |
 |---|---|
-| **Where** | Anywhere on `/play.html`, with or without `?plan=`, while a story plays or not. Not on the offline file or a page of `lonely-chart serve`, which hold their plan |
+| **Where** | Anywhere on `/play.html`, with or without `?plan=`, while a story plays or not. Not on the offline file or a page of `chart-pp serve`, which hold their plan |
 | **Accepts** | A drag that carries files. A drag of text or a link is left to the browser |
 | **While dragging** | A dashed frame of `color.focus` around the page, with "Drop the plan to play it". It is hidden from screen readers (`aria-hidden`), since dragging needs a pointer and **Open a plan** does the same from the keyboard |
 | **Takes** | One file whose name ends in `.json`, letters of any case; its text is read in the browser and nothing is sent. It replaces the story that was playing |
@@ -76,8 +76,8 @@ How to write the frame is in [Put a story in a page](../guide/player/put-a-story
 
 | | |
 |---|---|
-| **What it is** | `<name>.html`, written by [`lonely-chart build --html`](commands.md#build): the player and one plan in one page |
-| **Holds** | The title of the document in `<title>`; the plan in `<script id="lc-plan" type="application/json">`, with every `<` written as `\u003c`; the pictures its hooks show in `<script id="lc-images" type="application/json">`, an object from each path to the `data:` address of its bytes with their metadata removed, `{}` in an editable file, which carries them among the `texts` of its source; the source in `<script id="lc-edit" type="application/json">`, `{"files","mode","path","sets","text","texts"}` with every `<` written as `\u003c`, where `sets` holds the [bundles](compiler.md#a-bundle-of-an-asset-set) of the asset sets the document imports, as objects, or `null` with `--play-only`; the pictures of the captures the plan names in `<script id="lc-pictures" type="application/json">`, `{"<image path>": "data:image/png;base64,…"}`, `{}` when there is none, each a PNG of at most 6 MiB read from the story's folder or its bundle without following a link, and a copy the editor saves carries the same; the compiler's WebAssembly module in base64 in `<script id="lc-compiler" type="application/wasm">`, empty with `--play-only`; the player's style sheet in `<style>` and its script in `<script type="module">`; after the body, an HTML comment with the license notice of lonely-chart and of every third-party package whose code the player bundles, today `d3-color` under ISC and CodeMirror's packages under MIT, of the crates linked into the compiler's module, and of the widths of Helvetica from Adobe's font metrics, with Adobe's paragraph unmodified ([decision record 9](../architecture/decisions/0009-the-product-is-open-source-under-the-mit-license.md)) |
+| **What it is** | `<name>.html`, written by [`chart-pp build --html`](commands.md#build): the player and one plan in one page |
+| **Holds** | The title of the document in `<title>`; the plan in `<script id="lc-plan" type="application/json">`, with every `<` written as `\u003c`; the pictures its hooks show in `<script id="lc-images" type="application/json">`, an object from each path to the `data:` address of its bytes with their metadata removed, `{}` in an editable file, which carries them among the `texts` of its source; the source in `<script id="lc-edit" type="application/json">`, `{"files","mode","path","sets","text","texts"}` with every `<` written as `\u003c`, where `sets` holds the [bundles](compiler.md#a-bundle-of-an-asset-set) of the asset sets the document imports, as objects, or `null` with `--play-only`; the pictures of the captures the plan names in `<script id="lc-pictures" type="application/json">`, `{"<image path>": "data:image/png;base64,…"}`, `{}` when there is none, each a PNG of at most 6 MiB read from the story's folder or its bundle without following a link, and a copy the editor saves carries the same; the compiler's WebAssembly module in base64 in `<script id="lc-compiler" type="application/wasm">`, empty with `--play-only`; the player's style sheet in `<style>` and its script in `<script type="module">`; after the body, an HTML comment with the license notice of chart++ and of every third-party package whose code the player bundles, today `d3-color` under ISC and CodeMirror's packages under MIT, of the crates linked into the compiler's module, and of the widths of Helvetica from Adobe's font metrics, with Adobe's paragraph unmodified ([decision record 9](../architecture/decisions/0009-the-product-is-open-source-under-the-mit-license.md)) |
 | **Policy** | `default-src 'none'; script-src 'sha256-…' 'wasm-unsafe-eval'; connect-src 'none'; style-src 'sha256-…'; img-src blob: data:; base-uri 'none'; form-action 'none'`, without `'wasm-unsafe-eval'` for a file written with `--play-only`, and with `connect-src 'self'` in a page of `serve`: the page's own script and style sheet, by their hash, the compiler it carries, and images at a `blob:` address, which the page makes itself to draw the PNG of **Export** ([decision record 28](../architecture/decisions/0028-a-frame-exports-from-the-renderers-svg-and-the-pdf-is-written-by-hand.md)), or at a `data:` address, the pictures of captures and of hooks the page carries ([decision record 48](../architecture/decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md)) |
 | **Default** | Plays the plan it holds; `?plan=` is ignored, **Open a plan** is not offered, and a file dropped on it is left to the browser. **Edit** opens its source ([The editor of the source](#the-editor-of-the-source)) |
 | **Limits** | Makes no request. Tried in Chrome 158 only |
@@ -101,7 +101,7 @@ generated by `pnpm offline` and checked by `pnpm offline:check`
 | **Since** | 2026-12-11 ([the note](../verification/2026-12-11-the-dark-theme.md)) |
 
 The page and the offline file behave the same. The contrast of every pair of both themes is
-in [the README of the themes](https://github.com/ortisun/lonely-chart/blob/develop/libraries/themes/README.md).
+in [the README of the themes](https://github.com/ortisun/chart-pp/blob/develop/libraries/themes/README.md).
 
 ### The controls
 
@@ -302,13 +302,13 @@ object of the keyboard cursor, since its members are each in their place.
 | When | Title | Text |
 |---|---|---|
 | A document of `serve` with errors | This document cannot be played | Correct the errors in the source, beside: the story plays as soon as it compiles. With a link **All documents**, and the source open |
-| No `?plan=` | Open a plan to play it | A plan is the file that `lonely-chart build <document>` writes beside a document, named `<name>.plan.json`. Open one, or drop it anywhere on this page. |
+| No `?plan=` | Open a plan to play it | A plan is the file that `chart-pp build <document>` writes beside a document, named `<name>.plan.json`. Open one, or drop it anywhere on this page. |
 | Nothing dropped, such as a folder | This plan cannot be played | Nothing was dropped: drop the file of a plan. |
 | Several files dropped | This plan cannot be played | Drop one plan at a time: <n> files were dropped. |
-| A dropped file not named `.json` | This plan cannot be played | The file <name> is not a plan. A plan is the file that lonely-chart build writes, named <name>.plan.json. |
+| A dropped file not named `.json` | This plan cannot be played | The file <name> is not a plan. A plan is the file that chart-pp build writes, named <name>.plan.json. |
 | The plan takes more than 300 milliseconds to arrive | Loading the plan… | None |
 | The server refuses the address | This plan cannot be played | The plan at <address> could not be loaded: the server answered <status>. |
-| The plan has another form | This plan cannot be played | This plan has the form <n>, and this player reads the form 0. Build the document again with the same version of lonely-chart as the player. |
+| The plan has another form | This plan cannot be played | This plan has the form <n>, and this player reads the form 0. Build the document again with the same version of chart++ as the player. |
 | The plan has no story | This plan cannot be played | This plan has no story to play. Add a story with a scene to the document. |
 | The file is not JSON | This plan cannot be played | The message of the browser's JSON reader |
 
@@ -357,18 +357,18 @@ development server and as one offline file
 |---|---|
 | **Syntax** | `http://127.0.0.1:5173/?theme=<light or dark>`, or the offline file `showroom.html?theme=<light or dark>`, with an anchor `#stories`, `#layout`, `#layout-<fixture>`, `#bindings`, `#binding-<fixture>`, `#edits`, `#edit-<story>`, `#timelines`, `#capabilities`, `#area-<area>`, `#components`, `#component-<id>`, `#studio`, `#control-<name>` such as `#control-save-state`, `#assets` or `#themes` |
 | **Default** | No `theme`: the theme the system asks for, followed when it changes |
-| **Limits** | The golden presentations are compiled by `lonely-chart build` when the page is built or first served, so the server and `pnpm showroom` need Rust and cargo. A `theme` other than `light` or `dark` is ignored. An address with `?plan=` goes on to the player of a story |
+| **Limits** | The golden presentations are compiled by `chart-pp build` when the page is built or first served, so the server and `pnpm showroom` need Rust and cargo. A `theme` other than `light` or `dark` is ignored. An address with `?plan=` goes on to the player of a story |
 | **Since** | 2026-12-11 ([the brief](../project/briefs/2026-12-11-the-owner-asks-for-a-showroom.md)) |
 
 | Section | What it holds | Where it comes from |
 |---|---|---|
-| Stories | Each golden presentation: the end of its first scene, its views and scenes, what the didactic pass found in it, and **Open the story** | Every `examples/golden/<name>/document.lcl.xml`, or `document.lcl` for one in YAML, compiled by the plugin `lonely-chart-golden-stories` of `vite.config.ts` into the module `virtual:golden-stories` |
+| Stories | Each golden presentation: the end of its first scene, its views and scenes, what the didactic pass found in it, and **Open the story** | Every `examples/golden/<name>/document.lcl.xml`, or `document.lcl` for one in YAML, compiled by the plugin `chart-pp-golden-stories` of `vite.config.ts` into the module `virtual:golden-stories` |
 | Automatic layout | Each view the compiler lays out, as a story tile: its boxes in layers, its connectors along their routes, what the didactic pass found, and **Open the story** | The fixtures named by `LAYOUT_FIXTURES` of `packages/player/src/showroom/stories.ts`, 55, 56, 82, 83 and 89 of `tests/fixtures/valid/`, the last three drawn from Mermaid files, compiled with the stories into `LAYOUTS` of `virtual:golden-stories` |
 | Edits | The editor of a presentation: the source of the OSI Model at scene 3, 1.5 seconds in, beside its still, for an edit that compiles (a longer title) and one with an error (`<reveal target="mesage"/>`, underlined, the still showing the last version that compiled), from `PRESENTATION_EDIT`, compiled by the compiler in WebAssembly when the page is built in `renderedPresentationEdit` of `studio-controls.ts`, with `editorStates` of `packages/player/src/showroom/presentation-edit.ts`. Then each golden presentation at the end of its first scene, before and after the patch of a drag of its first box of an entity 160 units to the right, with the operation, such as `set views/stack/appearances/application/at [920, 100]`, and the appearance the patch replaces | `dragOfFirstBox` of `packages/player/src/showroom/edits.ts`, which makes the patch in the form the compiler's session gives and applies it with `applyPatch` of the runtime |
 | Timelines | Each timeline of the gallery, as a tile | `GALLERY` of `packages/player/src/gallery/` |
 | Capabilities | A specimen of every object, animation and camera move of the engine, in the 16 areas of `AREAS`, each tile listing the names it shows | `SPECIMENS` of `packages/player/src/showroom/` |
 | Components | Each component the golden presentations use, once: its states, their texts, and how a thing of it reads in each, `web-1: Pending` for a Pod named in its appearance and `DATA` for the packet, which is not | The components of the plans of `virtual:golden-stories`, by `shownComponents` |
-| Studio controls | The tile The shell, `#studio-shell`: the studio's shell in its seven states, rendered by `renderShellStates` of `@lonely-chart/studio/specimens` with the OSI Model and, for "A Mermaid view", fixture 82 compiled with its Mermaid file; the page draws the first scene of the state's plan into the canvas of the states that have one. Then each control of the design system of the studio, in each of its states, the light theme and the dark one side by side; a state a pointer or the keyboard brings shown by the attribute React Aria sets | `renderSpecimens` of `@lonely-chart/design-system/specimens`, rendered to static markup in Node by the plugin `lonely-chart-studio-controls` into `virtual:studio-controls`, with the style sheet of the design system ([the design system](design-system.md#the-specimens)) |
+| Studio controls | The tile The shell, `#studio-shell`: the studio's shell in its seven states, rendered by `renderShellStates` of `@chart-pp/studio/specimens` with the OSI Model and, for "A Mermaid view", fixture 82 compiled with its Mermaid file; the page draws the first scene of the state's plan into the canvas of the states that have one. Then each control of the design system of the studio, in each of its states, the light theme and the dark one side by side; a state a pointer or the keyboard brings shown by the attribute React Aria sets | `renderSpecimens` of `@chart-pp/design-system/specimens`, rendered to static markup in Node by the plugin `chart-pp-studio-controls` into `virtual:studio-controls`, with the style sheet of the design system ([the design system](design-system.md#the-specimens)) |
 | Signals and bindings | Two stories show a moving secant. In the quadratic, two derived signals position the end of the line. In the degree 64 study the run controls the slope and the formula stage shows how the power drops by one. | `BINDING_FIXTURES` in `packages/player/src/showroom/stories.ts` lists fixtures 10 and 155 of `tests/fixtures/valid/`, compiled into `BOUND` of `virtual:golden-stories` |
 | Hooks | Each story whose views have hooks, as a story tile at the moment its first callout is open, `#hook-<fixture>`; **Open the story** plays its dives, rises and pictures. Then one tile of hooks opened by hand, `#hook-by-hand-<fixture>`, for the first of them whose first view has a dive: where a viewer ends who follows the first dive of each view, up to three, with the breadcrumb, the words of the marks of the first view, and what the outline says when the story itself dives (`handTour` of `packages/player/src/showroom/hooks.ts`) | The fixtures named by `HOOK_FIXTURES` of `packages/player/src/showroom/stories.ts`, fixtures 134, 137 and 139 of `tests/fixtures/valid/`, compiled with the stories into `HOOKED` of `virtual:golden-stories`, each with the pictures its offline file carries |
 | Assets | Each SVG file of the asset sets, by set | Every `libraries/assets/<set>/*.svg` |
@@ -402,7 +402,7 @@ repository (ignored by git), which opens from the disk with no server and no net
 |---|---|
 | **Command** | `pnpm showroom`, which runs `packages/player/scripts/showroom.mjs`; `make check` runs it too |
 | **Writes** | `showroom.html` at the root of the repository, about 11 MiB, most of it MathJax and its fonts |
-| **Holds** | One script, with MathJax and every font of it, one style sheet, every asset as a data address, the golden presentations compiled when it was written, and an HTML comment with the license notice of lonely-chart and of the 14 third-party packages it bundles: MathJax and its font under Apache-2.0, `d3-ease` under BSD-3-Clause, and eleven D3 modules under ISC |
+| **Holds** | One script, with MathJax and every font of it, one style sheet, every asset as a data address, the golden presentations compiled when it was written, and an HTML comment with the license notice of chart++ and of the 14 third-party packages it bundles: MathJax and its font under Apache-2.0, `d3-ease` under BSD-3-Clause, and eleven D3 modules under ISC |
 | **Policy** | `default-src 'none'`; the script and the style element only by their SHA-256 hashes; style attributes, for the swatches of the themes; pictures only as `data:` addresses, and as `blob:` addresses, which the page makes itself to draw the PNG of **Export**. The page fetches nothing |
 | **Speed** | In Chrome on an Apple M3 Max, served alone: the first content painted in 152 to 192 ms and the page loaded in 269 to 394 ms over five loads; a recorded tile plays at the rate of the screen, a 95th percentile of 9.2 ms between frames at 120 Hz ([the note](../verification/2026-12-11-the-offline-showroom.md)) |
 | **Limits** | It shows the product as it was when it was written: run the command again after a change. **Open the story** plays the story inside the file; it has no address `?plan=` |
@@ -419,7 +419,7 @@ plans in the module would not be enough: the minifier writes `\u003c` back as `<
 
 | Item | Signature | What it does |
 |---|---|---|
-| `Specimen` | `GalleryEntry & { area: AreaId; shows: readonly string[] }` | A short timeline that shows one capability; `shows` names the exports of `@lonely-chart/visual-runtime` its program uses |
+| `Specimen` | `GalleryEntry & { area: AreaId; shows: readonly string[] }` | A short timeline that shows one capability; `shows` names the exports of `@chart-pp/visual-runtime` its program uses |
 | `AreaId`, `Area`, `AREAS` | `{ id, title, description }`, 16 of them | The areas of the engine, in the order of the page: geometry, text, creation, transform, motion, composition, numbers, plots, fields, tex, layout, solids, camera, graphs, indication, files |
 | `SPECIMENS` | `readonly Specimen[]` | Every specimen, area by area. A specimen file is `src/showroom/specimens/<area>.ts` and exports `<area>: readonly Specimen[]` |
 | `ASSETS` | `readonly { set, id, url }[]` | Every SVG file of the asset sets, set by set, read by `import.meta.glob` |
@@ -430,8 +430,8 @@ plans in the module would not be enough: the minifier writes `\u003c` back as `<
 | `goldenStories` | `(repository: string) => Plugin` | The plugin of Vite that serves `virtual:golden-stories`, used by the development server and by `pnpm showroom` |
 | `goldenDocuments` | `(repository: string) => string[]` | The document of each folder of `examples/golden/`, by name: its `document.lcl.xml`, or its `document.lcl` when it has no document in XML. A folder that is a link is skipped; a document that is a link or a special file throws "`<path>` is not a regular file", so a branch cannot make the build copy a file from outside the repository |
 | `showroomFile` | `(built: { script, style, scriptHash, styleHash }) => string` | The page of the offline showroom, described above |
-| `compileGoldenStories` | `(repository: string) => { id, title, plan, findings }[]` | Compiles every golden presentation with `lonely-chart build` in a folder outside the repository, and keeps the didactic findings the command prints. Throws with the diagnostics when a document does not compile. Runs in Node only |
-| `commandLine` | `(repository: string) => string` | The path of the command line of the repository, after `cargo build -p lonely-chart` brings it up to date. `compileGoldenStories` and `compileDocuments` ask Cargo once and run the program for each document, since `cargo run` for each one checked the whole workspace again and waited for Cargo's lock on the build folder ([the note](../verification/2026-12-12-the-tests-that-failed-at-random.md)). Runs in Node only |
+| `compileGoldenStories` | `(repository: string) => { id, title, plan, findings }[]` | Compiles every golden presentation with `chart-pp build` in a folder outside the repository, and keeps the didactic findings the command prints. Throws with the diagnostics when a document does not compile. Runs in Node only |
+| `commandLine` | `(repository: string) => string` | The path of the command line of the repository, after `cargo build -p chart-pp` brings it up to date. `compileGoldenStories` and `compileDocuments` ask Cargo once and run the program for each document, since `cargo run` for each one checked the whole workspace again and waited for Cargo's lock on the build folder ([the note](../verification/2026-12-12-the-tests-that-failed-at-random.md)). Runs in Node only |
 | `STORIES` of `virtual:golden-stories` | `readonly { id, title, plan: Plan, findings: Finding[] }[]` | The compiled golden presentations, as the page receives them; `LAYOUTS`, `DIAGRAMS` and `REPOSITORIES` hold the documents of the sections Automatic layout, Diagram gallery and Repositories in the same form |
 | `REPOSITORY_DOCUMENTS`, `repositoryDocuments` | `readonly string[]`, `(repository: string) => string[]` | The documents of the section Repositories, from the root of the repository: fixture 96, `tests/fixtures/valid/96-evidence/document.lcl.xml`, the document discovery writes from the sample, `crates/lcl-discover/tests/payment-platform/document.lcl.xml`, and fixture 118, `tests/fixtures/valid/118-capture/document.lcl.xml`, whose picture the showroom's player shows; and the same as absolute paths |
 | `picturesOf` | `(folder: string, plan: string) => Record<string, string>` | The pictures the captures of a plan name, read from `folder` as regular files that start as a PNG and are at most 6 MiB, as `data:image/png` addresses by path; the showroom passes them to its player |
@@ -466,7 +466,7 @@ change ([what a change shows](../contributing/development.md#what-a-change-shows
 | The offline showroom | A page whose policy lets in more than its own script, style sheet and data pictures, or that names an outside file with `src` or `href`; a script that holds `<!--`, `<script` or `</script` |
 | Each specimen | A name of `shows` that is not an export of the engine or that its file does not use; a timeline shorter than 1 second or longer than 20; a step of 1 second or more that plays with no words; a different frame at the same time forward and backward; a failure to draw in either theme |
 
-## `@lonely-chart/visual-runtime`
+## `@chart-pp/visual-runtime`
 
 The runtime computes what the canvas shows at a position of a story. It has no clock and no
 DOM: every function is pure, so the same position always gives the same frame.
@@ -588,7 +588,7 @@ const application = frameAt(osi, position).nodes.find((node) => node.key === "ap
 expect(application?.x).toBeCloseTo((760 + 160) / 2, 6);
 ```
 
-## `@lonely-chart/renderer-svg`
+## `@chart-pp/renderer-svg`
 
 | Item | Signature | What it does |
 |---|---|---|
@@ -697,7 +697,7 @@ is not drawn.
 ```ts
 const svg = exportSvg(frame, theme, { title: "OSI Model: Transport", description: "" });
 const file = new Blob([svgFile(svg)], { type: "image/svg+xml" });
-const pdf = pdfFromSvg(exportSvg(frame, lightTheme, words), { title: "OSI Model", producer: "lonely-chart" });
+const pdf = pdfFromSvg(exportSvg(frame, lightTheme, words), { title: "OSI Model", producer: "chart++" });
 ```
 
 A PDF centers each label with the widths of Helvetica from Adobe's font metrics, held in
@@ -706,7 +706,7 @@ A PDF centers each label with the widths of Helvetica from Adobe's font metrics,
 checks that the cross-reference table of a PDF points at each object, that a label is
 centered by those widths, that a faded node is one transparency group, and the refusals.
 
-## `@lonely-chart/player`
+## `@chart-pp/player`
 
 | Item | Signature | What it does |
 |---|---|---|
@@ -861,7 +861,7 @@ The module `drop.ts` of the same package takes plans dropped on the page:
 ```ts
 choosePlan([new File(["{}"], "osi.plan.json")]); // { file }
 choosePlan([new File(["x"], "document.lcl")]).problem;
-// "The file document.lcl is not a plan. A plan is the file that lonely-chart build writes, named <name>.plan.json."
+// "The file document.lcl is not a plan. A plan is the file that chart-pp build writes, named <name>.plan.json."
 ```
 
 `packages/player/test/drop.test.ts` checks these, and drops the plan of the OSI Model on the

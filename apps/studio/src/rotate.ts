@@ -2,7 +2,7 @@
 // appearance that draws the box, an angle in degrees around its center, as the renderer turns
 // it. This module says, with no state, whether a box can be turned, and computes the angle a
 // drag of the handle gives, so the canvas, its preview and the transaction share one rule.
-import type { Operation, Plan } from "@lonely-chart/contracts";
+import type { Operation, Plan } from "@chart-pp/contracts";
 
 import { type Unmovable, appearanceOf } from "./move.ts";
 

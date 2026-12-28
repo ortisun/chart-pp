@@ -3,8 +3,8 @@
 // from one. The new document is the template with the title its author typed, written by the
 // compiler as the document's title, its identifier and the story's title, so that the text
 // stays in the canonical form and the template's comments are kept.
-import type { Operation } from "@lonely-chart/contracts";
-import type { CompilerSession } from "@lonely-chart/editor";
+import type { Operation } from "@chart-pp/contracts";
+import type { CompilerSession } from "@chart-pp/editor";
 
 import manifest from "../../../libraries/templates/templates.json" with { type: "json" };
 import aProcessWithADecision from "../../../libraries/templates/a-process-with-a-decision/document.lcl.xml?raw";

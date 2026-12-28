@@ -16,7 +16,7 @@
 //! [`explore`] runs the repository's own tests inside the operating system's [`sandbox`] and
 //! marks `test-backed` each record whose test passed: the one place a repository's code runs.
 //!
-//! [decision record 32]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0032-a-story-cites-its-evidence-in-the-document.md
+//! [decision record 32]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0032-a-story-cites-its-evidence-in-the-document.md
 //!
 //! ```no_run
 //! use lcl_discover::{discover, Limits, Options};
@@ -234,7 +234,7 @@ pub fn discover(folder: &Path, options: &Options, limits: &Limits) -> Result<Dis
 /// dropped and changed under an override ([decision record 34]). The repository's
 /// identifier and address default to those of the old layer.
 ///
-/// [decision record 34]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md
+/// [decision record 34]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md
 ///
 /// # Errors
 ///

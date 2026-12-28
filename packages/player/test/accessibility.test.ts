@@ -8,8 +8,8 @@ import { resolve } from "node:path";
 
 import { afterEach, beforeEach, describe, expect, inject, test, vi } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
-import { themeFromTokens } from "@lonely-chart/renderer-svg";
+import type { Plan } from "@chart-pp/contracts";
+import { themeFromTokens } from "@chart-pp/renderer-svg";
 
 import tokens from "../../../libraries/themes/light/tokens.json" with { type: "json" };
 import { offlineTemplate } from "../src/offline.ts";

@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 // The showroom shows every control of the studio in each state and in both themes, from the
 // markup the design system renders when the page is built.
-import type { Plan } from "@lonely-chart/contracts";
+import type { Plan } from "@chart-pp/contracts";
 import { resolve } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { renderSpecimens } from "@lonely-chart/design-system/specimens";
+import { renderSpecimens } from "@chart-pp/design-system/specimens";
 
 import { homeTile, shellTile, studioTiles } from "../src/showroom/studio.ts";
 import { renderedControls, renderedHome, renderedShell } from "../src/studio-controls.ts";
@@ -154,7 +154,7 @@ describe("the shell of the studio in the showroom", () => {
     const order = JSON.parse(shell.plans[1] ?? "null");
     expect(order.views.find((view: { id: string }) => view.id === "order").appearances.some((appearance: { part?: unknown }) => appearance.part)).toBe(true);
     expect(tile.querySelector("tbody tr:nth-child(28) .studio-top")?.textContent).toContain("How an order is paid");
-    expect(tile.querySelector("tbody tr:nth-child(24)")?.textContent).toContain("Not saved: The studio cannot reach lonely-chart serve.");
+    expect(tile.querySelector("tbody tr:nth-child(24)")?.textContent).toContain("Not saved: The studio cannot reach chart-pp serve.");
     expect(tile.querySelector("tbody tr:nth-child(25)")?.textContent).toContain("Keep my version");
     // The inspector stands beside the canvas in both themes; its own state opens "Advanced".
     expect(tile.querySelector("tbody tr:nth-child(6) td.lc-light .studio-inspector")?.textContent).toContain("In this view");

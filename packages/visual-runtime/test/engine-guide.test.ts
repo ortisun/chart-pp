@@ -160,7 +160,7 @@ describe("the guide's formula", () => {
 
   test("a formula made without a renderer says what to give record", () => {
     expect(() => record((stage) => stage.add(new MathTex("x^2")))).toThrow(
-      'This recording has no TeX renderer to typeset "x^2": give record a TeX renderer: `record(construct, { tex: await createMathJaxRenderer() })`, with createMathJaxRenderer from `@lonely-chart/visual-runtime/mathjax`.',
+      'This recording has no TeX renderer to typeset "x^2": give record a TeX renderer: `record(construct, { tex: await createMathJaxRenderer() })`, with createMathJaxRenderer from `@chart-pp/visual-runtime/mathjax`.',
     );
   });
 });

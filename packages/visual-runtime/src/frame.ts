@@ -1,5 +1,5 @@
 import { studyMarks } from "./studies.ts";
-import type { Appearance, Badge, Drawing, Mark as ProductMark, PropertyValue } from "@lonely-chart/contracts";
+import type { Appearance, Badge, Drawing, Mark as ProductMark, PropertyValue } from "@chart-pp/contracts";
 
 import { lerp } from "./easing.ts";
 import { bound, holdsBinding, signalReader } from "./expression.ts";

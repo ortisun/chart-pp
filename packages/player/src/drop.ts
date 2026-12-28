@@ -16,7 +16,7 @@ export function carriesFiles(transfer: DataTransfer | null): boolean {
 
 /**
  * The plan among dropped files, or the sentence that says why there is none. One file is
- * expected, named like the plans that `lonely-chart build` writes.
+ * expected, named like the plans that `chart-pp build` writes.
  *
  * @example
  * choosePlan([new File(["{}"], "osi.plan.json")]); // { file: File }
@@ -30,7 +30,7 @@ export function choosePlan(files: readonly File[]): { file: File } | { problem: 
   }
   if (!first.name.toLowerCase().endsWith(".json")) {
     return {
-      problem: `The file ${first.name} is not a plan. A plan is the file that lonely-chart build writes, named <name>.plan.json.`,
+      problem: `The file ${first.name} is not a plan. A plan is the file that chart-pp build writes, named <name>.plan.json.`,
     };
   }
   return { file: first };

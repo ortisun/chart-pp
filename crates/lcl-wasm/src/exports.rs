@@ -1,4 +1,4 @@
-//! The exports of the WebAssembly module, which `@lonely-chart/compiler` calls.
+//! The exports of the WebAssembly module, which `@chart-pp/compiler` calls.
 //!
 //! The module and JavaScript share one input buffer and one output buffer, both owned here.
 //! JavaScript asks [`lcl_input`] for room, writes the source there in UTF-8 (then, for

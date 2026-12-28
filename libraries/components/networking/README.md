@@ -14,7 +14,7 @@ imports:
 | `packet` | A unit of data that gains a header at each layer on the way down and loses it on the way up | `data`, `segment`, `datagram`, `frame`, `bits` |
 
 The states, their texts and their transitions are listed in
-[the reference of the libraries](../../../docs/reference/libraries.md#lonely-chartnetworking-011).
+[the reference of the libraries](../../../docs/reference/libraries.md#chart++networking-011).
 
 ## History
 

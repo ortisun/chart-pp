@@ -17,7 +17,7 @@
 //! # Ok::<(), Vec<lcl::Diagnostic>>(())
 //! ```
 //!
-//! [decision record 39]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md
+//! [decision record 39]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md
 
 pub(crate) mod comments;
 pub(crate) mod yaml;

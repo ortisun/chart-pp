@@ -1,6 +1,6 @@
 // The code editor as React shows it: an element React does not render into, where the code
 // editor is mounted over the editor's core once, and taken down with it.
-import type { Editor } from "@lonely-chart/editor";
+import type { Editor } from "@chart-pp/editor";
 import { useEffect, useRef } from "react";
 
 import { type CodeController, type CodeOptions, mountCode } from "./code.ts";

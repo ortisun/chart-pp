@@ -4,9 +4,9 @@
 // view that shows the entity by its name then says; for a connector, the label of its
 // relation; for a box with neither, such as a drawing of the asset drawer, a text of its own.
 // A box whose words come from the states of a component is changed in the code.
-import type { Operation, Plan } from "@lonely-chart/contracts";
-import { textWidth } from "@lonely-chart/renderer-svg";
-import { appearanceAt, appearanceSize } from "@lonely-chart/visual-runtime";
+import type { Operation, Plan } from "@chart-pp/contracts";
+import { textWidth } from "@chart-pp/renderer-svg";
+import { appearanceAt, appearanceSize } from "@chart-pp/visual-runtime";
 
 import type { Unmovable } from "./move.ts";
 import { isContainer } from "./structure.ts";

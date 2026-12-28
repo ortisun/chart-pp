@@ -189,7 +189,7 @@ fn a_mermaid_view_whose_file_was_not_read_is_drawn_as_a_note_with_a_warning() {
     assert_eq!(found, [("LCL-R042", lcl::diagnostic::Severity::Warning)]);
     assert_eq!(
         compilation.diagnostics[0].message,
-        "The Mermaid file `flow.mmd` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `node` and `edge` are not checked. `lonely-chart validate` reads it."
+        "The Mermaid file `flow.mmd` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `node` and `edge` are not checked. `chart-pp validate` reads it."
     );
     let plan = compilation.plan.expect("a warning leaves the plan");
     let names: Vec<&str> = plan.views[0]
@@ -231,7 +231,7 @@ fn a_drawio_view_whose_file_was_not_read_is_drawn_as_a_note_with_a_warning() {
     assert_eq!(found, [("LCL-R087", lcl::diagnostic::Severity::Warning)]);
     assert_eq!(
         compilation.diagnostics[0].message,
-        "The Draw.io file `services.drawio` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `part` and `tag` are not checked. `lonely-chart validate` reads it."
+        "The Draw.io file `services.drawio` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `part` and `tag` are not checked. `chart-pp validate` reads it."
     );
     let plan = compilation.plan.expect("a warning leaves the plan");
     let view = &plan.views[0];

@@ -1143,7 +1143,7 @@
       "type": "object"
     },
     "Syntax": {
-      "description": "The two spellings of LCL ([decision record 39]). Both read into the same tree.\n\n```\nuse lcl::Syntax;\n\nassert_eq!(Syntax::of_path(\"story/document.lcl.xml\".as_ref()), Some(Syntax::Xml));\nassert_eq!(Syntax::of_path(\"story/document.lcl\".as_ref()), Some(Syntax::Yaml));\nassert_eq!(Syntax::of_path(\"notes.xml\".as_ref()), None);\nassert_eq!(Syntax::of_text(\"\\u{feff}  <lcl/>\"), Syntax::Xml);\nassert_eq!(Syntax::of_text(\"lcl: 1.0\\n\"), Syntax::Yaml);\nassert_eq!(Syntax::Xml.stem(\"document.lcl.xml\"), Some(\"document\"));\n```\n\n[decision record 39]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md",
+      "description": "The two spellings of LCL ([decision record 39]). Both read into the same tree.\n\n```\nuse lcl::Syntax;\n\nassert_eq!(Syntax::of_path(\"story/document.lcl.xml\".as_ref()), Some(Syntax::Xml));\nassert_eq!(Syntax::of_path(\"story/document.lcl\".as_ref()), Some(Syntax::Yaml));\nassert_eq!(Syntax::of_path(\"notes.xml\".as_ref()), None);\nassert_eq!(Syntax::of_text(\"\\u{feff}  <lcl/>\"), Syntax::Xml);\nassert_eq!(Syntax::of_text(\"lcl: 1.0\\n\"), Syntax::Yaml);\nassert_eq!(Syntax::Xml.stem(\"document.lcl.xml\"), Some(\"document\"));\n```\n\n[decision record 39]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md",
       "oneOf": [
         {
           "const": "yaml",
@@ -1239,7 +1239,7 @@
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "The answer of [`compile()`], for its schema: [`compile()`] writes it directly, with the\ntext of the plan placed as `lonely-chart build` writes it, never parsed again.",
+  "description": "The answer of [`compile()`], for its schema: [`compile()`] writes it directly, with the\ntext of the plan placed as `chart-pp build` writes it, never parsed again.",
   "properties": {
     "diagnostics": {
       "description": "Every diagnostic of the passes that ran, in the order of their spans.",
@@ -1249,7 +1249,7 @@
       "type": "array"
     },
     "plan": {
-      "description": "The plan, as `lonely-chart build` writes it, or `null` when a diagnostic is an error.",
+      "description": "The plan, as `chart-pp build` writes it, or `null` when a diagnostic is an error.",
       "type": [
         "object",
         "null"

@@ -3,8 +3,8 @@
 // it; with nothing selected, a wait, a zoom out and a choice. Each is one `add` to the actions of the
 // scene on screen, after the moment the canvas shows, so it plays where the person is looking.
 // This module holds no state: it reads the plan and writes the operation.
-import type { Operation, Plan } from "@lonely-chart/contracts";
-import { PlanIndex, frameAt, keyOf, pathTo, sceneTitle } from "@lonely-chart/visual-runtime";
+import type { Operation, Plan } from "@chart-pp/contracts";
+import { PlanIndex, frameAt, keyOf, pathTo, sceneTitle } from "@chart-pp/visual-runtime";
 
 import { wayOnOf } from "./storyboard.ts";
 

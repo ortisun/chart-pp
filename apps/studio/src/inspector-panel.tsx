@@ -7,8 +7,8 @@
 // A key that holds parts is a list of its items: a row opens an item on its own fields, with
 // the buttons that move it, copy it and remove it, and "Edit as text" shows the whole key as
 // the document writes it, an element of XML or lines of YAML, to change in place.
-import type { Described } from "@lonely-chart/contracts";
-import { Button, ChoiceField, Field, IconButton } from "@lonely-chart/design-system";
+import type { Described } from "@chart-pp/contracts";
+import { Button, ChoiceField, Field, IconButton } from "@chart-pp/design-system";
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Copy, Group, Trash2, Ungroup } from "lucide-react";
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 

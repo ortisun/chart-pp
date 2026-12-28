@@ -161,7 +161,7 @@ fn craft(entries: &[Entry], frame: &Frame) -> Vec<u8> {
 /// A manifest that lists the files as they are, with no import.
 fn manifest_of(files: &[(&str, &[u8])]) -> Vec<u8> {
     let mut text = String::from(
-        "bundle: 1\nkind: presentation\ndocument: document.lcl\nwritten-by: lonely-chart 0.0.0\nfiles:\n",
+        "bundle: 1\nkind: presentation\ndocument: document.lcl\nwritten-by: chart++ 0.0.0\nfiles:\n",
     );
     for (path, bytes) in files {
         let _ = writeln!(
@@ -592,7 +592,7 @@ fn a_file_the_document_does_not_name_is_refused() {
 fn importing(resolved: &str, sum: &str) -> Vec<u8> {
     let document = "lcl: 1.0\ndocument: {id: net, title: Net, language: en}\nimports:\n  - library: lonely-chart/networking\n    version: 0.1.0\n    as: net\n";
     let manifest = format!(
-        "bundle: 1\nkind: presentation\ndocument: document.lcl\nwritten-by: lonely-chart 0.0.0\nfiles:\n  - {{path: document.lcl, size: {}, sha256: {}}}\nimports:\n  - {{library: lonely-chart/networking, version: 0.1.0, resolved: {resolved}, sha256: {sum}}}\n",
+        "bundle: 1\nkind: presentation\ndocument: document.lcl\nwritten-by: chart++ 0.0.0\nfiles:\n  - {{path: document.lcl, size: {}, sha256: {}}}\nimports:\n  - {{library: lonely-chart/networking, version: 0.1.0, resolved: {resolved}, sha256: {sum}}}\n",
         document.len(),
         sha256(document.as_bytes())
     );
@@ -648,9 +648,9 @@ fn files(pairs: &[(&str, &[u8])]) -> BTreeMap<String, Vec<u8>> {
 #[test]
 fn the_writer_packs_what_the_document_names_and_the_same_bytes_each_time() {
     let given = files(&[("diagrams/flow.mmd", MERMAID)]);
-    let bytes = write(DOCUMENT, &given, "lonely-chart 0.0.0").expect("packs");
+    let bytes = write(DOCUMENT, &given, "chart++ 0.0.0").expect("packs");
     assert_eq!(
-        write(DOCUMENT, &given, "lonely-chart 0.0.0").expect("packs"),
+        write(DOCUMENT, &given, "chart++ 0.0.0").expect("packs"),
         bytes
     );
     let bundle = read(&bytes).bundle.expect("read back");
@@ -697,7 +697,7 @@ fn a_story_carries_its_own_library_and_another_text_of_it_is_refused() {
     let bytes = write(
         OWN_DOCUMENT,
         &files(&[(OWN_PATH, OWN_LIBRARY.as_bytes())]),
-        "lonely-chart 0.0.0",
+        "chart++ 0.0.0",
     )
     .expect("a story packs with its library");
     let bundle = read(&bytes).bundle.expect("and reads back");
@@ -814,11 +814,10 @@ fn a_story_carries_its_generated_layer_and_no_other_file_of_that_folder() {
 
 #[test]
 fn the_bundle_of_a_library_holds_its_file_alone() {
-    let bytes = lcl_package::write_library("acme/billing", OWN_LIBRARY, "lonely-chart 0.0.0")
+    let bytes = lcl_package::write_library("acme/billing", OWN_LIBRARY, "chart++ 0.0.0")
         .expect("a library packs");
     assert_eq!(
-        lcl_package::write_library("acme/billing", OWN_LIBRARY, "lonely-chart 0.0.0")
-            .expect("packs"),
+        lcl_package::write_library("acme/billing", OWN_LIBRARY, "chart++ 0.0.0").expect("packs"),
         bytes,
         "the same bytes each time"
     );
@@ -884,7 +883,7 @@ fn xml_document() -> String {
 fn a_document_is_kept_under_the_name_of_its_spelling() {
     let xml = xml_document();
     let given = files(&[("diagrams/flow.mmd", MERMAID)]);
-    let bytes = write(&xml, &given, "lonely-chart 0.0.0").expect("packs");
+    let bytes = write(&xml, &given, "chart++ 0.0.0").expect("packs");
     let bundle = read(&bytes).bundle.expect("read back");
     let held: Vec<&str> = bundle.files().map(|(path, _)| path).collect();
     assert_eq!(held, ["diagrams/flow.mmd", "document.lcl.xml"]);

@@ -3,13 +3,13 @@ title: "The animation engine"
 type: reference
 area: reference
 date: 2026-12-11
-summary: "Every object, animation, rate function, paint, constant and error of the animation engine of @lonely-chart/visual-runtime, with its defaults, and the ports a recording takes."
+summary: "Every object, animation, rate function, paint, constant and error of the animation engine of @chart-pp/visual-runtime, with its defaults, and the ports a recording takes."
 ---
 
 # The animation engine
 
 This page lists everything a program of the animation engine can use, as
-`@lonely-chart/visual-runtime` exports it: the recording and the timeline, the objects, the
+`@chart-pp/visual-runtime` exports it: the recording and the timeline, the objects, the
 coordinate systems and plots, TeX with its braces, matrices and tables, solids and the camera
 in space, indication, graphs and files, the animations, the rate functions, the paints and the
 constants, then the errors. The list is
@@ -191,7 +191,7 @@ formatNumber(-1234.5, { numDecimalPlaces: 1 }); // "−1,234.5"
 ## TeX, braces, matrices and tables
 
 A formula is typeset through a port: `record(construct, { tex })` takes a `TexRenderer`, and
-`createMathJaxRenderer`, from the subpath `@lonely-chart/visual-runtime/mathjax`, makes one
+`createMathJaxRenderer`, from the subpath `@chart-pp/visual-runtime/mathjax`, makes one
 with MathJax 4. A page that draws no formula loads no TeX engine. A formula made in a
 recording with no renderer is an error; a brace with a native text, and a matrix or a table
 of numbers or text, need none. The matching transforms are in
@@ -201,8 +201,8 @@ of numbers or text, need none. The matching transforms are in
 
 | Item | Signature | What it does |
 |---|---|---|
-| `createMathJaxRenderer` | `(options?: { fontFiles?, macros? }) => Promise<TexRenderer>`, from `@lonely-chart/visual-runtime/mathjax` | Loads MathJax and its files of glyphs once, so that `render` is synchronous after; it runs the same in Node and in a browser, with no DOM, and keeps the last 512 formulas. `fontFiles` is `DEFAULT_FONT_FILES`, or `"all"` (about 12 megabytes). `macros` is as `{ RR: "\\mathbb{R}" }`, or `{ norm: ["\\left\\lVert #1 \\right\\rVert", 1] }` for one argument; `\newcommand` is not offered, so a formula always gives the same glyphs |
-| `DEFAULT_FONT_FILES`, `MAX_TEX_LENGTH` | from `@lonely-chart/visual-runtime/mathjax` | The files loaded when none are named: `calligraphic`, `double-struck`, `fraktur`, `script`, `math`, `symbols`, `arrows`, `marrows`, `accents`, `shapes`, `mshapes`, `variants`; the most characters a TeX string may have, 10000 |
+| `createMathJaxRenderer` | `(options?: { fontFiles?, macros? }) => Promise<TexRenderer>`, from `@chart-pp/visual-runtime/mathjax` | Loads MathJax and its files of glyphs once, so that `render` is synchronous after; it runs the same in Node and in a browser, with no DOM, and keeps the last 512 formulas. `fontFiles` is `DEFAULT_FONT_FILES`, or `"all"` (about 12 megabytes). `macros` is as `{ RR: "\\mathbb{R}" }`, or `{ norm: ["\\left\\lVert #1 \\right\\rVert", 1] }` for one argument; `\newcommand` is not offered, so a formula always gives the same glyphs |
+| `DEFAULT_FONT_FILES`, `MAX_TEX_LENGTH` | from `@chart-pp/visual-runtime/mathjax` | The files loaded when none are named: `calligraphic`, `double-struck`, `fraktur`, `script`, `math`, `symbols`, `arrows`, `marrows`, `accents`, `shapes`, `mshapes`, `variants`; the most characters a TeX string may have, 10000 |
 | `TexRenderer` | `{ render(tex: string, display: boolean): TypesetTex }` | The port: typesets a string in display style or in the style of a line |
 | `TypesetTex`, `TexGlyphOutline` | `{ glyphs, width, height, depth }`, `{ identity, character, points, path, transform, classes }` | A formula, its sizes in ems; one glyph, its outline in ems with y up. `identity` is the character with its variant (an italic x is U+1D465) or `"rule"`: two glyphs with one identity are the same letter, which is how formulas are matched |
 | `renderTex` | `(tex, display) => TypesetTex` | Typesets with the renderer of the recording under way |
@@ -494,7 +494,7 @@ since they quote the tags of a file. The tests of the engine check the messages.
 | A field that is not finite at a point | The function of the field gives a vector that is not finite at [<point>]: give ranges that leave that point out. |
 | Stream lines with a time not above 0, or repeats that are not whole | dt and virtualTime of stream lines are above 0, and they are <dt> and <virtualTime>. / nRepeats is <repeats>: give a whole number of 1 or more. |
 | `streamLinesFlow` with a speed or a width out of range, or a pass shorter than `MIN_FLOW_PERIOD` | flowSpeed is <speed>: give a speed above 0. / timeWidth is <share>: give a share of a line above 0 and at most 1. / A stream line would be passed in <seconds> seconds, under 0.33: lower flowSpeed or raise virtualTime, so that nothing flashes more than three times a second. |
-| A formula made outside a recording, or in one with no TeX renderer | TeX is typeset while a timeline is recorded, and none is: make the formula inside record, and give record a TeX renderer: `record(construct, { tex: await createMathJaxRenderer() })`, with createMathJaxRenderer from `@lonely-chart/visual-runtime/mathjax`. / This recording has no TeX renderer to typeset "<tex>": give record a TeX renderer: `record(construct, { tex: await createMathJaxRenderer() })`, with createMathJaxRenderer from `@lonely-chart/visual-runtime/mathjax`. |
+| A formula made outside a recording, or in one with no TeX renderer | TeX is typeset while a timeline is recorded, and none is: make the formula inside record, and give record a TeX renderer: `record(construct, { tex: await createMathJaxRenderer() })`, with createMathJaxRenderer from `@chart-pp/visual-runtime/mathjax`. / This recording has no TeX renderer to typeset "<tex>": give record a TeX renderer: `record(construct, { tex: await createMathJaxRenderer() })`, with createMathJaxRenderer from `@chart-pp/visual-runtime/mathjax`. |
 | A formula of a size not above 0, or of no string | fontSize is <size>: give a number above 0, such as 48. / A formula needs at least one TeX string: new MathTex("x^2"). |
 | A part that the formula does not have | The object is not a part of this formula: take it from getParts or getPartByTex of the same formula. / No part of the formula "<tex>" has the TeX "<part>": isolate it with substringsToIsolate. |
 | `fadeAllBut` of an item the list does not have | The list has no item at index <index>. / The list has no item with the TeX "<tex>". |

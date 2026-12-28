@@ -30,7 +30,7 @@ each.
 
 ## What the person uses
 
-The studio and the player of the product, served by `lonely-chart serve` on the
+The studio and the player of the product, served by `chart-pp serve` on the
 facilitator's computer, in Google Chrome. Nothing is a prototype: what a person makes is a
 file in a folder, which the facilitator keeps after the session.
 
@@ -57,7 +57,7 @@ told plainly that it is not there yet.
     cp -R examples/golden/kubernetes-internals sessions/session-1/
     ```
 
-2.  **Serve it.** Run `lonely-chart serve sessions/session-1`, and open the address of the
+2.  **Serve it.** Run `chart-pp serve sessions/session-1`, and open the address of the
     line "Open ... to start a story or edit one in the studio", which ends in `/studio/`, in
     a new Chrome window. The home page lists Kubernetes Internals under **Your documents**.
 3.  **Start from the same state for each person.** Use a new Chrome profile, or a guest
@@ -137,7 +137,7 @@ After the round, write a dated note in `docs/verification/`, from
 as `2026-12-18-the-first-usability-sessions.md`. It holds:
 
 *   the five people, by role and not by name, and the version of the product, from
-    `lonely-chart --version` and the commit of `develop`;
+    `chart-pp --version` and the commit of `develop`;
 *   a table of the times of each task, with the median;
 *   a table of findings, one row each: what was seen, how many of the five met it, and its
     severity, from 1 (cosmetic) to 4 (stops the task);

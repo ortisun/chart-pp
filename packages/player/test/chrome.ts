@@ -66,7 +66,7 @@ export class Chrome {
 
   /** Launches Chrome at `path`, headless, with a profile of its own that is removed on close. */
   static async launch(path: string): Promise<Chrome> {
-    const profile = mkdtempSync(join(tmpdir(), "lonely-chart-chrome-"));
+    const profile = mkdtempSync(join(tmpdir(), "chart-pp-chrome-"));
     const args = [
       "--headless=new",
       "--remote-debugging-port=0",

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
-import { BLUE, type Frame, type Mark, type NodeFrame, ORANGE, type PathMark, PlanIndex, type TextMark, documentPaint, frameAt, mixPaint, pathTo, token } from "@lonely-chart/visual-runtime";
+import type { Plan } from "@chart-pp/contracts";
+import { BLUE, type Frame, type Mark, type NodeFrame, ORANGE, type PathMark, PlanIndex, type TextMark, documentPaint, frameAt, mixPaint, pathTo, token } from "@chart-pp/visual-runtime";
 
 import darkTokens from "../../../libraries/themes/dark/tokens.json" with { type: "json" };
 import tokens from "../../../libraries/themes/light/tokens.json" with { type: "json" };
@@ -376,7 +376,7 @@ describe("the SVG renderer", () => {
     expect(line.startsWith("M 100 300 C ")).toBe(true);
     expect(line.endsWith(" 500 300")).toBe(true);
     const picture = exportSvg(frame([wire]), theme, { title: "Asks", description: "" }, document);
-    expect(() => pdfFromSvg(picture, { title: "Asks", producer: "lonely-chart test" })).not.toThrow();
+    expect(() => pdfFromSvg(picture, { title: "Asks", producer: "chart++ test" })).not.toThrow();
   });
 
   test("draws every tip of TIPS in the color of its line, hollow ones filled with the canvas and lines stroked only", () => {

@@ -1,5 +1,5 @@
 // A checked curve from the plan. Never evaluate the source expression as code.
-import type { Math as MathStudy } from "@lonely-chart/contracts";
+import type { Math as MathStudy } from "@chart-pp/contracts";
 
 type Curve = MathStudy["function"];
 const maxTerms = 1024;

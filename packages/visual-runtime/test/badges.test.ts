@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
-import { BADGE_CONTRAST, PlanIndex, badgeEdge, badgeInk, contrast, frameAt } from "@lonely-chart/visual-runtime";
+import type { Plan } from "@chart-pp/contracts";
+import { BADGE_CONTRAST, PlanIndex, badgeEdge, badgeInk, contrast, frameAt } from "@chart-pp/visual-runtime";
 
 /** The colors of every badge of the set, read from its manifest. */
 function badgeColors(): string[] {

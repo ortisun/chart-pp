@@ -4,8 +4,8 @@
 // width, stroke style, sloppiness, edges, arrow type and arrowheads, font, text align and position; then the
 // layers, the alignment of two things or more, and the actions. Every choice is one edit of
 // the document, written in `style.ts`; this module only shows and asks.
-import { ChoiceGroup, type ChoiceOption, ColorChoice, IconButton, QuickChoice, ValueSlider } from "@lonely-chart/design-system";
-import { TIPS } from "@lonely-chart/renderer-svg";
+import { ChoiceGroup, type ChoiceOption, ColorChoice, IconButton, QuickChoice, ValueSlider } from "@chart-pp/design-system";
+import { TIPS } from "@chart-pp/renderer-svg";
 import {
   AlignCenter,
   AlignCenterHorizontal,

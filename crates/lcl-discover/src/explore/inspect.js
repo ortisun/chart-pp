@@ -1,4 +1,4 @@
-// Run in the page by `lonely-chart explore --capture` (decision record 48): the size of the
+// Run in the page by `chart-pp explore --capture` (decision record 48): the size of the
 // whole page and, for each element with a `data-test` name in the order of the page, its name,
 // whether a click acts on it, and its box in the page's own pixels. Nothing of the page's
 // text is read.

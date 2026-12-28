@@ -1,6 +1,6 @@
 // The camera is an object: its frame is moved and scaled like any other, which pans and
 // zooms what is drawn.
-import { BLUE, Circle, FOREGROUND, ORANGE, RIGHT, SurroundingRectangle, TEAL, Text, VERMILION, VGroup, create, fadeIn, laggedStart, rate } from "@lonely-chart/visual-runtime";
+import { BLUE, Circle, FOREGROUND, ORANGE, RIGHT, SurroundingRectangle, TEAL, Text, VERMILION, VGroup, create, fadeIn, laggedStart, rate } from "@chart-pp/visual-runtime";
 
 import type { GalleryEntry } from "./entry.ts";
 

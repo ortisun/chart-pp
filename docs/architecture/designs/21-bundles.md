@@ -12,7 +12,7 @@ summary: "A story moves to another machine as a strict ZIP with a manifest of ch
 
 *   **Status:** Drafted and built on 2026-12-12, in Build steps 1 to 5. Build step 5, the
     bundle of a library, was built the same day under [decision record 31](../decisions/0031-a-library-of-the-authors-own-lives-in-the-storys-folder.md).
-*   **What works:** `lonely-chart build --package` writes `<name>.lcpkg`; `validate` and
+*   **What works:** `chart-pp build --package` writes `<name>.lcpkg`; `validate` and
     `build` take a bundle and check it whole before compiling its document; `unpack`
     writes its files into a new folder. A story's bundle carries the libraries of the
     author's own it imports, a library has a bundle of its own, and `unpack` writes it into
@@ -130,7 +130,7 @@ library, and the content of a Mermaid source, which the Mermaid adapter checks.
     bundle: 1
     kind: presentation
     document: document.lcl
-    written-by: lonely-chart 0.0.0
+    written-by: chart++ 0.0.0
     files:
       - {path: diagrams/payment.mmd, size: 118, sha256: e5b29f21e9ecdd436d1aee2563f77f8bdc0b8dca1a06a9a0a6aff35f42477be5}
       - {path: document.lcl, size: 778, sha256: 440568c1320aac29f88c635fb7e18ff4ce40ad2d7b970d084a6e85a7990a6aec}

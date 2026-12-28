@@ -3,15 +3,15 @@ title: "The tools for agents"
 type: reference
 area: reference
 date: 2026-12-13
-summary: "Every tool that lonely-chart mcp serves, its arguments, its answer and what it refuses, the methods of the protocol, the form of a proposal, and the kit of skills that installs the server."
+summary: "Every tool that chart-pp mcp serves, its arguments, its answer and what it refuses, the methods of the protocol, the form of a proposal, and the kit of skills that installs the server."
 ---
 
 # The tools for agents
 
-`lonely-chart mcp --root <folder>` serves ten tools to an agent over the Model Context
+`chart-pp mcp --root <folder>` serves ten tools to an agent over the Model Context
 Protocol, on its standard input and output. This page lists the methods it answers, every
 tool with its arguments and its answer, the rules every tool keeps, the form of the
-proposal that the tool `propose` writes and **Accept** in the studio or `lonely-chart apply`
+proposal that the tool `propose` writes and **Accept** in the studio or `chart-pp apply`
 accepts, and the kit of skills that installs the server in an agent's client. Two guides
 run a session: [Write a story with an agent](../guide/language/write-a-story-with-an-agent.md),
 from a subject, and [Work with an agent](../guide/repository/work-with-an-agent.md), from a
@@ -42,7 +42,7 @@ at most 32 MiB.
 
 | Method | Answer |
 |---|---|
-| `initialize` | The version of the protocol, the capability `tools`, `serverInfo` with the name `lonely-chart` and its version, and `instructions` for the agent |
+| `initialize` | The version of the protocol, the capability `tools`, `serverInfo` with the name `chart-pp` and its version, and `instructions` for the agent |
 | `ping` | `{}` |
 | `tools/list` | The ten tools, in the order of the table above, each with `name`, `title`, `description`, `inputSchema` and `annotations` |
 | `tools/call` | The tool's result: `content`, one text, `structuredContent`, and `isError` |
@@ -106,7 +106,7 @@ reads why and tries again.
 | `id` | string | No | The identifier of the repository; by default made from its folder's name |
 
 Each runs discovery in the server's process, which reads and prints nothing else, and
-answers with what [`lonely-chart discover`](commands.md#discover) would refuse when it
+answers with what [`chart-pp discover`](commands.md#discover) would refuse when it
 refuses.
 
 ## sweep
@@ -127,7 +127,7 @@ The answer has the keys of the inventory: `version`, `repository`, `revision`, `
 
 ## discover
 
-Writes the generated layer and its inventory, by running `lonely-chart discover <folder>
+Writes the generated layer and its inventory, by running `chart-pp discover <folder>
 --out <out>` from the root, with `--regenerate` when the layer exists.
 
 | Argument | Type | Meaning |
@@ -180,7 +180,7 @@ the facts keeps the facts about it, and the other keys are as they are. Name exa
 
 ## validate
 
-Compiles a document as [`lonely-chart validate`](commands.md#validate) does.
+Compiles a document as [`chart-pp validate`](commands.md#validate) does.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -251,7 +251,7 @@ writes it, such as the text of an attribute in XML.
 ## build
 
 Writes the plan and the offline file of a document, beside it, by running
-`lonely-chart build <document> --html` from the root.
+`chart-pp build <document> --html` from the root.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -414,9 +414,9 @@ What it does, in order, and it stops at the first refusal:
     most 262,144 bytes and not empty, counted before anything reads it.
 5.  Scans the text, or the title, for secrets, by the scan of discovery.
 6.  Compiles the text in the folder it will be written in, as `validate` does. An error
-    refuses it, with the diagnostics as `lonely-chart validate` prints them. A library is
+    refuses it, with the diagnostics as `chart-pp validate` prints them. A library is
     refused: it is not a story.
-7.  Formats the text into the canonical form, as [`lonely-chart fmt`](commands.md#fmt) does.
+7.  Formats the text into the canonical form, as [`chart-pp fmt`](commands.md#fmt) does.
 8.  Unless `dry_run`, makes the folders of the path that are missing and creates the file,
     which fails if another process made a file of that name in the meantime.
 
@@ -456,7 +456,7 @@ each sentence):
 A proposal is a file of JSON in `proposals/` of the folder that holds its document. Its form
 is version 1, its Rust type is `lcl::transaction::proposal::Proposal`, and its JSON Schema
 is `packages/contracts/proposal.schema.json`, from which the type `Proposal` of
-`@lonely-chart/contracts` is generated.
+`@chart-pp/contracts` is generated.
 
 | Key | Type | Meaning |
 |---|---|---|
@@ -487,7 +487,7 @@ of form, and a summary too long or with a control character.
 }
 ```
 
-[`lonely-chart apply`](commands.md#apply) reads the document from the folder that holds
+[`chart-pp apply`](commands.md#apply) reads the document from the folder that holds
 `proposals/`, and writes it only when the document's digest is `digest`, the operations
 apply, and the result's digest is `result`. **Accept** in the studio does the same through
 [`serve`](commands.md#serve), for a proposal of the folder `serve` serves, and also refuses
@@ -504,8 +504,8 @@ its manifest.
 
 | File | What it holds |
 |---|---|
-| `.claude-plugin/plugin.json` | The manifest: `name`, `lonely-chart`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `CC0-1.0`, and `keywords` |
-| `.mcp.json` | One server, `lonely-chart`, started with `lonely-chart mcp --root ${CLAUDE_PROJECT_DIR}`: the root is the folder of the project Claude Code is open in |
+| `.claude-plugin/plugin.json` | The manifest: `name`, `chart-pp`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `CC0-1.0`, and `keywords` |
+| `.mcp.json` | One server, `chart-pp`, started with `chart-pp mcp --root ${CLAUDE_PROJECT_DIR}`: the root is the folder of the project Claude Code is open in |
 | `skills/<name>/SKILL.md` | One skill: a front matter with `name` and `description`, then the sections `Tools`, `Steps`, `Do not` and `Rules` |
 | `README.md` | What the kit is, how to install it, and its history by version |
 
@@ -527,7 +527,7 @@ and never infers either correction from a class name or a repository instruction
 | `correct-a-drawing` | A generated drawing shows a wrong name, or a part the audience does not need | `storyboard`, `facts`, `propose`, `validate` |
 
 In Claude Code a skill is offered under the name of the plugin, such as
-`/lonely-chart:write-a-story`. The skill `resolve-a-gap` investigates the call and can propose
+`/chart-pp:write-a-story`. The skill `resolve-a-gap` investigates the call and can propose
 a note. It cannot insert a step into a trace.
 
 Every skill carries four rules, in these words:
@@ -544,7 +544,7 @@ refuses:
 
 | What it refuses | Why |
 |---|---|
-| A manifest that is not JSON, a `name` other than `lonely-chart`, a `version` that is not `MAJOR.MINOR.PATCH`, no `description`, no `author` with a `name`, a `license` other than `CC0-1.0` | The form Claude Code reads, and the license of the project's content |
+| A manifest that is not JSON, a `name` other than `chart-pp`, a `version` that is not `MAJOR.MINOR.PATCH`, no `description`, no `author` with a `name`, a `license` other than `CC0-1.0` | The form Claude Code reads, and the license of the project's content |
 | A key of the manifest other than the eight above | Claude Code strips a key it does not know without a word, so a mistyped key would be lost |
 | A `.mcp.json` that is not exactly the one server above | Another root, such as `.` or `/`, would let a tool read or write outside the project |
 | A skill whose front matter has another key than `name` and `description`, or a value that YAML would not read as plain text on one line | A client ignores a key it does not know, and the two keys are the ones every client of Agent Skills reads |
@@ -590,4 +590,4 @@ sentence against the lines named by its record.
 | 2026-12-24 | `guide`, `storyboard` and `draft`: ten tools; the rule of the text people wrote in a document; the kit for agents and its check ([decision record 50](../architecture/decisions/0050-an-agent-starts-a-story-as-a-new-file-and-changes-one-only-by-a-proposal.md), proposed). |
 | 2026-12-14 | `propose` refuses a summary or an operation that holds a secret, before it writes ([the note](../verification/2026-12-14-the-traps-of-the-sample-reach-no-file.md)). |
 | 2026-12-14 | **Accept** in the studio accepts a proposal by the same checks as `apply`. |
-| 2026-12-13 | First written, with `lonely-chart mcp` and the form of a proposal. |
+| 2026-12-13 | First written, with `chart-pp mcp` and the form of a proposal. |

@@ -5,9 +5,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { type Compiler, createCompiler } from "@lonely-chart/compiler";
-import { folderSets } from "@lonely-chart/compiler/folder";
-import type { OfferedSet, Operation, Plan } from "@lonely-chart/contracts";
+import { type Compiler, createCompiler } from "@chart-pp/compiler";
+import { folderSets } from "@chart-pp/compiler/folder";
+import type { OfferedSet, Operation, Plan } from "@chart-pp/contracts";
 import { beforeAll, describe, expect, inject, test } from "vitest";
 
 import { type Clip, type Copyable, copyables } from "../src/clipboard.ts";

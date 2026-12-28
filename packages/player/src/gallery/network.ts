@@ -1,6 +1,6 @@
 // Graphs and indication: a small network is laid out as a ring, then as a tree from its
 // root, and the animations that point at something show a path through it.
-import { ACCENT, Graph, Text, circumscribe, create, fadeIn, flash, indicate, showPassingFlash, succession } from "@lonely-chart/visual-runtime";
+import { ACCENT, Graph, Text, circumscribe, create, fadeIn, flash, indicate, showPassingFlash, succession } from "@chart-pp/visual-runtime";
 
 import type { GalleryEntry } from "./entry.ts";
 

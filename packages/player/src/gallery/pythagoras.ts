@@ -15,7 +15,7 @@ import {
   fadeOut,
   laggedStart,
   write,
-} from "@lonely-chart/visual-runtime";
+} from "@chart-pp/visual-runtime";
 
 import type { GalleryEntry } from "./entry.ts";
 

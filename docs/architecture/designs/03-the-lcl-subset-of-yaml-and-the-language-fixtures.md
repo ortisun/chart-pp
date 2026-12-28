@@ -15,7 +15,7 @@ summary: "Build step 1 of design 1: the subset of YAML that LCL accepts, its lim
 *   **What works:** `make fixtures` checks the layout of the fixtures, the code and severity
     of each expected diagnostic, and that each span points at the text it names;
     `cargo test -p lcl` compares the compiler's diagnostics with them; and
-    `lonely-chart validate tests/fixtures` shows them.
+    `chart-pp validate tests/fixtures` shows them.
 *   **Owner's request:** Build step 1 of
     [design 1](01-the-lonely-chart-language.md): "the grammar of the subset in writing, and
     30 fixtures: valid documents, and invalid ones with the diagnostic each must produce."

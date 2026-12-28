@@ -3,12 +3,12 @@ title: "The studio"
 type: reference
 area: studio
 date: 2026-12-12
-summary: "Every address, file, policy, state, region, save state, key, stored preference and build command of the studio that lonely-chart serve carries, with the limits of each."
+summary: "Every address, file, policy, state, region, save state, key, stored preference and build command of the studio that chart-pp serve carries, with the limits of each."
 ---
 
 # The studio
 
-This page lists what the studio of lonely-chart is made of and how it answers: the addresses
+This page lists what the studio of chart++ is made of and how it answers: the addresses
 it reads and writes, the files the binary carries, the policy its page runs under, the states
 of its canvas, its code, its save states, its keys, what it keeps in the browser, and the
 commands that build and check it. The list is complete for what is built today, the shell
@@ -54,7 +54,7 @@ five files (`apps/cli/src/studio.rs`):
 | `studio.js` | React, React Aria Components, CodeMirror, the editor's core, the runtime and the renderer, in one script, headed by the notices of every package it bundles | `text/javascript; charset=utf-8` |
 | `studio.css` | The tokens of both themes, the controls of the design system, the shell's layout and the highlighting of the code | `text/css; charset=utf-8` |
 | `worker.js` | The compiler's side of the worker, headed by the product's notice | `text/javascript; charset=utf-8` |
-| `lcl_wasm.wasm` | The compiler, `crates/lcl-wasm`, built with the paths of the machine rewritten, and with the SHA-256 of the sources it was built from in its custom section `lonely-chart-inputs` | `application/wasm` |
+| `lcl_wasm.wasm` | The compiler, `crates/lcl-wasm`, built with the paths of the machine rewritten, and with the SHA-256 of the sources it was built from in its custom section `chart-pp-inputs` | `application/wasm` |
 
 They were 2,265,746 bytes in all on 2026-12-12, the module 1,120,598 of them, 370,346 in
 gzip, with no drawing of an asset set
@@ -95,7 +95,7 @@ A view of kind `mermaid` is drawn from its file in "On the canvas", as the playe
 with the text `serve` gives under `texts`. The showroom shows that seventh case, "A Mermaid
 view", with fixture 82.
 
-While `serve` does not answer a later read, a banner says "lonely-chart serve does not
+While `serve` does not answer a later read, a banner says "chart-pp serve does not
 answer." until it answers. `apps/studio/test/shell.test.tsx` renders each state with the
 real compiler and a fake `serve`.
 
@@ -1247,7 +1247,7 @@ document imports. A tile whose drawing has not come yet shows its frame empty
 | A set | Its name and version, then its drawings in the order of its manifest. A set of more than 200 drawings shows its first 60 until a word is typed, then "And <n> more. Type a name to find one." |
 | A drawing | A button with the drawing in the text color and its title under it, or for a badge only the product's name on its color, in white or black, at the drawer's size, outlined where the drawer's surface would hide it, the badges of a set wrapping as words do; pointed at, it shows the name a document writes, such as `infrastructure.server`, and its license, with ", a badge" for a badge. Pressed, or Enter, it places the drawing; dragged, it carries `application/x-lonely-chart-asset`, which only the canvas takes |
 | "Reading the asset sets…" | Until the catalog comes. The first time, the worker fetches the sets the document does not import and gives them to the compiler, about 200 ms in Chrome on the same computer when the pointer rested on **Assets** first; after that the drawer opens in under 10 ms |
-| "The set … did not arrive. Reload the page, and if this stays, start lonely-chart serve again." | Above the sets, when the bundle of a set did not reach the compiler, such as when `serve` stopped; that set shows no drawing |
+| "The set … did not arrive. Reload the page, and if this stays, start chart-pp serve again." | Above the sets, when the bundle of a set did not reach the compiler, such as when `serve` stopped; that set shows no drawing |
 | "No asset matches “…”. Try a shorter word." | When nothing is found |
 
 A placement is one transaction with the origin `canvas`, kept only when the document stays
@@ -1358,7 +1358,7 @@ product and the folder `serve` serves.
 | Reading the list | The list takes more than 300 milliseconds | "Reading the documents of the folder…" |
 | The list failed | `serve` answers with an error or cannot be reached | "The documents could not be listed.", the reason, and **Try again** |
 | No document yet | The folder holds no document, `.lcl.xml` or `.lcl` | "No document in `<folder>` yet. Start from a template above." |
-| One file served | `serve` was given a file, not a folder | No card, and "lonely-chart serve was given one file, so the studio makes no new document here. Serve a folder to start a story in it." |
+| One file served | `serve` was given a file, not a folder | No card, and "chart-pp serve was given one file, so the studio makes no new document here. Serve a folder to start a story in it." |
 
 The list is read again when the page comes back into view.
 
@@ -1384,7 +1384,7 @@ characters.
 ## Open a bundle
 
 **Open a bundle…** of the home page imports a bundle, `.lcpkg`, the way
-`lonely-chart unpack` does, into a folder of the served folder that `serve` makes for it
+`chart-pp unpack` does, into a folder of the served folder that `serve` makes for it
 (`apps/studio/src/home.ts` `importBundle`, `apps/cli/src/api.rs` `import`, tested by
 `apps/studio/test/home.test.tsx` and the tests of `apps/cli/src/api.rs`; design 2, contract
 1).
@@ -1407,7 +1407,7 @@ characters.
 | The title | "Imported `<title>`", or "Imported `<file>`" when the story does not compile here; "Nothing was imported from `<file>`" for a refusal |
 | **What came in** | "`<count>` files, into the new folder `<folder>`:" and each file's path |
 | **What did not** | "Nothing was left out: every file the bundle lists came in, checked against its SHA-256.", or each warning with its code |
-| The errors | "The story has `<count>` errors as this version of lonely-chart reads it. Open it to see them in the code.", when it has some |
+| The errors | "The story has `<count>` errors as this version of chart++ reads it. Open it to see them in the code.", when it has some |
 | The program | "Written by `<program>`.", from the bundle's manifest |
 | A refusal | "The bundle was checked whole before anything was written, and refused, so the folder is as it was:" and each refusal with its code and entry |
 | **Open in the studio** | Opens the studio over the document, after an import |
@@ -1430,7 +1430,7 @@ picture.
 
 ## The proposals of an agent
 
-What an agent proposes for the open document through `lonely-chart mcp`, shown under the
+What an agent proposes for the open document through `chart-pp mcp`, shown under the
 top bar and accepted in a dialog (`apps/studio/src/proposals.ts`,
 `apps/studio/src/proposals-panel.tsx`, tested by `apps/studio/test/proposals.test.tsx`;
 design 29, Decision 7;
@@ -1441,7 +1441,7 @@ document, and shows those whose state is not `applied`.
 | Part | What it shows or does |
 |---|---|
 | The banner | Tone info, under the top bar: "An agent proposes a change to this document.", "An agent proposes 2 changes to this document, and 1 no longer applies.", or "A proposal of an agent no longer applies to this document.", with **Review**. Said as a status |
-| The dialog | "Proposals of an agent", then "An agent wrote these through lonely-chart mcp. Nothing changes in the document until you accept one." |
+| The dialog | "Proposals of an agent", then "An agent wrote these through chart-pp mcp. Nothing changes in the document until you accept one." |
 | A proposal | The agent's sentence as its heading; "1 operation, in `proposals/<name>`"; the difference, its lines of file names left out, each line removed or added on a tint of the danger or success color with a bar at its left, its sign, and the word "Removed:" or "Added:" said to a screen reader; long lines wrap |
 | **Accept** | On each proposal that is `ready`, while the save state is "Saved". "Accepting…" while `serve` answers, the others disabled. Then the sentence `serve` gives, such as "Applied the proposal to `document.lcl.xml`. Checked 1 file: no problems.", said politely, or its refusal in strong weight |
 | While an edit is not saved | "Accept is offered once your edits are saved, since a proposal applies to the file on disk." and no **Accept** |

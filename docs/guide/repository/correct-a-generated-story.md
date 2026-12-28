@@ -21,8 +21,8 @@ nothing.
 From the repository root, choose a folder that does not exist.
 
 ```bash
-lonely-chart init examples/repositories/payment-platform --out target/payments --form overview
-lonely-chart build --html target/payments/document.lcl.xml
+chart-pp init examples/repositories/payment-platform --out target/payments --form overview
+chart-pp build --html target/payments/document.lcl.xml
 ```
 
 Open `target/payments/document.html`. To change its title, edit the `document` element of
@@ -32,8 +32,8 @@ Open `target/payments/document.html`. To change its title, edit the `document` e
 When the source changes, repeat the presentation options and update only that layer.
 
 ```bash
-lonely-chart discover examples/repositories/payment-platform --form overview --regenerate --out target/payments/generated/payment-platform.lcl.xml
-lonely-chart validate target/payments
+chart-pp discover examples/repositories/payment-platform --form overview --regenerate --out target/payments/generated/payment-platform.lcl.xml
+chart-pp validate target/payments
 ```
 
 Validation reports `Checked 2 files: no problems.` The following sections show how to
@@ -71,7 +71,7 @@ From an empty folder, write the layer of the sample with `discover`. `--out` nam
 file, and `discover` makes the folder `generated` when it is missing:
 
 ```bash
-lonely-chart discover ../lonely-chart/examples/repositories/payment-platform \
+chart-pp discover ../chart-pp/examples/repositories/payment-platform \
   --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd \
   --id payment-platform --out generated/payment-platform.lcl.xml
 ```
@@ -139,7 +139,7 @@ stories:
 Check the folder:
 
 ```bash
-lonely-chart validate .
+chart-pp validate .
 ```
 
 ```text
@@ -150,7 +150,7 @@ Both files are checked: the layer alone, and your document composed with it. Bui
 plan:
 
 ```bash
-lonely-chart build .
+chart-pp build .
 ```
 
 ```text
@@ -217,7 +217,7 @@ on a copy of the sample with that change, given the revision
 `2222222222222222222222222222222222222222`, as the new commit's full hash:
 
 ```bash
-lonely-chart discover ../repo-copy/payment-platform \
+chart-pp discover ../repo-copy/payment-platform \
   --revision 2222222222222222222222222222222222222222 \
   --out generated/payment-platform.lcl.xml --regenerate
 ```
@@ -241,7 +241,7 @@ Dropped 3 identifiers that no document names.
 
 A regeneration writes the layer in the spelling its name gives: a layer of YAML,
 `generated/<repository>.lcl`, from a discovery before [decision record 43](../../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md), is rewritten in YAML. To
-move it to XML, run `lonely-chart convert --to xml generated/<repository>.lcl`, remove the
+move it to XML, run `chart-pp convert --to xml generated/<repository>.lcl`, remove the
 YAML file, and regenerate with the new name: a folder that holds both is refused with
 `LCL-R049`.
 
@@ -255,7 +255,7 @@ has, which `LCL-R050` then reports in your document.
 |---|---|---|
 | `` error[LCL-R047]: The story's folder holds no `generated/payment-platform.lcl.xml`, ... `` | Discovery has not written the layer | Run the `discover` command the message gives |
 | `` error[LCL-R048]: The generated layer `generated/payment-platform.lcl.xml` was not read: ... `` | The compiler was given the document without its folder | Compile with `validate`, `build` or `serve`, which read the folder |
-| `` error[LCL-R049]: The generated layer `generated/payment-platform.lcl.xml` holds `overrides`, ... `` | The layer has a problem, or was edited by hand | Run `lonely-chart validate generated/payment-platform.lcl.xml`, and write the layer again with `discover` |
+| `` error[LCL-R049]: The generated layer `generated/payment-platform.lcl.xml` holds `overrides`, ... `` | The layer has a problem, or was edited by hand | Run `chart-pp validate generated/payment-platform.lcl.xml`, and write the layer again with `discover` |
 | `` error[LCL-R049]: The story's folder holds the generated layer of `payment-platform` twice, ... `` | The folder holds the layer as `.lcl.xml` and as `.lcl`, as after a `convert` | Keep the one the last discovery wrote, and remove the other |
 | `` error[LCL-R050]: No generated layer has the entity `capture`. ... `` | The override names an identifier the layer does not have | Copy the identifier from the layer |
 | `` error[LCL-R050]: No generated layer has the merge target entity `payments`. `` | `merge-into` names an identifier the layer does not have | Copy the receiving identifier from the layer |

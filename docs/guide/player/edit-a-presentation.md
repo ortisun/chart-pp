@@ -8,7 +8,7 @@ summary: "Open the source of a story beside its stage with Edit or E, in serve o
 
 # Edit a presentation
 
-Every presentation edits its own source. In the page that `lonely-chart serve` sends for a
+Every presentation edits its own source. In the page that `chart-pp serve` sends for a
 document, and in the offline file that `build --html` writes, **Edit** opens the text of the
 document in LCL beside the stage. Each change compiles in the page and shows in the story
 at the scene and the moment you were watching. A save writes the text back to the file of
@@ -45,7 +45,7 @@ prints ([the compiler](../../reference/compiler.md)).
     alone in a folder `edit-demo`:
 
     ```bash
-    lonely-chart serve edit-demo
+    chart-pp serve edit-demo
     ```
 
     ```text
@@ -97,7 +97,7 @@ and the source already open. The story starts as soon as the text compiles.
 1.  Write the offline file:
 
     ```bash
-    lonely-chart build --html examples/golden/osi-model
+    chart-pp build --html examples/golden/osi-model
     ```
 
     ```text
@@ -136,7 +136,7 @@ the file can read them. To send a story to an audience, write it without the tex
 compiler:
 
 ```bash
-lonely-chart build --html --play-only payment.lcl
+chart-pp build --html --play-only payment.lcl
 ```
 
 ```text
@@ -171,7 +171,7 @@ The story shows the last version that worked." after each compile, and each save
 | What you see | Why, and what to do |
 |---|---|
 | "The file changed on disk since this page read it. Keep your version, or take the file's." with **Keep my version** and **Take the file's version** | Another editor saved the file after this page read it. **Keep my version** writes your text over it; **Take the file's version** loads the file and plays it |
-| "Not saved. The page cannot reach lonely-chart serve. Start it again, then save again." | `serve` stopped. Start it again; the address changes with each start, so open it again from the new address, after copying your text if the page was closed |
+| "Not saved. The page cannot reach chart-pp serve. Start it again, then save again." | `serve` stopped. Start it again; the address changes with each start, so open it again from the new address, after copying your text if the page was closed |
 | "The source cannot be opened. …" | The page could not read the document or load the compiler; the message says which. Reload the page |
 | "This file does not carry the compiler, so it cannot be edited." | The file was built with `--play-only`. Build it again without it |
 | The browser asks to confirm leaving the page | The source has changes not saved. Save, or leave and lose them |

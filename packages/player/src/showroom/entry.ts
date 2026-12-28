@@ -26,7 +26,7 @@ export type AreaId =
 export interface Specimen extends GalleryEntry {
   readonly area: AreaId;
   /**
-   * The names of `@lonely-chart/visual-runtime` the specimen shows, as its program uses them.
+   * The names of `@chart-pp/visual-runtime` the specimen shows, as its program uses them.
    * The test of the showroom checks that each one appears in the file of the specimen.
    */
   readonly shows: readonly string[];

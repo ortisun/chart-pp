@@ -4,8 +4,8 @@
 // it has. Choosing a card shows its scene on the canvas; Space picks a card up, the arrows move
 // it and Space puts it down, as one move of the scene in the document. This module holds no
 // state: it says what each card shows, what a move writes and what is said.
-import type { Operation, Plan, Reported } from "@lonely-chart/contracts";
-import { sceneTitle } from "@lonely-chart/visual-runtime";
+import type { Operation, Plan, Reported } from "@chart-pp/contracts";
+import { sceneTitle } from "@chart-pp/visual-runtime";
 
 /** A scene of the storyboard. */
 export interface SceneCard {

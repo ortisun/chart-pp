@@ -8,7 +8,7 @@ summary: "How the studio is put together: a React page over the editor's core, t
 
 # The shell of the studio
 
-The studio is a page that `lonely-chart serve` carries inside the binary. Its shell is the
+The studio is a page that `chart-pp serve` carries inside the binary. Its shell is the
 frame every later part of the studio goes into: the regions, the keys between them, the
 states of each surface, and the way a document reaches the page and comes back. This page
 explains its parts, the rules they keep and why, as they are after
@@ -28,7 +28,7 @@ arrive, they will change the same state through the same core.
 
 ```mermaid
 flowchart LR
-    subgraph binary["lonely-chart serve (the binary)"]
+    subgraph binary["chart-pp serve (the binary)"]
         files["apps/cli/assets/studio/<br/>page, script, style, worker, module"]
         api["/api/documents/"]
         bundles["/api/bundles/"]
@@ -94,7 +94,7 @@ accepts it, and the core takes the new text in as any change on disk.
 | The storyboard, `apps/studio/src/storyboard.ts` and `storyboard-panel.tsx` | The scenes of the story as cards read from the plan, the problems of each, the scene the canvas shows, and a scene moved by the keyboard as a transaction of origin `storyboard` ([Tell the story in the storyboard](../guide/studio/tell-the-story-in-the-storyboard.md)) |
 | The canvas | The runtime computes the frame at the end of the scene the storyboard chose, after the scenes a viewer passes through to reach it, and the renderer draws it into an SVG that React never renders into, with a thin outline around what is selected; a click names the node under it. The runtime routes each connector, through its bends and around the boxes in its way (`packages/visual-runtime/src/route.ts`), so the player and the studio draw the same line |
 | The proposals, `apps/studio/src/proposals.ts` and `proposals-panel.tsx` | What an agent proposed for the open document, read every 1.5 seconds: a banner, a dialog with each difference, and **Accept** while nothing is unsaved ([Work with an agent](../guide/repository/work-with-an-agent.md#in-the-studio)) |
-| `serve` | The five files of the studio, under their policy, and the document's text, digest, version, folder and the texts of the files it reads, such as a Mermaid file, and the proposals of a document, accepted by the checks of `lonely-chart apply` ([Commands, `serve`](../reference/commands.md#serve)) |
+| `serve` | The five files of the studio, under their policy, and the document's text, digest, version, folder and the texts of the files it reads, such as a Mermaid file, and the proposals of a document, accepted by the checks of `chart-pp apply` ([Commands, `serve`](../reference/commands.md#serve)) |
 
 ## The rules
 

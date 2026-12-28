@@ -3,7 +3,7 @@
 // moment after each one is a time the canvas can show. This module holds no state: it reads
 // the steps of the plan, each naming the action of the text that wrote it, and says them in
 // words.
-import type { Plan, Step } from "@lonely-chart/contracts";
+import type { Plan, Step } from "@chart-pp/contracts";
 
 /** An action of a scene, and the moment after it. */
 export interface Moment {

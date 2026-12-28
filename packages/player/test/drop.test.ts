@@ -26,7 +26,7 @@ describe("choosing the plan among dropped files", () => {
       problem: "Drop one plan at a time: 2 files were dropped.",
     });
     expect(choosePlan([plan("document.lcl")])).toEqual({
-      problem: "The file document.lcl is not a plan. A plan is the file that lonely-chart build writes, named <name>.plan.json.",
+      problem: "The file document.lcl is not a plan. A plan is the file that chart-pp build writes, named <name>.plan.json.",
     });
   });
 });
@@ -112,7 +112,7 @@ describe("the page without a plan", () => {
     document.dispatchEvent(drag("drop", ["Files"], [plan("osi-model.plan.json", osi)]));
     expect(overlay?.hidden).toBe(true);
     await settle();
-    expect(document.title).toBe("The OSI model, and what TCP/IP implements · lonely-chart");
+    expect(document.title).toBe("The OSI model, and what TCP/IP implements · chart++");
     expect(document.querySelector(".lc-stage svg")).not.toBeNull();
   });
 
@@ -156,12 +156,12 @@ describe("the page without a plan", () => {
       await import("../src/main.ts");
       document.dispatchEvent(drag("drop", ["Files"], [plan("osi-model.plan.json", osi)]));
       await settle();
-      expect(document.title).toBe("The OSI model, and what TCP/IP implements · lonely-chart");
+      expect(document.title).toBe("The OSI model, and what TCP/IP implements · chart++");
       const slow = JSON.parse(osi) as { document: { title: string } };
       slow.document.title = "The slow plan";
       answer(new Response(JSON.stringify(slow), { status: 200 }));
       await settle();
-      expect(document.title).toBe("The OSI model, and what TCP/IP implements · lonely-chart");
+      expect(document.title).toBe("The OSI model, and what TCP/IP implements · chart++");
       expect(document.querySelector(".lc-stage svg")).not.toBeNull();
     } finally {
       history.replaceState(null, "", "/");

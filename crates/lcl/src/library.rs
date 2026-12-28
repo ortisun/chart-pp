@@ -388,7 +388,7 @@ pub(crate) fn shelve(tree: &SyntaxTree, package: Option<&dyn Package>) -> (Shelf
                 diagnostics.push(Diagnostic::error(
                     "LCL-R045",
                     written.span,
-                    format!("The library `{name}` was not read: this compiler was given the document without its folder, which holds `{path}`. `lonely-chart validate` reads it."),
+                    format!("The library `{name}` was not read: this compiler was given the document without its folder, which holds `{path}`. `chart-pp validate` reads it."),
                 ));
                 Shelved::Reported
             }
@@ -402,7 +402,7 @@ pub(crate) fn shelve(tree: &SyntaxTree, package: Option<&dyn Package>) -> (Shelf
                     diagnostics.push(Diagnostic::error(
                         "LCL-R045",
                         written.span,
-                        format!("The library `{name}` was not read here: this compiler was given the path of `{path}` and not its text. `lonely-chart validate` reads it."),
+                        format!("The library `{name}` was not read here: this compiler was given the path of `{path}` and not its text. `chart-pp validate` reads it."),
                     ));
                     Shelved::Reported
                 }
@@ -417,7 +417,7 @@ pub(crate) fn shelve(tree: &SyntaxTree, package: Option<&dyn Package>) -> (Shelf
                         diagnostics.push(Diagnostic::error(
                             "LCL-R044",
                             written.span,
-                            format!("The library `{name}` has a problem at line {line} of `{path}`, {}: {} Run `lonely-chart validate {path}`.", problem.code, problem.message),
+                            format!("The library `{name}` has a problem at line {line} of `{path}`, {}: {} Run `chart-pp validate {path}`.", problem.code, problem.message),
                         ));
                         Shelved::Reported
                     }

@@ -2,7 +2,7 @@
 // open, it lists the three steps with a mark for each one done and, under the next one, how to
 // do it; folded, it is one button that says how many are done. Once every step is done it says
 // so, and Close puts it away for good. Its count is said politely when it changes.
-import { Button } from "@lonely-chart/design-system";
+import { Button } from "@chart-pp/design-system";
 import { Check, Circle } from "lucide-react";
 
 import type { FirstStep } from "./first-steps.ts";

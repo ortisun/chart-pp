@@ -12,7 +12,7 @@ A document of LCL is written in XML, the primary spelling of the language, and t
 YAML is also accepted. In XML a document names its XSD, the schema that says which elements,
 attributes and values it may hold, so an editor that reads XSD checks the document and
 completes it as you type, before you run the command line. This page writes a short story in
-XML, checks it with `xmllint` and with `lonely-chart validate`, sets up Visual Studio Code and
+XML, checks it with `xmllint` and with `chart-pp validate`, sets up Visual Studio Code and
 IntelliJ to check it, and converts it to YAML and back.
 
 ## What it does
@@ -49,7 +49,7 @@ XSD, which is what an editor reads to find it.
 The same XSD checks every file of LCL, not only a story: a library of your own,
 `libraries/<owner>/<name>/library.lcl.xml`
 ([Make and share a library of your own](../libraries/make-and-share-a-library.md)), and the
-generated layer that `lonely-chart discover` writes, `generated/<repository>.lcl.xml`
+generated layer that `chart-pp discover` writes, `generated/<repository>.lcl.xml`
 ([Correct a generated story](../repository/correct-a-generated-story.md)). Keep each file in
 one spelling: after `convert`, remove the file you converted from, since a folder that holds
 a library or a layer twice is refused ([decision record 43](../../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)).
@@ -58,8 +58,8 @@ a library or a layer twice is refused ([decision record 43](../../architecture/d
 
 Make a folder `stories` with the XSD beside it, and write `stories/a-letter.lcl.xml`. A
 document of the repository names the XSD by its relative path; a new document written by
-`lonely-chart convert` or the studio names it by its address on GitHub,
-`https://raw.githubusercontent.com/ortisun/lonely-chart/main/packages/contracts/lcl-1.0.xsd`.
+`chart-pp convert` or the studio names it by its address on GitHub,
+`https://raw.githubusercontent.com/ortisun/chart-pp/main/packages/contracts/lcl-1.0.xsd`.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -124,7 +124,7 @@ stories/a-letter.lcl.xml validates
 Then the compiler, which checks everything:
 
 ```bash
-lonely-chart validate stories
+chart-pp validate stories
 ```
 
 ```text
@@ -227,15 +227,15 @@ registered*, and *Fetch external resource* fails while the address answers 404: 
 address with the local file in *Settings*, *Languages & Frameworks*, *Schemas and DTDs*, under
 *External Schemas and DTDs*, giving the address as the URI and `lcl-1.0.xsd` as the file.
 
-The editor checks only what the XSD says. Run `lonely-chart validate` for the rest, or open
-the document in the studio with `lonely-chart serve`, which compiles it as you type.
+The editor checks only what the XSD says. Run `chart-pp validate` for the rest, or open
+the document in the studio with `chart-pp serve`, which compiles it as you type.
 
 ## Convert a document between XML and YAML
 
-`lonely-chart convert` writes a document in the other spelling, beside it, with its comments:
+`chart-pp convert` writes a document in the other spelling, beside it, with its comments:
 
 ```bash
-lonely-chart convert --to yaml stories/a-letter.lcl.xml
+chart-pp convert --to yaml stories/a-letter.lcl.xml
 ```
 
 ```text
@@ -285,7 +285,7 @@ document of XML back as `document.lcl.xml`.
     Protocol with the settings above; Visual Studio Code itself and IntelliJ were not run, and
     the steps for IntelliJ follow the documentation of JetBrains
     ([the note](../../verification/2026-12-12-editor-checks-from-the-xsd.md)). The checks
-    with `xmllint` and `lonely-chart` above were run the same day.
+    with `xmllint` and `chart-pp` above were run the same day.
 *   **The address on GitHub answers 404** until the repository is public and a release puts
     the XSD on `main`, so an editor finds the XSD of a new document only through the
     association of the files or a registered URI.

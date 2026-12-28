@@ -1,8 +1,8 @@
-// Build the studio into `apps/cli/assets/studio/`, which `lonely-chart serve` embeds (design 10,
+// Build the studio into `apps/cli/assets/studio/`, which `chart-pp serve` embeds (design 10,
 // decision 8): the page, its script and style sheet, the compiler's worker and the compiler's
 // module. The page, the scripts and the style sheet are the same bytes on any machine; the
 // module is the same bytes only on machines of one platform, so it carries the fingerprint of
-// the sources it was built from in its custom section `lonely-chart-inputs`
+// the sources it was built from in its custom section `chart-pp-inputs`
 // (packages/compiler/scripts/wasm.mjs). Each script carries the notices of the packages it
 // bundles (decision record 9). With --check, write nothing and fail when a committed file
 // differs from the studio built now, or when the committed module was built from other sources.

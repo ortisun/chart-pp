@@ -114,7 +114,7 @@ export function measureText(text: string, font: FontSpec): number {
 
 /** What to write to give a recording a TeX renderer. */
 const TEX_HINT =
-  "give record a TeX renderer: `record(construct, { tex: await createMathJaxRenderer() })`, with createMathJaxRenderer from `@lonely-chart/visual-runtime/mathjax`.";
+  "give record a TeX renderer: `record(construct, { tex: await createMathJaxRenderer() })`, with createMathJaxRenderer from `@chart-pp/visual-runtime/mathjax`.";
 
 /**
  * Typeset TeX with the renderer of the recording under way.

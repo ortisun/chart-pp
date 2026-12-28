@@ -22,7 +22,7 @@ summary: "The specification of milestone 4: a runnable sample repository, eviden
     (`make repositories`). A document declares `repositories` and `evidence`, entities and
     relations cite records, the compiler checks their form and their classes with
     `LCL-S030` to `LCL-S035`, `LCL-V016` and `LCL-R046`, and the plan carries them
-    (fixtures 96 to 99). `lonely-chart discover` reads the sample into a document of 29
+    (fixtures 96 to 99). `chart-pp discover` reads the sample into a document of 29
     entities, 28 relations and 37 records, which compiles with no problem and plays
     ([decision record 33](../decisions/0033-discovery-reads-typescript-with-tree-sitter-in-a-crate-of-its-own.md)).
     Exploring an entity in the player lists its records, with a link to the line on GitHub,
@@ -31,15 +31,15 @@ summary: "The specification of milestone 4: a runnable sample repository, eviden
     corrects it by identifier under `overrides`, with `LCL-R047` to `LCL-R051` (fixtures 46
     to 50, [decision record 34](../decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md)), and `discover --regenerate`
     replaces the layer, keeping its identifiers and what the author names.
-    `lonely-chart explore` runs the sample's tests inside the sandbox of the operating
+    `chart-pp explore` runs the sample's tests inside the sandbox of the operating
     system and marks its 13 records of tests `test-backed`
     ([decision record 36](../decisions/0036-a-repositorys-code-runs-only-inside-the-sandbox-of-the-operating-system.md)),
     and `explore --capture` drives a headless Chromium in the same sandbox: it sees the
     button Pay of the checkout page send the three operations of a payment and writes a
     record of kind `capture`, class `observed`, with a picture the player shows outlined
     (fixture 118, [decision record 48](../decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md)).
-    `lonely-chart mcp --root` serves discovery, validation, proposals and the offline file
-    to an agent, keeping every path inside the root, and `lonely-chart apply` accepts what
+    `chart-pp mcp --root` serves discovery, validation, proposals and the offline file
+    to an agent, keeping every path inside the root, and `chart-pp apply` accepts what
     the agent proposed
     ([decision record 49](../decisions/0049-an-agent-proposes-a-change-as-a-file-that-only-a-person-applies.md)).
 *   **Owner's request:** milestone 4 of [the roadmap](../../project/roadmap.md#milestone-4-a-story-is-generated-and-stays-true):
@@ -86,7 +86,7 @@ to 10 and the order of the build steps; each change is said where it applies.
     check of its types.
 *   **Decision 2. It has a screen.** `GET /` serves a checkout page whose elements carry
     `data-test` names, so `explore` (Build step 6) has a screen to capture and a route behind
-    it. The browser that drives it belongs to lonely-chart, not to the sample, which stays
+    it. The browser that drives it belongs to chart++, not to the sample, which stays
     free of dependencies (the review).
 *   **Decision 3. Its interface is described by an OpenAPI 3.1 file in JSON.** `openapi.json`
     beside the code. JSON rather than YAML because a reader of JSON is already in the
@@ -171,7 +171,7 @@ repositories:
   - id: payment-platform
     title: The payment platform
     revision: 4f0c2b9e8d7a6c5b4a3f2e1d0c9b8a7f6e5d4c3b
-    url: https://github.com/ortisun/lonely-chart
+    url: https://github.com/ortisun/chart-pp
     root: examples/repositories/payment-platform
 
 evidence:
@@ -225,7 +225,7 @@ describes and the checkout page.
 2.  **Build step 2. Evidence in the language.** The schema, resolution and semantic rules
     above, the plan's lists, fixtures 96 to 99, the reference entries of the codes, the guide
     page.
-3.  **Build step 3. Discovery, a first cut.** `lonely-chart discover <repository>` reads
+3.  **Build step 3. Discovery, a first cut.** `chart-pp discover <repository>` reads
     TypeScript and the OpenAPI file and writes a generated document whose every entity and
     relation cites its evidence, as `unverified` or `documented` until tests run. The reader
     of TypeScript is chosen then; Tree-sitter, under the MIT license, is the candidate the
@@ -243,7 +243,7 @@ describes and the checkout page.
     edits as separate files, a regeneration that keeps every edit, and `stale` for a claim
     whose pointer no longer holds.
 6.  **Build step 6. `explore`.** The application's own tests run in a sandbox with no
-    network and no credentials, a browser driven by lonely-chart captures the checkout page
+    network and no credentials, a browser driven by chart++ captures the checkout page
     with the route and request behind each region, and the kind `capture` and the class
     `observed` enter; a test that ran makes its claims `test-backed`.
 7.  **Build step 7. The assistant and the MCP server.** The storyboard proposed as
@@ -326,7 +326,7 @@ describes and the checkout page.
     the symbol it points at; the report of such a change is tested on its own.
 *   **Build step 6, the tests.** The step is split in two: the tests first, since running
     the repository's code is the risky part, then the capture of screens with `capture` and
-    `observed`. The tests run as `node --test` with a reporter of lonely-chart, never
+    `observed`. The tests run as `node --test` with a reporter of chart++, never
     through a package manager, inside Seatbelt or bubblewrap, and nowhere else
     ([decision record 36](../decisions/0036-a-repositorys-code-runs-only-inside-the-sandbox-of-the-operating-system.md)). The permission model of Node.js was
     measured first: without `--allow-net` it refuses listening on `127.0.0.1`, which the

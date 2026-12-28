@@ -1,5 +1,5 @@
 // Build the player into the template of the offline file, which the command line carries and
-// fills with a plan (`lonely-chart build --html`). With --check, write nothing and fail when
+// fills with a plan (`chart-pp build --html`). With --check, write nothing and fail when
 // the committed template differs from the player built now.
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";

@@ -389,7 +389,7 @@ fn a_field_of_parts_typed_as_its_element_changes_that_element_only() {
         );
         assert_eq!(
             convert(&in_yaml.source, Syntax::Yaml, Syntax::Xml).map(|xml| xml.replace(
-                "https://raw.githubusercontent.com/ortisun/lonely-chart/main/packages/contracts/lcl-1.0.xsd",
+                "https://raw.githubusercontent.com/ortisun/chart-pp/main/packages/contracts/lcl-1.0.xsd",
                 "../../packages/contracts/lcl-1.0.xsd"
             )),
             Ok(applied.source.clone()),

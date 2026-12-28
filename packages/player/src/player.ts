@@ -1,5 +1,5 @@
-import type { Plan, Scene, Story } from "@lonely-chart/contracts";
-import { PdfRefusal, type Renderer, type Theme, createRenderer, exportSvg, pdfFromSvg, pngOf, svgFile } from "@lonely-chart/renderer-svg";
+import type { Plan, Scene, Story } from "@chart-pp/contracts";
+import { PdfRefusal, type Renderer, type Theme, createRenderer, exportSvg, pdfFromSvg, pngOf, svgFile } from "@chart-pp/renderer-svg";
 import {
   type CanvasObject,
   type Direction,
@@ -38,7 +38,7 @@ import {
   storyHooks,
   trail,
   viewTitle,
-} from "@lonely-chart/visual-runtime";
+} from "@chart-pp/visual-runtime";
 
 import { StudyControls } from "./study-controls.ts";
 import { movie } from "./movie.ts";
@@ -996,7 +996,7 @@ export class Player {
       } else if (format === "png") {
         file = await pngOf(exportSvg(frame, this.theme, words));
       } else {
-        const page = pdfFromSvg(exportSvg(frame, light, words), { title: words.title, producer: "lonely-chart" });
+        const page = pdfFromSvg(exportSvg(frame, light, words), { title: words.title, producer: "chart++" });
         file = new Blob([page as Uint8Array<ArrayBuffer>], { type: "application/pdf" });
       }
       saveFile(document, file, name);

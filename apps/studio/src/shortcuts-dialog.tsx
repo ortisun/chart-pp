@@ -1,7 +1,7 @@
 // The dialog of the keys (design 10, decision 12; the brief of 2026-12-13, wave 5): `?` on
 // the canvas, the main menu or the palette opens it, as `?` opens Excalidraw's help. It lists
 // every key of {@link SHORTCUTS} by group, in the names of the person's system.
-import { Button, Keys, ModalDialog } from "@lonely-chart/design-system";
+import { Button, Keys, ModalDialog } from "@chart-pp/design-system";
 
 import { SHORTCUTS } from "./shortcuts.ts";
 

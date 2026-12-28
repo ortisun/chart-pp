@@ -5,8 +5,8 @@
 // is taken, and joined to it by a relation and its connector; a scene shows what it reveals,
 // so the copy and its connector are revealed at the end of the scene on screen. All of it is
 // one edit, one step of undo.
-import type { Operation, Plan } from "@lonely-chart/contracts";
-import { PlanIndex, appearanceAt, appearanceSize } from "@lonely-chart/visual-runtime";
+import type { Operation, Plan } from "@chart-pp/contracts";
+import { PlanIndex, appearanceAt, appearanceSize } from "@chart-pp/visual-runtime";
 
 import { type Clip, freshName, pasteOperations, takenNames } from "./clipboard.ts";
 import { connectable, quoted } from "./connect.ts";

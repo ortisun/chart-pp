@@ -1,7 +1,7 @@
 // Find on the canvas (the brief of 2026-12-13, wave 5): Ctrl F or Cmd F finds the things of
 // the scene on screen by their words, as Excalidraw's find on the canvas does, and goes from
 // one to the next, selecting each and bringing it into view.
-import type { NodeFrame } from "@lonely-chart/visual-runtime";
+import type { NodeFrame } from "@chart-pp/visual-runtime";
 
 /** A thing found: its key, the words shown for it, and where the words typed start in them. */
 export interface FoundThing {

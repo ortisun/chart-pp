@@ -87,7 +87,7 @@ def test_the_set_written_passes_make_assets_with_its_notice_and_marks_the_restri
     assert ' attribution="The logo of Thirty, by its owner, from https://thirty.org/logo.svg, under CC BY 4.0"' in manifest
     assert manifest.count("<logo ") == len(ENTRIES)
     notice = (folder / "LICENSE").read_text(encoding="utf-8")
-    assert "NOT under the MIT license of lonely-chart" in notice
+    assert "NOT under the MIT license of chart-pp" in notice
     assert "GPL-3.0-only (restrictive), https://spdx.org/licenses/GPL-3.0-only.html:\n    copyleft" in notice
     catalog = page.read_text(encoding="utf-8")
     assert "| `logos.copyleft` | Copyleft | GPL-3.0-only |" in catalog

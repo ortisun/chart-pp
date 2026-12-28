@@ -65,7 +65,7 @@ jobs:
       - name: Install the headless shell of Chromium, with the libraries it needs
         # The version of Playwright is fixed, so the browser it installs changes only with it.
         run: npx -y playwright@1.66.0 install --with-deps chromium-headless-shell
-      - run: cargo test -p lcl-discover --test explore --test capture && cargo test -p lonely-chart --test cli explore
+      - run: cargo test -p lcl-discover --test explore --test capture && cargo test -p chart-pp --test cli explore
         env:
           LONELY_CHART_SANDBOX_REQUIRED: "1"
           LONELY_CHART_CAPTURE_REQUIRED: "1"

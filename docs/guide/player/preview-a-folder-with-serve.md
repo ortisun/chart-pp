@@ -3,12 +3,12 @@ title: "Preview a folder with serve"
 type: guide
 area: player
 date: 2026-12-11
-summary: "Start lonely-chart serve on a folder, open the list of its documents, play one, edit it beside the story or in a text editor, and what the server refuses and why."
+summary: "Start chart-pp serve on a folder, open the list of its documents, play one, edit it beside the story or in a text editor, and what the server refuses and why."
 ---
 
 # Preview a folder with serve
 
-`lonely-chart serve` plays the documents of a folder in the browser while you write them.
+`chart-pp serve` plays the documents of a folder in the browser while you write them.
 It lists the documents of the folder and compiles a document each time its page is opened.
 The page plays it and edits its source beside the stage, saving it to the folder, so the
 loop is: press E, type, watch ([Edit a presentation](edit-a-presentation.md)). A text editor
@@ -20,7 +20,7 @@ plays the OSI Model, and says what the server refuses.
 ```mermaid
 flowchart LR
     editor["a text editor"] -- "saves" --> folder["the folder<br/>*.lcl"]
-    folder -- "read when a page is asked for" --> serve["lonely-chart serve<br/>127.0.0.1 only"]
+    folder -- "read when a page is asked for" --> serve["chart-pp serve<br/>127.0.0.1 only"]
     serve -- "list of documents" --> browser["the browser"]
     serve -- "player + plan,<br/>or the player and the errors" --> browser
     browser -- "a save of the source" --> serve
@@ -36,7 +36,7 @@ document only when a page of its own saves it, and the player it sends is the on
 Give it a folder, or one document, `.lcl.xml` or `.lcl`:
 
 ```bash
-lonely-chart serve examples
+chart-pp serve examples
 ```
 
 ```text
@@ -44,7 +44,7 @@ Serving `examples` at http://127.0.0.1:4747/<secret>/
 Open http://127.0.0.1:4747/<secret>/studio/ to start a story or edit one in the studio, or the first address to play the documents. Both work for this session only. Press Control-C to stop.
 ```
 
-From a clone of the repository, run it as `cargo run -q -p lonely-chart -- serve examples`.
+From a clone of the repository, run it as `cargo run -q -p chart-pp -- serve examples`.
 The last part of the address, `<secret>` here, is 32 hexadecimal digits made for this run;
 open the address as printed. When the port 4747 is taken, choose another with
 `--port`, or `--port 0` to let the system choose; the address printed has the port in use.

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
-import { type Frame, type NodeFrame, PlanIndex, frameAt, pathTo } from "@lonely-chart/visual-runtime";
+import type { Plan } from "@chart-pp/contracts";
+import { type Frame, type NodeFrame, PlanIndex, frameAt, pathTo } from "@chart-pp/visual-runtime";
 
 import tokens from "../../../libraries/themes/light/tokens.json" with { type: "json" };
 import { ADOBE_NOTICE, HELVETICA } from "../src/core-fonts.ts";
@@ -93,7 +93,7 @@ describe("the SVG export", () => {
 
 describe("the PDF export", () => {
   test("is a PDF whose cross-reference table points at each object", () => {
-    const bytes = pdfFromSvg(exportSvg(osiFrame(), theme, words), { title: words.title, producer: "lonely-chart test" });
+    const bytes = pdfFromSvg(exportSvg(osiFrame(), theme, words), { title: words.title, producer: "chart++ test" });
     const file = text(bytes);
     expect(file.startsWith("%PDF-1.7\n")).toBe(true);
     expect(file.endsWith("%%EOF\n")).toBe(true);
@@ -109,7 +109,7 @@ describe("the PDF export", () => {
   });
 
   test("has the page of the camera, the title, the language and the fonts every reader holds", () => {
-    const file = text(pdfFromSvg(exportSvg(osiFrame(), theme, words), { title: "Café: OSI", producer: "lonely-chart test" }));
+    const file = text(pdfFromSvg(exportSvg(osiFrame(), theme, words), { title: "Café: OSI", producer: "chart++ test" }));
     expect(file).toContain(`/MediaBox [0 0 ${1920 * POINTS_PER_UNIT} ${1080 * POINTS_PER_UNIT}]`);
     expect(file).toContain("/BaseFont /Helvetica /Encoding /WinAnsiEncoding");
     expect(file).not.toContain("/FontFile");

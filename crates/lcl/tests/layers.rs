@@ -62,12 +62,12 @@ fn a_layer_that_was_not_read_says_why() {
     let alone = lcl::compile(&source);
     assert_eq!(
         codes(&alone),
-        [("LCL-R048", "The generated layer `generated/payment-platform.lcl.xml` was not read: this compiler was given the document without its folder. `lonely-chart validate` reads it.".to_owned())]
+        [("LCL-R048", "The generated layer `generated/payment-platform.lcl.xml` was not read: this compiler was given the document without its folder. `chart-pp validate` reads it.".to_owned())]
     );
     let listed = lcl::compile_in(&source, &Listed(&[PATH]));
     assert_eq!(
         listed.diagnostics[0].message,
-        "The generated layer `generated/payment-platform.lcl` was not read: this compiler was given its path and not its text. `lonely-chart validate` reads it."
+        "The generated layer `generated/payment-platform.lcl` was not read: this compiler was given its path and not its text. `chart-pp validate` reads it."
     );
     let broken = lcl::compile_in(&source, &Files(vec![(PATH, b"lcl: 1.0\n\xff\n".to_vec())]));
     assert_eq!(broken.diagnostics[0].code, "LCL-R048");
@@ -88,7 +88,7 @@ fn a_layer_of_another_repository_is_refused() {
     let compilation = lcl::compile_in(&author(""), &Files(vec![(PATH, other.into_bytes())]));
     assert_eq!(
         codes(&compilation),
-        [("LCL-R049", "The generated layer `generated/payment-platform.lcl` declares no repository `payment-platform`, so it is not the layer of `payment-platform`. Run `lonely-chart validate generated/payment-platform.lcl`.".to_owned())]
+        [("LCL-R049", "The generated layer `generated/payment-platform.lcl` declares no repository `payment-platform`, so it is not the layer of `payment-platform`. Run `chart-pp validate generated/payment-platform.lcl`.".to_owned())]
     );
 }
 

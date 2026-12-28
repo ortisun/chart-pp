@@ -2,9 +2,9 @@
 // shows, its background and the scale of a PNG, and saves it as PNG or SVG or copies the PNG,
 // as the export of Excalidraw and of draw.io offer. The picture is drawn by the renderer's own
 // export, the one the player uses for a frame, so the studio and the player make the same file.
-import { Button, ChoiceGroup, type ChoiceOption, DialogBody, ModalDialog } from "@lonely-chart/design-system";
-import { type Theme, exportSvg, pngOf, svgFile } from "@lonely-chart/renderer-svg";
-import type { Frame } from "@lonely-chart/visual-runtime";
+import { Button, ChoiceGroup, type ChoiceOption, DialogBody, ModalDialog } from "@chart-pp/design-system";
+import { type Theme, exportSvg, pngOf, svgFile } from "@chart-pp/renderer-svg";
+import type { Frame } from "@chart-pp/visual-runtime";
 import { type Ref, useLayoutEffect, useRef, useState } from "react";
 
 import { EXPORT_SCALES, type ExportScale, type ExportScope, pictureDescription, pictureFrame, pictureName, pixelsOf } from "./exporting.ts";

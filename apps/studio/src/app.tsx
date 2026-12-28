@@ -5,9 +5,9 @@
 // What is selected is kept by the editor's core as paths: the cursor of the code selects the
 // thing it is in, a click on the canvas selects a node and shows its text in the code, and the
 // canvas outlines whatever is selected (design 2, decision 6).
-import type { AssetImports, Described, OfferedAsset, OfferedDrawing, OfferedSet, Operation, Plan, Reported } from "@lonely-chart/contracts";
-import { Banner, type SaveStatus } from "@lonely-chart/design-system";
-import { type CompilerSession, type Editor, createEditor } from "@lonely-chart/editor";
+import type { AssetImports, Described, OfferedAsset, OfferedDrawing, OfferedSet, Operation, Plan, Reported } from "@chart-pp/contracts";
+import { Banner, type SaveStatus } from "@chart-pp/design-system";
+import { type CompilerSession, type Editor, createEditor } from "@chart-pp/editor";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { type StudioAddress, listAddress, playAddress } from "./address.ts";
@@ -15,14 +15,14 @@ import type { CodeController } from "./code.ts";
 import { CodePanel } from "./code-panel.tsx";
 import { POLL_MS, readDocument, saveDocument } from "./disk.ts";
 import { Proposals, useProposals } from "./proposals-panel.tsx";
-import { type Handle, type HandleKinds, themeFromTokens } from "@lonely-chart/renderer-svg";
+import { type Handle, type HandleKinds, themeFromTokens } from "@chart-pp/renderer-svg";
 
 import type { CanvasControl, ClipboardVerb, MoveSession, ResizeSession, RotateSession, RouteSession } from "./canvas.tsx";
 import { studioCommands } from "./commands.ts";
 import { movables, moveOperations, movedPlan, placedByMove } from "./move.ts";
 import { LayersPanel } from "./layers-panel.tsx";
 import { type Area, type Axis, containerKeys, droppedIn, layersOf, lockedKeys, frameAddition, laneAddition, lockOperations, spaceOperations, spaceWords, type Structured } from "./structure.ts";
-import { appearanceAt, appearanceSize, keyOf, type Side as RuntimeSide, sceneTitle } from "@lonely-chart/visual-runtime";
+import { appearanceAt, appearanceSize, keyOf, type Side as RuntimeSide, sceneTitle } from "@chart-pp/visual-runtime";
 import { type Clip, PASTE_OFFSET, copyables, itemText, pasteOperations, spokenClip } from "./clipboard.ts";
 import { usedColors } from "./colors.ts";
 import { connectedCopy, type Side, spokenCopy } from "./pad.ts";
@@ -234,7 +234,7 @@ export function Studio({ address, fetcher, session, tokens, theme, storage = glo
       clearTimeout(slow);
       if (stopped) return;
       if (read.kind !== "document") {
-        fail(read.kind === "unchanged" ? "lonely-chart serve gave no text." : read.message);
+        fail(read.kind === "unchanged" ? "chart-pp serve gave no text." : read.message);
         return;
       }
       version = read.version;
@@ -1782,7 +1782,7 @@ export function Studio({ address, fetcher, session, tokens, theme, storage = glo
 
   return (
     <>
-      {lost ? <Banner tone="danger">lonely-chart serve does not answer. Start it again; the studio reads the file as soon as it answers.</Banner> : null}
+      {lost ? <Banner tone="danger">chart-pp serve does not answer. Start it again; the studio reads the file as soon as it answers.</Banner> : null}
       <Shell
         path={path}
         diagnostics={diagnostics}

@@ -3,12 +3,12 @@ title: "The facts"
 type: reference
 area: reference
 date: 2026-12-13
-summary: "Every key of the facts that lonely-chart discover --facts writes, what each analyzer reads, and what never enters a fact."
+summary: "Every key of the facts that chart-pp discover --facts writes, what each analyzer reads, and what never enters a fact."
 ---
 
 # The facts
 
-`lonely-chart discover --facts <file>` writes what the analyzers read in a repository, in
+`chart-pp discover --facts <file>` writes what the analyzers read in a repository, in
 one vocabulary that no language shapes: a call site, an entry point, a guard, a transition.
 The tracer, the recipes and the patterns of slides of
 [design 29](../architecture/designs/29-presentations-of-the-flows.md) read facts alone, so a
@@ -21,10 +21,10 @@ The facts are not a file of a story: they are for an agent and for tests.
 
 ## An example
 
-The sample repository of lonely-chart, at the commit it was added at:
+The sample repository of chart++, at the commit it was added at:
 
 ```bash
-lonely-chart discover examples/repositories/payment-platform \
+chart-pp discover examples/repositories/payment-platform \
   --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd --facts payment-platform.facts.json
 ```
 
@@ -116,7 +116,7 @@ name is the top of the file.
 | Key | Type | What it holds |
 |---|---|---|
 | `id` | string | `component:<folder>` |
-| `name` | string | The name its manifest gives, such as `payment-platform` or `@lonely-chart/studio` |
+| `name` | string | The name its manifest gives, such as `payment-platform` or `@chart-pp/studio` |
 | `kind` | string | `service` when the manifest says it runs (a `bin`, a script `start`, a `[[bin]]` of Cargo), `library` otherwise; `page`, `store` and `outside` are given by an author |
 | `from` | string | `manifest`; `folder`, `library` and `override` are for the analyzers to come |
 | `folder` | string | The folder of the manifest; `.` for the repository's folder |

@@ -148,8 +148,8 @@ The images of these documents are taken this way, in the light theme
 *   **Only the gallery.** The page plays the timelines built into it, in
     `packages/player/src/gallery/`. It does not load a timeline from a file or an address,
     because a timeline is a program and the page runs no code it was not built with.
-*   **Not in the offline file, and not in `serve`.** `lonely-chart build --html` and
-    `lonely-chart serve` play stories. The page of timelines runs from a clone of the
+*   **Not in the offline file, and not in `serve`.** `chart-pp build --html` and
+    `chart-pp serve` play stories. The page of timelines runs from a clone of the
     repository.
 *   **The canvas is one picture.** The keyboard does not move between the objects of a
     timeline, and an object cannot be explored, as an entity of a story can.

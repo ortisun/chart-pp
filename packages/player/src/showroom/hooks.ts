@@ -3,8 +3,8 @@
 // view as deep as the hooks go, with the breadcrumb and the words of the marks of the first
 // view, as the player's marks and outline give them, and what the outline says when the
 // story itself dives, in the same words as the breadcrumb.
-import type { Plan } from "@lonely-chart/contracts";
-import { type Exploration, type PlanIndex, type Position, hooksIn, openHook, outlineAt, pathTo, storyHooks, trail } from "@lonely-chart/visual-runtime";
+import type { Plan } from "@chart-pp/contracts";
+import { type Exploration, type PlanIndex, type Position, hooksIn, openHook, outlineAt, pathTo, storyHooks, trail } from "@chart-pp/visual-runtime";
 
 /** Where a viewer ends who dives by hand, and what the player shows them on the way. */
 export interface HandTour {

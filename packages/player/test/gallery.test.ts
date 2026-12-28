@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { beforeAll, describe, expect, inject, test } from "vitest";
 
-import { createRenderer, themeFromTokens } from "@lonely-chart/renderer-svg";
-import type { Plan } from "@lonely-chart/contracts";
-import { type Mark, type RecordOptions, type Timeline, PlanIndex, frameAt, mathAt, mathMarks, record } from "@lonely-chart/visual-runtime";
-import { createMathJaxRenderer } from "@lonely-chart/visual-runtime/mathjax";
+import { createRenderer, themeFromTokens } from "@chart-pp/renderer-svg";
+import type { Plan } from "@chart-pp/contracts";
+import { type Mark, type RecordOptions, type Timeline, PlanIndex, frameAt, mathAt, mathMarks, record } from "@chart-pp/visual-runtime";
+import { createMathJaxRenderer } from "@chart-pp/visual-runtime/mathjax";
 
 import darkTokens from "../../../libraries/themes/dark/tokens.json" with { type: "json" };
 import lightTokens from "../../../libraries/themes/light/tokens.json" with { type: "json" };

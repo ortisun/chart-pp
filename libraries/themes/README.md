@@ -1,6 +1,6 @@
 # Themes
 
-The themes of lonely-chart, each a folder with its tokens in the format of the W3C Design
+The themes of chart++, each a folder with its tokens in the format of the W3C Design
 Tokens Community Group (`$value`, `$type`, `$description`). A component reads tokens, never
 a raw value ([the visual design rules](../../.claude/skills/lonely-chart-visual-design/SKILL.md)).
 Both themes have the same tokens, so a component works in either without a change.

@@ -24,7 +24,7 @@ pub fn is_bundle(path: &Path) -> bool {
 
 /// The program that writes a bundle, for its manifest.
 fn written_by() -> String {
-    format!("lonely-chart {}", env!("CARGO_PKG_VERSION"))
+    format!("chart++ {}", env!("CARGO_PKG_VERSION"))
 }
 
 /// A refusal as a person reads it in a terminal: what is wrong, and the entry of the archive

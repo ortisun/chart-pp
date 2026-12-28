@@ -7,9 +7,9 @@ import { join, resolve } from "node:path";
 
 import { beforeAll, describe, expect, inject, test } from "vitest";
 
-import type { Operation } from "@lonely-chart/contracts";
-import { type Compiler, createCompiler } from "@lonely-chart/compiler";
-import { folderSets } from "@lonely-chart/compiler/folder";
+import type { Operation } from "@chart-pp/contracts";
+import { type Compiler, createCompiler } from "@chart-pp/compiler";
+import { folderSets } from "@chart-pp/compiler/folder";
 import { type CompilerSession, type Editor, createEditor } from "../src/index.ts";
 
 const repository = resolve(import.meta.dirname, "../../..");

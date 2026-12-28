@@ -4,7 +4,7 @@
 // moves by one `transform`. It writes text as text, never as markup (the threat model).
 import { bracketPath, innerInset, notation, pagePath } from "./bpmn.ts";
 import { type Outline, hatchOf, hatchPath, outlineOf, roughPath } from "./rough.ts";
-import { badgeEdge, badgeInk, type Frame, documentPaint, imageAddress, type Mark, MARK_MARGIN, markPlate, keptColors, keptPlate, mixPaint, type NodeFrame, type Paint, type Rect, resolvePaint, SPOTLIGHT_DIM } from "@lonely-chart/visual-runtime";
+import { badgeEdge, badgeInk, type Frame, documentPaint, imageAddress, type Mark, MARK_MARGIN, markPlate, keptColors, keptPlate, mixPaint, type NodeFrame, type Paint, type Rect, resolvePaint, SPOTLIGHT_DIM } from "@chart-pp/visual-runtime";
 
 const SVG = "http://www.w3.org/2000/svg";
 

@@ -16,7 +16,7 @@ who has no clone, write its offline file ([Share a story as one file](share-a-st
 
 ## What it does
 
-The player reads the plan that [`lonely-chart build`](../language/build-a-plan.md) writes. It
+The player reads the plan that [`chart-pp build`](../language/build-a-plan.md) writes. It
 draws the frame at the current time of the current scene, and it draws the same frame for
 the same time whether the viewer played, paused, jumped or went back, because every frame is
 computed from the plan and the time alone
@@ -24,7 +24,7 @@ computed from the plan and the time alone
 
 ```mermaid
 flowchart LR
-    doc["document.lcl"] -- "lonely-chart build" --> plan["document.plan.json"]
+    doc["document.lcl"] -- "chart-pp build" --> plan["document.plan.json"]
     plan -- "?plan=, Open a plan<br/>or dropped on the page" --> player["the player"]
     player --> canvas["the canvas<br/>(SVG)"]
     player --> outline["the outline<br/>(text, read aloud)"]
@@ -40,7 +40,7 @@ The player needs Node 22 or later and pnpm, as
 Build the plan of the OSI Model, then start the development server of the player:
 
 ```bash
-cargo run -q -p lonely-chart -- build examples/golden/osi-model
+cargo run -q -p chart-pp -- build examples/golden/osi-model
 pnpm install
 pnpm player
 ```
@@ -83,7 +83,7 @@ Dropping the source of the document instead of its plan gives:
 
 ```text
 This plan cannot be played
-The file document.lcl is not a plan. A plan is the file that lonely-chart build writes, named <name>.plan.json.
+The file document.lcl is not a plan. A plan is the file that chart-pp build writes, named <name>.plan.json.
 Open another plan, or drop one on this page.
 ```
 
@@ -92,7 +92,7 @@ another version of the compiler gives:
 
 ```text
 This plan cannot be played
-This plan has the form 1, and this player reads the form 0. Build the document again with the same version of lonely-chart as the player.
+This plan has the form 1, and this player reads the form 0. Build the document again with the same version of chart++ as the player.
 ```
 
 ## Follow the story
@@ -354,7 +354,7 @@ A scene that ends in a choice stops there, and the choices appear as buttons abo
 controls. Fixture 09 offers two at the end of its first scene:
 
 ```bash
-cargo run -q -p lonely-chart -- build tests/fixtures/valid/09-checkpoints-and-choices
+cargo run -q -p chart-pp -- build tests/fixtures/valid/09-checkpoints-and-choices
 ```
 
 ```text
@@ -390,7 +390,7 @@ when the system changes its appearance. The offline file reads it too, after its
 ## Limits
 
 *   **The development server runs only from a clone of the repository.** Outside it, play a
-    folder with `lonely-chart serve` ([Preview a folder with serve](preview-a-folder-with-serve.md))
+    folder with `chart-pp serve` ([Preview a folder with serve](preview-a-folder-with-serve.md))
     or a story's offline file ([Share a story as one file](share-a-story-as-one-file.md)).
 *   **Exploring selects entities, not branches.** Trying a choice that the story did not
     take and coming back from it (the other half of the "Exploring" state of
@@ -419,7 +419,7 @@ when the system changes its appearance. The offline file reads it too, after its
 *   **A dropped plan does not change the address.** Reloading the page plays the plan of
     `?plan=` again, or shows the empty state. A dropped file that cannot be played replaces
     the story that was playing with the message.
-*   **The offline file and `lonely-chart serve` play only their own plan.** A file dropped on
+*   **The offline file and `chart-pp serve` play only their own plan.** A file dropped on
     them is left to the browser, which opens it in place of the page.
 
 ## What was measured
@@ -455,8 +455,8 @@ Build the examples from a checkout. The two folders below each receive a
 in the showroom.
 
 ```sh
-lonely-chart build --html examples/golden/essence-of-derivatives/document.lcl.xml
-lonely-chart build --html examples/golden/market-structure-and-trading/document.lcl.xml
+chart-pp build --html examples/golden/essence-of-derivatives/document.lcl.xml
+chart-pp build --html examples/golden/market-structure-and-trading/document.lcl.xml
 ```
 
 In **Essence of Derivatives**, press **Play**. Watch the identified terms move through the

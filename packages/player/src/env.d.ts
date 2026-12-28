@@ -3,7 +3,7 @@
 // give `import.meta.glob` and the modules of styles and of addresses.
 
 declare module "virtual:golden-stories" {
-  import type { Plan } from "@lonely-chart/contracts";
+  import type { Plan } from "@chart-pp/contracts";
   import type { Finding } from "./showroom/stories.ts";
   /**
    * A story compiled when the page was built, with what the didactic pass found in it, the
@@ -35,15 +35,15 @@ declare module "virtual:golden-stories" {
 }
 
 declare module "virtual:studio-controls" {
-  import type { RenderedSpecimen } from "@lonely-chart/design-system/specimens";
+  import type { RenderedSpecimen } from "@chart-pp/design-system/specimens";
   /** Every control of the design system, with the markup of each state, rendered when the page was built. */
   export const CONTROLS: ReadonlyArray<RenderedSpecimen>;
   /** Every state of the shell of the studio around a golden presentation, with its plan. */
-  export const SHELL: { readonly plans: ReadonlyArray<import("@lonely-chart/contracts").Plan>; readonly states: ReadonlyArray<import("@lonely-chart/studio/specimens").RenderedShellState> };
+  export const SHELL: { readonly plans: ReadonlyArray<import("@chart-pp/contracts").Plan>; readonly states: ReadonlyArray<import("@chart-pp/studio/specimens").RenderedShellState> };
   /** Every state of the home page of the studio, with the plan of each template and the scene its picture shows. */
   export const HOME: {
-    readonly templates: ReadonlyArray<{ readonly id: string; readonly picture: string; readonly plan: import("@lonely-chart/contracts").Plan }>;
-    readonly states: ReadonlyArray<import("@lonely-chart/studio/specimens").RenderedHomeState>;
+    readonly templates: ReadonlyArray<{ readonly id: string; readonly picture: string; readonly plan: import("@chart-pp/contracts").Plan }>;
+    readonly states: ReadonlyArray<import("@chart-pp/studio/specimens").RenderedHomeState>;
   };
   /** The editor of a presentation in its two states, compiled when the page was built (design 28). */
   export const PRESENTATION_EDIT: {

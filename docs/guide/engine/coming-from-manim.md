@@ -10,7 +10,7 @@ summary: "For a person who writes Manim: how a scene becomes a timeline, what ea
 
 This page is for a person who already writes scenes in Manim, the library 3Blue1Brown made
 and the community edition grew, and wants to write the same scene with the animation
-engine of lonely-chart. It shows one scene in both, then the names that changed, the four
+engine of chart++. It shows one scene in both, then the names that changed, the four
 things that work differently and why, and every capability of Manim with its state here.
 The first steps are in [Animate with a timeline](animate-with-a-timeline.md), and every
 item in [the reference](../../reference/engine.md).
@@ -32,7 +32,7 @@ class SquareToCircle(Scene):
 The same scene as a timeline:
 
 ```ts
-import { BLUE, Circle, ORANGE, Square, create, record, transform } from "@lonely-chart/visual-runtime";
+import { BLUE, Circle, ORANGE, Square, create, record, transform } from "@chart-pp/visual-runtime";
 
 const timeline = record((stage) => {
   const square = new Square({ color: BLUE });
@@ -56,7 +56,7 @@ video: `record` gives a timeline, and the player plays it at any time, forward o
 
 | Manim | Here | Why |
 |---|---|---|
-| `Scene`, `self` | `record(construct)`, the `stage` | "Scene" is a part of a story in lonely-chart ([the glossary](../../reference/glossary.md)) |
+| `Scene`, `self` | `record(construct)`, the `stage` | "Scene" is a part of a story in chart++ ([the glossary](../../reference/glossary.md)) |
 | `self.play(..., run_time=2, rate_func=linear)` | `stage.play(..., { runTime: 2, rateFunc: rate.linear })` | Options are one object; rate functions are under `rate`, beside the runtime's own easing |
 | `self.add_subcaption(text)`, `subcaption=` | `stage.caption(text, seconds)`, `{ caption }` | Words are what a viewer who cannot see the canvas follows, so every step should have them |
 | `self.next_section(name)` | `stage.nextSection(name)` | The same; a section is a place in the page's list, not a separate video file |

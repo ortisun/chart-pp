@@ -1,11 +1,11 @@
 ---
 name: write-a-story
-description: Write a new lonely-chart story about a subject, from the subject to the offline file a person opens in a browser. Use when a person asks to explain, teach or present something as a story, an animated diagram or a presentation, and no document of it exists yet.
+description: Write a new chart++ story about a subject, from the subject to the offline file a person opens in a browser. Use when a person asks to explain, teach or present something as a story, an animated diagram or a presentation, and no document of it exists yet.
 ---
 
 # Write a story
 
-A story of lonely-chart explains one subject to one audience, scene by scene, over one
+A story of chart++ explains one subject to one audience, scene by scene, over one
 model. The things that exist are written once, a view draws them, and each scene reveals a
 few of them. This skill takes a subject to a document that compiles, teaches well, and is
 built into one file the person opens in a browser.
@@ -16,7 +16,7 @@ words or the drawing of a story discovered from a repository.
 
 ## Tools
 
-The tools are served by `lonely-chart mcp`, which the kit starts over the folder of the
+The tools are served by `chart-pp mcp`, which the kit starts over the folder of the
 project. Every path is from that folder.
 
 *   `guide` teaches the language from what the compiler and the libraries hold. It reads
@@ -86,7 +86,7 @@ project. Every path is from that folder.
 
 8.  **Hand the story to the person.** Say where the document and the offline file are, how
     many scenes the story has, and which warnings remain and why. Say that the offline
-    file opens with a double click, and that `lonely-chart serve <folder>` opens the
+    file opens with a double click, and that `chart-pp serve <folder>` opens the
     document in the studio to edit it. Say also that you read the story as text and did not
     see it: ask the person to play it once and to look for boxes or labels that overlap,
     which no tool reports.
@@ -95,7 +95,7 @@ project. Every path is from that folder.
 
 A document that exists belongs to the person. To change it, write the change as operations
 and send them with the tool `propose`, which writes a proposal the person accepts in the
-studio or with `lonely-chart apply`. Never call `draft` with a second name to replace a
+studio or with `chart-pp apply`. Never call `draft` with a second name to replace a
 story you already wrote.
 
 ## Do not

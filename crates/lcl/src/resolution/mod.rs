@@ -603,7 +603,7 @@ impl<'a> Resolver<'a> {
                 message.push_str(suggestion);
                 message.push_str("`?");
             } else if !name.starts_with("lonely-chart/") {
-                message.push_str(" The compiler holds only the asset sets of `lonely-chart`, and a set of your own cannot be imported yet.");
+                message.push_str(" The compiler holds only the asset sets of `chart++`, and a set of your own cannot be imported yet.");
             } else {
                 let names: Vec<String> = assets::OFFICIAL
                     .iter()
@@ -641,7 +641,7 @@ impl<'a> Resolver<'a> {
             self.diagnostics.push(Diagnostic::error(
                 "LCL-R063",
                 name_span,
-                format!("The drawings of the asset set `{name}` have not reached this compiler. The page that runs it gives them when a document imports the set: reload the page, and if this stays, start `lonely-chart serve` again."),
+                format!("The drawings of the asset set `{name}` have not reached this compiler. The page that runs it gives them when a document imports the set: reload the page, and if this stays, start `chart-pp serve` again."),
             ));
             self.sets.insert(alias, None);
             return;
@@ -796,7 +796,7 @@ impl<'a> Resolver<'a> {
                 self.diagnostics.push(Diagnostic::error(
                     "LCL-R005",
                     name_span,
-                    format!("There is no library `{name}`: the story's folder holds no `{xml}`, nor `{yaml}` in YAML. Unpack the library's bundle into the folder with `lonely-chart unpack`, or write the library there."),
+                    format!("There is no library `{name}`: the story's folder holds no `{xml}`, nor `{yaml}` in YAML. Unpack the library's bundle into the folder with `chart-pp unpack`, or write the library there."),
                 ));
                 self.libraries.insert(alias, None);
                 return;

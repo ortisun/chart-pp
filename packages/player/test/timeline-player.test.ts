@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
-import { themeFromTokens } from "@lonely-chart/renderer-svg";
-import { BLUE, Circle, RIGHT, Square, type Timeline, create, fadeOut, record, transform } from "@lonely-chart/visual-runtime";
+import { themeFromTokens } from "@chart-pp/renderer-svg";
+import { BLUE, Circle, RIGHT, Square, type Timeline, create, fadeOut, record, transform } from "@chart-pp/visual-runtime";
 
 import darkTokens from "../../../libraries/themes/dark/tokens.json" with { type: "json" };
 import tokens from "../../../libraries/themes/light/tokens.json" with { type: "json" };

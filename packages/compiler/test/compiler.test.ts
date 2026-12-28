@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import { beforeAll, describe, expect, inject, test } from "vitest";
 
-import type { TransactionInput } from "@lonely-chart/contracts";
+import type { TransactionInput } from "@chart-pp/contracts";
 
 import { type Compiler, createCompiler } from "../src/index.ts";
 import { folderSets } from "../src/folder.ts";
@@ -81,7 +81,7 @@ describe("the compiler in WebAssembly", () => {
     const unread = compiler.compile(fixture.source, fixture.files, fixture.texts);
     expect(unread.diagnostics.map((diagnostic) => diagnostic.code)).toEqual(["LCL-R096", "LCL-R096", "LCL-R096"]);
     expect(unread.plan?.images ?? []).toEqual([]);
-    // With them, as the offline file gives them: the plan of `lonely-chart build`.
+    // With them, as the offline file gives them: the plan of `chart-pp build`.
     const folder = join(fixture.path, "..");
     const pictures: Record<string, string> = {};
     for (const [path, type] of [["screens/refund-form.png", "image/png"], ["screens/receipt.jpg", "image/jpeg"], ["screens/ledger.webp", "image/webp"]] as const) {

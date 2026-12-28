@@ -1,6 +1,6 @@
 // Record the declarative mathematics vocabulary with the same timeline engine as the
 // gallery. The story runtime can also ask `mathMarks` for one sought frame directly.
-import type { Math as MathStudy } from "@lonely-chart/contracts";
+import type { Math as MathStudy } from "@chart-pp/contracts";
 
 import type { Mark, Projection } from "./marks.ts";
 import { linear } from "./math/rate.ts";

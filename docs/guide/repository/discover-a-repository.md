@@ -3,12 +3,12 @@ title: "Discover a repository"
 type: guide
 area: repository
 date: 2026-12-12
-summary: "Run lonely-chart discover on a repository, read the inventory of every file, the facts its analyzers read and the document it writes, play it, and correct what it refuses."
+summary: "Run chart-pp discover on a repository, read the inventory of every file, the facts its analyzers read and the document it writes, play it, and correct what it refuses."
 ---
 
 # Discover a repository
 
-`lonely-chart discover` sweeps every file of a repository, reads the ones it understands,
+`chart-pp discover` sweeps every file of a repository, reads the ones it understands,
 TypeScript, Python, an OpenAPI description, the build manifests and the documents in Markdown today,
 and writes a document of LCL that maps its
 code: each exported function and class becomes a box, and each call between them
@@ -78,10 +78,10 @@ it.
 ## Discover the sample
 
 The sample repository is in the folder `examples/repositories/payment-platform/` of
-lonely-chart. From an empty folder:
+chart++. From an empty folder:
 
 ```bash
-lonely-chart discover ../lonely-chart/examples/repositories/payment-platform \
+chart-pp discover ../chart-pp/examples/repositories/payment-platform \
   --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd
 ```
 
@@ -105,7 +105,7 @@ helper of the test file that calls `fetch`, not an exported function.
 The file is checked like any other document:
 
 ```bash
-lonely-chart validate payment-platform.lcl.xml
+chart-pp validate payment-platform.lcl.xml
 ```
 
 ```text
@@ -118,9 +118,9 @@ From the root of the checkout, choose an empty output folder and run the followi
 
 ```sh
 mkdir parcel-tour
-lonely-chart discover examples/repositories/parcel-service --pattern flows --form overview \
+chart-pp discover examples/repositories/parcel-service --pattern flows --form overview \
   --facts parcel-tour/facts.json --flows parcel-tour/flows.json --out parcel-tour/document.lcl.xml
-lonely-chart build --html parcel-tour/document.lcl.xml
+chart-pp build --html parcel-tour/document.lcl.xml
 ```
 
 The sample has five Python files. Discovery reads all five and writes 12 entities, nine
@@ -171,7 +171,7 @@ reason.
 every language. These facts are what the flows of a repository are traced from:
 
 ```bash
-lonely-chart discover ../lonely-chart/examples/repositories/payment-platform \
+chart-pp discover ../chart-pp/examples/repositories/payment-platform \
   --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd --out second.lcl.xml \
   --facts payment-platform.facts.json
 ```
@@ -216,7 +216,7 @@ request enters, the steps along the calls the code writes, the statuses it may a
 and the gaps where the walk stopped. The same run as above, with one more option:
 
 ```bash
-lonely-chart discover ../lonely-chart/examples/repositories/payment-platform \
+chart-pp discover ../chart-pp/examples/repositories/payment-platform \
   --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd --out second.lcl.xml \
   --facts payment-platform.facts.json --flows payment-platform.flows.json
 ```
@@ -254,7 +254,7 @@ From the facts and the flows, six **recipes** draw the views of the layer, each 
 that says when it applies. Run discovery on the sample again, in an empty folder:
 
 ```bash
-lonely-chart discover ../lonely-chart/examples/repositories/payment-platform \
+chart-pp discover ../chart-pp/examples/repositories/payment-platform \
   --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd
 ```
 
@@ -370,7 +370,7 @@ of `payments.test.ts`.
 Build the offline file and open it in a browser:
 
 ```bash
-lonely-chart build --html payment-platform.lcl.xml
+chart-pp build --html payment-platform.lcl.xml
 ```
 
 ```text

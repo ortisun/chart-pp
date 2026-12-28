@@ -3,7 +3,7 @@ title: "Architecture"
 type: index
 area: architecture
 date: 2026-12-10
-summary: "How lonely-chart is to be built: the parts, the repository, the designs and the decision records."
+summary: "How chart++ is to be built: the parts, the repository, the designs and the decision records."
 ---
 
 # Architecture

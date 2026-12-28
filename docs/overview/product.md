@@ -3,12 +3,12 @@ title: "The product"
 type: concept
 area: overview
 date: 2026-12-10
-summary: "What lonely-chart is for, who uses it, what it does, the rules it keeps, how its success is measured and the five golden presentations that define done."
+summary: "What chart++ is for, who uses it, what it does, the rules it keeps, how its success is measured and the five golden presentations that define done."
 ---
 
 # The product
 
-lonely-chart is a tool for explaining complex things: a software system, a protocol, a
+chart++ is a tool for explaining complex things: a software system, a protocol, a
 derivation, a market. An author describes the subject once and tells it as a story in which
 the audience can stop, look closer and come back. This page says who the product is for,
 what it does, the rules it keeps and how anyone will know that it works.
@@ -24,7 +24,7 @@ flowchart, the next shows a sequence diagram, the next a screenshot, and the aud
 work out that the box, the arrow and the button are the same step. The pictures also go
 stale, and nothing says which statement was checked against the real system.
 
-lonely-chart keeps one model of the subject. An entity of the model appears in many views,
+chart++ keeps one model of the subject. An entity of the model appears in many views,
 and a transition between views shows the same entity changing form: the box of the flowchart
 becomes the message of the sequence diagram, which becomes the region of the screenshot.
 Each statement about an entity links to its evidence and says how strong that evidence is.
@@ -119,7 +119,7 @@ diagram beside them, or a dive into a process two levels deep, as Prezi does
 
 ## The license
 
-lonely-chart is open source. The code and the documents are under the MIT license, and the
+chart++ is open source. The code and the documents are under the MIT license, and the
 project's own assets, component libraries, themes, templates and examples are dedicated to
 the public domain, so a story made with them owes no attribution
 ([decision record 9](../architecture/decisions/0009-the-product-is-open-source-under-the-mit-license.md)).

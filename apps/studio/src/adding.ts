@@ -5,8 +5,8 @@
 // seen at once and can be connected. A scene goes right after the scene on screen, in the same
 // view, and takes over where that scene led. This module holds no state: it reads the plan and
 // writes the operations.
-import type { Operation, Plan } from "@lonely-chart/contracts";
-import { appearanceAt, appearanceSize } from "@lonely-chart/visual-runtime";
+import type { Operation, Plan } from "@chart-pp/contracts";
+import { appearanceAt, appearanceSize } from "@chart-pp/visual-runtime";
 
 import { freshName, takenNames } from "./clipboard.ts";
 import { freePlace, viewOfScene } from "./drawer.ts";

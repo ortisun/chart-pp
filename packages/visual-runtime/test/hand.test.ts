@@ -5,7 +5,7 @@
 // hand is exploring: the story's position never moves.
 import { describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
+import type { Plan } from "@chart-pp/contracts";
 import {
   CALLOUT_PADDING,
   type Exploration,

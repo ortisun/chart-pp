@@ -307,12 +307,12 @@ def license_text(drawings: list[Drawing], source: Source, version: str) -> str:
     return f"""The drawings of this folder are not under the project's licenses.
 
 They are the {len(drawings)} drawings of {source.title}, release {version}, taken from
-{source.source} and brought to the shapes lonely-chart reads: each shape keeps its color, a
+{source.source} and brought to the shapes chart-pp reads: each shape keeps its color, a
 gradient is drawn in the mean color of its stops, and clipping, masks and filters are left out.
 
 Each drawing is a trademark or a product icon of {owner}. {source.terms}
 
-The owner of lonely-chart chose on 2026-12-13 to hold these drawings in the repository and
+The owner of chart-pp chose on 2026-12-13 to hold these drawings in the repository and
 took the risk of those terms (decision record 46). Using one of them in a story does not make
 it yours, and does not mean that its owner endorses the story. Read the owner's terms before
 you publish a story that shows one.

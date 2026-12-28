@@ -2,8 +2,8 @@
 // compiler's session, the last plan that compiled kept with its patches, the diagnostics, the
 // selection by path, and one history for every edit, whatever made it (contract 2). It knows
 // nothing of React, of the canvas or of CodeMirror, so it is tested without a browser.
-import type { ApplyAnswer, AssetImports, AssetSets, Described, Located, OfferedDrawing, Operation, PathAt, Plan, Reported, TransactionInput } from "@lonely-chart/contracts";
-import { applyPatch } from "@lonely-chart/visual-runtime";
+import type { ApplyAnswer, AssetImports, AssetSets, Described, Located, OfferedDrawing, Operation, PathAt, Plan, Reported, TransactionInput } from "@chart-pp/contracts";
+import { applyPatch } from "@chart-pp/visual-runtime";
 
 /** What made an edit: a surface of the studio, or a change of the file on disk. */
 export type Origin = "canvas" | "code" | "inspector" | "storyboard" | "disk";
@@ -15,14 +15,14 @@ export interface Splice {
   readonly text: string;
 }
 
-/** The drawings of some assets of one set, by identifier, as `@lonely-chart/compiler` gives them. */
+/** The drawings of some assets of one set, by identifier, as `@chart-pp/compiler` gives them. */
 export interface AssetDrawings {
   readonly drawings: Readonly<Record<string, OfferedDrawing>>;
 }
 
 /**
  * The compiler as the editor uses it: a session that keeps one document open
- * (`@lonely-chart/compiler`, or the same calls through a worker). Each call answers later.
+ * (`@chart-pp/compiler`, or the same calls through a worker). Each call answers later.
  */
 export interface CompilerSession {
   open(
@@ -36,7 +36,7 @@ export interface CompilerSession {
   describe(path: string): Promise<Described>;
   /** Every official asset set, and what the open document imports of them. */
   assetSets(): Promise<AssetSets>;
-  /** The sets without the paths of their drawings, as `@lonely-chart/compiler` gives them. */
+  /** The sets without the paths of their drawings, as `@chart-pp/compiler` gives them. */
   assetCatalog(): Promise<AssetSets>;
   /** The drawings of some assets of one set, by identifier. */
   assetDrawings(name: string, ids: readonly string[]): Promise<AssetDrawings>;

@@ -2,7 +2,7 @@
 // with two edits typed into its source, one that compiles and one with an error, each
 // compiled by the compiler the editor runs when the page is built. The showroom draws the
 // code around the scene that changed, with its diagnostics, beside the frame the story shows.
-import type { Plan, Reported } from "@lonely-chart/contracts";
+import type { Plan, Reported } from "@chart-pp/contracts";
 
 /** The golden presentation the edits are typed into. */
 export const EDITED_DOCUMENT = "examples/golden/osi-model/document.lcl.xml";

@@ -1,5 +1,5 @@
 // The bundles of the asset sets read from the folders of `libraries/assets/`, for the tests and
-// the scripts that run the compiler in Node: the same text `lonely-chart serve` gives a page,
+// the scripts that run the compiler in Node: the same text `chart-pp serve` gives a page,
 // a set's name and version, its manifest and its SVG files (decision record 42). The manifest is
 // `manifest.xml`, or `manifest.yaml` as a set was written before decision record 45; the
 // compiler reads both, and a folder that holds both is refused, as the build of the compiler

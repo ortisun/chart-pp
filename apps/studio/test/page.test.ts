@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { PRESSABLE_STYLE_ID } from "@lonely-chart/design-system";
+import { PRESSABLE_STYLE_ID } from "@chart-pp/design-system";
 import { describe, expect, test } from "vitest";
 
 const page = readFileSync(resolve(import.meta.dirname, "../index.html"), "utf8");

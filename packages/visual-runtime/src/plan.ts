@@ -9,7 +9,7 @@ import type {
   Scene,
   Story,
   View,
-} from "@lonely-chart/contracts";
+} from "@chart-pp/contracts";
 
 /** The version of the form of a plan that this runtime reads (decision record 10). */
 export const PLAN_VERSION = 0;
@@ -182,7 +182,7 @@ export class PlanVersionError extends Error {
 
   constructor(version: number) {
     super(
-      `This plan has the form ${version}, and this player reads the form ${PLAN_VERSION}. Build the document again with the same version of lonely-chart as the player.`,
+      `This plan has the form ${version}, and this player reads the form ${PLAN_VERSION}. Build the document again with the same version of chart++ as the player.`,
     );
     this.version = version;
   }

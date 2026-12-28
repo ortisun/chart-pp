@@ -2,7 +2,7 @@
 // with the other ways of a choice in lanes under it, one list box. A click or the arrows choose the scene the canvas shows, Home and End
 // the first and the last; Space picks the card up, the arrows move it and Space puts it down,
 // as one move of the scene; Escape cancels. Each step is said in the status line.
-import { Button, ChoiceField } from "@lonely-chart/design-system";
+import { Button, ChoiceField } from "@chart-pp/design-system";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 
 import { type SceneCard, type Storyboard, cardDetails, cardLabel, reordered, spokenReorder } from "./storyboard.ts";

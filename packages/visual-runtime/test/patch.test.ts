@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import type { PatchChange, Plan } from "@lonely-chart/contracts";
+import type { PatchChange, Plan } from "@chart-pp/contracts";
 import { applyPatch } from "../src/index.ts";
 
 function plan(): Plan {

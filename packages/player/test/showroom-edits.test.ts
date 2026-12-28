@@ -3,8 +3,8 @@
 // other part of the plan as it was.
 import { describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
-import { PlanIndex, frameAt, keyOf } from "@lonely-chart/visual-runtime";
+import type { Plan } from "@chart-pp/contracts";
+import { PlanIndex, frameAt, keyOf } from "@chart-pp/visual-runtime";
 
 import { DRAG_DISTANCE, dragOfFirstBox } from "../src/showroom/edits.ts";
 

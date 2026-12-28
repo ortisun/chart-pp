@@ -3,7 +3,7 @@
 // select. With Shift the boxes inside are added to the selection. A box counts by its whole
 // box, a connector by every point of its line, and a ghost, which a later scene reveals, like
 // any other node, since it can be selected by a click too.
-import type { NodeFrame, Rect } from "@lonely-chart/visual-runtime";
+import type { NodeFrame, Rect } from "@chart-pp/visual-runtime";
 
 /**
  * The rectangle between two corners of a drag, in scene units, whichever way it went; with

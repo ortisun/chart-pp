@@ -2,8 +2,8 @@
 // address `?timeline=<id>` and plays it. It reads the same themes as the player of a story
 // and follows the system between light and dark. A timeline that typesets TeX waits for
 // MathJax, which is loaded only then, as a part of the page of its own.
-import type { Theme } from "@lonely-chart/renderer-svg";
-import { type TexRenderer, type TextMeasure, estimateText, record } from "@lonely-chart/visual-runtime";
+import type { Theme } from "@chart-pp/renderer-svg";
+import { type TexRenderer, type TextMeasure, estimateText, record } from "@chart-pp/visual-runtime";
 
 import { GALLERY, type GalleryEntry } from "./gallery/index.ts";
 import { DARK_QUERY, type ThemeName, pageStyle, preferredTheme, rendererTheme, themeOfAddress } from "./theme.ts";
@@ -55,7 +55,7 @@ async function start(chosen: GalleryEntry): Promise<void> {
     let tex: TexRenderer | undefined;
     if (chosen.tex) {
       root.setAttribute("aria-busy", "true");
-      const { createMathJaxRenderer } = await import("@lonely-chart/visual-runtime/mathjax");
+      const { createMathJaxRenderer } = await import("@chart-pp/visual-runtime/mathjax");
       tex = await createMathJaxRenderer();
       root.removeAttribute("aria-busy");
     }
@@ -64,7 +64,7 @@ async function start(chosen: GalleryEntry): Promise<void> {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     player = new TimelinePlayer(root, timeline, rendererTheme(themeName), { title: chosen.title, description: chosen.description, reducedMotion });
     player.side.append(list(chosen));
-    document.title = `${chosen.title} · lonely-chart`;
+    document.title = `${chosen.title} · chart++`;
     // Exposed for the tests in a browser and for the console; not an interface.
     (window as unknown as { lonelyChart: TimelinePlayer }).lonelyChart = player;
   } catch (error) {
@@ -106,5 +106,5 @@ function message(title: string, text: string): void {
   body.textContent = text;
   box.append(heading, body, list(null));
   root.replaceChildren(box);
-  document.title = `${title} · lonely-chart`;
+  document.title = `${title} · chart++`;
 }

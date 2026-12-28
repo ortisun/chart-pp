@@ -2,7 +2,7 @@
 // draws another view whole beside a region, and the dive that enters a view out of a region
 // and the rise that returns to it. Each is drawn from the plan and the state alone: the same
 // plan, path and time give the same frame (the architecture, rule 3).
-import type { Hook } from "@lonely-chart/contracts";
+import type { Hook } from "@chart-pp/contracts";
 
 import { clamp01, lerp } from "./easing.ts";
 import type { Mark, PathMark, TextMark } from "./marks.ts";

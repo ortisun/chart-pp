@@ -3,7 +3,7 @@ title: "The roadmap"
 type: plan
 area: project
 date: 2026-12-10
-summary: "The order of building lonely-chart: five phases, the milestones of each with the criteria that close them, and what is postponed or refused."
+summary: "The order of building chart++: five phases, the milestones of each with the criteria that close them, and what is postponed or refused."
 ---
 
 # The roadmap
@@ -18,10 +18,10 @@ when Phase 0 shows how long a build step takes from its fixture to its merge.
 | Phase | Milestone | Ends with | State |
 |---|---|---|---|
 | 0. Proofs | Spikes, license review, threat model, prototype, repository skeleton | Decisions 2 and 3 accepted or changed, budgets measured | Nearly closed: every item has been run, and on 2026-12-11 the owner delegated its decisions ([the brief](briefs/2026-12-11-the-owner-delegates-the-pending-decisions.md)). Decision records 2 and 3 are accepted, the fixtures and the six questions of design 3 reviewed, the license review read again at its sources and accepted with corrections, and the threat model accepted with changes. 200 bindings a frame are measured at a median of 0.44 ms at the cost limit, under the budget of 2 ms ([the note](../verification/2026-12-12-two-hundred-bindings-a-frame.md)), and the asset sets now include third-party drawings under the terms in the [asset reference](../reference/assets.md). Five sessions with people remain open. The [scripted sessions](../verification/2026-12-13-usability-of-the-canvas.md) drove the browser |
-| 1. The language, the player, the studio | 1. A story plays from text | OSI Model, release 0.1.0 | Started: the compiler, `validate`, `fmt`, `build` and `serve` are built, and the OSI Model is written and builds into its plan ([`examples/golden/osi-model/`](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/osi-model)); the plan is written as JSON in the form of [decision record 10](../architecture/decisions/0010-the-compiled-plan-is-versioned-json-generated-from-the-rust-types.md); the player plays it in a browser from the repository, with the list of scenes, pause, seek, speed, reverse, choices, reduced motion and the outline ([Play a story](../guide/player/play-a-story.md)); `build --html` writes the offline file, one page that plays with no network ([Share a story as one file](../guide/player/share-a-story-as-one-file.md)); `serve` plays the documents of a folder as they are written ([Preview a folder with serve](../guide/player/preview-a-folder-with-serve.md)); the compiler runs in the browser with the native answer on every fixture ([Compile in the browser](../guide/language/compile-in-the-browser.md)); imports of libraries are resolved, and the OSI Model takes its packet from the `networking` library of `libraries/components/`, which `make content` checks ([Use a component from a library](../guide/language/use-a-library.md)); the player draws in the dark theme when the system asks for it ([Play a story](../guide/player/play-a-story.md#see-it-in-light-or-dark)); the asset sets `shapes` and `annotations` exist under `libraries/assets/`, checked by `make assets` ([Add an asset to a set](../guide/libraries/add-an-asset.md)); the canvas is navigable with the arrow keys ([Play a story](../guide/player/play-a-story.md#move-around-the-canvas-with-the-keyboard)); a plan dropped on the page plays ([Play a story](../guide/player/play-a-story.md#open-a-plan)); a viewer explores an entity and returns to the moment left ([Play a story](../guide/player/play-a-story.md#explore-an-entity)). a group takes several appearances as one and may draw a frame, and `pan` follows a target at the camera's scale; the OSI Model frames each host's stack and follows the bits across the cable ([Build a plan](../guide/language/build-a-plan.md#group-appearances-and-follow-them-with-the-camera), [design 6](../architecture/designs/06-groups-and-pan.md)). Release 0.1.0, which the owner cuts, ends the milestone |
-| | 2. A story is edited on the canvas | Kubernetes Internals | The studio edits the canvas, code, properties and storyboard with one history. [Kubernetes Internals](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/kubernetes-internals) plays the control loop, scheduling and recovery. Nested layout is built. Usability sessions with people remain open |
+| 1. The language, the player, the studio | 1. A story plays from text | OSI Model, release 0.1.0 | Started: the compiler, `validate`, `fmt`, `build` and `serve` are built, and the OSI Model is written and builds into its plan ([`examples/golden/osi-model/`](https://github.com/ortisun/chart-pp/tree/develop/examples/golden/osi-model)); the plan is written as JSON in the form of [decision record 10](../architecture/decisions/0010-the-compiled-plan-is-versioned-json-generated-from-the-rust-types.md); the player plays it in a browser from the repository, with the list of scenes, pause, seek, speed, reverse, choices, reduced motion and the outline ([Play a story](../guide/player/play-a-story.md)); `build --html` writes the offline file, one page that plays with no network ([Share a story as one file](../guide/player/share-a-story-as-one-file.md)); `serve` plays the documents of a folder as they are written ([Preview a folder with serve](../guide/player/preview-a-folder-with-serve.md)); the compiler runs in the browser with the native answer on every fixture ([Compile in the browser](../guide/language/compile-in-the-browser.md)); imports of libraries are resolved, and the OSI Model takes its packet from the `networking` library of `libraries/components/`, which `make content` checks ([Use a component from a library](../guide/language/use-a-library.md)); the player draws in the dark theme when the system asks for it ([Play a story](../guide/player/play-a-story.md#see-it-in-light-or-dark)); the asset sets `shapes` and `annotations` exist under `libraries/assets/`, checked by `make assets` ([Add an asset to a set](../guide/libraries/add-an-asset.md)); the canvas is navigable with the arrow keys ([Play a story](../guide/player/play-a-story.md#move-around-the-canvas-with-the-keyboard)); a plan dropped on the page plays ([Play a story](../guide/player/play-a-story.md#open-a-plan)); a viewer explores an entity and returns to the moment left ([Play a story](../guide/player/play-a-story.md#explore-an-entity)). a group takes several appearances as one and may draw a frame, and `pan` follows a target at the camera's scale; the OSI Model frames each host's stack and follows the bits across the cable ([Build a plan](../guide/language/build-a-plan.md#group-appearances-and-follow-them-with-the-camera), [design 6](../architecture/designs/06-groups-and-pan.md)). Release 0.1.0, which the owner cuts, ends the milestone |
+| | 2. A story is edited on the canvas | Kubernetes Internals | The studio edits the canvas, code, properties and storyboard with one history. [Kubernetes Internals](https://github.com/ortisun/chart-pp/tree/develop/examples/golden/kubernetes-internals) plays the control loop, scheduling and recovery. Nested layout is built. Usability sessions with people remain open |
 | | 3. Diagrams come in, packages go out | Both stories with imported diagrams, as packages | The compiler reads Mermaid, checks the story and imports bundles. The player exports frames and presents full screen. The studio imports a story from a bundle |
-| 2. From a repository to a story | 4. A story is generated and stays true | Payment Lifecycle | [Payment Lifecycle](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/payment-lifecycle) combines discovery, an observed checkout and an authored process. The [flow presentation](../guide/repository/present-the-flows.md) and the kit work on the TypeScript samples. The [Python analyzer](../guide/repository/discover-a-repository.md#trace-a-parcel-in-python) traces the two routes of the parcel service. A separate agent completed the [three audience tasks](../verification/2026-12-27-a-team-and-a-repository.md) on the sample |
+| 2. From a repository to a story | 4. A story is generated and stays true | Payment Lifecycle | [Payment Lifecycle](https://github.com/ortisun/chart-pp/tree/develop/examples/golden/payment-lifecycle) combines discovery, an observed checkout and an authored process. The [flow presentation](../guide/repository/present-the-flows.md) and the kit work on the TypeScript samples. The [Python analyzer](../guide/repository/discover-a-repository.md#trace-a-parcel-in-python) traces the two routes of the parcel service. A separate agent completed the [three audience tasks](../verification/2026-12-27-a-team-and-a-repository.md) on the sample |
 | 3. Domains | 5. Mathematics | Essence of Derivatives | [The quadratic example](../guide/player/play-a-story.md#explore-the-two-studies) plays from a typed study on a canvas. The [mathematics library](../guide/language/write-a-mathematics-study.md) accepts dense and sparse polynomials, axes, secants and identified formula terms. Tests compare the recorded gallery to the compiled story |
 | | 6. Markets | Market Structure and Trading | The [synthetic series](../reference/plan.md#studies-on-a-canvas) replays with separate hindsight, costs and a test of every prefix |
 | | 7. More notations and tools | BPMN, Excalidraw, Draw.io, documentation mode, video export | Its drawings opened on 2026-12-13, ahead of the rest, at the owner's request ([the brief](briefs/2026-12-13-the-owner-asks-for-drawings-with-hooks.md)): [design 30](../architecture/designs/30-drawings-with-hooks.md) plans Excalidraw, Draw.io and BPMN files as views, with tags that open hooks. Draw.io, Excalidraw and BPMN views are built ([Draw.io](../guide/language/draw-a-view-from-a-drawio-file.md), [Excalidraw](../guide/language/draw-a-view-from-an-excalidraw-file.md), [BPMN](../guide/language/draw-a-view-from-a-bpmn-file.md)), and a viewer can [open the hooks by hand](../guide/player/play-a-story.md#open-the-hooks-of-a-drawing). Read shows authored text beside live scenes and Export saves the main path as WebM |
@@ -116,7 +116,7 @@ a verification note, and a spike's code is thrown away or promoted on purpose.
 
 A person writes the OSI Model story in a text editor, validates it and plays it in a browser.
 
-*   `lonely-chart validate`, `fmt`, `build` and `serve` work on a project folder.
+*   `chart-pp validate`, `fmt`, `build` and `serve` work on a project folder.
 *   The compiler runs natively and in the browser and gives the same output.
 *   The player shows native shapes, text, connectors and groups, with reveal, fade, move,
     zoom, pan, spotlight and morph, and with chapters, pause, seek, speed and reverse.
@@ -319,7 +319,7 @@ sessions; the sessions are run on the built studio, and their findings enter as 
     the checkpoint.
 *   The same story was built once on the canvas and once in text, and both compile to the
     same plan. Done on 2026-12-12 with How tea is made, by a test in continuous integration
-    and by `lonely-chart build` on the two files, whose plans are equal byte for byte
+    and by `chart-pp build` on the two files, whose plans are equal byte for byte
     ([the note](../verification/2026-12-12-the-same-story-twice.md)).
 *   The usability sessions of [design 2](../architecture/designs/02-the-studio-and-the-player.md)
     are run and recorded.
@@ -403,7 +403,7 @@ sample is built on 2026-12-12: `examples/repositories/payment-platform/`, TypeSc
 Node with no dependency, an OpenAPI description, a checkout page, 19 tests, a canary secret
 and an instruction to an agent planted on purpose, checked by `make repositories`.
 
-*   `lonely-chart init` and `discover` read a TypeScript repository: symbols, calls, an
+*   `chart-pp init` and `discover` read a TypeScript repository: symbols, calls, an
     OpenAPI description and tests. [Start with one command](../guide/repository/correct-a-generated-story.md#start-with-one-command)
     creates the author's document and its layer in a new folder. The second analyzer
     belongs to step 10 of design 29.
@@ -413,7 +413,7 @@ and an instruction to an agent planted on purpose, checked by `make repositories
     and a fifth, `capture`, on 2026-12-13,
     a class that must fit its kind, places written plainly, carried in the plan
     ([decision record 32](../architecture/decisions/0032-a-story-cites-its-evidence-in-the-document.md)).
-    `lonely-chart discover` generates the first such story from the sample on 2026-12-12,
+    `chart-pp discover` generates the first such story from the sample on 2026-12-12,
     every entity and relation citing its source, operation or tests
     ([decision record 33](../architecture/decisions/0033-discovery-reads-typescript-with-tree-sitter-in-a-crate-of-its-own.md)).
     Exploring an entity in the player lists its evidence, with a link to the line on a host
@@ -421,7 +421,7 @@ and an instruction to an agent planted on purpose, checked by `make repositories
     ([Read what a claim rests on](../guide/player/play-a-story.md#read-what-a-claim-rests-on)).
 *   `explore` runs the application's own end-to-end tests in a sandbox and captures
     screenshots with the selector, route and request behind each region. Its tests run
-    since 2026-12-12: `lonely-chart explore` runs `node --test` inside Seatbelt or
+    since 2026-12-12: `chart-pp explore` runs `node --test` inside Seatbelt or
     bubblewrap and marks `test-backed` each record whose test passed
     ([Explore a repository](../guide/repository/explore-a-repository.md),
     [decision record 36](../architecture/decisions/0036-a-repositorys-code-runs-only-inside-the-sandbox-of-the-operating-system.md)).
@@ -496,7 +496,7 @@ and an instruction to an agent planted on purpose, checked by `make repositories
     another agent. A separate agent completed all three tasks on the payment sample. What the skills
     write is built on 2026-12-13: an agent's change is a proposal in `proposals/`, the
     operations of a transaction with the digest of the document, which the author reads and
-    accepts with `lonely-chart apply`, or since 2026-12-14 with **Accept** in the studio,
+    accepts with `chart-pp apply`, or since 2026-12-14 with **Accept** in the studio,
     each refused when the document changed since
     ([decision record 49](../architecture/decisions/0049-an-agent-proposes-a-change-as-a-file-that-only-a-person-applies.md),
     [Work with an agent](../guide/repository/work-with-an-agent.md#in-the-studio)).
@@ -507,7 +507,7 @@ and an instruction to an agent planted on purpose, checked by `make repositories
     already live apart from what discovery writes
     ([Correct a generated story](../guide/repository/correct-a-generated-story.md)), and
     `discover --regenerate` keeps the identifiers, keeps what the author names and marks
-    its records `stale`. [Payment Lifecycle](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/payment-lifecycle)
+    its records `stale`. [Payment Lifecycle](https://github.com/ortisun/chart-pp/tree/develop/examples/golden/payment-lifecycle)
     has a generated layer, corrections and six scenes. The capture of Pay is the one from
     fixture 118. The tests compare each checkpoint during playback in both directions.
 *   Text planted in the sample repository that tries to instruct the agent has no effect,
@@ -518,9 +518,9 @@ and an instruction to an agent planted on purpose, checked by `make repositories
     **Accept**, and no answer of a tool holds one
     ([the note](../verification/2026-12-14-the-traps-of-the-sample-reach-no-file.md)). No prompt is sent to a model yet, and a
     capture is checked by the person, since no scan reads a picture.
-*   The MCP server exposes the same tools, as the command `lonely-chart mcp`
+*   The MCP server exposes the same tools, as the command `chart-pp mcp`
     ([design 29](../architecture/designs/29-presentations-of-the-flows.md), Contract 5).
-    Built on 2026-12-13: `lonely-chart mcp --root` serves `sweep`, `discover`, `flows`,
+    Built on 2026-12-13: `chart-pp mcp --root` serves `sweep`, `discover`, `flows`,
     `facts`, `validate`, `propose` and `build` over the standard input and output, every
     path inside the root and every answer scanned for secrets
     ([Work with an agent](../guide/repository/work-with-an-agent.md)). Since 2026-12-24 it
@@ -654,7 +654,7 @@ reason for each is in
 | 2026-12-14 | Hooks opened by hand are built, Build step 5 of design 30. |
 | 2026-12-14 | The drill-downs of a BPMN view are built, Build step 4c of design 30. |
 | 2026-12-13 | The eight waves of what the drawing tools have proven, under milestone 2 ([the brief](briefs/2026-12-13-the-owner-asks-for-the-best-of-the-drawing-tools.md)). |
-| 2026-12-13 | `lonely-chart mcp` serves the tools of design 29 to an agent, and `lonely-chart apply` accepts the proposals it writes ([decision record 49](../architecture/decisions/0049-an-agent-proposes-a-change-as-a-file-that-only-a-person-applies.md)). |
+| 2026-12-13 | `chart-pp mcp` serves the tools of design 29 to an agent, and `chart-pp apply` accepts the proposals it writes ([decision record 49](../architecture/decisions/0049-an-agent-proposes-a-change-as-a-file-that-only-a-person-applies.md)). |
 | 2026-12-13 | The tools over the canvas, Selection, Box, Arrow and Text, as in Excalidraw; the words of a box placed by `text-align` and `vertical-align` ([the note](../verification/2026-12-13-the-tools-of-the-canvas.md)). |
 | 2026-12-13 | The canvas after its usability sessions: selection by area, faint boxes not shown yet, Delete that cleans actions and groups, any two boxes connected, the style of a connector ([the note](../verification/2026-12-13-usability-of-the-canvas.md)). |
 | 2026-12-13 | `explore --capture` captures the running application as `observed` evidence with a picture ([decision record 48](../architecture/decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md)). |
@@ -758,12 +758,12 @@ reason for each is in
 | 2026-12-11 | The asset sets `shapes` and `annotations` exist, with the content check `make assets` ([the note](../verification/2026-12-11-the-first-asset-sets.md)). |
 | 2026-12-11 | The dark theme exists under `libraries/themes/`, and the player follows the system's appearance ([the note](../verification/2026-12-11-the-dark-theme.md)). |
 | 2026-12-11 | Imports of libraries are resolved, and the `networking` library exists under `libraries/components/`, checked by `make content` ([decision record 12](../architecture/decisions/0012-an-import-resolves-to-an-official-library-compiled-into-the-compiler.md), proposed). |
-| 2026-12-11 | The compiler runs in the browser, `crates/lcl-wasm` and `@lonely-chart/compiler`, with the native answer on every fixture ([the note](../verification/2026-12-11-the-compiler-in-the-browser.md)). |
+| 2026-12-11 | The compiler runs in the browser, `crates/lcl-wasm` and `@chart-pp/compiler`, with the native answer on every fixture ([the note](../verification/2026-12-11-the-compiler-in-the-browser.md)). |
 | 2026-12-11 | `serve` plays the documents of a folder ([the note](../verification/2026-12-11-serve.md)). |
 | 2026-12-11 | The player plays at a speed and backward ([the note](../verification/2026-12-11-speed-and-reverse.md)). |
 | 2026-12-11 | `build --html` writes the offline file of milestone 1 ([the note](../verification/2026-12-11-the-offline-file-plays-without-a-network.md)). |
 | 2026-12-11 | The player plays the OSI Model in a browser ([the note](../verification/2026-12-11-the-player-plays-the-osi-model.md)). |
-| 2026-12-11 | `lonely-chart build` writes the plan as JSON, with its schema in `packages/contracts/` ([the written plan](../verification/2026-12-11-the-written-plan.md)). |
+| 2026-12-11 | `chart-pp build` writes the plan as JSON, with its schema in `packages/contracts/` ([the written plan](../verification/2026-12-11-the-written-plan.md)). |
 | 2026-12-11 | The owner accepts decision record 10, the form of the compiled plan ([the acceptance](briefs/2026-12-11-the-owner-accepts-decision-record-10.md)). |
 | 2026-12-11 | Milestone 1 starts: the OSI Model is written in `examples/golden/` and checked by `make content` and its own test. |
 | 2026-12-11 | The renderer spike is run in Chrome on a fast laptop ([the note](../verification/2026-12-11-the-renderer-spike.md)). |
@@ -773,7 +773,7 @@ reason for each is in
 | 2026-12-11 | The formatter and the command `fmt` are built, build step 8 ([design 4](../architecture/designs/04-the-canonical-form.md)). |
 | 2026-12-11 | The WebAssembly spike is run in part: size, start, compile time and equal output ([the note](../verification/2026-12-11-the-webassembly-spike.md)). |
 | 2026-12-11 | Every transition of the plan carries its reduced form, the compiler's side of design 2, decision 7. |
-| 2026-12-11 | The command `lonely-chart validate` is built ([Commands](../reference/commands.md)). |
+| 2026-12-11 | The command `chart-pp validate` is built ([Commands](../reference/commands.md)). |
 | 2026-12-11 | The lowering stage of the compiler is built in memory, build step 6, and decision record 10 proposes the form of the written plan ([the note](../verification/2026-12-11-the-lowering-stage.md)). |
 | 2026-12-11 | The semantic stage of the compiler is built, build step 5 ([the note](../verification/2026-12-11-the-semantic-stage.md)). |
 | 2026-12-11 | The resolution stage of the compiler is built for one document, build step 4 ([the note](../verification/2026-12-11-the-resolution-stage.md)). |

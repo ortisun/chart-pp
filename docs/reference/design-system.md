@@ -3,16 +3,16 @@ title: "The design system"
 type: reference
 area: reference
 date: 2026-12-12
-summary: "Every control of @lonely-chart/design-system with its props, states and keys, the CSS variables of the tokens, and the commands that write and check them."
+summary: "Every control of @chart-pp/design-system with its props, states and keys, the CSS variables of the tokens, and the commands that write and check them."
 ---
 
 # The design system
 
-This page lists everything `@lonely-chart/design-system` gives: each control of the studio,
+This page lists everything `@chart-pp/design-system` gives: each control of the studio,
 what it takes, the states it shows and the keys it answers, the CSS variables the tokens
 become, and the commands that write them. It is complete for 2026-12-12. Why the package is
 built this way is in [the design system](../architecture/design-system.md); the tokens and
-their contrast are in [the themes](https://github.com/ortisun/lonely-chart/blob/develop/libraries/themes/README.md); every control is shown
+their contrast are in [the themes](https://github.com/ortisun/chart-pp/blob/develop/libraries/themes/README.md); every control is shown
 in each state and in both themes in the section **Studio controls** of
 [the showroom](../guide/player/browse-the-showroom.md#see-the-controls-of-the-studio).
 
@@ -36,8 +36,8 @@ reads it:
 Import the style sheet once, with the controls:
 
 ```ts
-import { Button, SaveState } from "@lonely-chart/design-system";
-import "@lonely-chart/design-system/styles.css";
+import { Button, SaveState } from "@chart-pp/design-system";
+import "@chart-pp/design-system/styles.css";
 ```
 
 ## Controls
@@ -496,7 +496,7 @@ Wrote packages/design-system/src/tokens.css.
 
 ## The specimens
 
-`@lonely-chart/design-system/specimens` gives `SPECIMENS`, every control in each of its
+`@chart-pp/design-system/specimens` gives `SPECIMENS`, every control in each of its
 states, and `renderSpecimens()`, the same rendered to static markup, which the showroom shows.
 A state that only a pointer or the keyboard brings is shown by the data attribute React Aria
 would set, added by `force(html, forced)`. A test refuses a control the package exports with

@@ -83,7 +83,7 @@ the drawing, so the player, the offline file and the export draw it with no Merm
           - spotlight: stock-check
     ```
 
-The whole document is [fixture 82](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/82-mermaid-flowchart-and-canvas).
+The whole document is [fixture 82](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/82-mermaid-flowchart-and-canvas).
 It also has a canvas view of the cart and the payment, and a second scene that morphs the two
 entities from the flowchart to the canvas and back.
 
@@ -109,8 +109,8 @@ part draws an entity whose title differs.
 Run `validate`, then `build`, from the folder above the story:
 
 ```bash
-lonely-chart validate an-order
-lonely-chart build an-order
+chart-pp validate an-order
+chart-pp build an-order
 ```
 
 From a run on 2026-12-12:
@@ -172,7 +172,7 @@ Every message about the file names its line, and points at the view's `source`.
 | `` error[LCL-R040]: `diagrams/order.mmd` has no node `payment`. Its nodes are `cart`, `check`, `pay`, `wait` and `mail`. `` | A `node` names no node | Write a name from the list |
 | `` error[LCL-R040]: `diagrams/order.mmd` has no link `pay>check`: its link goes from `check` to `pay`. Write `check>pay`. `` | An `edge` is written the other way round, and the fix gives the right one | Accept the fix |
 | `` error[LCL-R041]: An entity is drawn by a node, and `request>validation` is an edge: ... `` | An entity on an edge, a relation on a node, a part drawn twice, or a relation whose ends are not its entities | Draw entities with `node` and relations with `edge`, once each |
-| `` warning[LCL-R042]: The Mermaid file `flow.mmd` was not read here: ... `` | A browser's compiler was given the path without the text. In the studio, the file is past 1 MiB, not UTF-8 or holds a NUL character, so `serve` gives no text for it | Give it the text ([Compile in the browser](compile-in-the-browser.md)); in the studio, run `lonely-chart validate`, whose `LCL-R033` says what is wrong with the file |
+| `` warning[LCL-R042]: The Mermaid file `flow.mmd` was not read here: ... `` | A browser's compiler was given the path without the text. In the studio, the file is past 1 MiB, not UTF-8 or holds a NUL character, so `serve` gives no text for it | Give it the text ([Compile in the browser](compile-in-the-browser.md)); in the studio, run `chart-pp validate`, whose `LCL-R033` says what is wrong with the file |
 
 [Diagnostics](../../reference/diagnostics.md#lcl-r033-a-file-a-view-draws-cannot-be-read)
 explains each code with an example.

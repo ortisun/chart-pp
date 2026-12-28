@@ -2,7 +2,7 @@
 // at the upper right of the canvas, as Excalidraw opens its find. The field keeps the focus;
 // Enter goes to the next thing found and Shift Enter to the one before, each selected and
 // brought into view; Escape closes the panel and gives the focus back to the canvas.
-import { Field, IconButton } from "@lonely-chart/design-system";
+import { Field, IconButton } from "@chart-pp/design-system";
 import { ChevronDown, ChevronUp, X } from "lucide-react";
 
 import { type FoundThing, foundWords } from "./find.ts";

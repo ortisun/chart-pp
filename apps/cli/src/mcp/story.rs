@@ -1,4 +1,4 @@
-//! The three tools of `lonely-chart mcp` that let an agent write a story from a subject, with
+//! The three tools of `chart-pp mcp` that let an agent write a story from a subject, with
 //! no repository to read (decision record 50): `guide`, `storyboard` and `draft`.
 //!
 //! `guide` teaches the language. Everything it gives is read from what the compiler and the

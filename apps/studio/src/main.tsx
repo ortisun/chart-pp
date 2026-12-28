@@ -1,13 +1,13 @@
 // The page of the studio: it reads its address, starts the compiler's worker, follows the
 // theme the system asks for unless the main menu chose one, and renders the studio over the document the address names, or
 // the home page when it names none.
-import "@lonely-chart/design-system/styles.css";
+import "@chart-pp/design-system/styles.css";
 import "./page.css";
 import "./shell.css";
 import "./code.css";
 import "./home.css";
 
-import { type Platform, PlatformContext } from "@lonely-chart/design-system";
+import { type Platform, PlatformContext } from "@chart-pp/design-system";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 

@@ -3,12 +3,12 @@ title: "The studio"
 type: index
 area: studio
 date: 2026-12-12
-summary: "Working on a story in the studio that lonely-chart serve carries: opening a document, editing it in code, following the file, and reading its states."
+summary: "Working on a story in the studio that chart-pp serve carries: opening a document, editing it in code, following the file, and reading its states."
 ---
 
 # The studio
 
-These pages explain the studio of lonely-chart, the page that `lonely-chart serve` carries
+These pages explain the studio of chart++, the page that `chart-pp serve` carries
 inside the binary, where a story is started, seen and, as the build steps of
 [design 10](../../architecture/designs/10-the-studio.md) arrive, edited. Today the studio's
 home page starts a story from a template and lists the documents of the folder; the studio

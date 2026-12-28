@@ -1,4 +1,4 @@
-# lonely-chart
+# chart++
 
 A tool for explaining complex things as stories over one model. The repository holds the plan,
 the checks, the language fixtures in `tests/fixtures/`, the compiler of LCL in `crates/lcl/`

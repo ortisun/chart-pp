@@ -8,8 +8,8 @@ cancellation and limit. Restart clears a local change to h.
 From the repository root, build the standalone file and the editable package.
 
 ```sh
-lonely-chart build --html examples/golden/essence-of-derivatives/document.lcl.xml
-lonely-chart build --package examples/golden/essence-of-derivatives/document.lcl.xml
+chart-pp build --html examples/golden/essence-of-derivatives/document.lcl.xml
+chart-pp build --package examples/golden/essence-of-derivatives/document.lcl.xml
 ```
 
 Open `document.html` and choose **Read** for the accompanying explanation.

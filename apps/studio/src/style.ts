@@ -3,7 +3,7 @@
 // keys the things selected take and the value they share, and writes a choice as one edit of
 // every appearance that takes the key: a value that is the default removes the key, so the
 // document keeps only what differs from the theme. It holds no state.
-import type { Operation, Plan } from "@lonely-chart/contracts";
+import type { Operation, Plan } from "@chart-pp/contracts";
 
 /** What an appearance of a canvas is, for the keys of style it takes. */
 export type StyleKind = "box" | "text" | "connector" | "line" | "asset" | "group";

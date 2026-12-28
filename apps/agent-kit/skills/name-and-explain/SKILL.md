@@ -1,6 +1,6 @@
 ---
 name: name-and-explain
-description: Write the titles, the labels and the descriptions of a story discovered from a repository, from the facts lonely-chart read in the code, and propose them to the person. Use when a discovered story shows names of the code, such as capturePayment, where a person needs words, or when a person asks to explain what a part of the code does.
+description: Write the titles, the labels and the descriptions of a story discovered from a repository, from the facts chart++ read in the code, and propose them to the person. Use when a discovered story shows names of the code, such as capturePayment, where a person needs words, or when a person asks to explain what a part of the code does.
 ---
 
 # Name and explain
@@ -12,7 +12,7 @@ story as an override of the author's document, which the person accepts.
 
 It needs a generated layer, `generated/<repository>.lcl.xml`, and an author's document
 that names it under `generated`. When the layer is missing, say so: the person runs
-`lonely-chart discover`, or asks you to call `discover`.
+`chart-pp discover`, or asks you to call `discover`.
 
 ## Tools
 

@@ -57,7 +57,7 @@ pub(crate) fn read(tree: &SyntaxTree, package: Option<&dyn Package>) -> (Sources
                     Severity::Warning,
                     span,
                     format!(
-                        "The Mermaid file `{path}` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `node` and `edge` are not checked. `lonely-chart validate` reads it."
+                        "The Mermaid file `{path}` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `node` and `edge` are not checked. `chart-pp validate` reads it."
                     ),
                 ));
                 sources.insert(id, Source::NotGiven(path.to_owned()));

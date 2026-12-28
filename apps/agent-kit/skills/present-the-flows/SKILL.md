@@ -1,6 +1,6 @@
 ---
 name: present-the-flows
-description: Present the flows with lonely-chart and report what the evidence supports. Use when a person asks for a presentation of the flows of a repository.
+description: Present the flows with chart++ and report what the evidence supports. Use when a person asks for a presentation of the flows of a repository.
 ---
 
 # Present the flows

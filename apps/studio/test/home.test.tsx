@@ -5,9 +5,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { type Compiler, createCompiler } from "@lonely-chart/compiler";
-import { folderSets } from "@lonely-chart/compiler/folder";
-import type { CompilerSession } from "@lonely-chart/editor";
+import { type Compiler, createCompiler } from "@chart-pp/compiler";
+import { folderSets } from "@chart-pp/compiler/folder";
+import type { CompilerSession } from "@chart-pp/editor";
 import { act } from "react";
 import { type Root, createRoot } from "react-dom/client";
 import { afterEach, beforeAll, beforeEach, describe, expect, inject, test, vi } from "vitest";
@@ -163,16 +163,16 @@ describe("the home page", () => {
     expect(host.textContent).not.toContain("Reading the documents of the folder…");
     await settle(1);
     expect(host.textContent).toContain("Reading the documents of the folder…");
-    await act(async () => answer(new Response("lonely-chart serve stopped.", { status: 500 })));
+    await act(async () => answer(new Response("chart-pp serve stopped.", { status: 500 })));
     await settle(1);
-    expect(host.querySelector('[role="alert"]')?.textContent).toContain("The documents could not be listed. lonely-chart serve stopped.");
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain("The documents could not be listed. chart-pp serve stopped.");
     expect(button("Try again")).toBeDefined();
   });
 
   test("says that serve cannot be reached, and Try again reads the list again", async () => {
     await render(fakeServe({}, { unreachable: true }));
     await settle(10);
-    expect(host.textContent).toContain("The studio cannot reach lonely-chart serve. Start it again, then reload this page.");
+    expect(host.textContent).toContain("The studio cannot reach chart-pp serve. Start it again, then reload this page.");
   });
 
   test("offers no template when serve serves one file", async () => {
@@ -246,7 +246,7 @@ describe("a story from a template", () => {
     press(button("Create"));
     await settle(10);
     expect(opened).toEqual([]);
-    expect(dialog()?.querySelector('[role="alert"]')?.textContent).toBe("lonely-chart serve does not make an-order-on-the-web.lcl.xml in this folder. Serve a folder you can write in, then press Create.");
+    expect(dialog()?.querySelector('[role="alert"]')?.textContent).toBe("chart-pp serve does not make an-order-on-the-web.lcl.xml in this folder. Serve a folder you can write in, then press Create.");
     press(button("Cancel"));
     expect(dialog()).toBeNull();
   });
@@ -311,7 +311,7 @@ describe("a bundle opened on the home page", () => {
   test("comes in as a new folder, with a report of what came in, then opens in the studio", async () => {
     const { fake, posts } = importing({
       status: 201,
-      body: { folder: "order-paid", path: "order-paid/document.lcl", files: ["diagrams/flow.mmd", "document.lcl"], title: "How an order is paid", errors: 0, warnings: [], writtenBy: "lonely-chart 0.0.0" },
+      body: { folder: "order-paid", path: "order-paid/document.lcl", files: ["diagrams/flow.mmd", "document.lcl"], title: "How an order is paid", errors: 0, warnings: [], writtenBy: "chart++ 0.0.0" },
     });
     await render(fake);
     await settle(10);
@@ -323,7 +323,7 @@ describe("a bundle opened on the home page", () => {
     expect(dialog()?.textContent).toContain("2 files, into the new folder order-paid:");
     expect([...(dialog()?.querySelectorAll(".studio-import-files code") ?? [])].map((each) => each.textContent)).toEqual(["diagrams/flow.mmd", "document.lcl"]);
     expect(dialog()?.textContent).toContain("Nothing was left out: every file the bundle lists came in, checked against its SHA-256.");
-    expect(dialog()?.textContent).toContain("Written by lonely-chart 0.0.0.");
+    expect(dialog()?.textContent).toContain("Written by chart++ 0.0.0.");
     // The list was read again, so the new document is listed.
     expect(host.querySelector(".studio-home-documents")?.textContent).toContain("order-paid/document.lcl");
     press(button("Open in the studio"));
@@ -333,14 +333,14 @@ describe("a bundle opened on the home page", () => {
   test("says what was left out, and the errors of a story this version reads differently", async () => {
     const { fake } = importing({
       status: 201,
-      body: { folder: "order-paid", path: "order-paid/document.lcl", files: ["document.lcl"], title: null, errors: 2, warnings: [{ code: "LCL-R031", severity: "warning", entry: "manifest.yaml", message: "The bundle was written with the library `lonely-chart/networking` 0.0.9, and this compiler holds 0.1.0. Check that the story still shows what its author meant." }], writtenBy: "lonely-chart 0.3.0" },
+      body: { folder: "order-paid", path: "order-paid/document.lcl", files: ["document.lcl"], title: null, errors: 2, warnings: [{ code: "LCL-R031", severity: "warning", entry: "manifest.yaml", message: "The bundle was written with the library `lonely-chart/networking` 0.0.9, and this compiler holds 0.1.0. Check that the story still shows what its author meant." }], writtenBy: "chart++ 0.3.0" },
     });
     await render(fake);
     await settle(10);
     await choose(bundle());
     expect(dialog()?.querySelector("h2, [slot='title']")?.textContent).toBe("Imported Order paid.lcpkg");
     expect(dialog()?.textContent).toContain("LCL-R031 The bundle was written with the library `lonely-chart/networking` 0.0.9, and this compiler holds 0.1.0.");
-    expect(dialog()?.textContent).toContain("The story has 2 errors as this version of lonely-chart reads it. Open it to see them in the code.");
+    expect(dialog()?.textContent).toContain("The story has 2 errors as this version of chart++ reads it. Open it to see them in the code.");
   });
 
   test("refused, says why and that nothing was written; Close puts the report away", async () => {
@@ -363,7 +363,7 @@ describe("a bundle opened on the home page", () => {
     await settle(10);
     await choose(bundle("big.lcpkg", 8 * 1024 * 1024 + 1));
     expect(posts).toEqual([]);
-    expect(dialog()?.textContent).toContain("big.lcpkg has more than 8 MiB, the most the studio imports. Unpack it with lonely-chart unpack.");
+    expect(dialog()?.textContent).toContain("big.lcpkg has more than 8 MiB, the most the studio imports. Unpack it with chart-pp unpack.");
   });
 
   test("is not offered when serve serves one file", async () => {

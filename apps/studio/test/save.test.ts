@@ -180,10 +180,10 @@ describe("the autosave", () => {
     vi.useFakeTimers();
     const disk = fakeDisk("a");
     const saver = createSaver({ save: disk.save, text: "a", digest: "d0" });
-    disk.fail("The studio cannot reach lonely-chart serve.");
+    disk.fail("The studio cannot reach chart-pp serve.");
     saver.edited("ab");
     await settle(SAVE_DELAY_MS);
-    expect(saver.getState()).toEqual({ kind: "failed", message: "The studio cannot reach lonely-chart serve." });
+    expect(saver.getState()).toEqual({ kind: "failed", message: "The studio cannot reach chart-pp serve." });
     disk.fail(null);
     // Going on editing tries again, as Retry does.
     saver.edited("abc");
@@ -228,7 +228,7 @@ describe("the write through serve", () => {
     }) as typeof fetch;
     expect(await saveDocument(down, ROOT, "a.lcl", "x", "1-0")).toEqual({
       kind: "failed",
-      message: "The studio cannot reach lonely-chart serve. Start it again; the studio saves when it answers.",
+      message: "The studio cannot reach chart-pp serve. Start it again; the studio saves when it answers.",
     });
   });
 });

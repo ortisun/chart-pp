@@ -4,7 +4,7 @@
 // Each frame comes from the plan, the path and the time alone.
 import { describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
+import type { Plan } from "@chart-pp/contracts";
 import { CAPTION_SIZE, PlanIndex, type TextMark, captionSize, frameAt, hooksIn, outlineAt, stateAt, storyHooks, trail } from "../src/index.ts";
 
 function plan(): Plan {

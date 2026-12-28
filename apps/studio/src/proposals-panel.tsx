@@ -3,7 +3,7 @@
 // summary and the difference of each, and Accept. Accept is offered only while the studio has
 // nothing unsaved, since a proposal applies to the file on disk; once accepted, the studio
 // reads the new text at its next look at the file, as it does for any change on disk.
-import { Banner, Button, ModalDialog } from "@lonely-chart/design-system";
+import { Banner, Button, ModalDialog } from "@chart-pp/design-system";
 import { type RefObject, useCallback, useEffect, useState } from "react";
 
 import { POLL_MS } from "./disk.ts";
@@ -76,7 +76,7 @@ export interface ProposalsBodyProps {
 export function ProposalsBody({ shown, canAccept, said, accepting, onAccept }: ProposalsBodyProps) {
   return (
     <>
-      <p className="studio-muted">An agent wrote these through lonely-chart mcp. Nothing changes in the document until you accept one.</p>
+      <p className="studio-muted">An agent wrote these through chart-pp mcp. Nothing changes in the document until you accept one.</p>
       {canAccept ? null : <p className="studio-proposals-wait">Accept is offered once your edits are saved, since a proposal applies to the file on disk.</p>}
       <p className="studio-proposals-said" data-refused={said?.kind === "refused" || undefined} aria-live="polite">
         {said ? <Said text={said.message} /> : null}

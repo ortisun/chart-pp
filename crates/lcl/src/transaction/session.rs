@@ -1,6 +1,6 @@
 //! A document kept open for editing: its text, its tree and the last plan that compiled, so
 //! that a transaction neither parses nor compiles the document before it again
-//! ([design 10](https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/designs/10-the-studio.md),
+//! ([design 10](https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/designs/10-the-studio.md),
 //! decision 4).
 
 use super::{Applied, Editor, Options, Place, Refusal, Transaction, apply_tree, value_end};

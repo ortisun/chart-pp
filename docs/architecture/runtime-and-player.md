@@ -36,7 +36,7 @@ a scene by more than one way. Fixture 09 reaches "Summary" after "Scheduling" or
 ```mermaid
 flowchart LR
     plan["document.plan.json"] --> index["PlanIndex<br/>checks the form,<br/>indexes the plan"]
-    subgraph runtime["@lonely-chart/visual-runtime (pure)"]
+    subgraph runtime["@chart-pp/visual-runtime (pure)"]
         index --> entry["entry state<br/>of each scene<br/>(cached)"]
         entry --> fold["fold the steps<br/>up to the time"]
         fold --> state["WorldState"]
@@ -44,10 +44,10 @@ flowchart LR
         compose --> frame["Frame"]
         state --> outline["outlineAt"]
     end
-    subgraph renderer["@lonely-chart/renderer-svg"]
+    subgraph renderer["@chart-pp/renderer-svg"]
         frame --> draw["render:<br/>keyed groups,<br/>one transform each"]
     end
-    subgraph player["@lonely-chart/player"]
+    subgraph player["@chart-pp/player"]
         clock["one clock<br/>requestAnimationFrame"] -- "position" --> index
         controls["controls<br/>and keyboard"] -- "position" --> index
     end
@@ -319,7 +319,7 @@ flowchart LR
 ```
 
 The diagram shows where a theme comes from and the two places it goes. The module
-`theme.ts` of `@lonely-chart/player` reads the media query, sets the CSS variables of the
+`theme.ts` of `@chart-pp/player` reads the media query, sets the CSS variables of the
 page and its `color-scheme`, which also makes the browser draw its own slider and list in
 the same appearance, and gives the renderer its `Theme`. When the system changes its
 appearance, the page sets the variables again and calls `Player.setTheme`, which gives the
@@ -369,7 +369,7 @@ flowchart LR
         source["packages/player<br/>(TypeScript, CSS)"] -- "Vite, in memory" --> built["one script,<br/>one style sheet"]
         built -- "SHA-256 of each,<br/>offlineTemplate" --> template["apps/cli/assets/<br/>offline-player.html"]
     end
-    subgraph cli["In the binary: lonely-chart build --html"]
+    subgraph cli["In the binary: chart-pp build --html"]
         template -- "include_str!" --> fill["offline::page:<br/>title escaped as HTML,<br/>plan with &lt; escaped"]
         doc["document.lcl"] -- "compile" --> fill
         fill --> page["document.html"]
@@ -732,14 +732,14 @@ plan and reaches nothing, so any page may frame it.
 
 ## Playing a folder
 
-`lonely-chart serve` puts the same player in front of a folder while its documents are
+`chart-pp serve` puts the same player in front of a folder while its documents are
 written. It is a thin layer of the command line: no state but the session's secret, and no
 cache.
 
 ```mermaid
 sequenceDiagram
     participant B as The browser
-    participant S as lonely-chart serve
+    participant S as chart-pp serve
     participant F as The folder
     B->>S: GET /secret/play/osi/document.lcl
     S->>S: Host is 127.0.0.1 or localhost, secret matches
@@ -760,7 +760,7 @@ the text nor the secret.
 
 Every page that plays a story edits its source: the player of `serve` and an offline file
 written without `--play-only` ([design 28](designs/28-edit-a-presentation.md)). The panel
-`EditPanel` of `@lonely-chart/player` holds the text in CodeMirror, compiles it with the
+`EditPanel` of `@chart-pp/player` holds the text in CodeMirror, compiles it with the
 compiler in WebAssembly, gives each plan to a new player at the position of the old one, and
 saves through one of two storages.
 
@@ -820,7 +820,7 @@ hands the same timeline or plan to `TimelinePlayer` or `Player`.
 
 ```mermaid
 flowchart LR
-    golden["examples/golden/*/document.lcl.xml"] -- "lonely-chart build,<br/>when the page is built" --> stories["virtual:golden-stories"]
+    golden["examples/golden/*/document.lcl.xml"] -- "chart-pp build,<br/>when the page is built" --> stories["virtual:golden-stories"]
     gallery["the gallery"] --> page["the showroom<br/>(index.html)"]
     specimens["the specimens,<br/>one file per area"] --> page
     assets["libraries/assets/*/*.svg"] -- "import.meta.glob" --> page
@@ -906,7 +906,7 @@ style attributes and data pictures. The cost is its size, about 11 MiB, nearly a
 *   **Not the studio.** The player edits the text of its document and nothing else: no
     canvas, inspector or storyboard, and no history shared with them. Those are the
     studio's ([the shell of the studio](studio.md)).
-*   **Not two engines.** The runtime plays the plans of lonely-chart, whose steps are the
+*   **Not two engines.** The runtime plays the plans of chart++, whose steps are the
     actions of the language, and records timelines of objects and animations written as
     programs, after Manim. Both give one type of frame, drawn by one renderer and played by
     one clock ([the animation engine](animation-engine.md),
@@ -914,7 +914,7 @@ style attributes and data pictures. The cost is its size, about 11 MiB, nearly a
 *   **Not a renderer of files on a server.** A frame exports in the browser, from the player.
     The command line draws no picture, and a handout of every scene of a story is not built.
 *   **Not the compiler.** The player reads a plan that the command line wrote. It loads the
-    compiler, through `@lonely-chart/compiler`
+    compiler, through `@chart-pp/compiler`
     ([the compiler](compiler.md#how-it-runs-in-the-browser)), only when the person presses
     **Edit**: a viewer who only plays never loads it.
 

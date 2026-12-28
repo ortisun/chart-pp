@@ -60,7 +60,7 @@ reads the drawing into paths, and the player draws them in the box.
     - {entity: server, asset: infrastructure.server, at: [680, 110], size: [120, 140], text: Server}
     ```
 
-3.  Check it with `lonely-chart validate`.
+3.  Check it with `chart-pp validate`.
 
 The names of every drawing, as a document writes them, are in the section Assets of
 [the showroom](../player/browse-the-showroom.md) and in [the asset sets](../../reference/assets.md).
@@ -101,9 +101,9 @@ spelling of LCL; the steps above are in YAML, the second spelling, which reads t
 Checked and built in a copy of its folder:
 
 ```console
-$ lonely-chart validate document.lcl.xml
+$ chart-pp validate document.lcl.xml
 Checked 1 file: no problems.
-$ lonely-chart build document.lcl.xml
+$ chart-pp build document.lcl.xml
 Wrote `document.plan.json`.
 Checked 1 file: no problems. Built 1 plan.
 ```
@@ -192,7 +192,7 @@ the gateway with `stroke="accent"`:
 Copied as `technology-icons.lcl.xml` and built, it gives:
 
 ```text
-$ lonely-chart build technology-icons.lcl.xml
+$ chart-pp build technology-icons.lcl.xml
 Wrote `technology-icons.plan.json`.
 Checked 1 file: no problems. Built 1 plan.
 ```
@@ -257,8 +257,8 @@ Fixture 100, `tests/fixtures/valid/100-product-mark/document.lcl.xml`, draws a c
 writes an order to a topic beside the Kafka mark. Copied into a folder of its own and built:
 
 ```bash
-lonely-chart validate document.lcl.xml
-lonely-chart build document.lcl.xml
+chart-pp validate document.lcl.xml
+chart-pp build document.lcl.xml
 ```
 
 ```text
@@ -333,8 +333,8 @@ Python that writes to PostgreSQL and publishes to Apache Kafka, on AWS. Copied i
 of its own and built:
 
 ```bash
-lonely-chart validate document.lcl.xml
-lonely-chart build document.lcl.xml
+chart-pp validate document.lcl.xml
+chart-pp build document.lcl.xml
 ```
 
 ```text
@@ -371,7 +371,7 @@ box of the theme ([the note](../../verification/2026-12-12-name-badges.md)).
 
 `lonely-chart/logos` holds the logo of each of the 3,477 products of Simple Icons, in its brand
 color. **The logos are trademarks of their owners and are outside the project's licenses**:
-the code of lonely-chart is under MIT and its content under CC0 1.0, and this set is under
+the code of chart++ is under MIT and its content under CC0 1.0, and this set is under
 neither ([decision record 44](../../architecture/decisions/0044-the-logos-of-products-are-held-as-trademarks-outside-the-projects-licenses.md)). Read
 [the logo catalog](../../reference/logo-catalog.md#before-you-publish-a-story-with-logos)
 before you publish a story that shows one.
@@ -405,8 +405,8 @@ fixture 103 drawn with logos: Python, PostgreSQL, Apache Kafka and Kubernetes. C
 folder of its own and built:
 
 ```bash
-lonely-chart validate document.lcl.xml
-lonely-chart build document.lcl.xml
+chart-pp validate document.lcl.xml
+chart-pp build document.lcl.xml
 ```
 
 ```text
@@ -505,8 +505,8 @@ DynamoDB and announces it to Azure Event Hubs, and BigQuery counts it every hour
 Copied into a folder of its own and built:
 
 ```bash
-lonely-chart validate document.lcl.xml
-lonely-chart build document.lcl.xml
+chart-pp validate document.lcl.xml
+chart-pp build document.lcl.xml
 ```
 
 ```text
@@ -569,7 +569,7 @@ error[LCL-R001]: `check` names no asset set. Write it after the alias of its set
 | `LCL-R062` A badge takes no `stroke` | The appearance is drawn by a badge, which is drawn on its product's color | Remove the `stroke` or `stroke-width`; to color the box, draw it with an icon and name the product in `text` |
 | `LCL-R061` A mark takes no `stroke` | The appearance is drawn by the mark of a product, which is drawn in its owner's color and width | Remove the `stroke` or `stroke-width`; to color the box, draw it with a concept of the set and name the product in `text` |
 | `LCL-S018` An import brings one thing | An import names a library and a set at once | Write one import for each |
-| `LCL-R063` The drawings of the asset set have not reached this compiler | Only in a browser: the page did not give the compiler the set, because `serve` stopped, or because an editable offline file was built before the import was written | In the studio, reload the page, and start `lonely-chart serve` again if it stays. For an offline file, run `lonely-chart build --html` again |
+| `LCL-R063` The drawings of the asset set have not reached this compiler | Only in a browser: the page did not give the compiler the set, because `serve` stopped, or because an editable offline file was built before the import was written | In the studio, reload the page, and start `chart-pp serve` again if it stays. For an offline file, run `chart-pp build --html` again |
 
 Each code is in [the diagnostics](../../reference/diagnostics.md).
 

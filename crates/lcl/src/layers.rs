@@ -16,7 +16,7 @@
 //! assert_eq!(paths_of("payment-platform")[1], "generated/payment-platform.lcl");
 //! ```
 //!
-//! [decision record 34]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md
+//! [decision record 34]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -152,14 +152,14 @@ pub(crate) fn read(
         };
         let source = match package {
             None => {
-                diagnostics.push(not_read("this compiler was given the document without its folder. `lonely-chart validate` reads it."));
+                diagnostics.push(not_read("this compiler was given the document without its folder. `chart-pp validate` reads it."));
                 continue;
             }
             Some(package) if !package.contains(&path) => {
                 diagnostics.push(Diagnostic::error(
                     "LCL-R047",
                     at,
-                    format!("The story's folder holds no `{path}`, the generated layer of `{repository}`. Write it with `lonely-chart discover <repository> --id {repository} --out {path}`, or remove this item."),
+                    format!("The story's folder holds no `{path}`, the generated layer of `{repository}`. Write it with `chart-pp discover <repository> --id {repository} --out {path}`, or remove this item."),
                 ));
                 continue;
             }
@@ -170,7 +170,7 @@ pub(crate) fn read(
                     continue;
                 }
                 Text::NotGiven => {
-                    diagnostics.push(not_read("this compiler was given its path and not its text. `lonely-chart validate` reads it."));
+                    diagnostics.push(not_read("this compiler was given its path and not its text. `chart-pp validate` reads it."));
                     continue;
                 }
             },
@@ -180,9 +180,7 @@ pub(crate) fn read(
             diagnostics.push(Diagnostic::error(
                 "LCL-R049",
                 at,
-                format!(
-                    "The generated layer `{path}` {problem} Run `lonely-chart validate {path}`."
-                ),
+                format!("The generated layer `{path}` {problem} Run `chart-pp validate {path}`."),
             ));
             continue;
         }

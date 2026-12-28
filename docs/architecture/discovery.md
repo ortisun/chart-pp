@@ -3,7 +3,7 @@ title: "Discovery"
 type: concept
 area: architecture
 date: 2026-12-13
-summary: "How lonely-chart reads a repository: the sweep of every file, the analyzers that turn files into facts, and the tracer that follows each flow from its entry point."
+summary: "How chart++ reads a repository: the sweep of every file, the analyzers that turn files into facts, and the tracer that follows each flow from its entry point."
 ---
 
 # Discovery

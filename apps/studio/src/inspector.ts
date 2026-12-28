@@ -9,7 +9,7 @@
 // its own fields, and the whole is its text in that spelling, an element of XML or lines of
 // YAML. This module holds no state: it says which parts to describe, how each key is shown,
 // and what an edit writes.
-import type { Described, ItemDescription, KeyDescription, Operation, Plan } from "@lonely-chart/contracts";
+import type { Described, ItemDescription, KeyDescription, Operation, Plan } from "@chart-pp/contracts";
 
 import type { Moment } from "./moments.ts";
 import { titleOf } from "./selection.ts";

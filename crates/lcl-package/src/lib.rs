@@ -1,4 +1,4 @@
-//! Bundles of lonely-chart: a story with every file it names, in one archive that another
+//! Bundles of chart++: a story with every file it names, in one archive that another
 //! machine checks before it uses a byte (design 21, decision record 27).
 //!
 //! A bundle, `<name>.lcpkg`, is a ZIP of one strict form. Its first entry is
@@ -22,7 +22,7 @@
 //! use std::collections::BTreeMap;
 //!
 //! let document = "lcl: 1.0\ndocument: {id: tiny, title: Tiny, language: en}\n";
-//! let bytes = lcl_package::write(document, &BTreeMap::new(), "lonely-chart 0.0.0")
+//! let bytes = lcl_package::write(document, &BTreeMap::new(), "chart++ 0.0.0")
 //!     .expect("a document with no file packs");
 //! let reading = lcl_package::read(&bytes);
 //! let bundle = reading.bundle.expect("what the writer gives, the reader takes");
@@ -169,7 +169,7 @@ impl Bundle {
     /// ```
     /// let document = "lcl: 1.0\ndocument:\n  id: a\n  title: A\n";
     /// let files = std::collections::BTreeMap::new();
-    /// let bytes = lcl_package::write(document, &files, "lonely-chart 0.0.0").unwrap();
+    /// let bytes = lcl_package::write(document, &files, "chart++ 0.0.0").unwrap();
     /// let bundle = lcl_package::read(&bytes).bundle.unwrap();
     /// assert_eq!(bundle.document_name(), "document.lcl");
     /// assert_eq!(bundle.syntax(), lcl::Syntax::Yaml);
@@ -209,7 +209,7 @@ impl Bundle {
         &self.imports
     }
 
-    /// The program that wrote it, as its manifest says, such as `lonely-chart 0.1.0`.
+    /// The program that wrote it, as its manifest says, such as `chart++ 0.1.0`.
     #[must_use]
     pub fn written_by(&self) -> &str {
         &self.written_by
@@ -517,7 +517,7 @@ fn check_file(path: &str, bytes: &[u8], refusals: &mut Vec<Refusal>) {
 
 /// Write a bundle of a document, the files its views name and the libraries of the author's
 /// own it imports, keyed by the path the document writes. `written_by` names the program,
-/// such as `lonely-chart 0.1.0`.
+/// such as `chart++ 0.1.0`.
 ///
 /// The same document and files give the same bytes. Every file is checked as [`read`]
 /// checks it, and the archive is read back before it is given.
@@ -595,12 +595,12 @@ pub fn write(
 /// Write the bundle of a library of the author's own named `name`, such as `acme/billing`,
 /// whose text is `source`: the manifest, which names the library, and the library, as
 /// `library.lcl.xml` in XML or `library.lcl` in YAML. A story's folder takes it with
-/// `lonely-chart unpack`.
+/// `chart-pp unpack`.
 ///
 /// ```
 /// let library = "lcl: 1.0\ndocument: {id: billing, title: Billing, version: 0.1.0}\n\
 ///                components:\n  - {id: invoice, title: Invoice, states: [{name: draft}]}\n";
-/// let bytes = lcl_package::write_library("acme/billing", library, "lonely-chart 0.0.0")
+/// let bytes = lcl_package::write_library("acme/billing", library, "chart++ 0.0.0")
 ///     .expect("a library packs");
 /// let bundle = lcl_package::read(&bytes).bundle.expect("and reads back");
 /// assert_eq!(bundle.library(), Some("acme/billing"));
@@ -664,7 +664,7 @@ fn manifest(
     library: Option<&str>,
 ) -> String {
     let mut text = String::from(
-        "# The manifest of a bundle of lonely-chart (design 21): every other file of the archive,\n# with its size and SHA-256, and the libraries it was written with.\n",
+        "# The manifest of a bundle of chart++ (design 21): every other file of the archive,\n# with its size and SHA-256, and the libraries it was written with.\n",
     );
     let _ = writeln!(text, "bundle: {FORMAT}");
     if let Some(library) = library {
@@ -722,7 +722,7 @@ pub fn read(bytes: &[u8]) -> Reading {
         Err((code, problem)) => {
             let message = if code == "LCL-R020" {
                 format!(
-                    "The archive is not a bundle that this version reads: {problem}. Write it again with `lonely-chart build --package`."
+                    "The archive is not a bundle that this version reads: {problem}. Write it again with `chart-pp build --package`."
                 )
             } else {
                 format!("The archive is refused: {problem}.")
@@ -743,7 +743,7 @@ pub fn read(bytes: &[u8]) -> Reading {
             "LCL-R025",
             None,
             format!(
-                "The archive does not start with `{MANIFEST}`. Write it again with `lonely-chart build --package`."
+                "The archive does not start with `{MANIFEST}`. Write it again with `chart-pp build --package`."
             ),
         )]);
     };
@@ -897,7 +897,7 @@ fn contents(
             Err(problem) => refusals.push(Refusal::error(
                 "LCL-R020",
                 Some(name),
-                format!("The entry `{name}` is refused: {problem}. Write the bundle again with `lonely-chart build --package`."),
+                format!("The entry `{name}` is refused: {problem}. Write the bundle again with `chart-pp build --package`."),
             )),
         }
     }
@@ -952,10 +952,10 @@ fn read_manifest(source: &str) -> Result<Manifest, String> {
     if version != FORMAT {
         return Err(if version.parse::<u32>().is_ok_and(|number| number > 1) {
             format!(
-                "it is of version {version}, written by a newer lonely-chart than this one, which reads version {FORMAT}"
+                "it is of version {version}, written by a newer chart++ than this one, which reads version {FORMAT}"
             )
         } else {
-            format!("its version `{version}` is not one this lonely-chart reads")
+            format!("its version `{version}` is not one this chart++ reads")
         });
     }
     let library = match field("kind")? {

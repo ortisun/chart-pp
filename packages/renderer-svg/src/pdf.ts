@@ -9,7 +9,7 @@ import { HELVETICA, HELVETICA_BOLD } from "./core-fonts.ts";
 export interface PdfOptions {
   /** The title a reader shows in its window, such as `OSI Model: Transport`. */
   readonly title: string;
-  /** The program that made it, such as `lonely-chart 0.0.0`. */
+  /** The program that made it, such as `chart++ 0.0.0`. */
   readonly producer: string;
   /** The language of its text, `en` when not given. */
   readonly language?: string;
@@ -90,7 +90,7 @@ const WINANSI_HIGH: ReadonlyMap<number, number> = new Map([
  *
  * @example
  * const svg = exportSvg(frame, lightTheme, { title: "OSI Model", description: "" });
- * const bytes = pdfFromSvg(svg, { title: "OSI Model", producer: "lonely-chart 0.0.0" });
+ * const bytes = pdfFromSvg(svg, { title: "OSI Model", producer: "chart++ 0.0.0" });
  * // bytes starts with "%PDF-1.7"
  */
 export function pdfFromSvg(svg: SVGSVGElement, options: PdfOptions): Uint8Array {

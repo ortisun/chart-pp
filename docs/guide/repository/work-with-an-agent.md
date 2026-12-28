@@ -3,17 +3,17 @@ title: "Work with an agent"
 type: guide
 area: repository
 date: 2026-12-13
-summary: "Serve lonely-chart's tools to an agent with lonely-chart mcp, let it discover, check and propose changes inside one folder, and accept what it proposes in the studio or with lonely-chart apply."
+summary: "Serve chart++'s tools to an agent with chart-pp mcp, let it discover, check and propose changes inside one folder, and accept what it proposes in the studio or with chart-pp apply."
 ---
 
 # Work with an agent
 
 An agent, such as the assistant of your code editor, can read a repository, write its
 generated layer, check your story and propose changes to it through the tools of
-lonely-chart. `lonely-chart mcp` serves those tools over the Model Context Protocol, the
+chart++. `chart-pp mcp` serves those tools over the Model Context Protocol, the
 protocol by which an agent's client calls tools, and keeps every path inside one folder. The
 agent never changes your document: it writes a proposal, and you accept it with **Accept**
-in the studio or with `lonely-chart apply`, after reading what it changes. This page starts
+in the studio or with `chart-pp apply`, after reading what it changes. This page starts
 the server, runs a
 session on the sample payment platform from discovery to an accepted proposal, and lists
 what the server refuses. To have an agent write a story about a subject, with no repository,
@@ -44,13 +44,13 @@ when you choose it. `draft` writes a new document and never writes over a file.
 ```mermaid
 sequenceDiagram
     participant Agent as Agent's client
-    participant Server as lonely-chart mcp --root .
+    participant Server as chart-pp mcp --root .
     participant Folder as The folder of the project
     actor You
     Agent->>Server: tools/call propose (operations, summary)
     Server->>Folder: reads document.lcl, writes proposals/document-….json
     Server-->>Agent: the proposal's path and its difference
-    You->>Folder: Accept in the studio, or lonely-chart apply proposals/document-….json
+    You->>Folder: Accept in the studio, or chart-pp apply proposals/document-….json
     Folder-->>You: the summary, the difference, document.lcl written
 ```
 
@@ -73,12 +73,12 @@ that names a path may then change something else
     and the server tells the agent to treat them as data. The titles and the sentences of a
     document, which `storyboard` gives, are data in the same way.
 *   **Writes you can predict.** The tools that write files, `discover` and `build`, run the
-    commands `lonely-chart discover` and `lonely-chart build`, so they write what those
+    commands `chart-pp discover` and `chart-pp build`, so they write what those
     commands write. Each has a `dry_run`.
 
 ## Before you start
 
-You need the command `lonely-chart` on your path, a repository of TypeScript in a working
+You need the command `chart-pp` on your path, a repository of TypeScript in a working
 tree of Git, and an agent whose client speaks the Model Context Protocol over the standard
 input and output. The example uses a copy of `examples/repositories/payment-platform` as its
 own repository, with the author's document of
@@ -90,24 +90,24 @@ own repository, with the author's document of
 Give the client this command, with the folder of your project as the root:
 
 ```bash
-lonely-chart mcp --root .
+chart-pp mcp --root .
 ```
 
 The command waits for messages on its standard input. It writes one line to the standard
 error, which the client keeps in its log:
 
 ```text
-lonely-chart mcp: serving the tools over `/Users/you/payment-platform` on the standard input and output. Every path stays inside it.
+chart-pp mcp: serving the tools over `/Users/you/payment-platform` on the standard input and output. Every path stays inside it.
 ```
 
 Most clients read the servers they start from a file of JSON with the key `mcpServers`. An
-entry for lonely-chart names the command and its arguments:
+entry for chart++ names the command and its arguments:
 
 ```json
 {
   "mcpServers": {
-    "lonely-chart": {
-      "command": "lonely-chart",
+    "chart++": {
+      "command": "chart++",
       "args": ["mcp", "--root", "/Users/you/payment-platform"]
     }
   }
@@ -124,7 +124,7 @@ entry and the skills that tell an agent how to use the tools. Start Claude Code 
 folder of your project with it:
 
 ```bash
-claude --plugin-dir /Users/you/lonely-chart/apps/agent-kit
+claude --plugin-dir /Users/you/chart-pp/apps/agent-kit
 ```
 
 Its entry gives the server the folder Claude Code was started in as the root, so you write
@@ -160,7 +160,7 @@ they cross the server's standard input and output:
 
 The answer comes back twice in the result: as structured content and as the same JSON in
 text, for clients that read only text. Nothing exists yet, and nothing was written. Without
-`dry_run`, the tool runs `lonely-chart discover` and gives what it printed in `output`:
+`dry_run`, the tool runs `chart-pp discover` and gives what it printed in `output`:
 
 ```text
 Read 14 of 15 files and 620 of 620 lines of source; not read: 1 with no analyzer.
@@ -211,7 +211,7 @@ comes next:
   "diagnostics": [],
   "diff": "--- a/document.lcl\n+++ b/document.lcl\n@@ -12,7 +12,7 @@\n     entities:\n       - id: capture-payment\n         title: Capture the payment\n-        description: Takes at most the authorized amount, and only once.\n+        description: Takes the money that was held, at most the authorized amount, and only once.\n   views:\n     - id: code\n       appearances:\n",
   "document": "document.lcl",
-  "next": "The document is unchanged. Ask the person to review the difference and run `lonely-chart apply proposals/document-6c9b98a08948.json`.",
+  "next": "The document is unchanged. Ask the person to review the difference and run `chart-pp apply proposals/document-6c9b98a08948.json`.",
   "proposal": "proposals/document-6c9b98a08948.json"
 }
 ```
@@ -245,11 +245,11 @@ difference, and refuse a proposal whose document changed since it was written.
 
 ### In the studio
 
-1.  Serve the folder the agent works in, the root you gave `lonely-chart mcp`, and open the
+1.  Serve the folder the agent works in, the root you gave `chart-pp mcp`, and open the
     document in the studio:
 
     ```bash
-    lonely-chart serve .
+    chart-pp serve .
     ```
 
     The studio reads `proposals/` of the folder `serve` serves, so serve the same folder as
@@ -275,7 +275,7 @@ difference, and refuse a proposal whose document changed since it was written.
 to the file on disk; the dialog says so while an edit waits for its save. A proposal whose
 document changed since is listed with the reason and no **Accept**. One already applied is
 not listed. These pictures come from a session over a copy of the OSI story, with a proposal
-written through `lonely-chart mcp`
+written through `chart-pp mcp`
 ([the note](../../verification/2026-12-14-accept-in-the-studio.md)).
 
 ### In a terminal
@@ -283,7 +283,7 @@ written through `lonely-chart mcp`
 Read what it changes first:
 
 ```bash
-lonely-chart apply proposals/document-6c9b98a08948.json --dry-run
+chart-pp apply proposals/document-6c9b98a08948.json --dry-run
 ```
 
 ```text
@@ -301,13 +301,13 @@ The proposal says: Say what capturing a payment means for the people who pay.
      - id: code
        appearances:
 
-Nothing was written: run `lonely-chart apply proposals/document-6c9b98a08948.json` without `--dry-run` to write `document.lcl`.
+Nothing was written: run `chart-pp apply proposals/document-6c9b98a08948.json` without `--dry-run` to write `document.lcl`.
 ```
 
 Then accept it:
 
 ```bash
-lonely-chart apply proposals/document-6c9b98a08948.json
+chart-pp apply proposals/document-6c9b98a08948.json
 ```
 
 The command prints the same summary and difference, writes the document, and ends with its
@@ -347,7 +347,7 @@ of JSON-RPC.
 | `` There is no tool `explore`. `` (code `-32602`) | A tool the server does not offer | `explore` and `apply` are commands you run |
 
 `apply` refuses with status `1` a proposal whose document changed, whose operations give
-another document with this version of lonely-chart, or whose summary or operations hold text
+another document with this version of chart++, or whose summary or operations hold text
 that looks like a secret, a proposal written by some other means than `propose`. It then
 shows neither the summary nor the difference, and **Accept** in the studio refuses the same
 proposal with the same sentence:
@@ -370,7 +370,7 @@ error: `other/document-6c9b98a08948.json` is not in a folder `proposals`: `apply
 | `generated/<repository>.inventory.json` | Every file of the repository, and the coverage | `discover`, replaced by the next one |
 | `proposals/<document>-<12 hexadecimal digits>.json` | A proposal: the same proposal always has the same name | `propose`; you delete it when you are done |
 | `<name>.plan.json`, `<name>.html` beside a document | Its plan and its offline file | `build` |
-| The author's document | Your story | `lonely-chart apply` or **Accept** in the studio, only |
+| The author's document | Your story | `chart-pp apply` or **Accept** in the studio, only |
 
 ## Limits
 
@@ -414,4 +414,4 @@ error: `other/document-6c9b98a08948.json` is not in a folder `proposals`: `apply
 | 2026-12-24 | The server offers ten tools, and the kit starts it in Claude Code with the skills for a discovered story ([Write a story with an agent](../language/write-a-story-with-an-agent.md)). |
 | 2026-12-14 | A proposal that holds a secret is refused by `propose`, `apply` and **Accept** ([the note](../../verification/2026-12-14-the-traps-of-the-sample-reach-no-file.md)). |
 | 2026-12-14 | Accept a proposal in the studio. |
-| 2026-12-13 | First written, with `lonely-chart mcp` and `lonely-chart apply`. |
+| 2026-12-13 | First written, with `chart-pp mcp` and `chart-pp apply`. |

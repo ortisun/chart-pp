@@ -1,6 +1,6 @@
 // The first timeline anyone writes with the engine: a square is drawn, turns into a circle,
 // is filled, and leaves.
-import { BLUE, Circle, DOWN, ORANGE, PI, Square, Text, UP, create, fadeOut, transform, write } from "@lonely-chart/visual-runtime";
+import { BLUE, Circle, DOWN, ORANGE, PI, Square, Text, UP, create, fadeOut, transform, write } from "@chart-pp/visual-runtime";
 
 import type { GalleryEntry } from "./entry.ts";
 

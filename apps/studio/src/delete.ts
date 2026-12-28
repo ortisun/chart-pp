@@ -7,7 +7,7 @@
 // no view draws it any more. Whether the document stays whole the compiler still says: the
 // studio applies the removal with `keepValid`, so an edit that would break it is refused with
 // the compiler's own message.
-import type { Appearance, Operation, Plan, Step } from "@lonely-chart/contracts";
+import type { Appearance, Operation, Plan, Step } from "@chart-pp/contracts";
 
 import type { Unmovable } from "./move.ts";
 import { pathOfKey, titleOf } from "./selection.ts";

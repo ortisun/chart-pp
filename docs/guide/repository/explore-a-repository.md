@@ -3,13 +3,13 @@ title: "Explore a repository"
 type: guide
 area: repository
 date: 2026-12-12
-summary: "Run a repository's tests in the sandbox with lonely-chart explore to mark claims test-backed, and capture the running application's pages as observed evidence with a picture."
+summary: "Run a repository's tests in the sandbox with chart-pp explore to mark claims test-backed, and capture the running application's pages as observed evidence with a picture."
 ---
 
 # Explore a repository
 
 What discovery writes says where each claim comes from, but a claim about a test stays
-`unverified`: discovery reads the test and never runs it. `lonely-chart explore` runs the
+`unverified`: discovery reads the test and never runs it. `chart-pp explore` runs the
 repository's own tests inside the sandbox of the operating system and rewrites the layer, so
 that a record whose test passed reads `test-backed`. With `--capture` it also starts the
 application and a headless browser in the same sandbox, clicks the page's named controls,
@@ -48,16 +48,16 @@ folder, the command, the variables and what the sandbox allows, with nothing run
 layer of the sample was written at the commit `076d833`, so the same commit is given:
 
 ```bash
-lonely-chart explore examples/repositories/payment-platform \
+chart-pp explore examples/repositories/payment-platform \
   --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd \
   --out generated/payment-platform.lcl.xml --dry-run
 ```
 
 ```text
 Would run the tests of `payment-platform` at 076d833 in Seatbelt and rewrite the claims of `generated/payment-platform.lcl.xml`. Nothing was run.
-The folder is copied without `.git` into `/private/var/folders/60/bf6rmfzx6zq67nrbzb3m0p480000gn/T/lonely-chart-explore-84925-0`, removed after the run, and this runs there:
-  /usr/bin/sandbox-exec -p <the profile below> /opt/homebrew/Cellar/node/26.13.1_3/bin/node --test --test-reporter=/private/var/folders/60/bf6rmfzx6zq67nrbzb3m0p480000gn/T/lonely-chart-explore-84925-0/reporter.mjs --test-reporter-destination=/private/var/folders/60/bf6rmfzx6zq67nrbzb3m0p480000gn/T/lonely-chart-explore-84925-0/results.jsonl
-The code sees only these variables: PATH=/opt/homebrew/Cellar/node/26.13.1_3/bin:/usr/bin:/bin, HOME=/private/var/folders/60/bf6rmfzx6zq67nrbzb3m0p480000gn/T/lonely-chart-explore-84925-0/home, TMPDIR=/private/var/folders/60/bf6rmfzx6zq67nrbzb3m0p480000gn/T/lonely-chart-explore-84925-0/tmp, LANG=C.UTF-8, TZ=UTC, NO_COLOR=1.
+The folder is copied without `.git` into `/private/var/folders/60/bf6rmfzx6zq67nrbzb3m0p480000gn/T/chart-pp-explore-84925-0`, removed after the run, and this runs there:
+  /usr/bin/sandbox-exec -p <the profile below> /opt/homebrew/Cellar/node/26.13.1_3/bin/node --test --test-reporter=/private/var/folders/60/bf6rmfzx6zq67nrbzb3m0p480000gn/T/chart-pp-explore-84925-0/reporter.mjs --test-reporter-destination=/private/var/folders/60/bf6rmfzx6zq67nrbzb3m0p480000gn/T/chart-pp-explore-84925-0/results.jsonl
+The code sees only these variables: PATH=/opt/homebrew/Cellar/node/26.13.1_3/bin:/usr/bin:/bin, HOME=/private/var/folders/60/bf6rmfzx6zq67nrbzb3m0p480000gn/T/chart-pp-explore-84925-0/home, TMPDIR=/private/var/folders/60/bf6rmfzx6zq67nrbzb3m0p480000gn/T/chart-pp-explore-84925-0/tmp, LANG=C.UTF-8, TZ=UTC, NO_COLOR=1.
 What the sandbox lets it reach:
   (version 1)
   (deny default)
@@ -69,7 +69,7 @@ The profile goes on with the folders it may read and the one folder it may write
 the same place lists the arguments of bubblewrap, one to a line.
 
 The folder is named by the process and a count of its runs,
-`lonely-chart-explore-<process>-<run>`, and is always made new: a name that is already
+`chart-pp-explore-<process>-<run>`, and is always made new: a name that is already
 taken is passed over and left as it is. Two explorations at once, in one process or in two,
 never share a folder.
 
@@ -79,7 +79,7 @@ Run the same command without `--dry-run`. It says again what it runs, opened by
 `This runs` rather than `Would run`, and asks; type `y` or `yes`, then Enter:
 
 ```bash
-lonely-chart explore examples/repositories/payment-platform \
+chart-pp explore examples/repositories/payment-platform \
   --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd \
   --out generated/payment-platform.lcl.xml
 ```
@@ -157,7 +157,7 @@ of those operations cite as `observed`, the strongest class.
     capture adds. Here the home folder is written `~`; the command prints it in full:
 
     ```bash
-    lonely-chart explore examples/repositories/payment-platform \
+    chart-pp explore examples/repositories/payment-platform \
       --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd \
       --out generated/payment-platform.lcl.xml --capture --dry-run
     ```
@@ -244,7 +244,7 @@ A script and continuous integration have no terminal to answer in, so `explore` 
 run there unless you give `--yes`. Read what would run with `--dry-run` first, then:
 
 ```bash
-lonely-chart explore examples/repositories/payment-platform \
+chart-pp explore examples/repositories/payment-platform \
   --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd \
   --out generated/payment-platform.lcl.xml --yes
 ```

@@ -3,12 +3,12 @@ title: "The flows"
 type: reference
 area: reference
 date: 2026-12-13
-summary: "Every key of the flows that lonely-chart discover --flows writes: each flow from its entry point, its steps, its answers and its gaps, and how the tracer finds them."
+summary: "Every key of the flows that chart-pp discover --flows writes: each flow from its entry point, its steps, its answers and its gaps, and how the tracer finds them."
 ---
 
 # The flows
 
-`lonely-chart discover --flows <file>` writes the flows the tracer followed through the
+`chart-pp discover --flows <file>` writes the flows the tracer followed through the
 facts of a repository: the path each request takes from where it enters, the steps along
 the calls the code writes, the statuses it may answer with, and the gaps where the walk
 stopped. This page gives every key of the file and the rules of the walk. The form is
@@ -21,7 +21,7 @@ version 1, and its JSON Schema is the definition `Flows` of
 ## An example
 
 ```bash
-lonely-chart discover examples/repositories/payment-platform \
+chart-pp discover examples/repositories/payment-platform \
   --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd --flows payment-platform.flows.json
 ```
 

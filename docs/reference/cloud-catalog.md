@@ -19,7 +19,7 @@ draw them in:
 | `lonely-chart/brands` | The logos of products in all their colors, and the icon alone where a logo has one | 2,085 | [gilbarbara/logos](https://github.com/gilbarbara/logos), of 2026-12-13 |
 
 **These drawings are trademarks or product icons of their owners, and they are outside the
-project's licenses**: the code of lonely-chart is under MIT and its content under CC0 1.0, and
+project's licenses**: the code of chart++ is under MIT and its content under CC0 1.0, and
 these sets are under neither. The owner of the project chose to hold them in the repository and
 took the risk of their owners' terms
 ([decision record 46](../architecture/decisions/0046-the-icons-of-the-clouds-and-the-logos-in-color-keep-their-owners-colors.md)).
@@ -74,7 +74,7 @@ drawing as its owner draws it where it can:
     materials and documentation and reserves all other rights; Google states no terms on the
     page of its icons. Each set's `LICENSE` says what its source says.
 *   **Show a drawing as it is drawn.** Each owner asks that its icons be shown in their
-    colors, not cropped, flipped or rotated. lonely-chart never recolors them.
+    colors, not cropped, flipped or rotated. chart++ never recolors them.
 *   **Do not suggest an endorsement.** A drawing names a service or a product; a story that
     shows one does not speak for its owner.
 

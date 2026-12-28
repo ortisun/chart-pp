@@ -1,4 +1,4 @@
-//! The capture of a running application: `lonely-chart explore --capture` starts it inside
+//! The capture of a running application: `chart-pp explore --capture` starts it inside
 //! the sandbox with a headless Chromium beside it, loads its pages, and writes a record of
 //! kind `capture` with the class `observed` for what the browser saw ([decision record 48]).
 //!
@@ -29,7 +29,7 @@
 //! assert_eq!(selector("a\"] *"), None);
 //! ```
 //!
-//! [decision record 48]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md
+//! [decision record 48]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;

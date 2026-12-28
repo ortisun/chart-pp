@@ -87,7 +87,7 @@ Fixture 10, `tests/fixtures/valid/10-expressions-and-signals/document.lcl.xml`, 
 line of x² at x = 1, written as above. Check it:
 
 ```bash
-lonely-chart validate tests/fixtures/valid/10-expressions-and-signals/document.lcl.xml
+chart-pp validate tests/fixtures/valid/10-expressions-and-signals/document.lcl.xml
 ```
 
 ```text
@@ -97,7 +97,7 @@ Checked 1 file: no problems.
 Build its plan, from a copy named `secant.lcl.xml`:
 
 ```bash
-lonely-chart build secant.lcl.xml
+chart-pp build secant.lcl.xml
 ```
 
 ```text
@@ -122,7 +122,7 @@ of it, so `secant-end-x` is written:
 
 and the first number of the `at` of `end-point` is the binding
 `{"expression": "=secant-end-x - 10", "tree": {"op": "-", "args": [{"signal": "secant-end-x"}, {"number": 10}]}}`.
-The `to` of the `set` is the number `0.05`. Written in YAML with `lonely-chart convert --to
+The `to` of the `set` is the number `0.05`. Written in YAML with `chart-pp convert --to
 yaml secant.lcl.xml`, the document gives the same plan, byte for byte.
 
 ## Play it
@@ -130,7 +130,7 @@ yaml secant.lcl.xml`, the document gives the same plan, byte for byte.
 Write the offline file and open it:
 
 ```bash
-lonely-chart build --html secant.lcl.xml
+chart-pp build --html secant.lcl.xml
 ```
 
 ```text
@@ -156,7 +156,7 @@ Fixture 111 writes `=secant-end-x-10` without the spaces of a minus sign, and mi
 `unit`. Check it:
 
 ```bash
-lonely-chart validate tests/fixtures/invalid/111-expression-reads-an-unknown-name
+chart-pp validate tests/fixtures/invalid/111-expression-reads-an-unknown-name
 ```
 
 ```text

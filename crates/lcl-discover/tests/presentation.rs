@@ -394,7 +394,7 @@ fn code_remains_available_and_an_invalid_budget_is_refused() {
 fn the_showroom_overview_and_the_golden_layer_follow_discovery() {
     let mut options = Options {
         revision: Some(REVISION.to_owned()),
-        url: Some("https://github.com/ortisun/lonely-chart".to_owned()),
+        url: Some("https://github.com/ortisun/chart-pp".to_owned()),
         ..Options::default()
     };
     let source = sample("payment-platform");

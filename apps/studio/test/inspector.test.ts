@@ -3,9 +3,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { type Compiler, createCompiler } from "@lonely-chart/compiler";
-import { folderSets } from "@lonely-chart/compiler/folder";
-import type { Operation, Plan } from "@lonely-chart/contracts";
+import { type Compiler, createCompiler } from "@chart-pp/compiler";
+import { folderSets } from "@chart-pp/compiler/folder";
+import type { Operation, Plan } from "@chart-pp/contracts";
 import { beforeAll, describe, expect, inject, test } from "vitest";
 
 import { type InspectorField, fieldOperations, fieldsOf, followedPlace, followedSelection, inheritedOf, inspectedParts, itemLabel, itemOperations, shortcutsOf, startingText, wordsOf } from "../src/inspector.ts";

@@ -25,7 +25,7 @@
 //! assert!(lcl::xml::xsd().contains(r#"targetNamespace="https://github.com/ortisun/lonely-chart/lcl/1.0""#));
 //! ```
 //!
-//! [decision record 39]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md
+//! [decision record 39]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md
 
 pub(crate) mod lines;
 pub(crate) mod read;
@@ -54,7 +54,7 @@ pub const SCHEMA_FILE: &str = "lcl-1.0.xsd";
 /// published copy on the branch `main` of the repository. A document inside the repository
 /// names the committed file by a relative path instead, so an editor finds it offline.
 pub const SCHEMA_LOCATION: &str =
-    "https://raw.githubusercontent.com/ortisun/lonely-chart/main/packages/contracts/lcl-1.0.xsd";
+    "https://raw.githubusercontent.com/ortisun/chart-pp/main/packages/contracts/lcl-1.0.xsd";
 
 /// The place of the XSD that a document of XML names in its `xsi:schemaLocation`, after the
 /// namespace, when it names one.

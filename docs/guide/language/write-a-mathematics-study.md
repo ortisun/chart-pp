@@ -95,8 +95,8 @@ Four ordinary scenes can reveal the derivation by setting `step` to 1 and 2, the
 polynomial's derivative, so seeking to zero is finite and deterministic.
 
 ```sh
-lonely-chart validate examples/golden/essence-of-derivatives/document.lcl.xml
-lonely-chart build --html examples/golden/essence-of-derivatives/document.lcl.xml
+chart-pp validate examples/golden/essence-of-derivatives/document.lcl.xml
+chart-pp build --html examples/golden/essence-of-derivatives/document.lcl.xml
 ```
 
 Open the HTML file and move **Horizontal step h**. The same plan produces the same marks
@@ -104,13 +104,13 @@ when played forward, backward or sought directly.
 
 ## Plot a high power
 
-Open the study in [fixture 155](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/155-high-powers).
+Open the study in [fixture 155](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/155-high-powers).
 It uses `curve="=x + x ^ 64"` on `[-1, 1]`, with `at-x="0"` and a run from 0 to 1.
 The rise is `h + h^64`. The conditional slope is `1 + h^63` for nonzero h.
 
 ```sh
-lonely-chart validate tests/fixtures/valid/155-high-powers
-lonely-chart build --html tests/fixtures/valid/155-high-powers
+chart-pp validate tests/fixtures/valid/155-high-powers
+chart-pp build --html tests/fixtures/valid/155-high-powers
 ```
 
 Validation prints `Checked 1 file: no problems.` Open `document.html` and move

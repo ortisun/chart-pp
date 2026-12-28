@@ -3,7 +3,7 @@
 // picture it waits with, the side it opens over or beside the stage, and the keys it takes.
 import { afterEach, beforeEach, describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
+import type { Plan } from "@chart-pp/contracts";
 
 import { Player } from "../src/player.ts";
 import { EMBEDDED_STATES, embeddedTile } from "../src/showroom/embedded.ts";
