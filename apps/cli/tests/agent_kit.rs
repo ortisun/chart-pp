@@ -77,8 +77,8 @@ fn skills() -> Vec<String> {
 /// The names the server's `tools/list` gives, with the server started by `command` and
 /// `args`, as a client that read `.mcp.json` starts it.
 fn tools_of(command: &str, args: &[String]) -> Vec<String> {
-    assert_eq!(command, "lonely-chart", "the test starts the command built");
-    let mut child = Command::new(env!("CARGO_BIN_EXE_lonely-chart"))
+    assert_eq!(command, "chart-pp", "the test starts the command built");
+    let mut child = Command::new(env!("CARGO_BIN_EXE_chart-pp"))
         .args(args)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -122,7 +122,7 @@ fn tools() -> Vec<String> {
     let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("agent-kit");
     std::fs::create_dir_all(&root).expect("the folder is made");
     let manifest: Value = serde_json::from_str(&text_of(".mcp.json")).expect("JSON");
-    let server = &manifest["mcpServers"]["lonely-chart"];
+    let server = &manifest["mcpServers"]["chart-pp"];
     let args: Vec<String> = server["args"]
         .as_array()
         .expect("the arguments")
@@ -155,9 +155,9 @@ fn manifest_problems(text: &str) -> Vec<String> {
             ));
         }
     }
-    if manifest["name"] != "lonely-chart" {
+    if manifest["name"] != "chart-pp" {
         found.push(
-            "plugin.json must have the `name` `lonely-chart`: the skills are offered under it."
+            "plugin.json must have the `name` `chart-pp`: the skills are offered under it."
                 .to_owned(),
         );
     }
@@ -187,14 +187,14 @@ fn manifest_problems(text: &str) -> Vec<String> {
 
 /// What is wrong with the file that starts the server.
 fn server_problems(text: &str) -> Vec<String> {
-    let expected = json!({"mcpServers": {"lonely-chart": {
-        "command": "lonely-chart",
+    let expected = json!({"mcpServers": {"chart-pp": {
+        "command": "chart-pp",
         "args": ["mcp", "--root", "${CLAUDE_PROJECT_DIR}"],
     }}});
     match serde_json::from_str::<Value>(text) {
         Err(error) => vec![format!(".mcp.json is not JSON: {error}.")],
         Ok(manifest) if manifest != expected => vec![format!(
-            ".mcp.json must start one server, `lonely-chart mcp --root ${{CLAUDE_PROJECT_DIR}}`, so that every path stays in the folder of the person's project. It holds {manifest}."
+            ".mcp.json must start one server, `chart-pp mcp --root ${{CLAUDE_PROJECT_DIR}}`, so that every path stays in the folder of the person's project. It holds {manifest}."
         )],
         Ok(_) => Vec::new(),
     }
@@ -669,16 +669,12 @@ fn a_skill_without_a_section_a_rule_or_a_tool_the_server_offers_is_refused() {
 #[test]
 fn a_manifest_that_breaks_one_rule_is_refused_for_that_rule() {
     let good = json!({
-        "name": "lonely-chart", "version": "0.1.0", "description": "The kit.",
+        "name": "chart-pp", "version": "0.1.0", "description": "The kit.",
         "author": {"name": "A person"}, "license": "CC0-1.0",
     });
     assert_eq!(manifest_problems(&good.to_string()), Vec::<String>::new());
     for (key, value, why) in [
-        (
-            "name",
-            json!("lonely"),
-            "must have the `name` `lonely-chart`",
-        ),
+        ("name", json!("lonely"), "must have the `name` `chart-pp`"),
         ("version", json!("1.0"), "MAJOR.MINOR.PATCH"),
         ("version", Value::Null, "MAJOR.MINOR.PATCH"),
         ("description", json!(""), "needs a `description`"),
@@ -701,8 +697,8 @@ fn a_manifest_that_breaks_one_rule_is_refused_for_that_rule() {
     assert!(manifest_problems("{")[0].contains("is not JSON"));
     assert!(manifest_problems("[]")[0].contains("is not an object"));
 
-    let server = json!({"mcpServers": {"lonely-chart": {
-        "command": "lonely-chart", "args": ["mcp", "--root", "${CLAUDE_PROJECT_DIR}"]}}});
+    let server = json!({"mcpServers": {"chart-pp": {
+        "command": "chart-pp", "args": ["mcp", "--root", "${CLAUDE_PROJECT_DIR}"]}}});
     assert_eq!(server_problems(&server.to_string()), Vec::<String>::new());
     for args in [
         json!(["mcp", "--root", "."]),
@@ -710,7 +706,7 @@ fn a_manifest_that_breaks_one_rule_is_refused_for_that_rule() {
         json!(["mcp"]),
     ] {
         let mut other = server.clone();
-        other["mcpServers"]["lonely-chart"]["args"] = args;
+        other["mcpServers"]["chart-pp"]["args"] = args;
         assert!(
             server_problems(&other.to_string())[0].contains("must start one server"),
             "{other}"

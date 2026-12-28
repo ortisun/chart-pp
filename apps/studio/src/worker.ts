@@ -3,9 +3,9 @@
 // the session and its arguments; the answer carries the same identifier.
 //
 // The module carries no drawing of an asset set: the worker fetches each set's bundle from
-// `lonely-chart serve`, at `sets/<folder>.json` beside the module, the first time a document
+// `chart-pp serve`, at `sets/<folder>.json` beside the module, the first time a document
 // imports it or the drawer lists the sets, and keeps it for the session (decision record 42).
-import { type Compiler, createCompiler, setFile } from "@lonely-chart/compiler";
+import { type Compiler, createCompiler, setFile } from "@chart-pp/compiler";
 
 import { type Request, answerRequest } from "./protocol.ts";
 
@@ -32,7 +32,7 @@ async function fetchSets(names: readonly string[]): Promise<void> {
 
 const ready: Promise<Compiler> = fetch(new URL("lcl_wasm.wasm", scope.location.href))
   .then((response) => {
-    if (!response.ok) throw new Error(`The module of the compiler could not be loaded: lonely-chart serve answered ${response.status}.`);
+    if (!response.ok) throw new Error(`The module of the compiler could not be loaded: chart-pp serve answered ${response.status}.`);
     return response.arrayBuffer();
   })
   .then((bytes) => createCompiler(bytes, { sets: (name) => bundles.get(name) }));

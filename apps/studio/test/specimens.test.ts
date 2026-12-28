@@ -3,12 +3,12 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { createCompiler } from "@lonely-chart/compiler";
-import { folderSets } from "@lonely-chart/compiler/folder";
-import type { Plan } from "@lonely-chart/contracts";
+import { createCompiler } from "@chart-pp/compiler";
+import { folderSets } from "@chart-pp/compiler/folder";
+import type { Plan } from "@chart-pp/contracts";
 import { describe, expect, inject, test } from "vitest";
 
-import { PlanIndex, frameAt } from "@lonely-chart/visual-runtime";
+import { PlanIndex, frameAt } from "@chart-pp/visual-runtime";
 
 import { resizable } from "../src/resize.ts";
 import { rotatable } from "../src/rotate.ts";

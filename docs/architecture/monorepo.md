@@ -8,7 +8,7 @@ summary: "The layout of the one repository that holds the code, the asset bank, 
 
 # The monorepo
 
-Everything lonely-chart needs lives in one repository: the compiler, the runtime, the
+Everything chart++ needs lives in one repository: the compiler, the runtime, the
 applications, the image and asset bank, the smart component libraries, the gallery of
 diagrams, the themes, the templates, the examples and the golden presentations. This page
 gives the layout, says in which phase each folder first receives content, and states the
@@ -36,9 +36,9 @@ a change to the language that breaks a library fails the build the same day.
 ```text
 lonely-chart/
   apps/
-    cli/                  the `lonely-chart` binary; `serve` hosts the studio locally
+    cli/                  the `chart++` binary; `serve` hosts the studio locally
     studio/               the studio, served by `serve`: its shell today; later its home
-    agent-kit/            the skills for agents and the manifests that start `lonely-chart mcp`, a plugin of Claude Code
+    agent-kit/            the skills for agents and the manifests that start `chart-pp mcp`, a plugin of Claude Code
     api/                  the team server
     teams/                the team browser client
   crates/
@@ -221,8 +221,8 @@ its traps planted on purpose, and `lending-library`, with 40 routes over three r
 
 ## The rules
 
-1.  **Every file of content compiles.** Continuous integration runs `lonely-chart validate`
-    and `lonely-chart fmt --check` on `libraries/` and `examples/` (`make content`). A library that the current compiler rejects is a failed
+1.  **Every file of content compiles.** Continuous integration runs `chart-pp validate`
+    and `chart-pp fmt --check` on `libraries/` and `examples/` (`make content`). A library that the current compiler rejects is a failed
     build, because a library nobody compiles is wrong within a month.
 2.  **Every asset has a manifest entry with a license.** The content check, `make assets`,
     fails for a file without an entry, an entry without a file, a checksum that differs, a
@@ -259,7 +259,7 @@ its traps planted on purpose, and `lending-library`, with 40 routes over three r
 | The player inside the command line | `pnpm offline` builds the player into `apps/cli/assets/offline-player.html`, the template of the offline file, and `pnpm offline:check`, run by `make check`, fails when the committed template differs from the player ([decision record 11](decisions/0011-the-command-line-carries-the-player-as-a-generated-page.md)) |
 | The studio inside the command line | `pnpm studio` builds the studio and the compiler's module into `apps/cli/assets/studio/`, which the binary embeds, and `pnpm studio:check`, run by `make check`, fails when the committed files differ ([the shell of the studio](studio.md)) |
 | The kit for agents against the server | `make agent-kit` runs `apps/cli/tests/agent_kit.rs`, which starts the server by the line of `apps/agent-kit/.mcp.json` and fails when a skill names a tool the server does not offer or lacks one of its four rules; `make check` runs it with the other tests ([the kit](../reference/agent-tools.md#the-kit-for-agents)) |
-| The templates inside the command line | `apps/cli` compiles in the documents of `libraries/templates/`, which the tools `guide` and `draft` of `lonely-chart mcp` give an agent; a test checks that each one compiles with its number of scenes |
+| The templates inside the command line | `apps/cli` compiles in the documents of `libraries/templates/`, which the tools `guide` and `draft` of `chart-pp mcp` give an agent; a test checks that each one compiles with its number of scenes |
 | Tasks that cross both | `Makefile` at the root. `make check` runs what continuous integration runs, and `make help` lists the rest |
 | Documents | `tools/check_docs.py` ([the documentation standard](../contributing/documentation-standard.md)) |
 | Releases | `tools/release.py`, `CHANGELOG.md` and `.github/workflows/release.yml` ([the release guide](../operations/release.md)) |
@@ -292,7 +292,7 @@ too long.
 | 2026-12-24 | `apps/agent-kit/` is created, with four skills and the manifests of a plugin of Claude Code, and `make agent-kit` checks it against the server; the command line carries the templates ([the brief](../project/briefs/2026-12-23-the-owner-asks-for-mcp-for-lonely-chart-and-lonely-wiki.md)). |
 | 2026-12-13 | `examples/repositories/lending-library` joins the payment platform ([design 29](designs/29-presentations-of-the-flows.md), Build step 4). |
 | 2026-12-13 | The language fixtures are in XML, and `tools/check_fixtures.py` checks the location of the XSD in every file of XML under `tests/` and `examples/`. |
-| 2026-12-13 | `apps/mcp-server/` becomes `apps/agent-kit/`: the server is the command `lonely-chart mcp`, and the folder holds the skills and the manifests ([design 29](designs/29-presentations-of-the-flows.md), Decision 7). |
+| 2026-12-13 | `apps/mcp-server/` becomes `apps/agent-kit/`: the server is the command `chart-pp mcp`, and the folder holds the skills and the manifests ([design 29](designs/29-presentations-of-the-flows.md), Decision 7). |
 | 2026-12-13 | The manifest of a set is `manifest.xml`, with its own XSD ([decision record 45](decisions/0045-the-manifest-of-an-asset-set-is-xml-checked-by-an-xsd-of-its-own.md)). |
 | 2026-12-13 | The sets `aws/`, `azure/`, `gcp/` and `brands/`, which keep their owners' colors ([decision record 46](decisions/0046-the-icons-of-the-clouds-and-the-logos-in-color-keep-their-owners-colors.md)). |
 | 2026-12-12 | The set `logos/`, the one folder outside the project's licenses ([decision record 44](decisions/0044-the-logos-of-products-are-held-as-trademarks-outside-the-projects-licenses.md)). |

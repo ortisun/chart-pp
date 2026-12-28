@@ -3,12 +3,12 @@ title: "Commands"
 type: reference
 area: reference
 date: 2026-12-11
-summary: "Every command of the lonely-chart command line, with its arguments, its output and its exit status."
+summary: "Every command of the chart++ command line, with its arguments, its output and its exit status."
 ---
 
 # Commands
 
-This page lists every command of `lonely-chart`, the command line of the product, with its
+This page lists every command of `chart-pp`, the command line of the product, with its
 arguments, what it prints and its exit status. It is complete: a command that is not on
 this page is not built. The commands are in the order a person uses them;
 [Check a document](../guide/language/check-a-document.md) explains `validate` with a worked
@@ -33,9 +33,9 @@ by a value.
 | Option | What it does |
 |---|---|
 | `--help`, `-h` | Prints the help of the command line or of one command, and ends with the status 0 |
-| `--version`, `-V` | Prints `lonely-chart` and the version, such as `lonely-chart 0.0.0`, and ends with the status 0 |
+| `--version`, `-V` | Prints `chart-pp` and the version, such as `chart-pp 0.0.0`, and ends with the status 0 |
 
-Run without a command, `lonely-chart` prints its help to the standard error and ends with
+Run without a command, `chart-pp` prints its help to the standard error and ends with
 the status 2.
 
 ## Documents
@@ -46,7 +46,7 @@ Checks documents of LCL, in XML or in YAML, and prints each diagnostic where it 
 
 | | |
 |---|---|
-| **Syntax** | `lonely-chart validate <path>` |
+| **Syntax** | `chart-pp validate <path>` |
 | **Arguments** | `<path>`: a document, `.lcl.xml` in XML or `.lcl` in YAML, a folder, or a bundle `.lcpkg`. A folder is searched for documents of both spellings at every depth, skipping folders whose name starts with a dot. The extension decides the spelling of a file; a file named otherwise is read in the spelling its first character gives, XML when it is `<`. Under a folder, a symbolic link or a special file named as a document is skipped with a line on the standard error; named as the path, a symbolic link is followed. A bundle is checked whole, then its document is compiled against the files it holds. A file at `libraries/<owner>/<name>/library.lcl`, and the bundle of a library, are also checked as a library, with `LCL-R044` for what a library may not hold. A document that names generated layers is checked composed with them, read from `generated/<repository>.lcl` of its folder; a file in a folder named `generated` is also checked alone |
 | **Output** | Each refusal of a bundle, each diagnostic, then the line `Checked <n> files: ...`, to the standard output. A problem with the path, to the standard error |
 | **Exit status** | `0` when no document or bundle has an error; `1` when one has; `2` when the path does not exist, holds no document or cannot be read |
@@ -74,7 +74,7 @@ document reports at most 100 diagnostics, then `LCL-P017`, which says how many m
 ([the reference of diagnostics](diagnostics.md)). Run from the root of the repository on the folder of a fixture whose story teaches badly, which the didactic pass reports with warnings and infos:
 
 ```bash
-lonely-chart validate tests/fixtures/valid/80-objectives-and-new-things
+chart-pp validate tests/fixtures/valid/80-objectives-and-new-things
 ```
 
 ```text
@@ -114,12 +114,12 @@ their comments.
 
 | | |
 |---|---|
-| **Syntax** | `lonely-chart fmt [--check] <path>` |
+| **Syntax** | `chart-pp fmt [--check] <path>` |
 | **Arguments** | `<path>`: a document, `.lcl.xml` or `.lcl`, or a folder, searched as `validate` searches it. A document of XML is written in the canonical XML of [the mapping](xml.md#the-mapping), a document of YAML in the canonical form of design 4. A bundle is answered with the advice to unpack it, and the status 2 |
 | **Options** | `--check`: write nothing, list the documents that are not in the canonical form |
 | **Output** | `Formatted <file>.` for each file changed, or with `--check` `<file> is not in the canonical form.`, then the line `Checked <n> files: ...`, to the standard output. A document the parser refuses, and a problem with the path, to the standard error |
 | **Exit status** | `0` when every document is formatted, or with `--check` already canonical; `1` when the parser refuses a document, or with `--check` when one is not canonical; `2` when the path does not exist, holds no document or cannot be read or written |
-| **Files** | Reads each document as `validate` does, and rewrites each one that is not in the canonical form, unless `--check` is given. The new text is written to a file beside it, named `.lonely-chart-<random>.tmp`, then renamed over the document in one step: a reader never sees half a document, the document keeps its permissions, and another name of the same file (a hard link) keeps the old text. A document the parser refuses, or larger than the limit, is left as it is |
+| **Files** | Reads each document as `validate` does, and rewrites each one that is not in the canonical form, unless `--check` is given. The new text is written to a file beside it, named `.chart-pp-<random>.tmp`, then renamed over the document in one step: a reader never sees half a document, the document keeps its permissions, and another name of the same file (a hard link) keeps the old text. A document the parser refuses, or larger than the limit, is left as it is |
 | **Since** | 2026-12-11, [design 4](../architecture/designs/04-the-canonical-form.md) |
 
 The rules of the canonical form are in
@@ -128,7 +128,7 @@ The rules of the canonical form are in
 on a story written with four spaces and quotes it does not need:
 
 ```bash
-lonely-chart fmt --check payment
+chart-pp fmt --check payment
 ```
 
 ```text
@@ -140,7 +140,7 @@ The status is 1, and the file is unchanged. A document with an error of the pars
 reported and counted:
 
 ```text
-`17-tab-indentation/document.lcl` is not formatted: the parser reports 2 errors. Run `lonely-chart validate` on it to see them.
+`17-tab-indentation/document.lcl` is not formatted: the parser reports 2 errors. Run `chart-pp validate` on it to see them.
 Checked 1 file: 1 refused by the parser.
 ```
 
@@ -150,7 +150,7 @@ Writes a document in the other spelling of LCL, XML or YAML, beside it, with its
 
 | | |
 |---|---|
-| **Syntax** | `lonely-chart convert --to <xml\|yaml> [--stdout] <file>` |
+| **Syntax** | `chart-pp convert --to <xml\|yaml> [--stdout] <file>` |
 | **Arguments** | `<file>`: one document, `.lcl.xml` or `.lcl`. Its spelling is the one its extension gives, or for a file named otherwise the one its first character gives |
 | **Options** | `--to xml`: write XML in the namespace of LCL, checked by its XSD, the primary spelling. `--to yaml`: write the subset of YAML. `--stdout`: print the document instead of writing a file |
 | **Output** | `Wrote <new file>, the document in <spelling>. <file> is left as it is.`, or with `--stdout` the document, to the standard output. A document that cannot be converted: its errors, as `validate` prints them, and `<file> is not converted: <n> errors.`, to the standard output. A problem with a file, to the standard error |
@@ -162,12 +162,12 @@ The command compiles the document and its conversion, with the files of the docu
 folder, and writes nothing unless both give the same diagnostics and, without an error, the
 same plan. The conversion is in the canonical form of its spelling, with every comment and
 blank line beside what it describes. Written in XML, a document of YAML names the XSD at
-`https://raw.githubusercontent.com/ortisun/lonely-chart/main/packages/contracts/lcl-1.0.xsd`;
+`https://raw.githubusercontent.com/ortisun/chart-pp/main/packages/contracts/lcl-1.0.xsd`;
 a document of XML converted to YAML and back keeps the place of the XSD it named only if it is
 that one. Run on the story of [Write a document in XML](../guide/language/write-a-document-in-xml.md):
 
 ```bash
-lonely-chart convert --to yaml stories/a-letter.lcl.xml
+chart-pp convert --to yaml stories/a-letter.lcl.xml
 ```
 
 ```text
@@ -187,7 +187,7 @@ with `--html` the offline file of each, a page that plays the story with no netw
 
 | | |
 |---|---|
-| **Syntax** | `lonely-chart build [--html [--play-only]] [--package] <path>` |
+| **Syntax** | `chart-pp build [--html [--play-only]] [--package] <path>` |
 | **Arguments** | `<path>`: a document, `.lcl.xml` or `.lcl`, a folder, searched as `validate` searches it, or a bundle `.lcpkg`, checked as `validate` checks it |
 | **Options** | `--html`: also write `<name>.html` beside the plan, the offline file: one HTML page that holds the player and the plan, and plays in a browser with no server and no network, with the picture of each capture the document and its layers cite as a `data:` address (a PNG of at most 6 MiB, read without following a link, or left out); it also holds the text of the document, comments included, the texts it reads and the compiler, so that it can be edited and saved as a new copy ([decision record 37](../architecture/decisions/0037-an-offline-file-carries-its-source-and-the-compiler.md)), and the pictures its hooks show, each without its metadata ([design 30](../architecture/designs/30-drawings-with-hooks.md), decision 18). `--play-only`, with `--html` only: write the offline file without the text and the compiler, for an audience; without `--html` it is refused with the status 2. `--package`: also write `<name>.lcpkg` beside the plan, the bundle of the document, the files its views name, the pictures its captures and hooks name (PNG, JPEG or WebP for a hook, cleaned of metadata), the libraries of the author's own it imports and the generated layers it reads; for a file at `libraries/<owner>/<name>/library.lcl`, wherever the command runs, the bundle of that library, and no plan, since a library holds no story ([decision record 31](../architecture/decisions/0031-a-library-of-the-authors-own-lives-in-the-storys-folder.md)). Refused with the status 2 when `<path>` is a bundle, and the bundle of a library, which holds no story, is refused with the status 2 without `--package` too |
 | **Output** | Each refusal and diagnostic as `validate` prints it, `Wrote <file>.` for each plan, offline file and bundle written, after an editable offline file the line ``Each offline file carries the text of its document, comments included, to edit it. Write one without it for an audience with `--play-only`.``, then the line `Checked <n> files: ... Built <n> plans.`, or with `--package` `Built <n> plans and <n> bundles.`, to the standard output. A problem with the path or with a file to write, to the standard error |
@@ -201,7 +201,7 @@ key. A warning or an information does not stop the plan. The same document alway
 same bytes. Run from the root of the repository:
 
 ```bash
-lonely-chart build examples
+chart-pp build examples
 ```
 
 ```text
@@ -227,7 +227,7 @@ A document with an error is reported and gets no plan; the line ends with
 With `--html`, each plan is followed by its offline file:
 
 ```bash
-lonely-chart build --html examples/golden/osi-model
+chart-pp build --html examples/golden/osi-model
 ```
 
 ```text
@@ -237,7 +237,7 @@ Each offline file carries the text of its document, comments included, to edit i
 Checked 1 file: no problems. Built 1 plan.
 ```
 
-The offline file is the player of this version of lonely-chart with the plan inside it: the
+The offline file is the player of this version of chart++ with the plan inside it: the
 title of the document, escaped as HTML, in its `<title>`, and the plan, with every `<` written
 as `\u003c`, in a `<script type="application/json">` element. The text of the document and
 the texts it reads sit in a second such element, and the compiler, in base64, in a
@@ -251,7 +251,7 @@ With `--package`, each plan is followed by its bundle. Run on a copy of fixture 
 folder `payment-flow`:
 
 ```bash
-lonely-chart build --package payment-flow/document.lcl
+chart-pp build --package payment-flow/document.lcl
 ```
 
 ```text
@@ -276,7 +276,7 @@ Checks a bundle whole, then writes its document and the files it holds into a ne
 
 | | |
 |---|---|
-| **Syntax** | `lonely-chart unpack <bundle> <folder>` |
+| **Syntax** | `chart-pp unpack <bundle> <folder>` |
 | **Arguments** | `<bundle>`: a bundle, `.lcpkg`. `<folder>`: for a story's bundle, the folder to make; it must not exist, and its parent must. For a library's bundle, the folder of the story that imports it, which must exist |
 | **Output** | Each refusal or warning of the bundle, then `Checked 1 bundle: no problems. Unpacked <n> files into <folder>.`, for a library `Checked 1 bundle: no problems. Unpacked the library <name> into <file>. Import it with library: <name>.`, or `Checked 1 bundle: <counts>. Unpacked nothing.`, to the standard output. A folder that exists or cannot be made, and a problem with the bundle file, to the standard error |
 | **Exit status** | `0` when the files are written; `1` when the bundle has an error, or the library of a library's bundle has one (`LCL-R044`), and nothing is written; `2` when the bundle cannot be read, the folder exists or cannot be made, a file cannot be written, or, for a library, the story's folder is missing or already holds the library |
@@ -286,7 +286,7 @@ Checks a bundle whole, then writes its document and the files it holds into a ne
 On another machine, with the bundle written above copied as `payment-flow.lcpkg`:
 
 ```bash
-lonely-chart unpack payment-flow.lcpkg payment-flow
+chart-pp unpack payment-flow.lcpkg payment-flow
 ```
 
 ```text
@@ -301,7 +301,7 @@ The bundle of a library, into the folder `second` of a story that imports it
 ([Make and share a library of your own](../guide/libraries/make-and-share-a-library.md)):
 
 ```bash
-lonely-chart unpack first/libraries/acme/billing/library.lcpkg second
+chart-pp unpack first/libraries/acme/billing/library.lcpkg second
 ```
 
 ```text
@@ -316,7 +316,7 @@ Create a story that reads its own generated layer. The repository's code never r
 
 | Field | Value |
 |---|---|
-| **Syntax** | `lonely-chart init <folder> --out <new-folder> [--id <identifier>] [--revision <hash>] [--url <address>] [--scope <path>] [--pattern flows\|code] [--form overview\|walkthrough] [--slides <count>]` |
+| **Syntax** | `chart-pp init <folder> --out <new-folder> [--id <identifier>] [--revision <hash>] [--url <address>] [--scope <path>] [--pattern flows\|code] [--form overview\|walkthrough] [--slides <count>]` |
 | **Arguments** | The repository and the options of [discover](#discover). Give a new folder for `--out`. Its last component cannot be `generated`, which holds layers. |
 | **Output** | Coverage, the files written, the document to edit and the layer to regenerate. |
 | **Exit status** | `0` on success. Discovery refusals have the same status as `discover`. An existing destination or a write failure gives `2`. |
@@ -325,7 +325,7 @@ Create a story that reads its own generated layer. The repository's code never r
 | 2026-12-26 |
 
 ```bash
-lonely-chart init examples/repositories/payment-platform --out target/payments --form overview
+chart-pp init examples/repositories/payment-platform --out target/payments --form overview
 ```
 
 The last line names the two documents.
@@ -343,17 +343,17 @@ Sweeps every file of a repository, reads its TypeScript and [Python](../guide/re
 
 | | |
 |---|---|
-| **Syntax** | `lonely-chart discover <folder> [--out <file>] [--id <identifier>] [--revision <hash>] [--url <address>] [--scope <folder>] [--facts <file>] [--flows <file>] [--pattern <name>] [--form <name>] [--slides <count>] [--regenerate]` |
+| **Syntax** | `chart-pp discover <folder> [--out <file>] [--id <identifier>] [--revision <hash>] [--url <address>] [--scope <folder>] [--facts <file>] [--flows <file>] [--pattern <name>] [--form <name>] [--slides <count>] [--regenerate]` |
 | **Arguments** | `<folder>`: the folder of the repository, or a folder inside one. `--out`: the file to write, by default `<repository>.lcl.xml` in the current folder; its folder is made when missing, such as `generated` for a generated layer. The document is written in XML, and in YAML when `--out` ends in `.lcl` ([decision record 43](../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)). `--id`: the identifier of the repository, by default made from the folder's name, or with `--regenerate` taken from the layer replaced. `--revision`: the full hash of the commit the files are at, by default read from `.git/HEAD` without running `git`. `--url`: the `https` address of the repository's home page. `--scope`: a folder of the repository, from its top with `/`, that limits the files read; the others are counted in the inventory as `outside-scope`. `--pattern` selects `flows` (default with an operation and a module map) or `code` (the fallback). For flows, `--form overview` gives up to eight slides and `--form walkthrough` defaults to twenty. `--slides` sets the main path budget, 4 to 8 or 4 to 100 respectively. Detours do not count. Repeat the options on regeneration ([Present the flows](../guide/repository/present-the-flows.md)). `--facts`: also write the facts the analyzers read to this file, as JSON, replacing it, making its folder when missing ([the facts](facts.md)). `--flows`: also write the flows the tracer followed from each entry point through the facts, as JSON, replacing the file, making its folder when missing ([the flows](flows.md)). `--regenerate`: replace the generated layer `--out` names, which must be a file discovery wrote, in the spelling its name gives: a record keeps its identifier while it points at the same symbol, operation or test, an entity while its first record does, a relation while it joins the same entities, and no old identifier is given to anything new; an entity or a relation that the author's documents name, the `.lcl.xml` and `.lcl` files beside the folder `generated` that name the repository, is kept while its code is gone, and a record they name or that such an entity cites is kept with `revision` and `stale` set to the revision where it last held ([decision record 34](../architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md)) |
 | **Output** | The coverage, `Read <n> of <n> files and <n> of <n> lines of source; not read: <n> <reason>, ...`, a note naming the files whose content differs from what Git tracks, a note for each file read in part, then `Read <n> files of <repository> at <short hash>. Wrote <file>: <n> entities, <n> relations and <n> records of evidence, each unverified or documented until a person or a test checks it.`, with the number of tests left out, to the standard output. A refusal for a secret or a limit to the standard output; a refusal of the input to the standard error. With `--regenerate`, `Rewrote` in place of `Wrote`, then what was kept, a note for each likely rename and each generated value that changed under an override, a warning for each override that names an object the new layer lacks, and the number of identifiers dropped; then `Wrote <n> files of Mermaid the views draw to <folder>.` when the recipes drew one, `Wrote the inventory of every file to <file>.`, with `--facts`, `Wrote the facts the analyzers read to <file>.`, and with `--flows`, last, `Wrote the flows the tracer followed to <file>.` |
 | **Exit status** | `0` when the document is written; `1` when a text looks like a secret, a file takes longer than 2 seconds to parse, no file an analyzer reads gave an entity, or the document would have a problem, and nothing is written; `2` when the folder cannot be read, an option is not of its form, no revision is known, or the file exists or cannot be written; with `--regenerate`, `2` also when `--out` is missing or is not a layer that discovery wrote, or `--id` names another repository than the layer's |
 | **Files** | Sweeps the files `.git/index` tracks under the folder, or, outside a working tree of Git or with an index it does not read (SHA-256, sparse), every file under it, counting and not entering `.git`, `node_modules`, `dist`, `build`, `coverage`, `out`, `target`, `__pycache__` and `.venv`; never through a link; the first 8,000 bytes of each file, and the whole of a file of text at most 1 MiB, up to 64 MiB in all, 100,000 files and 32 folders deep, past which files are counted as `budget`. Reads with an analyzer the files ending in `.ts`, `.mts` and `.cts`, not `.d.ts`, `openapi.json` and `swagger.json`, `package.json`, `Cargo.toml`, `pyproject.toml` and `go.mod`, and `.md`, up to 50,000,000 nodes of syntax trees, past which files are `budget` ([the analyzers](facts.md#the-analyzers)). Reads `.git/HEAD`, the references, `packed-refs`, `index` and `config` above the folder, and `.gitattributes` at the folder. Writes the document, never over a file that exists, making its folder when missing, the Mermaid files of the views its recipes draw as `generated/<repository>/<view>.mmd` in the story's folder (the document's folder, or the folder above `generated` for a generated layer), replacing those an earlier discovery wrote, and `<repository>.inventory.json` beside it ([the inventory](inventory.md)), the files `--facts` and `--flows` name, and nothing into the repository. With `--regenerate`, reads the layer and the author's documents beside its folder `generated`, regular files of at most 8 MiB, and writes the new layer beside the old one, then renames it over it in one step |
 | **Since** | 2026-12-12, [decision record 33](../architecture/decisions/0033-discovery-reads-typescript-with-tree-sitter-in-a-crate-of-its-own.md) |
 
-The sample repository of lonely-chart, at the commit it was added at:
+The sample repository of chart++, at the commit it was added at:
 
 ```bash
-lonely-chart discover examples/repositories/payment-platform --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd
+chart-pp discover examples/repositories/payment-platform --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd
 ```
 
 ```text
@@ -380,11 +380,11 @@ Runs a repository's own tests inside the sandbox of the operating system, and ma
 
 | | |
 |---|---|
-| **Syntax** | `lonely-chart explore <folder> --out <layer> [--revision <hash>] [--dry-run \| --yes] [--capture [--browser <program>] [--page <path>]...]` |
+| **Syntax** | `chart-pp explore <folder> --out <layer> [--revision <hash>] [--dry-run \| --yes] [--capture [--browser <program>] [--page <path>]...]` |
 | **Arguments** | `<folder>`: the folder of the repository, or a folder inside one, whose `package.json` has `scripts.test` written `node --test`, followed only by paths of its own files. `--out`: the generated layer whose claims are rewritten, `generated/<repository>.lcl.xml` or `.lcl`, in its own spelling, read at the commit the folder is at. `--revision`: the full hash of the commit the files are at, by default read from `.git/HEAD` without running `git`. `--dry-run`: say what would run and run nothing. `--yes`: run without the question, for a script or continuous integration; it cannot be given with `--dry-run`. `--capture`: after the tests, start the application with `scripts.start`, which must be `node <file>` of the repository's own, beside the browser, and capture its pages. `--browser`: the program of the headless shell of Chrome for Testing, 120 or newer; by default the file `LONELY_CHART_BROWSER` names, else the newest that Puppeteer or Playwright installed in their caches. `--page`: a page to load, as a path from `/` with no query, `?`, `#` or `..`, once for each page; by default `/`. `--browser` and `--page` need `--capture` |
 | **Output** | Without `--yes` or `--dry-run`, first what a run does, as the dry run says it but opened by `This runs the tests of <repository> at <short hash> in <sandbox> and rewrites the claims of <layer>.`, then the question `Run the code of <repository> at <short hash> in <sandbox>? [y/N] ` on the standard error; only `y` or `yes`, in any case, runs it, and any other answer, an empty line or the end of the input prints `Nothing was run, and <layer> is unchanged.` Then `Ran the tests of <repository> at <short hash> in <sandbox>, with no network and nothing outside a copy of the folder: <n> passed and <n> failed.`, then `Raised <n> records of evidence to test-backed, each by a test that passed. Rewrote <layer>.`, or that the layer is unchanged; a note for each record that stays `unverified`, naming its test and whether it failed, was skipped or did not run; a warning for each record that was `test-backed` and is `unverified` again; and the number of tests that no record cites, to the standard output. With `--capture`, after the line of the tests: `Captured <pages> of <repository> at <short hash> with <browser and version> in <sandbox>, reaching only the application: <n> elements seen sending <n> operations.`, then `Raised <n> records to test-backed. Wrote <n> records of kind capture, observed, and <pictures>.` (or `Found the same ... again.` when the layer is unchanged), a `note:` for each element left out and why, the number of requests that matched no operation and of requests to another address that the browser refused, and the advice to look at each picture before sharing the story. With `--dry-run`, opened by `Would run the tests of ...` and `Nothing was run.`, the folder a run would make, the command, the variables the code sees, and the profile of Seatbelt or the arguments of bubblewrap, then with `--capture` how the application and the browser start, what the sandbox lets them reach, the pages and where the pictures would go. A refusal to the standard error |
 | **Exit status** | `0` when the tests ran and the layer says what they did, whatever they did, or after `--dry-run`; `1` when the answer to the question was not yes, or the probe of the sandbox reached what it must not, or the tests gave no result or ran past five minutes, and nothing is written; `2` when the standard input is not a terminal and neither `--yes` nor `--dry-run` is given, `--dry-run` and `--yes` are both given, `--out` is missing or is not a layer that discovery wrote, the layer was read at another commit, `package.json` runs its tests otherwise, Node.js or the sandbox is missing, or the sandbox cannot start; with `--capture`, also when no browser is found or it is not the headless shell, `scripts.start` is not `node <file>`, a `--page` is not a path, or the application or the browser does not start |
-| **Files** | Copies the folder, without `.git` and links, at most 50,000 files, 1 GiB and 64 folders deep, into a new folder of the system's temporary folder, `lonely-chart-explore-<process>-<run>`, made new or not at all and removed after the run, so that two runs at once never share it. Runs `node --test` there under Seatbelt on macOS or bubblewrap on Linux: the code reads the system's folders, Node.js and the copy, writes only the copy, reaches no address but `localhost` (on Linux, the sandbox's own), and sees only `PATH`, `HOME`, `TMPDIR`, `LANG`, `TZ` and `NO_COLOR`. A probe checks the sandbox first. Writes the layer beside the old one, then renames it over it in one step, only when a claim changed. With `--capture`, makes a second copy and runs `node <file>` with `PORT` set to a free port of `localhost`, and the browser with the Chrome DevTools Protocol on a pipe, in the same sandbox, which on macOS lets them reach only that port and the service `org.chromium.Chromium.MachPortRendezvousServer`, and reads the browser's folder (on Linux bound at `/opt/lonely-chart/browser`). Writes the picture of each page that a record names, named by its path as an identifier (`checkout.png` for `/checkout`, `root.png` for `/`), into `generated/captures/` of the story's folder, the parent of `generated/`, and removes the pictures of that folder no record names |
+| **Files** | Copies the folder, without `.git` and links, at most 50,000 files, 1 GiB and 64 folders deep, into a new folder of the system's temporary folder, `chart-pp-explore-<process>-<run>`, made new or not at all and removed after the run, so that two runs at once never share it. Runs `node --test` there under Seatbelt on macOS or bubblewrap on Linux: the code reads the system's folders, Node.js and the copy, writes only the copy, reaches no address but `localhost` (on Linux, the sandbox's own), and sees only `PATH`, `HOME`, `TMPDIR`, `LANG`, `TZ` and `NO_COLOR`. A probe checks the sandbox first. Writes the layer beside the old one, then renames it over it in one step, only when a claim changed. With `--capture`, makes a second copy and runs `node <file>` with `PORT` set to a free port of `localhost`, and the browser with the Chrome DevTools Protocol on a pipe, in the same sandbox, which on macOS lets them reach only that port and the service `org.chromium.Chromium.MachPortRendezvousServer`, and reads the browser's folder (on Linux bound at `/opt/lonely-chart/browser`). Writes the picture of each page that a record names, named by its path as an identifier (`checkout.png` for `/checkout`, `root.png` for `/`), into `generated/captures/` of the story's folder, the parent of `generated/`, and removes the pictures of that folder no record names |
 | **Since** | 2026-12-12, [decision record 36](../architecture/decisions/0036-a-repositorys-code-runs-only-inside-the-sandbox-of-the-operating-system.md); `--capture`, `--browser` and `--page` since 2026-12-13, [decision record 48](../architecture/decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md); the question and `--yes` since 2026-12-14 |
 
 The sample repository, with the layer that `discover --out generated/payment-platform.lcl.xml`
@@ -392,12 +392,12 @@ wrote at the same commit. In a terminal, the command says what it runs, the prof
 sandbox left out here, and asks:
 
 ```bash
-lonely-chart explore examples/repositories/payment-platform --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd --out generated/payment-platform.lcl.xml
+chart-pp explore examples/repositories/payment-platform --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd --out generated/payment-platform.lcl.xml
 ```
 
 ```text
 This runs the tests of `payment-platform` at 076d833 in Seatbelt and rewrites the claims of `generated/payment-platform.lcl.xml`.
-The folder is copied without `.git` into `/private/var/folders/…/T/lonely-chart-explore-41144-0`, removed after the run, and this runs there:
+The folder is copied without `.git` into `/private/var/folders/…/T/chart-pp-explore-41144-0`, removed after the run, and this runs there:
   /usr/bin/sandbox-exec -p <the profile below> /opt/homebrew/Cellar/node/26.13.1_3/bin/node --test …
 The code sees only these variables: PATH=…, HOME=…, TMPDIR=…, LANG=C.UTF-8, TZ=UTC, NO_COLOR=1.
 What the sandbox lets it reach:
@@ -436,21 +436,21 @@ record a capture writes, and what the sandbox refuses.
 
 ### `mcp`
 
-Serves the tools of lonely-chart to an agent over the Model Context Protocol, on the standard input and output, with every path kept inside one folder.
+Serves the tools of chart++ to an agent over the Model Context Protocol, on the standard input and output, with every path kept inside one folder.
 
 | | |
 |---|---|
-| **Syntax** | `lonely-chart mcp --root <folder>` |
+| **Syntax** | `chart-pp mcp --root <folder>` |
 | **Arguments** | `--root`: the folder of the project. Every path a tool takes is resolved inside it, links followed, and one that leads out is refused |
-| **Output** | One answer of JSON-RPC 2.0 a line to the standard output, for each request read from the standard input. To the standard error, when it starts, `lonely-chart mcp: serving the tools over <root> on the standard input and output. Every path stays inside it.` The methods, the ten tools `sweep`, `discover`, `flows`, `facts`, `validate`, `propose`, `build`, `guide`, `storyboard` and `draft`, their arguments and their answers are in [the tools for agents](agent-tools.md) |
+| **Output** | One answer of JSON-RPC 2.0 a line to the standard output, for each request read from the standard input. To the standard error, when it starts, `chart-pp mcp: serving the tools over <root> on the standard input and output. Every path stays inside it.` The methods, the ten tools `sweep`, `discover`, `flows`, `facts`, `validate`, `propose`, `build`, `guide`, `storyboard` and `draft`, their arguments and their answers are in [the tools for agents](agent-tools.md) |
 | **Exit status** | `0` when the standard input ends or the client stops reading; `1` when the standard input cannot be read; `2` when the root cannot be read or is not a folder |
-| **Files** | Reads under the root what its tools read. `discover` writes the generated layer and its inventory, by running `lonely-chart discover` from the root; `build` writes a plan and an offline file beside a document, by running `lonely-chart build --html`; `propose` writes `proposals/<document>-<12 hexadecimal digits>.json`; `draft` writes a new document, `<name>.lcl.xml` or `<name>.lcl`, and never writes over a file. No tool changes a document that exists, and none runs the repository's code. Every string of an answer is scanned for secrets first |
+| **Files** | Reads under the root what its tools read. `discover` writes the generated layer and its inventory, by running `chart-pp discover` from the root; `build` writes a plan and an offline file beside a document, by running `chart-pp build --html`; `propose` writes `proposals/<document>-<12 hexadecimal digits>.json`; `draft` writes a new document, `<name>.lcl.xml` or `<name>.lcl`, and never writes over a file. No tool changes a document that exists, and none runs the repository's code. Every string of an answer is scanned for secrets first |
 | **Since** | 2026-12-13, [design 29](../architecture/designs/29-presentations-of-the-flows.md), Decision 7, and [decision record 49](../architecture/decisions/0049-an-agent-proposes-a-change-as-a-file-that-only-a-person-applies.md); `guide`, `storyboard` and `draft` since 2026-12-24 ([decision record 50](../architecture/decisions/0050-an-agent-starts-a-story-as-a-new-file-and-changes-one-only-by-a-proposal.md), proposed) |
 
 A client starts it and sends one message a line:
 
 ```bash
-lonely-chart mcp --root .
+chart-pp mcp --root .
 ```
 
 ```text
@@ -459,7 +459,7 @@ lonely-chart mcp --root .
 
 It answers on one line, shown here in parts: `"protocolVersion": "2025-11-25"`,
 `"capabilities": {"tools": {"listChanged": false}}`, and `"serverInfo": {"name":
-"lonely-chart", "title": "lonely-chart", "version": "0.0.0"}`, with its instructions for the
+"chart++", "title": "chart++", "version": "0.0.0"}`, with its instructions for the
 agent.
 
 ### `apply`
@@ -468,17 +468,17 @@ Accepts a proposal that an agent wrote with the tool `propose`: shows what it ch
 
 | | |
 |---|---|
-| **Syntax** | `lonely-chart apply <proposal> [--dry-run]` |
+| **Syntax** | `chart-pp apply <proposal> [--dry-run]` |
 | **Arguments** | `<proposal>`: a proposal, `proposals/<name>.json`, in the folder `proposals` of the folder that holds its document ([the form of a proposal](agent-tools.md#the-form-of-a-proposal)). `--dry-run`: show the proposal and write nothing |
-| **Output** | `The proposal says: <summary>`, then the difference in the unified form of `diff -u`, with every control character but the new line and the tab written as its escape, such as `\u{1b}`, to the standard output. Then, with `--dry-run`, `Nothing was written: run lonely-chart apply <proposal> without --dry-run to write <document>.`; without it, `Applied the proposal to <document>. <counts>`, the counts of the document's diagnostics after the change, as `validate` gives them. A refusal to the standard error |
-| **Exit status** | `0` when the proposal is shown or written; `1` when its document changed since it was written, its operations no longer apply, they give another document than its `result` with this version of lonely-chart, or its summary or an operation holds text that looks like a secret, by the scan of discovery, and nothing is written or shown; `2` when the proposal cannot be read, has more than 16 MiB, is not a proposal of version 1, is not in a folder `proposals`, or names a document that cannot be read or that leads out of the folder |
+| **Output** | `The proposal says: <summary>`, then the difference in the unified form of `diff -u`, with every control character but the new line and the tab written as its escape, such as `\u{1b}`, to the standard output. Then, with `--dry-run`, `Nothing was written: run chart-pp apply <proposal> without --dry-run to write <document>.`; without it, `Applied the proposal to <document>. <counts>`, the counts of the document's diagnostics after the change, as `validate` gives them. A refusal to the standard error |
+| **Exit status** | `0` when the proposal is shown or written; `1` when its document changed since it was written, its operations no longer apply, they give another document than its `result` with this version of chart++, or its summary or an operation holds text that looks like a secret, by the scan of discovery, and nothing is written or shown; `2` when the proposal cannot be read, has more than 16 MiB, is not a proposal of version 1, is not in a folder `proposals`, or names a document that cannot be read or that leads out of the folder |
 | **Files** | Reads the proposal and its document. Writes the document beside itself and renames it over the old one in one step. Leaves the proposal where it is: delete it when you are done |
 | **Since** | 2026-12-13, [decision record 49](../architecture/decisions/0049-an-agent-proposes-a-change-as-a-file-that-only-a-person-applies.md) |
 
 The proposal written in [Work with an agent](../guide/repository/work-with-an-agent.md):
 
 ```bash
-lonely-chart apply proposals/document-6c9b98a08948.json
+chart-pp apply proposals/document-6c9b98a08948.json
 ```
 
 ```text
@@ -512,7 +512,7 @@ each document when its page is asked for, and serves the studio it carries.
 
 | | |
 |---|---|
-| **Syntax** | `lonely-chart serve [--port <port>] <path>` |
+| **Syntax** | `chart-pp serve [--port <port>] <path>` |
 | **Arguments** | `<path>`: a document, `.lcl.xml` or `.lcl`, or a folder, searched as `validate` searches it, again for each request. A folder with no document yet is served too, so that the studio's home page starts one in it. A bundle is answered with the advice to unpack it, and the status 2 |
 | **Options** | `--port <port>`: the port on `127.0.0.1`, 4747 when not given; `0` lets the system choose a free one |
 | **Output** | `Serving <path> at http://127.0.0.1:<port>/<secret>/`, then a line that gives the address of the studio's home page, `/<secret>/studio/`, and how to stop, to the standard output. A path that cannot be served or a port that cannot be used, to the standard error |
@@ -592,7 +592,7 @@ folder and never joined to it. Every reply carries a content security policy wit
 `X-Content-Type-Options: nosniff`. Run from the root of the repository:
 
 ```bash
-lonely-chart serve examples
+chart-pp serve examples
 ```
 
 ```text
@@ -601,7 +601,7 @@ Open http://127.0.0.1:4747/<secret>/studio/ to start a story or edit one in the 
 ```
 
 The two lines are all `serve` writes to its output. When nothing reads that output any more,
-as with `lonely-chart serve examples | head -1` once the first line is read, the server goes
+as with `chart-pp serve examples | head -1` once the first line is read, the server goes
 on serving.
 
 A port in use gives

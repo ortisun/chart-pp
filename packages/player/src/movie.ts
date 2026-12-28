@@ -1,8 +1,8 @@
 // The story clock drives the video. Encoding speed and the screen refresh rate have
 // no bearing on which frames are recorded.
-import type { Story } from "@lonely-chart/contracts";
-import { exportSvg, svgFile, type Theme } from "@lonely-chart/renderer-svg";
-import { frameAt, type PlanIndex, type Position } from "@lonely-chart/visual-runtime";
+import type { Story } from "@chart-pp/contracts";
+import { exportSvg, svgFile, type Theme } from "@chart-pp/renderer-svg";
+import { frameAt, type PlanIndex, type Position } from "@chart-pp/visual-runtime";
 
 const width = 1280;
 const height = 720;
@@ -77,7 +77,7 @@ export function webm(packets: Packet[]): Blob {
   const duration = new ArrayBuffer(8);
   new DataView(duration).setFloat64(0, packets.length * interval);
   const info = element(0x1549a966, element(0x2ad7b1, uint(1_000_000)), element(0x4489, duration),
-    element(0x4d80, "lonely-chart"), element(0x5741, "lonely-chart"));
+    element(0x4d80, "chart++"), element(0x5741, "chart++"));
   const tracks = element(0x1654ae6b, element(0xae, element(0xd7, uint(1)), element(0x73c5, uint(1)),
     element(0x83, uint(1)), element(0x86, "V_VP8"), element(0x23e383, uint(interval * 1_000_000)),
     element(0xe0, element(0xb0, uint(width)), element(0xba, uint(height)))));

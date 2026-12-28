@@ -3,13 +3,13 @@ title: "The compiler in the browser"
 type: reference
 area: reference
 date: 2026-12-11
-summary: "Every function of @lonely-chart/compiler, the session that edits an open document, every export of the WebAssembly module, every key of its answers, and crates/lcl-wasm."
+summary: "Every function of @chart-pp/compiler, the session that edits an open document, every export of the WebAssembly module, every key of its answers, and crates/lcl-wasm."
 ---
 
 # The compiler in the browser
 
 This page lists everything a developer can rely on when running the compiler of LCL in a
-browser: the functions of the package `@lonely-chart/compiler`, the session that keeps one
+browser: the functions of the package `@chart-pp/compiler`, the session that keeps one
 document open and edits it with transactions, every key of the answers it gives, the
 exports of the WebAssembly module, how the module is built, and the Rust side in
 `crates/lcl-wasm`. It is complete for 2026-12-12. A worked example is in
@@ -29,7 +29,7 @@ the Rust types of `crates/lcl-wasm/src/lib.rs` and `session.rs`, and the TypeScr
 schema differs from the types, and `pnpm contracts:check` fails when the TypeScript types
 differ from the schema.
 
-## `@lonely-chart/compiler`
+## `@chart-pp/compiler`
 
 ### `createCompiler`
 
@@ -65,11 +65,11 @@ does.
 const compiler = await createCompiler(await (await fetch("/lcl_wasm.wasm")).arrayBuffer());
 ```
 
-In Node, `@lonely-chart/compiler/folder` reads the bundles from the folders of
+In Node, `@chart-pp/compiler/folder` reads the bundles from the folders of
 `libraries/assets/`, as the tests and the showroom do:
 
 ```ts
-import { folderSets } from "@lonely-chart/compiler/folder";
+import { folderSets } from "@chart-pp/compiler/folder";
 const compiler = await createCompiler(readFileSync("lcl_wasm.wasm"), { sets: folderSets() });
 ```
 
@@ -123,7 +123,7 @@ files, by the same path: a Mermaid view reads its file there, and a listed Merma
 whose text is absent is drawn as a note with `LCL-R042`. A text is held to the same limit of
 1 MiB as a file on disk. A string cannot hold bytes that are not UTF-8, so a page leaves out
 a file it cannot decode, as `new TextDecoder("utf-8", { fatal: true })` refuses it; its view
-then gives `LCL-R042`, where `lonely-chart validate`, which reads the bytes, gives `LCL-R033`.
+then gives `LCL-R042`, where `chart-pp validate`, which reads the bytes, gives `LCL-R033`.
 
 ```ts
 const broken = compiler.compile("lcl: 1.0\ndocument:\n  id: x\n  title: A story\n  tittle: A typo\n");
@@ -381,9 +381,9 @@ the studio's worker calls it after it fetched one.
 | `setFile(name: string): string` | The file `serve` gives a set at under `studio/sets/`: `setFile("lonely-chart/icons")` is `"icons.json"` |
 | `waitsForSets(diagnostics): boolean` | True when the diagnostics hold `LCL-R063` |
 | `joinRefresh(first, refreshed): ApplyAnswer` | One answer of a transaction and the refresh after it: the splices and inverse of the first, the diagnostics and patch of the second |
-| `bundleOf(name, root?)` from `@lonely-chart/compiler/folder` | The bundle of a set from its folder in `libraries/assets/`, with its `manifest.xml` or its `manifest.yaml`, or `undefined` when the folder holds neither. It throws when the folder holds both |
-| `folderSets(root?)` from `@lonely-chart/compiler/folder` | A source of every set of the folders, each read once |
-| `versionOf(manifest)` from `@lonely-chart/compiler/folder` | The version of a set from the text of its manifest: the attribute `version` of `<manifest>`, or the key `version` of YAML; `versionOf('<manifest set="lonely-chart/shapes" version="0.1.0"/>')` gives `"0.1.0"` |
+| `bundleOf(name, root?)` from `@chart-pp/compiler/folder` | The bundle of a set from its folder in `libraries/assets/`, with its `manifest.xml` or its `manifest.yaml`, or `undefined` when the folder holds neither. It throws when the folder holds both |
+| `folderSets(root?)` from `@chart-pp/compiler/folder` | A source of every set of the folders, each read once |
+| `versionOf(manifest)` from `@chart-pp/compiler/folder` | The version of a set from the text of its manifest: the attribute `version` of `<manifest>`, or the key `version` of YAML; `versionOf('<manifest set="lonely-chart/shapes" version="0.1.0"/>')` gives `"0.1.0"` |
 
 ### `Compiler.source`
 
@@ -400,13 +400,13 @@ Gives the text of the open document, the empty string when none is open.
 | Key | Type | Meaning |
 |---|---|---|
 | `diagnostics` | array of [diagnostics](#a-diagnostic) | Every diagnostic of the passes that ran, in the order of their spans |
-| `plan` | object or null | The plan, the JSON `lonely-chart build` writes ([the plan](plan.md)), or `null` when a diagnostic is an error |
+| `plan` | object or null | The plan, the JSON `chart-pp build` writes ([the plan](plan.md)), or `null` when a diagnostic is an error |
 
 ### The answer of `format`
 
 | Key | Type | Meaning |
 |---|---|---|
-| `text` | string or null | The document in the canonical form, the bytes `lonely-chart fmt` writes, or `null` when the parser refuses it |
+| `text` | string or null | The document in the canonical form, the bytes `chart-pp fmt` writes, or `null` when the parser refuses it |
 | `diagnostics` | array of [diagnostics](#a-diagnostic) | The errors of the parse that stop the formatter; empty when `text` is given |
 
 ### A diagnostic
@@ -415,7 +415,7 @@ Gives the text of the open document, the empty string when none is open.
 |---|---|---|
 | `code` | string | The stable code, such as `LCL-R001` ([diagnostics](diagnostics.md)) |
 | `severity` | `"error"`, `"warning"` or `"info"` | How much it matters: an error stops the plan |
-| `message` | string | What is wrong and what to do, as `lonely-chart validate` prints it |
+| `message` | string | What is wrong and what to do, as `chart-pp validate` prints it |
 | `start` | [place](#a-place) | Where the part of the source it is about starts |
 | `end` | [place](#a-place) | Where it ends, after its last character |
 | `related` | array of [related places](#a-related-place) | Other parts of the source that explain it |
@@ -584,7 +584,7 @@ gives the list.
 
 ### A bundle of an asset set
 
-The JSON that gives the compiler a set: what `lonely-chart serve` answers at
+The JSON that gives the compiler a set: what `chart-pp serve` answers at
 `/<token>/studio/sets/<folder>.json`, what `lcl::assets::bundle` writes, and, as objects, what
 an editable offline file carries under `sets`.
 
@@ -683,8 +683,8 @@ node --input-type=module -e "import { buildWasm } from './packages/compiler/scri
 | | |
 |---|---|
 | **Writes** | `target/lcl-wasm/wasm32-unknown-unknown/wasm/lcl_wasm.wasm`, apart from the other builds, so its flags never make cargo build those again |
-| **Differs from the build above** | The folders of the toolchain, the cargo registry and the repository are rewritten to `/rust`, `/cargo` and `/lonely-chart` in the messages the module carries, so no folder of the machine is inside, and the same sources give the same bytes on machines of one platform. Across platforms the bytes differ, since cargo hashes the `host:` line of `rustc -vV` into the names of the symbols ([the note](../verification/2026-12-12-the-module-across-platforms.md)); 1,120,598 bytes on 2026-12-12, with no drawing of a set ([the note](../verification/2026-12-12-asset-sets-loaded-on-demand.md)) |
-| **Run by** | `pnpm studio`, `pnpm studio:check` and the tests of `@lonely-chart/compiler`, which build the module before they run |
+| **Differs from the build above** | The folders of the toolchain, the cargo registry and the repository are rewritten to `/rust`, `/cargo` and `/chart++` in the messages the module carries, so no folder of the machine is inside, and the same sources give the same bytes on machines of one platform. Across platforms the bytes differ, since cargo hashes the `host:` line of `rustc -vV` into the names of the symbols ([the note](../verification/2026-12-12-the-module-across-platforms.md)); 1,120,598 bytes on 2026-12-12, with no drawing of a set ([the note](../verification/2026-12-12-asset-sets-loaded-on-demand.md)) |
+| **Run by** | `pnpm studio`, `pnpm studio:check` and the tests of `@chart-pp/compiler`, which build the module before they run |
 
 ### The exports
 
@@ -774,11 +774,11 @@ After a change to the answers, write the schema again with
 | 2026-12-13 | The basic keys of a box add `text-align` and `vertical-align`, after `text`. |
 | 2026-12-13 | `describe` gives a connector its own part, `connector`, with the keys of its style first. |
 | 2026-12-13 | An offered path carries the colors of a drawing that keeps its owners' colors ([decision record 46](../architecture/decisions/0046-the-icons-of-the-clouds-and-the-logos-in-color-keep-their-owners-colors.md)). |
-| 2026-12-13 | The `manifest` of a bundle is XML, and one of YAML is still read; `@lonely-chart/compiler/folder` reads `manifest.xml` or `manifest.yaml`, refuses a folder with both, and gives `versionOf` ([decision record 45](../architecture/decisions/0045-the-manifest-of-an-asset-set-is-xml-checked-by-an-xsd-of-its-own.md)). |
+| 2026-12-13 | The `manifest` of a bundle is XML, and one of YAML is still read; `@chart-pp/compiler/folder` reads `manifest.xml` or `manifest.yaml`, refuses a folder with both, and gives `versionOf` ([decision record 45](../architecture/decisions/0045-the-manifest-of-an-asset-set-is-xml-checked-by-an-xsd-of-its-own.md)). |
 | 2026-12-13 | `describe` gives a key that holds parts from its first column, with its `items`; a `written` value sets a list of parts as its element and adds an item; an edit of XML rewrites only its element; an action written short over several lines takes a key ([the note](../verification/2026-12-13-the-inspector-edits-lists-of-parts.md)). |
 | 2026-12-13 | `describe` gives each value in the document's own spelling, with `spelling` and `example`, and describes an action under its name; a `written` value takes the same text back ([the note](../verification/2026-12-13-the-inspector-in-the-spelling-of-the-document.md)). |
 | 2026-12-12 | The `owner` of an offered mark is null for a logo of `lonely-chart/logos` ([decision record 44](../architecture/decisions/0044-the-logos-of-products-are-held-as-trademarks-outside-the-projects-licenses.md)). |
-| 2026-12-12 | The module holds no drawing of an asset set: `createCompiler` takes `sets`, with `provideSet`, `missingSets`, `refresh`, their answers, a bundle of an asset set, `loaded` on an offered set, the exports `lcl_provide`, `lcl_missing` and `lcl_refresh`, and `@lonely-chart/compiler/folder` ([decision record 42](../architecture/decisions/0042-asset-sets-reach-the-browser-as-bundles-loaded-on-demand.md)). |
+| 2026-12-12 | The module holds no drawing of an asset set: `createCompiler` takes `sets`, with `provideSet`, `missingSets`, `refresh`, their answers, a bundle of an asset set, `loaded` on an offered set, the exports `lcl_provide`, `lcl_missing` and `lcl_refresh`, and `@chart-pp/compiler/folder` ([decision record 42](../architecture/decisions/0042-asset-sets-reach-the-browser-as-bundles-loaded-on-demand.md)). |
 | 2026-12-12 | `compile`, `format` and the session read a document in XML or in YAML, by its first character, and the answer of `locate` gives `text` ([decision record 39](../architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md)). |
 | 2026-12-12 | An offered asset gives the `mark` of a product, with its owner and color ([decision record 38](../architecture/decisions/0038-a-product-mark-is-drawn-as-its-owner-draws-it.md)). |
 | 2026-12-12 | `add` writes an item added to an empty `[]` as a block list, and a pair added inside brackets in braces, where both were refused as a text that does not parse ([the note](../verification/2026-12-12-add-a-box-and-a-scene.md)). |
@@ -789,4 +789,4 @@ After a change to the answers, write the schema again with
 | 2026-12-12 | The build the studio carries, with the paths of the machine rewritten, and the size of the module today ([the note](../verification/2026-12-12-the-shell-of-the-studio.md)). |
 | 2026-12-12 | The session: `open`, `apply`, `locate`, `pathAt` and `source`, their answers and exports, the `path` of a diagnostic, and the module's new size ([the session](../verification/2026-12-12-the-session-of-the-compiler-in-webassembly.md)). |
 | 2026-12-11 | The compiler's "stage" is called "pass", as decided with the owner's delegation, so that "stage" names only the stage of a timeline ([the brief](../project/briefs/2026-12-11-the-owner-delegates-the-pending-decisions.md)). |
-| 2026-12-11 | First written, with `crates/lcl-wasm` and `@lonely-chart/compiler` ([the compiler in the browser](../verification/2026-12-11-the-compiler-in-the-browser.md)). |
+| 2026-12-11 | First written, with `crates/lcl-wasm` and `@chart-pp/compiler` ([the compiler in the browser](../verification/2026-12-11-the-compiler-in-the-browser.md)). |

@@ -7,9 +7,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { EditorView } from "@codemirror/view";
-import { type Compiler, createCompiler } from "@lonely-chart/compiler";
-import { folderSets } from "@lonely-chart/compiler/folder";
-import type { CompilerSession } from "@lonely-chart/editor";
+import { type Compiler, createCompiler } from "@chart-pp/compiler";
+import { folderSets } from "@chart-pp/compiler/folder";
+import type { CompilerSession } from "@chart-pp/editor";
 import { act } from "react";
 import { type Root, createRoot } from "react-dom/client";
 import { afterEach, beforeAll, beforeEach, describe, expect, inject, test, vi } from "vitest";
@@ -167,7 +167,7 @@ describe("the error state", () => {
     await settle();
     const alert = host.querySelector('[role="alert"]');
     expect(alert?.textContent).toContain("The document could not be opened.");
-    expect(alert?.textContent).toContain("There is no document missing.lcl in the folder that lonely-chart serve serves.");
+    expect(alert?.textContent).toContain("There is no document missing.lcl in the folder that chart-pp serve serves.");
     expect(alert?.querySelector("a")?.textContent).toBe("Choose a document");
   });
 
@@ -178,7 +178,7 @@ describe("the error state", () => {
     }) as typeof fetch;
     await render("document.lcl", down);
     await settle();
-    expect(host.querySelector('[role="alert"]')?.textContent).toContain("The studio cannot reach lonely-chart serve. Start it again, then reload this page.");
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain("The studio cannot reach chart-pp serve. Start it again, then reload this page.");
   });
 
   test("names the first error of a document that does not compile", async () => {
@@ -251,10 +251,10 @@ describe("the document", () => {
     await settle();
     down = true;
     await settle(POLL_MS);
-    expect(text()).toContain("lonely-chart serve does not answer.");
+    expect(text()).toContain("chart-pp serve does not answer.");
     down = false;
     await settle(POLL_MS);
-    expect(text()).not.toContain("lonely-chart serve does not answer.");
+    expect(text()).not.toContain("chart-pp serve does not answer.");
   });
 });
 

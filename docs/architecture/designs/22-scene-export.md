@@ -101,11 +101,11 @@ and PDF/A.
 
 ## 3. Contracts
 
-*   **Contract 1. The renderer's export** (`@lonely-chart/renderer-svg`): `exportSvg(frame,
+*   **Contract 1. The renderer's export** (`@chart-pp/renderer-svg`): `exportSvg(frame,
     theme, text, document?)`, `svgFile(svg)`, `pngOf(svg, scale?)`, `pdfFromSvg(svg,
     options)`, `PdfRefusal`, `PNG_SCALE`, `MAX_PNG_PIXELS` and `POINTS_PER_UNIT`, in the new
     files `export.ts`, `pdf.ts` and `core-fonts.ts`, with one line of `index.ts` exporting
-    them ([the reference](../../reference/player.md#lonely-chartrenderer-svg)).
+    them ([the reference](../../reference/player.md#chart++renderer-svg)).
 *   **Contract 2. The player's control**: **Export frame** and `Player.exportFrame(format)`,
     and the module `export-menu.ts` with `exportMenu`, `exportName` and `saveFile`
     ([the reference](../../reference/player.md#export-frame)).

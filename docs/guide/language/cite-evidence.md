@@ -47,7 +47,7 @@ repositories:
   - id: payment-platform
     title: The payment platform
     revision: 076d833c88aebe2da6ed245dddd7b36daf2badcd
-    url: https://github.com/ortisun/lonely-chart
+    url: https://github.com/ortisun/chart-pp
     root: examples/repositories/payment-platform
 ```
 
@@ -77,7 +77,7 @@ of its kind:
 
 A capture's `path` is the file of the repository that names the element. Its `image` is a
 file of the story, not of the repository, so the compiler checks that it is in the story's
-folder. `lonely-chart explore --capture` writes captures
+folder. `chart-pp explore --capture` writes captures
 ([Explore a repository](../repository/explore-a-repository.md#capture-the-pages)):
 
 ```yaml
@@ -114,7 +114,7 @@ show:
 
 An interface description is written by hand and states what is intended, so it documents a
 claim and never backs it as source. `test-backed` means that the test asserts the claim and
-passed in a run you recorded; a test you only read is `unverified`. `lonely-chart explore`
+passed in a run you recorded; a test you only read is `unverified`. `chart-pp explore`
 runs a repository's tests in a sandbox and writes `test-backed` for each test that passed
 ([Explore a repository](../repository/explore-a-repository.md)). `observed` means that a
 browser saw the running application do it, and only a capture takes it. When in doubt,
@@ -137,7 +137,7 @@ model:
 ## A worked example
 
 The file `capture.lcl` below is
-[fixture 96](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/96-evidence),
+[fixture 96](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/96-evidence),
 a story about two steps of the sample payment platform of
 `examples/repositories/payment-platform/`. Its records point at the function that captures,
 the operation of `openapi.json`, a test, the function that authorizes and the readme:
@@ -169,8 +169,8 @@ evidence:
 Check it, then build its plan:
 
 ```bash
-lonely-chart validate capture.lcl
-lonely-chart build capture.lcl
+chart-pp validate capture.lcl
+chart-pp build capture.lcl
 ```
 
 ```text

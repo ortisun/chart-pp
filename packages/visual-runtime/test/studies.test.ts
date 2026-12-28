@@ -1,5 +1,5 @@
 import { describe, expect, inject, test } from "vitest";
-import type { Math as MathStudy, Plan } from "@lonely-chart/contracts";
+import type { Math as MathStudy, Plan } from "@chart-pp/contracts";
 import { frameAt, PlanIndex } from "../src/index.ts";
 import { mathAt, mathMarks, marketAt, studyMarks } from "../src/studies.ts";
 

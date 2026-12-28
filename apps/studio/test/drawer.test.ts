@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { beforeAll, describe, expect, inject, test } from "vitest";
-import type { OfferedSet, Plan } from "@lonely-chart/contracts";
-import { type Compiler, createCompiler } from "@lonely-chart/compiler";
-import { folderSets } from "@lonely-chart/compiler/folder";
+import type { OfferedSet, Plan } from "@chart-pp/contracts";
+import { type Compiler, createCompiler } from "@chart-pp/compiler";
+import { folderSets } from "@chart-pp/compiler/folder";
 
 import { tileTitle } from "../src/asset-drawer.tsx";
 import { FREE_STEP, PLACED_SIDE, SAMPLE, freePlace, placedSize, placement, searchAssets, shownAssets, viewOfScene } from "../src/drawer.ts";

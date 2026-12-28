@@ -1,5 +1,5 @@
 //! The one way `serve` writes: the documents of its folder, read and saved by the studio
-//! ([design 10](https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/designs/10-the-studio.md),
+//! ([design 10](https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/designs/10-the-studio.md),
 //! decision 7 and contract 3).
 //!
 //! `GET /<token>/api/documents/` gives the list of the documents, `{"folder", "creates",
@@ -454,7 +454,7 @@ pub const IMPORT_TRIES: usize = 100;
 /// the studio's header, from another origin, or with a `Content-Type` other than
 /// `application/zip`; 405 for another method; 409 when `serve` serves one file and so has no
 /// folder to write into; 413 past 8 MiB, the limit of a body of `serve` (a larger bundle is
-/// unpacked with `lonely-chart unpack`); 422 with `{"refusals"}` when [`lcl_package::read`]
+/// unpacked with `chart-pp unpack`); 422 with `{"refusals"}` when [`lcl_package::read`]
 /// refuses the archive, or for the bundle of a library, which goes into the folder of the
 /// story that imports it. Otherwise the bundle's files go into a folder made new, named after
 /// the file, `payments` for `payments.lcpkg`, or `payments-2` when that name is taken, never
@@ -469,7 +469,7 @@ pub fn import(session: &Session, request: &Request) -> Reply {
     let Body::Bytes(body) = request.body else {
         return text(
             413,
-            "A bundle imported from the studio may have at most 8 MiB. Unpack a larger one with lonely-chart unpack.",
+            "A bundle imported from the studio may have at most 8 MiB. Unpack a larger one with chart-pp unpack.",
         );
     };
     let reading = lcl_package::read(body);
@@ -486,7 +486,7 @@ pub fn import(session: &Session, request: &Request) -> Reply {
                 "code": null,
                 "severity": "error",
                 "entry": null,
-                "message": format!("This is the bundle of the library {library}, not of a story. Unpack it into the folder of the story that imports it, with lonely-chart unpack."),
+                "message": format!("This is the bundle of the library {library}, not of a story. Unpack it into the folder of the story that imports it, with chart-pp unpack."),
             }] }),
         );
     }
@@ -556,7 +556,7 @@ fn refused_import(session: &Session, request: &Request) -> Option<Reply> {
     if !session.path.is_dir() {
         return Some(text(
             409,
-            "lonely-chart serve was given one file, so there is no folder to import a bundle into. Serve a folder.",
+            "chart-pp serve was given one file, so there is no folder to import a bundle into. Serve a folder.",
         ));
     }
     None
@@ -752,8 +752,7 @@ mod tests {
 
     #[test]
     fn the_list_gives_the_most_recent_document_first_with_its_title_or_its_errors() {
-        let folder =
-            std::env::temp_dir().join(format!("lonely-chart-api-list-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("chart-pp-api-list-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&folder);
         std::fs::create_dir_all(folder.join("drafts")).unwrap();
         let older = folder.join("drafts/broken.lcl");
@@ -794,7 +793,7 @@ mod tests {
     #[test]
     fn a_new_file_never_replaces_one_that_appeared_at_its_name() {
         let folder =
-            std::env::temp_dir().join(format!("lonely-chart-api-create-{}", std::process::id()));
+            std::env::temp_dir().join(format!("chart-pp-api-create-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&folder);
         std::fs::create_dir_all(&folder).unwrap();
         let file = folder.join("story.lcl");
@@ -810,7 +809,7 @@ mod tests {
     #[test]
     fn a_new_name_is_a_plain_lcl_file_inside_the_folder() {
         let folder =
-            std::env::temp_dir().join(format!("lonely-chart-api-target-{}", std::process::id()));
+            std::env::temp_dir().join(format!("chart-pp-api-target-{}", std::process::id()));
         std::fs::create_dir_all(folder.join("stories")).unwrap();
         let session = Session::new(folder.clone(), String::new(), 4747);
         assert!(matches!(target(&session, "new.lcl"), Some(Target::New(_))));
@@ -866,14 +865,12 @@ mod tests {
             "diagrams/flow.mmd".to_owned(),
             b"flowchart LR\n  shop --> bank\n".to_vec(),
         )]);
-        lcl_package::write(document, &files, "lonely-chart 0.0.0").unwrap()
+        lcl_package::write(document, &files, "chart++ 0.0.0").unwrap()
     }
 
     fn import_folder(name: &str) -> PathBuf {
-        let folder = std::env::temp_dir().join(format!(
-            "lonely-chart-api-import-{name}-{}",
-            std::process::id()
-        ));
+        let folder =
+            std::env::temp_dir().join(format!("chart-pp-api-import-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&folder);
         std::fs::create_dir_all(&folder).unwrap();
         folder
@@ -899,7 +896,7 @@ mod tests {
         assert_eq!(report["title"], "How an order is paid");
         assert_eq!(report["errors"], 0);
         assert_eq!(report["warnings"], serde_json::json!([]));
-        assert_eq!(report["writtenBy"], "lonely-chart 0.0.0");
+        assert_eq!(report["writtenBy"], "chart++ 0.0.0");
         assert!(folder.join("order-paid/diagrams/flow.mmd").is_file());
         // The same bundle again goes into a folder of its own: nothing is written over.
         let again = import(
@@ -923,7 +920,7 @@ mod tests {
         let bundle = lcl_package::write(
             &document,
             &std::collections::BTreeMap::new(),
-            "lonely-chart 0.0.0",
+            "chart++ 0.0.0",
         )
         .unwrap();
         let reply = import(
@@ -961,7 +958,7 @@ mod tests {
         let library = lcl_package::write_library(
             "acme/billing",
             "lcl: 1.0\nlibrary: {name: acme/billing, version: 1.0.0}\n",
-            "lonely-chart 0.0.0",
+            "chart++ 0.0.0",
         );
         if let Ok(library) = library {
             let reply = import(

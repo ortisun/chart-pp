@@ -45,21 +45,21 @@ describe("the notices of what a built page bundles", () => {
   });
 
   test("writes one notice for each package, the product first, as the body of an HTML comment", () => {
-    const product = { name: "lonely-chart", version: "", license: "MIT", text: "MIT License, Copyright P" };
+    const product = { name: "chart-pp", version: "", license: "MIT", text: "MIT License, Copyright P" };
     const comment = noticesComment(product, [
       { name: "z-lib", version: "1.0.0", license: "MIT", text: "Copyright Z" },
       { name: "a-lib", version: "2.0.0", license: "ISC", text: "Copyright A" },
     ]);
-    expect(comment.startsWith("lonely-chart (MIT)\n\nMIT License, Copyright P")).toBe(true);
+    expect(comment.startsWith("chart-pp (MIT)\n\nMIT License, Copyright P")).toBe(true);
     expect(comment.indexOf("a-lib 2.0.0 (ISC)")).toBeLessThan(comment.indexOf("z-lib 1.0.0 (MIT)"));
     expect(comment).toContain("Copyright A");
-    expect(noticesComment(product, [])).toBe("lonely-chart (MIT)\n\nMIT License, Copyright P");
+    expect(noticesComment(product, [])).toBe("chart-pp (MIT)\n\nMIT License, Copyright P");
     expect(() => noticesComment(product, [{ name: "x", version: "1", license: "MIT", text: "a --> b" }])).toThrow("would end the comment");
   });
 
   test("are in the offline file that build --html writes, for the product and for every bundled package", () => {
     const template = readFileSync(resolve(repository, "apps/cli/assets/offline-player.html"), "utf8");
-    expect(template).toContain("lonely-chart (MIT)\n\nMIT License");
+    expect(template).toContain("chart-pp (MIT)\n\nMIT License");
     expect(template).toContain("d3-color 3.1.1 (ISC)");
     expect(template).toContain("Copyright 2010-2026 Mike Bostock");
     // The widths of Helvetica that center the labels of a PDF, with Adobe's paragraph unmodified.

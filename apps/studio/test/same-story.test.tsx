@@ -7,8 +7,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { EditorView } from "@codemirror/view";
-import { type Compiler, createCompiler } from "@lonely-chart/compiler";
-import type { CompilerSession } from "@lonely-chart/editor";
+import { type Compiler, createCompiler } from "@chart-pp/compiler";
+import type { CompilerSession } from "@chart-pp/editor";
 import { act } from "react";
 import { type Root, createRoot } from "react-dom/client";
 import { afterEach, beforeAll, beforeEach, expect, inject, test, vi } from "vitest";

@@ -3,13 +3,13 @@ title: "Compile in the browser"
 type: guide
 area: language
 date: 2026-12-11
-summary: "Build the compiler's WebAssembly module, load it with @lonely-chart/compiler, compile and format a document, and keep one open to edit it with transactions."
+summary: "Build the compiler's WebAssembly module, load it with @chart-pp/compiler, compile and format a document, and keep one open to edit it with transactions."
 ---
 
 # Compile in the browser
 
-`@lonely-chart/compiler` runs the compiler of LCL in a page, with no server: the same Rust
-code as `lonely-chart validate` and `build`, built into WebAssembly. This page builds the
+`@chart-pp/compiler` runs the compiler of LCL in a page, with no server: the same Rust
+code as `chart-pp validate` and `build`, built into WebAssembly. This page builds the
 module, loads it, compiles a draft with a mistake, reads the diagnostic and its place, gets
 the plan once the mistake is fixed, then keeps a document open and edits it as a studio
 does. It is for someone who writes a page or a tool that checks or edits LCL as a person
@@ -19,7 +19,7 @@ types; the studio is the first ([Open a document in the studio](../studio/open-a
 
 The package gives two functions that answer once, and a session. `compile` takes the text of a document and the files of
 its folder, and gives every diagnostic and, when none is an error, the plan, exactly as
-[`lonely-chart build`](build-a-plan.md) writes it. `format` gives the document in
+[`chart-pp build`](build-a-plan.md) writes it. `format` gives the document in
 [the canonical form](format-a-document.md), or the errors of the parse that prevent it.
 `open` keeps a document in the module, and `apply`, `locate`, `pathAt` and `describe` edit
 it, answer where things are written and say what a part may hold, without parsing the whole
@@ -39,7 +39,7 @@ those texts from `serve` with the document
 ```mermaid
 flowchart LR
     crate["crate lcl<br/>unchanged"] -- "cargo build<br/>--target wasm32" --> wasm["lcl_wasm.wasm"]
-    wasm -- "bytes" --> pkg["@lonely-chart/compiler<br/>createCompiler"]
+    wasm -- "bytes" --> pkg["@chart-pp/compiler<br/>createCompiler"]
     page["your page"] -- "source, file paths<br/>and Mermaid texts" --> pkg
     pkg -- "diagnostics and plan" --> page
 ```
@@ -101,7 +101,7 @@ files a person picked, instead of `readFileSync`.
 
 ```ts
 import { readFileSync } from "node:fs";
-import { createCompiler } from "@lonely-chart/compiler";
+import { createCompiler } from "@chart-pp/compiler";
 
 const compiler = await createCompiler(readFileSync("lcl_wasm.wasm"));
 const source = readFileSync("draft.lcl", "utf8");
@@ -142,7 +142,7 @@ parts: [
   'validation>ledger'
 ]
 without the text: [
-  'LCL-R042 The Mermaid file `diagrams/payment.mmd` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `node` and `edge` are not checked. `lonely-chart validate` reads it.'
+  'LCL-R042 The Mermaid file `diagrams/payment.mmd` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `node` and `edge` are not checked. `chart-pp validate` reads it.'
 ]
 without the list: [
   "LCL-R004 The package has no file `diagrams/payment.mmd`. Check the path, which is relative to the document's folder."
@@ -151,7 +151,7 @@ without the list: [
 
 Read it this way:
 
-*   **A diagnostic is the one `lonely-chart validate` prints**, with the same code, message
+*   **A diagnostic is the one `chart-pp validate` prints**, with the same code, message
     and place. [Diagnostics](../../reference/diagnostics.md) explains each code.
 *   **`start.index` and `end.index` slice the JavaScript string.** They count units of
     UTF-16, as a string does, so `source.slice(d.start.index, d.end.index)` is the text the
@@ -179,7 +179,7 @@ console.log(JSON.stringify(compiler.format("lcl:   1.0\ndocument: {id: x,   titl
 {"text":"lcl: 1.0\ndocument: {id: x, title: y}\n","diagnostics":[]}
 ```
 
-`text` is the canonical form, the bytes `lonely-chart fmt` would write. When the parser
+`text` is the canonical form, the bytes `chart-pp fmt` would write. When the parser
 refuses the document, `text` is `null` and `diagnostics` holds the errors that stop it, such
 as `LCL-P008` for a tab in the indentation.
 

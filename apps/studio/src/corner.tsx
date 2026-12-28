@@ -3,7 +3,7 @@
 // with the share of the scene it shows, and undo and redo, at the lower left; the minimap at
 // the lower right while the view is zoomed or moved. Each control does what a key already
 // does, so a person who does not know the keys finds them, and its tooltip teaches the key.
-import { Button, IconButton, Tip, ToolGroup } from "@lonely-chart/design-system";
+import { Button, IconButton, Tip, ToolGroup } from "@chart-pp/design-system";
 import { Minus, Plus, Redo2, Undo2 } from "lucide-react";
 import { type PointerEvent as ReactPointerEvent, useRef } from "react";
 

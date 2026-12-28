@@ -1,6 +1,6 @@
 //! The golden presentations of `examples/golden/` compile without an error or a warning,
 //! give only the infos each one names, and their plans hold what each story is for. Each is
-//! compiled in its folder, so the files its views name are read, as `lonely-chart` reads them.
+//! compiled in its folder, so the files its views name are read, as `chart++` reads them.
 
 use std::path::Path;
 

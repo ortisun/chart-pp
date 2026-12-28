@@ -1,6 +1,6 @@
 ---
 name: review-the-deck
-description: Review a lonely-chart story that exists, scene by scene, for the audience it is told to, and report what to change before it is shown. Use when a person asks to check, review or improve a story or a presentation, or before a story is built and handed to its audience.
+description: Review a chart++ story that exists, scene by scene, for the audience it is told to, and report what to change before it is shown. Use when a person asks to check, review or improve a story or a presentation, or before a story is built and handed to its audience.
 ---
 
 # Review the deck
@@ -56,7 +56,7 @@ nothing by itself.
 
 7.  **Propose only what the person asks for.** For a change the person wants, call `propose`
     with `dry_run: true`, read the difference, then call `propose` without it. One proposal
-    holds one subject. The person accepts it in the studio or with `lonely-chart apply`.
+    holds one subject. The person accepts it in the studio or with `chart-pp apply`.
 
 ## Do not
 

@@ -3,10 +3,10 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { type Compiler, createCompiler } from "@lonely-chart/compiler";
-import { folderSets } from "@lonely-chart/compiler/folder";
-import type { Plan } from "@lonely-chart/contracts";
-import { PlanIndex, frameAt } from "@lonely-chart/visual-runtime";
+import { type Compiler, createCompiler } from "@chart-pp/compiler";
+import { folderSets } from "@chart-pp/compiler/folder";
+import type { Plan } from "@chart-pp/contracts";
+import { PlanIndex, frameAt } from "@chart-pp/visual-runtime";
 import { beforeAll, describe, expect, inject, test } from "vitest";
 
 import { type Movable, movable, movables, moveOperations, movedPlan, placedByMove } from "../src/move.ts";

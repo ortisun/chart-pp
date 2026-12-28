@@ -48,7 +48,7 @@ for a program written in the order of time.
 ```mermaid
 flowchart LR
     program["the author's program<br/>(TypeScript)"] -- "record, once" --> stage
-    subgraph runtime["@lonely-chart/visual-runtime (pure)"]
+    subgraph runtime["@chart-pp/visual-runtime (pure)"]
         stage["Stage<br/>add, play, wait"] --> steps["steps:<br/>the state of every object<br/>and the animations of each"]
         steps --> timeline["Timeline"]
         timeline -- "frameAt(time)" --> restore["put the objects back<br/>to the state of the step"]
@@ -57,10 +57,10 @@ flowchart LR
         update --> project["the camera projects<br/>each object"]
         project --> frame["Frame.marks:<br/>paths, texts, images"]
     end
-    subgraph renderer["@lonely-chart/renderer-svg"]
+    subgraph renderer["@chart-pp/renderer-svg"]
         frame --> draw["render: one element<br/>for each mark, by its key;<br/>paints resolved with the theme"]
     end
-    subgraph player["@lonely-chart/player"]
+    subgraph player["@chart-pp/player"]
         clock["one clock<br/>requestAnimationFrame"] -- "time" --> timeline
     end
     draw --> svg["the canvas (SVG)"]
@@ -138,7 +138,7 @@ The cost of a frame does not depend on the time asked for, and a step is never r
     `ORANGE`, `FOREGROUND` and the others are tokens, such as `token("category.blue")`, and
     the renderer resolves them with the theme it draws with. The same frame is drawn in the
     light and in the dark theme, and a mix of two paints is resolved in each
-    ([the themes](https://github.com/ortisun/lonely-chart/blob/develop/libraries/themes/README.md)).
+    ([the themes](https://github.com/ortisun/chart-pp/blob/develop/libraries/themes/README.md)).
 *   **A mark keeps its key.** An object that has a `name` uses it as its key; another gets
     one in the order it first comes to the stage, and an object inside another adds its
     place (`axes/0/3`). The renderer keeps one element for each key, so an element moves
@@ -165,7 +165,7 @@ that `record` is given:
 | `measureText` | The width of a line of text in a font, in ems | The width is estimated from the characters, the same on every machine. The tests use the estimate; a page gives a measure made with a canvas, so a label sits beside what the browser draws |
 | `tex` | The outlines of a TeX string, one for each glyph, with the place and the identity of each | An object that typesets TeX throws an error that says how to give one |
 
-The adapter for TeX is `@lonely-chart/visual-runtime/mathjax`. It is the only module that
+The adapter for TeX is `@chart-pp/visual-runtime/mathjax`. It is the only module that
 imports MathJax, and it is loaded before a recording, because `record` is synchronous.
 
 ## What it is not

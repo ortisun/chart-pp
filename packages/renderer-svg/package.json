@@ -1,5 +1,5 @@
 {
-  "name": "@lonely-chart/renderer-svg",
+  "name": "@chart-pp/renderer-svg",
   "private": true,
   "version": "0.0.0",
   "license": "MIT",
@@ -8,7 +8,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@lonely-chart/contracts": "workspace:*",
-    "@lonely-chart/visual-runtime": "workspace:*"
+    "@chart-pp/contracts": "workspace:*",
+    "@chart-pp/visual-runtime": "workspace:*"
   }
 }

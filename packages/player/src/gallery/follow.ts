@@ -1,6 +1,6 @@
 // Updaters: an object that is set from another at every frame follows it, wherever the time
 // is sought.
-import { ACCENT, BLUE, DOWN, Dot, FOREGROUND, Line, MUTED, ORIGIN, Text, UP, VMobject, create, fadeIn, moveAlongPath, rate } from "@lonely-chart/visual-runtime";
+import { ACCENT, BLUE, DOWN, Dot, FOREGROUND, Line, MUTED, ORIGIN, Text, UP, VMobject, create, fadeIn, moveAlongPath, rate } from "@chart-pp/visual-runtime";
 
 import type { GalleryEntry } from "./entry.ts";
 

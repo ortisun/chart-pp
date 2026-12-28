@@ -8,9 +8,9 @@ import { resolve } from "node:path";
 import { ensureSyntaxTree } from "@codemirror/language";
 import { ChangeSet, EditorState } from "@codemirror/state";
 import { forEachDiagnostic } from "@codemirror/lint";
-import { type Compiler, createCompiler } from "@lonely-chart/compiler";
-import { folderSets } from "@lonely-chart/compiler/folder";
-import { type CompilerSession, type Editor, createEditor } from "@lonely-chart/editor";
+import { type Compiler, createCompiler } from "@chart-pp/compiler";
+import { folderSets } from "@chart-pp/compiler/folder";
+import { type CompilerSession, type Editor, createEditor } from "@chart-pp/editor";
 import { afterEach, beforeAll, describe, expect, inject, test } from "vitest";
 
 import { StyleModule } from "style-mod";

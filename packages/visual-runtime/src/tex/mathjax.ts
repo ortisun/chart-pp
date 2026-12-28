@@ -1,7 +1,7 @@
 // The TeX adapter: MathJax 4 typesets a formula as SVG, and this module reads that SVG back
 // into glyph outlines of cubic curves, which the engine draws, colors and morphs like any
 // shape. It is the only module that imports MathJax, and it is a subpath of its own
-// (`@lonely-chart/visual-runtime/mathjax`), so a page that draws no formula loads none of it.
+// (`@chart-pp/visual-runtime/mathjax`), so a page that draws no formula loads none of it.
 //
 // MathJax is loaded once, asynchronously, with the font files a formula commonly needs; from
 // then on `render` is synchronous, so `record` stays synchronous. It uses MathJax's lite

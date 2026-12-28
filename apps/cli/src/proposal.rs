@@ -218,7 +218,7 @@ pub(crate) fn applied(proposal: &Proposal, before: &str, shown: &str) -> Result<
     })?;
     if lcl_package::sha256(applied.source.as_bytes()) != proposal.result {
         return Err(Unapplied::Refused(format!(
-            "The proposal gives another document with this version of lonely-chart than the one it was written with. Nothing was written. Ask the agent for a new proposal over `{shown}`."
+            "The proposal gives another document with this version of chart++ than the one it was written with. Nothing was written. Ask the agent for a new proposal over `{shown}`."
         )));
     }
     Ok(applied.source)
@@ -277,7 +277,7 @@ pub(crate) fn checked(document: &Path, text: &str, shown: &str) -> String {
         counts.summary(1)
     } else {
         format!(
-            "{} Run `lonely-chart validate {shown}` to read them.",
+            "{} Run `chart-pp validate {shown}` to read them.",
             counts.summary(1)
         )
     }
@@ -299,7 +299,7 @@ fn accept(path: &Path, dry_run: bool) -> Result<(), (u8, String)> {
     println!();
     if dry_run {
         println!(
-            "Nothing was written: run `lonely-chart apply {}` without `--dry-run` to write `{shown}`.",
+            "Nothing was written: run `chart-pp apply {}` without `--dry-run` to write `{shown}`.",
             path.display()
         );
         return Ok(());

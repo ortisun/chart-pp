@@ -13,8 +13,8 @@ summary: "The specification of LCL: the shape of a document, identity, typed val
 *   **Status:** Drafted on 2026-12-10. Built in part on 2026-12-11: build steps 1 to 8,
     the transactions of contract 3, and the commands `validate` and `fmt` of contract 4.
     Build step 11 is built for a story on 2026-12-12 ([design 21](21-bundles.md)).
-*   **What works:** `lonely-chart validate <path>` checks documents with every stage of the
-    compiler, `lonely-chart fmt <path>` writes them in the canonical form, and the crate
+*   **What works:** `chart-pp validate <path>` checks documents with every stage of the
+    compiler, `chart-pp fmt <path>` writes them in the canonical form, and the crate
     `lcl` gives the plan of a document in memory and changes a document by transactions
     ([Check a document](../../guide/language/check-a-document.md),
     [Format a document](../../guide/language/format-a-document.md)).
@@ -25,7 +25,7 @@ summary: "The specification of LCL: the shape of a document, identity, typed val
 *   **The page for a user:** Not written. It is written with milestone 1 of
     [the roadmap](../../project/roadmap.md).
 
-LCL (Lonely Chart Language) is the text form of a lonely-chart document. This design fixes
+LCL (Lonely Chart Language) is the text form of a chart++ document. This design fixes
 the decisions that are expensive to change once documents exist: how a document is divided,
 how things are identified, how values are typed and how a document changes.
 
@@ -115,7 +115,7 @@ code editor.
 
 **Decision 11. There is one canonical form.** The formatter orders keys by the schema, uses
 one indentation and one quoting rule, and is idempotent. Formatting is separate from
-editing: a transaction keeps the author's layout, and `lonely-chart fmt` normalizes it when
+editing: a transaction keeps the author's layout, and `chart-pp fmt` normalizes it when
 asked.
 
 **Decision 12. Documents compose in layers.** A document may be split across files, and an
@@ -217,11 +217,11 @@ passes through an invalid state.
 
 | Command | What it does |
 |---|---|
-| `lonely-chart validate <path>` | Runs the pipeline and prints diagnostics. Ends with an error when one has the severity error |
-| `lonely-chart fmt <path>` | Rewrites files in the canonical form. `--check` reports without writing |
-| `lonely-chart build <path>` | Writes the compiled plan and, with `--package`, a bundle |
-| `lonely-chart serve <path>` | Serves the studio and the player for a project folder |
-| `lonely-chart convert --to <xml\|yaml> <file>` | Writes a document in the other spelling, beside it, when the two mean the same (added on 2026-12-12 by decision record 39) |
+| `chart-pp validate <path>` | Runs the pipeline and prints diagnostics. Ends with an error when one has the severity error |
+| `chart-pp fmt <path>` | Rewrites files in the canonical form. `--check` reports without writing |
+| `chart-pp build <path>` | Writes the compiled plan and, with `--package`, a bundle |
+| `chart-pp serve <path>` | Serves the studio and the player for a project folder |
+| `chart-pp convert --to <xml\|yaml> <file>` | Writes a document in the other spelling, beside it, when the two mean the same (added on 2026-12-12 by decision record 39) |
 
 **Contract 5. File formats.** There is one manifest schema with a `kind` field. The file
 extension tells a person what a file is, and the parser is the same for all.
@@ -365,7 +365,7 @@ Build steps 1 to 8 belong to milestone 1, 9 and 11 to milestones 2 and 3, 10 to 
     with its JSON Schema generated in `packages/contracts/`
     ([the written plan](../../verification/2026-12-11-the-written-plan.md)). The TypeScript
     types are not generated yet.
-*   **Contract 4** is built in part on 2026-12-11: `lonely-chart validate <path>` takes a
+*   **Contract 4** is built in part on 2026-12-11: `chart-pp validate <path>` takes a
     file or a folder, prints each diagnostic with its source line, and ends with the status
     1 on an error and 2 on a path it cannot use
     ([Commands](../../reference/commands.md)). `build <path>` writes the plan of each
@@ -397,7 +397,7 @@ Build steps 1 to 8 belong to milestone 1, 9 and 11 to milestones 2 and 3, 10 to 
     sends a transaction yet.
 *   **Verification 3** holds on native and on WebAssembly on 2026-12-11 for the 30 fixtures
     and the OSI Model: `crates/lcl-wasm` builds the crate unchanged for the browser, and a
-    test of `@lonely-chart/compiler` compares its diagnostics, places and plan with the
+    test of `@chart-pp/compiler` compares its diagnostics, places and plan with the
     native ones on every `make check`
     ([the compiler in the browser](../../verification/2026-12-11-the-compiler-in-the-browser.md)).
     Transactions are not exported to the module.

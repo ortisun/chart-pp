@@ -5,8 +5,8 @@
 // comes near the screen, one tile per task, and MathJax is loaded only when a tile that
 // typesets TeX does. The
 // dialog of a timeline uses the styles of the page of timelines.
-import type { Plan, Scene } from "@lonely-chart/contracts";
-import { type Connecting, type Guides, type HandleKinds, type Renderer, type Theme, createRenderer, exportSvg } from "@lonely-chart/renderer-svg";
+import type { Plan, Scene } from "@chart-pp/contracts";
+import { type Connecting, type Guides, type HandleKinds, type Renderer, type Theme, createRenderer, exportSvg } from "@chart-pp/renderer-svg";
 import {
   PlanIndex,
   type TexRenderer,
@@ -21,11 +21,11 @@ import {
   markPlate,
   pathTo,
   record,
-} from "@lonely-chart/visual-runtime";
+} from "@chart-pp/visual-runtime";
 import { BOUND, DIAGRAMS, HOOKED, LAYOUTS, PLACED, REPOSITORIES, STORIES } from "virtual:golden-stories";
-import { drawCode } from "@lonely-chart/studio/code";
+import { drawCode } from "@chart-pp/studio/code";
 import { CONTROLS, HOME, PRESENTATION_EDIT, SHELL } from "virtual:studio-controls";
-import { pictured } from "@lonely-chart/studio/picture";
+import { pictured } from "@chart-pp/studio/picture";
 
 import { mountCode } from "./edit/code.ts";
 import { GALLERY, type GalleryEntry } from "./gallery/index.ts";
@@ -47,10 +47,10 @@ import { DARK_QUERY, type ThemeName, pageStyle, preferredTheme, rendererTheme, t
 import { TimelinePlayer } from "./timeline-player.ts";
 import "./styles.css";
 import "./timelines.css";
-import "@lonely-chart/design-system/styles.css";
-import "@lonely-chart/studio/shell.css";
-import "@lonely-chart/studio/code.css";
-import "@lonely-chart/studio/home.css";
+import "@chart-pp/design-system/styles.css";
+import "@chart-pp/studio/shell.css";
+import "@chart-pp/studio/code.css";
+import "@chart-pp/studio/home.css";
 import "./showroom.css";
 import "../../../apps/teams/public/team.css";
 
@@ -176,7 +176,7 @@ function canvasMeasure(theme: Theme): TextMeasure {
 async function recordEntry(entry: GalleryEntry): Promise<Timeline> {
   const measureText = canvasMeasure(rendererTheme(themeName));
   if (!entry.tex) return record(entry.construct, { measureText });
-  tex ??= import("@lonely-chart/visual-runtime/mathjax").then(({ createMathJaxRenderer }) => createMathJaxRenderer());
+  tex ??= import("@chart-pp/visual-runtime/mathjax").then(({ createMathJaxRenderer }) => createMathJaxRenderer());
   return record(entry.construct, { measureText, tex: await tex });
 }
 
@@ -204,7 +204,7 @@ function build(): void {
     element(
       "p",
       { class: "sr-lead" },
-      `Everything lonely-chart can show today: ${count(STORIES.length, "golden presentation")}, ${count(LAYOUTS.length, "view")} the compiler lays out, ${count(DIAGRAMS.length, "reference")} of the diagram gallery, ${count(REPOSITORIES.length, "story", "stories")} whose claims cite their evidence, ${count(BOUND.length, "view")} bound to signals, ${count(HOOKED.length, "drawing")} whose hooks open views, ${count(GALLERY.length, "timeline")} of the gallery, ${count(SPECIMENS.length, "specimen")} of the animation engine in ${AREAS.length} areas, ${count(COMPONENTS.length, "component")} with their states, the studio's shell in ${count(SHELL.states.length, "state")}, its home page in ${count(HOME.states.length, "state")} and ${count(new Set(CONTROLS.map((control) => control.component)).size, "control")} of the studio in both themes, ${count(ASSETS.length + BADGES.length, "asset")} and the colors of both themes. Each timeline plays in place; Open plays it with the full player.`,
+      `Everything chart++ can show today: ${count(STORIES.length, "golden presentation")}, ${count(LAYOUTS.length, "view")} the compiler lays out, ${count(DIAGRAMS.length, "reference")} of the diagram gallery, ${count(REPOSITORIES.length, "story", "stories")} whose claims cite their evidence, ${count(BOUND.length, "view")} bound to signals, ${count(HOOKED.length, "drawing")} whose hooks open views, ${count(GALLERY.length, "timeline")} of the gallery, ${count(SPECIMENS.length, "specimen")} of the animation engine in ${AREAS.length} areas, ${count(COMPONENTS.length, "component")} with their states, the studio's shell in ${count(SHELL.states.length, "state")}, its home page in ${count(HOME.states.length, "state")} and ${count(new Set(CONTROLS.map((control) => control.component)).size, "control")} of the studio in both themes, ${count(ASSETS.length + BADGES.length, "asset")} and the colors of both themes. Each timeline plays in place; Open plays it with the full player.`,
     ),
     element(
       "nav",
@@ -277,7 +277,7 @@ function build(): void {
   const edits = section(
     "edits",
     "Edits",
-    "What an edit changes. First the editor every presentation carries: Edit, or the key E, opens the source of the story beside the stage, in the page lonely-chart serve sends and in the offline file, and an edit shows in the story where it was. Then what an edit in the studio changes on the canvas: a golden presentation at the end of its first scene, before and after the patch of a drag. The patch replaces the one appearance the drag moved, and every other part of the plan stays as it was.",
+    "What an edit changes. First the editor every presentation carries: Edit, or the key E, opens the source of the story beside the stage, in the page chart-pp serve sends and in the offline file, and an edit shows in the story where it was. Then what an edit in the studio changes on the canvas: a golden presentation at the end of its first scene, before and after the patch of a drag. The patch replaces the one appearance the drag moved, and every other part of the plan stays as it was.",
     grid([presentationEditTile(), ...DRAGS.map(({ title, drag }) => dragTile(title, drag))]),
   );
   const timelines = section("timelines", "Timelines", "The longer timelines of the gallery, each one a short explanation made with the animation engine.", grid(GALLERY.map((entry) => timelineTile(entry, []))));

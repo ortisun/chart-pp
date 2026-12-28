@@ -3,9 +3,9 @@
 // markup in Node when the showroom is built, so the showroom page carries no React; the
 // showroom draws the scene of the document states into the empty canvas with the same
 // renderer the studio uses.
-import type { Connecting, Guides, HandleKinds } from "@lonely-chart/renderer-svg";
-import { PlanIndex, frameAt } from "@lonely-chart/visual-runtime";
-import type { Described, OfferedSet, Plan, Reported } from "@lonely-chart/contracts";
+import type { Connecting, Guides, HandleKinds } from "@chart-pp/renderer-svg";
+import { PlanIndex, frameAt } from "@chart-pp/visual-runtime";
+import type { Described, OfferedSet, Plan, Reported } from "@chart-pp/contracts";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { type Movable, movable, moveOperations, movedPlan, placedByMove } from "./move.ts";
@@ -29,7 +29,7 @@ import { StylePanel } from "./style-panel.tsx";
 import { styledOf } from "./style.ts";
 import { AssetDrawer } from "./asset-drawer.tsx";
 import { type LibraryEntry, libraryEntry } from "./library.ts";
-import { Button, DialogBody, MenuList, PaletteBody } from "@lonely-chart/design-system";
+import { Button, DialogBody, MenuList, PaletteBody } from "@chart-pp/design-system";
 import { findCommands, studioCommands } from "./commands.ts";
 import { FindPanel } from "./find-panel.tsx";
 import { findThings } from "./find.ts";
@@ -37,7 +37,7 @@ import { ShortcutList } from "./shortcuts-dialog.tsx";
 import { LayersPanel } from "./layers-panel.tsx";
 import { layersOf } from "./structure.ts";
 import { TOOLS } from "./tools.ts";
-import { appearanceAt, appearanceSize } from "@lonely-chart/visual-runtime";
+import { appearanceAt, appearanceSize } from "@chart-pp/visual-runtime";
 import { ContextPad, nodeMenu } from "./context-pad.tsx";
 import { ExportShown } from "./export-dialog.tsx";
 import { pictureFrame, pictureKeys, pixelsOf } from "./exporting.ts";
@@ -693,7 +693,7 @@ const CODE_REGION: CodeRegion = { open: true, width: CODE_MIN, onOpenChange: () 
 
 /**
  * The proposals of an agent the showroom shows for the OSI story: one ready, written by
- * `lonely-chart mcp` over a copy of the golden presentation on 2026-12-14, and one whose
+ * `chart-pp mcp` over a copy of the golden presentation on 2026-12-14, and one whose
  * document changed since, with the sentence `serve` gives.
  */
 export const PROPOSED: readonly ListedProposal[] = [
@@ -834,7 +834,7 @@ export function renderShellStates(options: {
     {
       name: "Could not be opened",
       path: "drafts/payment.lcl",
-      surface: { kind: "failed", message: "There is no document drafts/payment.lcl in the folder that lonely-chart serve serves." },
+      surface: { kind: "failed", message: "There is no document drafts/payment.lcl in the folder that chart-pp serve serves." },
     },
     { name: "Does not compile", path, surface: { kind: "document", plan: null, parses: false }, diagnostics: [error], code: { text: brokenText, diagnostics: [error] }, save: { status: "saving", onRetry: () => {} } },
     { name: "On the canvas", path, surface: { kind: "document", plan, parses: true }, code: { text: source, diagnostics: [] }, save: saved },
@@ -1008,7 +1008,7 @@ export function renderShellStates(options: {
       path,
       surface: { kind: "document", plan, parses: true },
       code: { text: source, diagnostics: [] },
-      save: { status: "not-saved", failure: "The studio cannot reach lonely-chart serve. Start it again; the studio saves when it answers.", onRetry: () => {} },
+      save: { status: "not-saved", failure: "The studio cannot reach chart-pp serve. Start it again; the studio saves when it answers.", onRetry: () => {} },
     },
     {
       name: "Changed on disk",
@@ -1355,7 +1355,7 @@ export function renderHomeStates(): RenderedHomeState[] {
     title: "The life of a payment",
     errors: 0,
     warnings: [{ code: "LCL-R031", severity: "warning", entry: "manifest.yaml", message: "The bundle was written with the library `lonely-chart/networking` 0.0.9, and this compiler holds 0.1.0. Check that the story still shows what its author meant." }],
-    writtenBy: "lonely-chart 0.1.0",
+    writtenBy: "chart++ 0.1.0",
   };
   const refused: ImportState = {
     kind: "refused",
@@ -1366,7 +1366,7 @@ export function renderHomeStates(): RenderedHomeState[] {
     { name: "Templates and documents", list: listed },
     { name: "No document yet", list: empty },
     { name: "Reading the list, after 300 ms", list: { kind: "loading" } },
-    { name: "The list failed", list: { kind: "failed", message: "The studio cannot reach lonely-chart serve. Start it again, then reload this page." } },
+    { name: "The list failed", list: { kind: "failed", message: "The studio cannot reach chart-pp serve. Start it again, then reload this page." } },
     { name: "One file served", list: { ...listed, creates: false, total: 1, documents: listed.documents.slice(0, 1) } },
     { name: "Start from a template", list: listed, dialog: starting },
     { name: "Opening a bundle", list: listed, importing: { kind: "busy", file: "Payment lifecycle.lcpkg" } },

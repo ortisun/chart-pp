@@ -1,4 +1,4 @@
-// The reporter of `lonely-chart explore`, given to `node --test`: one line of JSON for each
+// The reporter of `chart-pp explore`, given to `node --test`: one line of JSON for each
 // test that ends, with its file, its names from the outermost suite to the test, and how it
 // ended. Suites are left out: a record of evidence names a test.
 export default async function* report(source) {

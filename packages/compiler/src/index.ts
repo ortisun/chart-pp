@@ -1,13 +1,13 @@
 // The compiler of LCL in the browser: the WebAssembly module of `crates/lcl-wasm`, which is the
 // crate `lcl` unchanged. It gives the same diagnostics and the same plan as
-// `lonely-chart build`, because it is the same code, and keeps one document open for editing
+// `chart-pp build`, because it is the same code, and keeps one document open for editing
 // with transactions (design 10, contract 1).
 //
 // The module carries no drawing of an asset set. The compiler takes each set a document imports
-// from `sets`, a bundle in JSON as `lonely-chart serve` gives it at `studio/sets/<folder>.json`,
+// from `sets`, a bundle in JSON as `chart-pp serve` gives it at `studio/sets/<folder>.json`,
 // before it compiles the document, so a page pays only for the sets its documents use
 // (decision record 42).
-import type { ApplyAnswer, AssetImports, AssetSets, Described, Formatted, Located, Missing, OfferedDrawing, PathAt, Plan, Provided, Reported, TransactionInput } from "@lonely-chart/contracts";
+import type { ApplyAnswer, AssetImports, AssetSets, Described, Formatted, Located, Missing, OfferedDrawing, PathAt, Plan, Provided, Reported, TransactionInput } from "@chart-pp/contracts";
 
 /** The drawings of some assets of one set, by identifier: what a drawer asks for the tiles it shows. */
 export interface AssetDrawings {
@@ -121,7 +121,7 @@ export interface CompilerOptions {
 }
 
 /**
- * The file `lonely-chart serve` gives the bundle of a set at, under `studio/sets/`: the last
+ * The file `chart-pp serve` gives the bundle of a set at, under `studio/sets/`: the last
  * part of its name, such as `icons.json` for `lonely-chart/icons`.
  *
  * @example

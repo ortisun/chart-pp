@@ -209,7 +209,7 @@ def license_text(logos: list[Logo], version: str) -> str:
         f"The {len(logos):,} files of this folder are the logos of products, drawn by Simple Icons",
         f"{version} (https://simpleicons.org) after their owners' own drawings. The work of Simple",
         "Icons is under CC0 1.0, but each logo is a trademark of its owner and may be protected by",
-        "copyright. The logos are NOT under the MIT license of lonely-chart nor under the CC0 1.0",
+        "copyright. The logos are NOT under the MIT license of chart-pp nor under the CC0 1.0",
         "of its content: the project gives no license to them, and no right to use them.",
         "",
         "Using a logo to refer to its product, in the colors and proportions its owner gives, is",
@@ -244,7 +244,7 @@ The logo of each of {len(logos):,} products, from [Simple Icons](https://simplei
 `lonely-chart/badges`. The list is in [the logo catalog](../../../docs/reference/logo-catalog.md).
 
 **These logos are trademarks of their owners, outside the project's licenses.** The code of
-lonely-chart is under MIT and its content under CC0 1.0; this folder is under neither, and
+chart-pp is under MIT and its content under CC0 1.0; this folder is under neither, and
 [`LICENSE`](LICENSE) says what that means (decision record 44). {hard} logos carry terms the
 project's own content never carries, share-alike, non-commercial, no-derivatives or the GPL;
 the catalog lists them.

@@ -1,6 +1,6 @@
 // TeX: a square of a sum is expanded, and the terms that persist move to their places while
 // the others fade, matched by what they are, not by where they were.
-import { ACCENT, BLUE, BraceLabel, DOWN, MathTex, ORANGE, UP, VGroup, fadeIn, fadeOut, transformMatchingTex, write } from "@lonely-chart/visual-runtime";
+import { ACCENT, BLUE, BraceLabel, DOWN, MathTex, ORANGE, UP, VGroup, fadeIn, fadeOut, transformMatchingTex, write } from "@chart-pp/visual-runtime";
 
 import type { GalleryEntry } from "./entry.ts";
 

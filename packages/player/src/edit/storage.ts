@@ -1,9 +1,9 @@
 // Where the editor of a presentation reads its document and saves it (design 28): the folder
-// that `lonely-chart serve` serves, through the address of its documents, or the offline file
+// that `chart-pp serve` serves, through the address of its documents, or the offline file
 // itself, which saves a new copy of the whole page. Each gives the compiler's module too: the
 // server from the studio's address, the file from the element that carries it, and the bundles
 // of the asset sets a document imports, which the module does not carry (decision record 42).
-import { setFile } from "@lonely-chart/compiler";
+import { setFile } from "@chart-pp/compiler";
 
 import { EMBEDDED_PICTURES, type FileSource, fillPage } from "../offline.ts";
 import { ownTemplate } from "./own-page.ts";
@@ -94,7 +94,7 @@ export function encodePath(path: string): string {
     .join("");
 }
 
-const UNREACHABLE = "The page cannot reach lonely-chart serve. Start it again, then save again.";
+const UNREACHABLE = "The page cannot reach chart-pp serve. Start it again, then save again.";
 
 /**
  * The document of a page of `serve`, read and saved through `/<secret>/api/documents/<path>`
@@ -129,14 +129,14 @@ export function servedStorage(fetcher: typeof fetch, address: ServedAddress): St
       diskDigest = stale.digest;
       return { kind: "conflict", message: "The file changed on disk since this page read it. Keep your version, or take the file's." };
     }
-    return { kind: "failed", message: said || `lonely-chart serve answered ${response.status}.` };
+    return { kind: "failed", message: said || `chart-pp serve answered ${response.status}.` };
   };
   return {
     kind: "served",
     saveLabel: () => "Save",
     async compiler() {
       const response = await fetcher(`${address.root}studio/lcl_wasm.wasm`);
-      if (!response.ok) throw new Error(`The compiler could not be loaded: lonely-chart serve answered ${response.status}.`);
+      if (!response.ok) throw new Error(`The compiler could not be loaded: chart-pp serve answered ${response.status}.`);
       return response.arrayBuffer();
     },
     async sets(names) {
@@ -158,9 +158,9 @@ export function servedStorage(fetcher: typeof fetch, address: ServedAddress): St
       try {
         response = await fetcher(documentUrl, { headers: { "X-Lonely-Chart": "1" }, cache: "no-store" });
       } catch {
-        throw new Error("The page cannot reach lonely-chart serve. Start it again, then reload this page.");
+        throw new Error("The page cannot reach chart-pp serve. Start it again, then reload this page.");
       }
-      if (!response.ok) throw new Error((await response.text()).trim() || `lonely-chart serve answered ${response.status}.`);
+      if (!response.ok) throw new Error((await response.text()).trim() || `chart-pp serve answered ${response.status}.`);
       const read = (await response.json()) as { text: string; digest: string; files?: string[]; texts?: Record<string, string> };
       digest = read.digest;
       return { path: address.path, text: read.text, files: read.files ?? [], texts: read.texts ?? {} };
@@ -227,7 +227,7 @@ export function fileStorage(source: FileSource, host: FileHost): Storage {
         return { kind: "saved", message: `Downloaded a copy, ${host.fileName}. This page is unchanged: open the new file to keep editing it.` };
       }
       try {
-        handle ??= await host.pick({ suggestedName: host.fileName, types: [{ description: "A story of lonely-chart", accept: { "text/html": [".html"] } }] });
+        handle ??= await host.pick({ suggestedName: host.fileName, types: [{ description: "A story of chart++", accept: { "text/html": [".html"] } }] });
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError") return { kind: "cancelled" };
         return { kind: "failed", message: `The copy could not be saved: ${error instanceof Error ? error.message : String(error)}` };

@@ -142,7 +142,7 @@ fn read_images(
                         crate::diagnostic::Severity::Warning,
                         node.span,
                         format!(
-                            "The image `{path}` was not read here: this compiler was given its path and not its bytes, so its callout shows the caption and says the image is not with the plan. `lonely-chart validate` reads it."
+                            "The image `{path}` was not read here: this compiler was given its path and not its bytes, so its callout shows the caption and says the image is not with the plan. `chart-pp validate` reads it."
                         ),
                     ));
                     continue;

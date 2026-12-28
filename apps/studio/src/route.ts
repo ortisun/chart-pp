@@ -4,8 +4,8 @@
 // double click a bend to remove it. The bends are the `via` of the connector's appearance, the
 // fixed sides its `from-side` and `to-side`, and the boxes it joins the `from` and `to` of the
 // relation it draws, so moving an end joins other things of the model.
-import type { Operation, Plan } from "@lonely-chart/contracts";
-import { type Box, type Side, isSide, sideMiddle } from "@lonely-chart/visual-runtime";
+import type { Operation, Plan } from "@chart-pp/contracts";
+import { type Box, type Side, isSide, sideMiddle } from "@chart-pp/visual-runtime";
 
 import { type Connectable, connectable, promotions } from "./connect.ts";
 import type { Unmovable } from "./move.ts";

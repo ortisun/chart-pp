@@ -3,16 +3,16 @@ title: "The editor's core"
 type: reference
 area: reference
 date: 2026-12-12
-summary: "Every function and type of @lonely-chart/editor: the editor's state, its edits, the history, the selection, and the session it needs."
+summary: "Every function and type of @chart-pp/editor: the editor's state, its edits, the history, the selection, and the session it needs."
 ---
 
 # The editor's core
 
-This page lists everything `@lonely-chart/editor` gives: the function that creates the
+This page lists everything `@chart-pp/editor` gives: the function that creates the
 editor, every method of the editor, the state it holds, and the types of its edits and its
 history. It is complete for 2026-12-12. Why the core is built this way is in
 [the editor's core](../architecture/editor.md); the patch it applies is `applyPatch` of
-[the runtime](player.md#lonely-chartvisual-runtime).
+[the runtime](player.md#chart++visual-runtime).
 
 ## How to read an entry
 
@@ -42,7 +42,7 @@ The tests of `packages/editor/test/history.test.ts` run examples of this kind.
 ## `CompilerSession`
 
 What the editor needs from the compiler: the five calls of
-[the session](compiler.md#the-session), each answering later. `@lonely-chart/compiler`
+[the session](compiler.md#the-session), each answering later. `@chart-pp/compiler`
 gives them, called directly or through a worker.
 
 | Method | Signature |

@@ -14,7 +14,7 @@
 //! name cites, is kept with `revision` and `stale` set to the revision where it last held.
 //! Everything else that is gone is dropped.
 //!
-//! [decision record 34]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md
+//! [decision record 34]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md
 //!
 //! ```
 //! use lcl_discover::regenerate::Previous;

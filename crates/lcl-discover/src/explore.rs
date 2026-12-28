@@ -5,7 +5,7 @@
 //! [`prepare`] checks everything that needs no running: the layer, the commit, the command
 //! of the tests, Node.js and the sandbox. [`Prepared::run`] copies the repository without
 //! `.git` into a new folder, checks that the sandbox refuses the network, the home folder and
-//! writes outside that folder, runs `node --test` there with a reporter of lonely-chart, and
+//! writes outside that folder, runs `node --test` there with a reporter of chart++, and
 //! rewrites the claims of the layer. A record whose test failed, was skipped or did not run
 //! is `unverified`.
 //!
@@ -17,8 +17,8 @@
 //! assert_eq!(claim_after(Outcome::NotRun), "unverified");
 //! ```
 //!
-//! [design 26]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/designs/26-from-a-repository-to-a-story.md
-//! [decision record 36]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0036-a-repositorys-code-runs-only-inside-the-sandbox-of-the-operating-system.md
+//! [design 26]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/designs/26-from-a-repository-to-a-story.md
+//! [decision record 36]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0036-a-repositorys-code-runs-only-inside-the-sandbox-of-the-operating-system.md
 
 use std::collections::BTreeMap;
 use std::ffi::OsString;
@@ -497,7 +497,7 @@ pub fn runtime(node: &Path) -> Vec<PathBuf> {
     readable
 }
 
-/// The arguments of `node`: the test runner with lonely-chart's reporter writing to a file
+/// The arguments of `node`: the test runner with chart++'s reporter writing to a file
 /// of `scratch`, then the repository's own.
 fn test_arguments(scratch: &Path, arguments: &[String]) -> Vec<OsString> {
     let mut all: Vec<OsString> = vec![
@@ -517,14 +517,14 @@ fn test_arguments(scratch: &Path, arguments: &[String]) -> Vec<OsString> {
 static RUNS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
 /// The name of the folder of run `run` of this process, under the temporary folder of the
-/// system: `lonely-chart-explore-<process>-<run>`.
+/// system: `chart-pp-explore-<process>-<run>`.
 ///
 /// The run is a count, not the clock: the clock of macOS counts microseconds, and two runs
 /// started together in one process got the same name from it, so the second could not make
 /// its folder and, removing it, took the first one's away.
 fn scratch_path(run: u64) -> PathBuf {
     let base = fs::canonicalize(std::env::temp_dir()).unwrap_or_else(|_| std::env::temp_dir());
-    base.join(format!("lonely-chart-explore-{}-{run}", std::process::id()))
+    base.join(format!("chart-pp-explore-{}-{run}", std::process::id()))
 }
 
 /// The folder of one run, removed when the run ends, however it ends.
@@ -568,9 +568,9 @@ impl Scratch {
 
     pub(crate) fn probe_target(&self) -> PathBuf {
         let name = self.0.file_name().unwrap_or_default().to_string_lossy();
-        let run = name.strip_prefix("lonely-chart-explore-").unwrap_or(&name);
+        let run = name.strip_prefix("chart-pp-explore-").unwrap_or(&name);
         self.0
-            .with_file_name(format!("lonely-chart-explore-probe-{run}"))
+            .with_file_name(format!("chart-pp-explore-probe-{run}"))
     }
 }
 

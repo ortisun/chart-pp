@@ -4,8 +4,8 @@
 // that moment or in a scene a viewer passes through to reach it; then a drag changes the `to`
 // of that move. This module says, with no state, whether a node can be moved, and writes the
 // operations that move it, so the canvas and the keyboard share one rule.
-import type { Appearance, Operation, Plan } from "@lonely-chart/contracts";
-import { appearanceAt, keyOf, pathTo, sceneTitle } from "@lonely-chart/visual-runtime";
+import type { Appearance, Operation, Plan } from "@chart-pp/contracts";
+import { appearanceAt, keyOf, pathTo, sceneTitle } from "@chart-pp/visual-runtime";
 
 import { pathOfKey } from "./selection.ts";
 import { isContainer } from "./structure.ts";

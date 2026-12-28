@@ -2,8 +2,8 @@
 // the same answers through messages as the compiler gives directly.
 import { readFileSync } from "node:fs";
 
-import { type Compiler, createCompiler } from "@lonely-chart/compiler";
-import { folderSets } from "@lonely-chart/compiler/folder";
+import { type Compiler, createCompiler } from "@chart-pp/compiler";
+import { folderSets } from "@chart-pp/compiler/folder";
 import { beforeAll, describe, expect, inject, test } from "vitest";
 
 import { type Answer, type Port, type Request, answerRequest, workerSession } from "../src/protocol.ts";
@@ -58,11 +58,11 @@ describe("the session over the worker", () => {
   });
 
   test("gives the message of a module that could not be loaded", async () => {
-    const failed = Promise.reject(new Error("The module of the compiler could not be loaded: lonely-chart serve answered 404."));
+    const failed = Promise.reject(new Error("The module of the compiler could not be loaded: chart-pp serve answered 404."));
     failed.catch(() => undefined);
     expect(await answerRequest(failed, { id: 1, method: "open", args: [SOURCE, []] })).toEqual({
       id: 1,
-      error: "The module of the compiler could not be loaded: lonely-chart serve answered 404.",
+      error: "The module of the compiler could not be loaded: chart-pp serve answered 404.",
     });
   });
 });

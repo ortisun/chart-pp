@@ -205,7 +205,7 @@ export type Level = "error" | "warning" | "info";
  * assert_eq!(Syntax::Xml.stem("document.lcl.xml"), Some("document"));
  * ```
  *
- * [decision record 39]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md
+ * [decision record 39]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md
  *
  * This interface was referenced by `Compiled`'s JSON-Schema
  * via the `definition` "Syntax".
@@ -230,7 +230,7 @@ export type Value =
 
 /**
  * The answer of [`compile()`], for its schema: [`compile()`] writes it directly, with the
- * text of the plan placed as `lonely-chart build` writes it, never parsed again.
+ * text of the plan placed as `chart-pp build` writes it, never parsed again.
  */
 export interface Compiled {
   /**
@@ -238,7 +238,7 @@ export interface Compiled {
    */
   diagnostics: Reported[];
   /**
-   * The plan, as `lonely-chart build` writes it, or `null` when a diagnostic is an error.
+   * The plan, as `chart-pp build` writes it, or `null` when a diagnostic is an error.
    */
   plan: {} | null;
 }

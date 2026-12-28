@@ -19,8 +19,8 @@ wrong after the copy comes from your change.
 ```mermaid
 flowchart LR
     gallery["libraries/diagrams/flowchart/<br/>document.lcl.xml, diagrams/request.mmd"] -- copy --> story["your-story/<br/>document.lcl.xml, diagrams/*.mmd"]
-    story -- "edit the file<br/>and the bindings" --> check["lonely-chart validate"]
-    check -- "no problems" --> build["lonely-chart build"]
+    story -- "edit the file<br/>and the bindings" --> check["chart-pp validate"]
+    check -- "no problems" --> build["chart-pp build"]
     check -- "LCL-R040 with a fix" --> story
 ```
 
@@ -63,16 +63,16 @@ Each reference is written in XML ([decision record 43](../../architecture/decisi
 
 The fourth line names the XSD by its place in the repository, `../../../packages/contracts/lcl-1.0.xsd`.
 For your editor to find it from your folder, write the address
-`https://raw.githubusercontent.com/ortisun/lonely-chart/main/packages/contracts/lcl-1.0.xsd`
+`https://raw.githubusercontent.com/ortisun/chart-pp/main/packages/contracts/lcl-1.0.xsd`
 in its place ([Write a document in XML](../language/write-a-document-in-xml.md)); the
 compiler does not read it. To write the story in YAML instead, run
-`lonely-chart convert --to yaml checkout/document.lcl.xml` and remove the XML file.
+`chart-pp convert --to yaml checkout/document.lcl.xml` and remove the XML file.
 
 Check it and build it:
 
 ```bash
-lonely-chart validate checkout
-lonely-chart build checkout
+chart-pp validate checkout
+chart-pp build checkout
 ```
 
 From a run on 2026-12-12:
@@ -84,7 +84,7 @@ Checked 1 file: no problems. Built 1 plan.
 ```
 
 Open `checkout/document.plan.json` in the player, by dropping it on the page or with
-`lonely-chart serve`, to see the two scenes of the reference under your title.
+`chart-pp serve`, to see the two scenes of the reference under your title.
 
 ## Make it yours
 

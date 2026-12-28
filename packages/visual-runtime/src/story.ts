@@ -1,4 +1,4 @@
-import type { Scene, Story } from "@lonely-chart/contracts";
+import type { Scene, Story } from "@chart-pp/contracts";
 
 /**
  * The scenes from the first one to a scene, by the fewest steps along `next`: the path a

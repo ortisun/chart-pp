@@ -31,7 +31,7 @@ import {
   uncreate,
   unwrite,
   write,
-} from "@lonely-chart/visual-runtime";
+} from "@chart-pp/visual-runtime";
 
 import type { Specimen } from "../entry.ts";
 
@@ -73,7 +73,7 @@ const writing: Specimen = {
   shows: ["write", "addTextLetterByLetter", "removeTextLetterByLetter", "unwrite"],
   construct(stage) {
     const sentence = new Text("One model, many stories", { fontSize: 64 }).moveTo([0, 1.2, 0]);
-    const command = new Text("$ lonely-chart build --html", { fontSize: 44, family: "mono", color: TEAL }).moveTo([0, -1.7, 0]);
+    const command = new Text("$ chart-pp build --html", { fontSize: 44, family: "mono", color: TEAL }).moveTo([0, -1.7, 0]);
     const writeName = apiName("write", [0, 2.5, 0]);
     const typeName = apiName("addTextLetterByLetter", [0, -0.5, 0]);
     const unwriteName = apiName("unwrite", [0, 2.5, 0]);

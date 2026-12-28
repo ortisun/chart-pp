@@ -1,6 +1,6 @@
 [package]
 name = "lcl-package"
-description = "Bundles of lonely-chart: a story with the files it names in one checked archive"
+description = "Bundles of chart-pp: a story with the files it names in one checked archive"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

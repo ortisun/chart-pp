@@ -91,7 +91,7 @@ create documents; a reference of a notation that has no reader yet.
 
 *   **Verification 1.** `cargo test -p lcl --test gallery`: no diagnostic, the reports, the
     files of each folder, and the reference page.
-*   **Verification 2.** `pnpm --filter @lonely-chart/player test`: the gallery's documents,
+*   **Verification 2.** `pnpm --filter @chart-pp/player test`: the gallery's documents,
     with a link refused and a linked folder skipped.
 *   **Verification 3.** The three references played to their last scene in the showroom
     ([the note](../../verification/2026-12-12-the-diagram-gallery.md)).

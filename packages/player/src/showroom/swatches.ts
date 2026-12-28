@@ -1,7 +1,7 @@
 // The colors of a theme as the showroom shows them: each color token with its value and its
 // contrast against the canvas, measured as WCAG 2.2 measures it, so a reader sees which colors
 // may carry a line or a label.
-import { COLOR_WORDS, SPOTLIGHT_DIM, contrast, luminance } from "@lonely-chart/visual-runtime";
+import { COLOR_WORDS, SPOTLIGHT_DIM, contrast, luminance } from "@chart-pp/visual-runtime";
 
 import { TOKENS, type ThemeName } from "../theme.ts";
 

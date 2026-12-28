@@ -1,6 +1,6 @@
 # Changelog
 
-Every change of lonely-chart that a user of the product would notice, by release, newest
+Every change of chart++ that a user of the product would notice, by release, newest
 first. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and
 the versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
@@ -10,4 +10,4 @@ made is in [the release guide](docs/operations/release.md).
 
 ## [Unreleased]
 
-[Unreleased]: https://github.com/ortisun/lonely-chart/commits/develop
+[Unreleased]: https://github.com/ortisun/chart-pp/commits/develop

@@ -39,7 +39,7 @@ The diagram shows the loop: the home page, the dialog, the file, the studio, and
     folder is served too, and the page then starts the first story in it:
 
     ```console
-    $ lonely-chart serve stories
+    $ chart-pp serve stories
     Serving `stories` at http://127.0.0.1:58564/10080cc233f1517d8d3c31d41f5d2e56/
     Open http://127.0.0.1:58564/10080cc233f1517d8d3c31d41f5d2e56/studio/ to start a story or edit one in the studio, or the first address to play the documents. Both work for this session only. Press Control-C to stop.
     ```
@@ -74,7 +74,7 @@ comments kept, as the test "is the template with the title as the document's tit
 <?xml version="1.0" encoding="UTF-8"?>
 <lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 https://raw.githubusercontent.com/ortisun/lonely-chart/main/packages/contracts/lcl-1.0.xsd"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 https://raw.githubusercontent.com/ortisun/chart-pp/main/packages/contracts/lcl-1.0.xsd"
      version="1.0">
   <document id="how-a-cafe-takes-an-order" title="How a café takes an order" language="en"/>
 
@@ -173,14 +173,14 @@ changed.
     when that name is taken.
 3.  The report says what came in, the files and their folder, and what did not: nothing,
     or a warning such as a library the bundle was written with at another version. When the
-    story has errors as this version of lonely-chart reads it, the report says how many.
+    story has errors as this version of chart++ reads it, the report says how many.
 4.  Press **Open in the studio**, or **Close** to stay on the home page, where the story is
     now listed.
 
 From the run of 2026-12-12, the bundle of Kubernetes Internals, 5,400 bytes written by
-`lonely-chart build --package`, came in 113 to 141 milliseconds after it was chosen:
+`chart-pp build --package`, came in 113 to 141 milliseconds after it was chosen:
 
-![The report of an import over the home page: Imported Kubernetes internals, from a Deployment to a running container; What came in: 3 files, into the new folder kubernetes-internals, diagrams/apply.mmd, diagrams/scheduling.mmd and document.lcl; What did not: Nothing was left out, every file the bundle lists came in, checked against its SHA-256; Written by lonely-chart 0.0.0; Close and Open in the studio](../../assets/studio/import-a-bundle-light.jpg)
+![The report of an import over the home page: Imported Kubernetes internals, from a Deployment to a running container; What came in: 3 files, into the new folder kubernetes-internals, diagrams/apply.mmd, diagrams/scheduling.mmd and document.lcl; What did not: Nothing was left out, every file the bundle lists came in, checked against its SHA-256; Written by chart++ 0.0.0; Close and Open in the studio](../../assets/studio/import-a-bundle-light.jpg)
 
 A bundle that fails a check is refused whole, and the report says why, such as
 "`LCL-R020` The archive is not a bundle that this version reads: entry 4: its local header
@@ -191,15 +191,15 @@ written. The codes are in [the diagnostics](../../reference/diagnostics.md).
 
 | What you see | Why, and what to do |
 |---|---|
-| "Nothing was imported from `<file>`" and a code `LCL-R020` to `LCL-R031` | The bundle failed a check, so nothing was written. Ask for the bundle again, written with `lonely-chart build --package` |
-| "This is the bundle of the library …, not of a story." | A library goes into the folder of the story that imports it. Run `lonely-chart unpack <bundle> <story folder>` |
-| "`<file>` has more than 8 MiB, the most the studio imports." | Unpack it with `lonely-chart unpack <bundle> <new folder>`, then open the document from the list |
+| "Nothing was imported from `<file>`" and a code `LCL-R020` to `LCL-R031` | The bundle failed a check, so nothing was written. Ask for the bundle again, written with `chart-pp build --package` |
+| "This is the bundle of the library …, not of a story." | A library goes into the folder of the story that imports it. Run `chart-pp unpack <bundle> <story folder>` |
+| "`<file>` has more than 8 MiB, the most the studio imports." | Unpack it with `chart-pp unpack <bundle> <new folder>`, then open the document from the list |
 | "A story needs a title." | The field is empty or holds only spaces. Type a title |
 | "A title has at most 120 characters." | Shorten the title; the file's name is cut at 60 characters anyway |
-| "lonely-chart serve does not make … in this folder. Serve a folder you can write in, then press Create." | `serve` refused the path, as for a folder it cannot write in. Serve another folder |
-| "The studio cannot reach lonely-chart serve, so the story was not made." | `serve` stopped. Start it again, then press **Create** |
+| "chart-pp serve does not make … in this folder. Serve a folder you can write in, then press Create." | `serve` refused the path, as for a folder it cannot write in. Serve another folder |
+| "The studio cannot reach chart-pp serve, so the story was not made." | `serve` stopped. Start it again, then press **Create** |
 | "The documents could not be listed." and **Try again** | `serve` stopped or answered with an error. Start it again, then press **Try again** |
-| "lonely-chart serve was given one file, so the studio makes no new document here." | `serve` serves one file, not a folder. Serve the folder to start a story in it |
+| "chart-pp serve was given one file, so the studio makes no new document here." | `serve` serves one file, not a folder. Serve the folder to start a story in it |
 | "No document in … yet. Start from a template above." | The folder has no document, `.lcl.xml` or `.lcl`. Start one from a template |
 | "There is no view on screen to add a box to. …" | No scene is on screen. Choose one in the storyboard |
 
@@ -214,7 +214,7 @@ written. The codes are in [the diagnostics](../../reference/diagnostics.md).
     built.
 *   The studio imports a bundle of at most 8 MiB, the most `serve` reads of a request, and
     only the bundle of a story; a library is unpacked into its story's folder with
-    `lonely-chart unpack`.
+    `chart-pp unpack`.
 *   The tool **Box** adds a rectangle; another shape is chosen in the inspector, or a drawing
     placed from the asset drawer. The tool **Text** adds words of their own.
 *   The first steps are offered only to a document blank when first opened in this

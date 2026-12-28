@@ -21,8 +21,8 @@ import {
   keymap,
   lineNumbers,
 } from "@codemirror/view";
-import type { Reported } from "@lonely-chart/contracts";
-import { type Editor, type Splice, difference } from "@lonely-chart/editor";
+import type { Reported } from "@chart-pp/contracts";
+import { type Editor, type Splice, difference } from "@chart-pp/editor";
 import { classHighlighter } from "@lezer/highlight";
 
 import "./adopted-styles.ts";

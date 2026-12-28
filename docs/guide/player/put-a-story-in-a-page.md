@@ -36,10 +36,10 @@ R still work, and a system set to reduced motion gets the reduced form.
 
 ## Write the file of the story
 
-From the root of the repository, or with the binary `lonely-chart` anywhere:
+From the root of the repository, or with the binary `chart-pp` anywhere:
 
 ```bash
-lonely-chart build --html --play-only examples/golden/osi-model
+chart-pp build --html --play-only examples/golden/osi-model
 ```
 
 `--play-only` leaves out the text of the document and the compiler, which a reader of the page
@@ -78,7 +78,7 @@ wheel over the stage scrolls the page around.
 
 | What you see | Why | What to do |
 |---|---|---|
-| An empty frame, and "refused to connect" or "frame-ancestors" in the console | The address is one of `lonely-chart serve`, which refuses to be put in a frame, so that no other page can drive the documents of your folder | Use the file of `build --html` |
+| An empty frame, and "refused to connect" or "frame-ancestors" in the console | The address is one of `chart-pp serve`, which refuses to be put in a frame, so that no other page can drive the documents of your folder | Use the file of `build --html` |
 | The header and two lines of controls | `?embed` is missing from the address | Add it |
 | An empty frame, and "scripts" blocked in the console | The `sandbox` has no `allow-scripts`, and the player is a script | Add it |
 | "This plan cannot be played" | The file is damaged | Write it again |

@@ -7,9 +7,9 @@ import { describe, expect, test } from "vitest";
 import { planFile } from "../src/plans-route.ts";
 
 // A repository with a plan, a document, a plan outside it, and links that lead out.
-const outside = mkdtempSync(join(tmpdir(), "lonely-chart-outside-"));
+const outside = mkdtempSync(join(tmpdir(), "chart-pp-outside-"));
 writeFileSync(join(outside, "secret.plan.json"), "{}");
-const repository = mkdtempSync(join(tmpdir(), "lonely-chart-repository-"));
+const repository = mkdtempSync(join(tmpdir(), "chart-pp-repository-"));
 mkdirSync(join(repository, "story"));
 writeFileSync(join(repository, "story", "document.plan.json"), "{}");
 writeFileSync(join(repository, "story", "document.lcl"), "lcl: 1.0\n");

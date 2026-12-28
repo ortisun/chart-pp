@@ -35,7 +35,7 @@ continuous integration lane and an image registry to staging, production and its
 Copy the folder, open `diagrams/pipeline.drawio` in Draw.io, and draw your own. To tag a
 shape, select it, press Control-M (Edit Data), and write its tags, separated by spaces. Keep
 File, then Properties, Compressed off. Then bind each part your story tells with
-`tag="<tag>"` or `part="<id>"`, and run `lonely-chart validate` on the folder: a tag or an id
+`tag="<tag>"` or `part="<id>"`, and run `chart-pp validate` on the folder: a tag or an id
 the file does not have is `LCL-R088`, with the near name as a fix.
 
 ## What it leaves out

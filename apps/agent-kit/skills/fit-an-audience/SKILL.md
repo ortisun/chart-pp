@@ -1,6 +1,6 @@
 ---
 name: fit-an-audience
-description: Fit an audience with lonely-chart and report what the evidence supports. Use when a person needs a short overview or a walkthrough for a particular audience.
+description: Fit an audience with chart++ and report what the evidence supports. Use when a person needs a short overview or a walkthrough for a particular audience.
 ---
 
 # Fit an audience

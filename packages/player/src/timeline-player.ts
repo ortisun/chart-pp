@@ -1,8 +1,8 @@
 // The player of one timeline: the same clock, controls and keys as the player of a story,
 // for a recording of the animation engine. It asks the timeline for the frame at the current
 // time and draws it, so playing, seeking and going backward all show the same frames.
-import { type Renderer, type Theme, createRenderer } from "@lonely-chart/renderer-svg";
-import type { Timeline } from "@lonely-chart/visual-runtime";
+import { type Renderer, type Theme, createRenderer } from "@chart-pp/renderer-svg";
+import type { Timeline } from "@chart-pp/visual-runtime";
 
 /** What the player of a timeline shows at a moment. */
 export interface TimelineState {

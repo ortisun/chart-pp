@@ -1,4 +1,4 @@
-// The document on disk, read through `lonely-chart serve` (design 10, contract 3). A read
+// The document on disk, read through `chart-pp serve` (design 10, contract 3). A read
 // names the version the studio last saw, so the polling of every 1.5 seconds costs nothing when
 // neither the file nor a file it reads, such as the Mermaid file of a view, has changed.
 import { documentAddress } from "./address.ts";
@@ -39,12 +39,12 @@ export async function readDocument(fetcher: typeof fetch, root: string, path: st
       cache: "no-store",
     });
   } catch {
-    return { kind: "unreachable", message: "The studio cannot reach lonely-chart serve. Start it again, then reload this page." };
+    return { kind: "unreachable", message: "The studio cannot reach chart-pp serve. Start it again, then reload this page." };
   }
   if (response.status === 304) return { kind: "unchanged" };
   if (!response.ok) {
     const said = (await response.text()).trim();
-    const message = response.status === 404 ? `There is no document ${path} in the folder that lonely-chart serve serves.` : said || `lonely-chart serve answered ${response.status}.`;
+    const message = response.status === 404 ? `There is no document ${path} in the folder that chart-pp serve serves.` : said || `chart-pp serve answered ${response.status}.`;
     return { kind: "refused", status: response.status, message };
   }
   const read = (await response.json()) as { text: string; digest: string; version?: string; files?: string[]; texts?: Record<string, string> };
@@ -68,7 +68,7 @@ export async function saveDocument(fetcher: typeof fetch, root: string, path: st
       cache: "no-store",
     });
   } catch {
-    return { kind: "failed", message: "The studio cannot reach lonely-chart serve. Start it again; the studio saves when it answers." };
+    return { kind: "failed", message: "The studio cannot reach chart-pp serve. Start it again; the studio saves when it answers." };
   }
   if (response.ok) return { kind: "saved", digest: ((await response.json()) as { digest: string }).digest };
   const said = (await response.text()).trim();
@@ -76,5 +76,5 @@ export async function saveDocument(fetcher: typeof fetch, root: string, path: st
     const stale = JSON.parse(said) as { message: string; digest: string };
     return { kind: "conflict", digest: stale.digest, message: stale.message };
   }
-  return { kind: "failed", message: said || `lonely-chart serve answered ${response.status}.` };
+  return { kind: "failed", message: said || `chart-pp serve answered ${response.status}.` };
 }

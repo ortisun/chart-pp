@@ -3,12 +3,12 @@ title: "Build a plan"
 type: guide
 area: language
 date: 2026-12-11
-summary: "Compile a document into its plan with lonely-chart build, read the JSON it writes, and know when no plan is written."
+summary: "Compile a document into its plan with chart-pp build, read the JSON it writes, and know when no plan is written."
 ---
 
 # Build a plan
 
-`lonely-chart build` compiles a document of LCL and writes its plan: the JSON that the
+`chart-pp build` compiles a document of LCL and writes its plan: the JSON that the
 player plays, with every view, every step of every scene, and every time in milliseconds.
 This page builds the plan of a short story, reads what the command wrote, and shows what
 happens when the document has an error. [Play a story](../player/play-a-story.md) opens
@@ -70,7 +70,7 @@ stories:
 Build it:
 
 ```bash
-lonely-chart build payment
+chart-pp build payment
 ```
 
 ```text
@@ -183,7 +183,7 @@ stories:
 Build it:
 
 ```bash
-lonely-chart build payment
+chart-pp build payment
 ```
 
 ```text
@@ -243,7 +243,7 @@ under them:
 Build it:
 
 ```bash
-lonely-chart build company
+chart-pp build company
 ```
 
 ```text
@@ -336,7 +336,7 @@ stories:
 Build it:
 
 ```bash
-lonely-chart build payment
+chart-pp build payment
 ```
 
 ```text
@@ -463,7 +463,7 @@ words. A word that is not one of the
 ```
 
 ```bash
-lonely-chart build colors
+chart-pp build colors
 ```
 
 ```text
@@ -510,7 +510,7 @@ write that happens later, and a dashed rule with a cross at its end:
 ```
 
 ```bash
-lonely-chart build lines
+chart-pp build lines
 ```
 
 ```text
@@ -537,7 +537,7 @@ pale fills:
 ```
 
 ```bash
-lonely-chart build style
+chart-pp build style
 ```
 
 ```text
@@ -574,7 +574,7 @@ Fixture 121 draws an order that leads to a decision, and a line by hand around t
 ```
 
 ```bash
-lonely-chart build decision
+chart-pp build decision
 ```
 
 ```text
@@ -633,7 +633,7 @@ Fixture 123 puts a firewall between a client and a server, and a monitor above t
 ```
 
 ```bash
-lonely-chart build network
+chart-pp build network
 ```
 
 ```text
@@ -686,7 +686,7 @@ fixture 119, puts a network around a browser and a server:
 ```
 
 ```bash
-lonely-chart build words
+chart-pp build words
 ```
 
 ```text
@@ -724,7 +724,7 @@ a draft half seen beside a plan with sharp corners, each in a shade of blue:
 ```
 
 ```bash
-lonely-chart build document.lcl.xml
+chart-pp build document.lcl.xml
 ```
 
 ```text
@@ -763,7 +763,7 @@ out of them clean, with its address in the letters of code:
 ```
 
 ```bash
-lonely-chart build document.lcl.xml
+chart-pp build document.lcl.xml
 ```
 
 ```text
@@ -790,7 +790,7 @@ A document with an error gets no plan. Here the spotlight names `validator`, whi
 document does not declare:
 
 ```bash
-lonely-chart build broken
+chart-pp build broken
 ```
 
 ```text

@@ -3,7 +3,7 @@ title: "Release a version"
 type: guide
 area: operations
 date: 2026-12-11
-summary: "How the owner releases a version of lonely-chart: the version computed from the commits, the release branch, the changelog, the merge into main, the tag and the GitHub release."
+summary: "How the owner releases a version of chart++: the version computed from the commits, the release branch, the changelog, the merge into main, the tag and the GitHub release."
 ---
 
 # Release a version
@@ -115,7 +115,7 @@ Text written by hand under `## [Unreleased]` before the release replaces the dra
     ```bash
     git switch main
     git pull
-    git tag -a v<version> -m "lonely-chart <version>"
+    git tag -a v<version> -m "chart++ <version>"
     git push origin v<version>
     ```
 

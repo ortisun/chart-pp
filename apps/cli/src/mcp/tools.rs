@@ -1,4 +1,4 @@
-//! The ten tools of `lonely-chart mcp` (design 29, Contract 5; decision record 50).
+//! The ten tools of `chart-pp mcp` (design 29, Contract 5; decision record 50).
 //!
 //! `sweep`, `flows`, `facts` and `validate` read, and run in this process: discovery and the
 //! compiler write nothing and print nothing. `discover` and `build` write files, and without
@@ -135,7 +135,7 @@ const TOOLS: [Tool; 10] = [
     Tool {
         name: "propose",
         title: "Propose a change of a document",
-        description: "Apply operations of a transaction to a copy of a document and write them as a proposal into `proposals/` of the root, with the difference it makes. The document is never changed: the person accepts the proposal with `lonely-chart apply <proposal>`, which refuses it if the document changed since. Operations that leave a new error are refused. With `dry_run`, give the difference and write nothing.",
+        description: "Apply operations of a transaction to a copy of a document and write them as a proposal into `proposals/` of the root, with the difference it makes. The document is never changed: the person accepts the proposal with `chart-pp apply <proposal>`, which refuses it if the document changed since. Operations that leave a new error are refused. With `dry_run`, give the difference and write nothing.",
         properties: || {
             json!({
                 "document": {"type": "string", "description": "The author's document, `.lcl.xml` or `.lcl`, from the root; not a generated layer."},
@@ -170,7 +170,7 @@ const TOOLS: [Tool; 10] = [
     Tool {
         name: "guide",
         title: "Learn how to write a story",
-        description: "Teach the language of lonely-chart, from what the compiler and the libraries hold. With no argument, give the language in short and a whole small story that compiles, to write a document after. With `topic`, give every part and action of the language, the libraries of components, the asset sets, the themes and colors, the templates, or what a diagnostic code means. Reads nothing of the root and writes nothing. Call it before `draft`.",
+        description: "Teach the language of chart++, from what the compiler and the libraries hold. With no argument, give the language in short and a whole small story that compiles, to write a document after. With `topic`, give every part and action of the language, the libraries of components, the asset sets, the themes and colors, the templates, or what a diagnostic code means. Reads nothing of the root and writes nothing. Call it before `draft`.",
         properties: || {
             json!({
                 "topic": {"type": "string", "description": "One of `language`, `components`, `assets`, `themes`, `templates` and `diagnostics`. Without it, the language in short."},
@@ -521,7 +521,7 @@ fn layer(root: &Root, arguments: &Arguments) -> Result<Answer, String> {
     let out = if let Some(out) = arguments.text("out")? {
         root.new_path(out)?
     } else {
-        // The name discovery gives the repository, as `lonely-chart discover` makes it.
+        // The name discovery gives the repository, as `chart-pp discover` makes it.
         let id = options.id.clone().unwrap_or_else(|| {
             folder
                 .file_name()
@@ -651,13 +651,13 @@ fn would(root: &Root, out: &Path, found_: &Discovery) -> Answer {
 /// printed, the standard output then the standard error.
 fn run(root: &Root, arguments: &[String]) -> Result<(bool, String), String> {
     let program = std::env::current_exe()
-        .map_err(|error| format!("lonely-chart cannot find its own program: {error}."))?;
+        .map_err(|error| format!("chart++ cannot find its own program: {error}."))?;
     let output = Command::new(program)
         .args(arguments)
         .current_dir(root.path())
         .stdin(Stdio::null())
         .output()
-        .map_err(|error| format!("lonely-chart cannot run its own command: {error}."))?;
+        .map_err(|error| format!("chart++ cannot run its own command: {error}."))?;
     let mut text = String::from_utf8_lossy(&output.stdout).into_owned();
     text.push_str(&String::from_utf8_lossy(&output.stderr));
     Ok((output.status.success(), text.trim_end().to_owned()))
@@ -743,7 +743,7 @@ fn propose(root: &Root, arguments: &Arguments) -> Result<Value, String> {
     };
     let next = path.as_ref().map_or_else(
         || "Nothing was written. Call `propose` without `dry_run` to write the proposal.".to_owned(),
-        |path| format!("The document is unchanged. Ask the person to review the difference and run `lonely-chart apply {path}`."),
+        |path| format!("The document is unchanged. Ask the person to review the difference and run `chart-pp apply {path}`."),
     );
     Ok(json!({
         "document": shown,

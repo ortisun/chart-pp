@@ -1,5 +1,5 @@
 [package]
-name = "lonely-chart"
+name = "chart-pp"
 description = "Explain complex things as stories over one model."
 version.workspace = true
 edition.workspace = true
@@ -9,7 +9,7 @@ repository.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "lonely-chart"
+name = "chart-pp"
 path = "src/main.rs"
 
 [dependencies]

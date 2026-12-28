@@ -1,12 +1,12 @@
 # The agent kit
 
-The kit teaches an agent, such as the assistant of a code editor, to work with lonely-chart
+The kit teaches an agent, such as the assistant of a code editor, to work with chart++
 for a person: to write a story about a subject, to review one, and to give a story
 discovered from a repository the words and the corrections its audience needs. It holds
 skills, which are written instructions, and two manifests that install them together with
-the server of tools they call, `lonely-chart mcp`.
+the server of tools they call, `chart-pp mcp`.
 
-The kit teaches the agents of the people who use lonely-chart. The skills in `.claude/skills/`
+The kit teaches the agents of the people who use chart++. The skills in `.claude/skills/`
 of this repository are another thing: they teach the agents that build it.
 
 ## What it holds
@@ -15,7 +15,7 @@ of this repository are another thing: they teach the agents that build it.
 apps/agent-kit/
   README.md                      this page
   .claude-plugin/plugin.json     the manifest of the plugin, for Claude Code
-  .mcp.json                      starts `lonely-chart mcp` over the folder of the project
+  .mcp.json                      starts `chart-pp mcp` over the folder of the project
   skills/
     present-the-flows/SKILL.md    present the flows
     fit-an-audience/SKILL.md    fit an audience
@@ -57,12 +57,12 @@ without them:
 4.  Nothing is kept without the person's acceptance.
 
 The server holds the last one whatever the agent does. A document that exists changes only
-through a proposal, which the person accepts in the studio or with `lonely-chart apply`.
+through a proposal, which the person accepts in the studio or with `chart-pp apply`.
 The tool `draft` writes a new document and never writes over a file.
 
 ## Install it
 
-The kit needs the command `lonely-chart` on the path, since `.mcp.json` starts it. A release
+The kit needs the command `chart-pp` on the path, since `.mcp.json` starts it. A release
 publishes no binary yet, so build the command from a clone of the repository at the
 release's tag:
 
@@ -73,12 +73,12 @@ cargo install --path apps/cli
 Then start Claude Code in the folder of your project with the kit as a plugin:
 
 ```bash
-claude --plugin-dir /path/to/lonely-chart/apps/agent-kit
+claude --plugin-dir /path/to/chart-pp/apps/agent-kit
 ```
 
-The skills are then offered as `/lonely-chart:write-a-story`, `/lonely-chart:review-the-deck`,
-`/lonely-chart:name-and-explain`, `/lonely-chart:correct-a-drawing`,
-`/lonely-chart:present-the-flows`, `/lonely-chart:fit-an-audience` and `/lonely-chart:resolve-a-gap`, and the agent also
+The skills are then offered as `/chart-pp:write-a-story`, `/chart-pp:review-the-deck`,
+`/chart-pp:name-and-explain`, `/chart-pp:correct-a-drawing`,
+`/chart-pp:present-the-flows`, `/chart-pp:fit-an-audience` and `/chart-pp:resolve-a-gap`, and the agent also
 loads one by itself when a request fits its description. The server starts with the folder
 of your project as its root: `${CLAUDE_PROJECT_DIR}` in `.mcp.json` is the folder Claude
 Code was started in, so no tool reads or writes outside it.
@@ -86,11 +86,11 @@ Code was started in, so no tool reads or writes outside it.
 Check the kit's form with the command of Claude Code:
 
 ```bash
-claude plugin validate /path/to/lonely-chart/apps/agent-kit
+claude plugin validate /path/to/chart-pp/apps/agent-kit
 ```
 
 Another client that speaks the Model Context Protocol starts the server by the same line,
-`lonely-chart mcp --root <folder>`, and reads a skill as a page of instructions
+`chart-pp mcp --root <folder>`, and reads a skill as a page of instructions
 ([Work with an agent](../../docs/guide/repository/work-with-an-agent.md)).
 
 ## The checks
@@ -98,8 +98,8 @@ Another client that speaks the Model Context Protocol starts the server by the s
 `apps/cli/tests/agent_kit.rs`, which `make check` runs with the other tests, starts the
 server and reads the kit. It refuses:
 
-*   a manifest that does not parse, a plugin not named `lonely-chart`, a key of the manifest
-    it does not know, and a `.mcp.json` that does not start `lonely-chart mcp --root
+*   a manifest that does not parse, a plugin not named `chart-pp`, a key of the manifest
+    it does not know, and a `.mcp.json` that does not start `chart-pp mcp --root
     ${CLAUDE_PROJECT_DIR}`;
 *   a skill whose front matter has another key than `name` and `description`, whose `name`
     is not its folder's, or whose `description` does not say when to use it;

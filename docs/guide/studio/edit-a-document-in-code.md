@@ -10,7 +10,7 @@ summary: "Type in the code beside the studio's canvas, select in either, read ea
 
 The studio shows the text of the open document beside its canvas. You type LCL there, the
 canvas and the count of problems follow, each problem is underlined where it is, and the
-studio writes the file through `lonely-chart serve` one second after you stop. This page
+studio writes the file through `chart-pp serve` one second after you stop. This page
 edits the OSI Model in the code, breaks it and undoes the break, settles a change made on
 disk at the same time, and lists what can go wrong. It starts where
 [Open a document in the studio](open-a-document-in-the-studio.md) ends: `serve` running and
@@ -25,7 +25,7 @@ flowchart LR
     worker -- "diagnostics, plan" --> core
     core -- "the plan" --> canvas["the canvas"]
     core -- "the diagnostics" --> code
-    core -- "the text, 1 s<br/>after the last edit" --> serve["lonely-chart serve"]
+    core -- "the text, 1 s<br/>after the last edit" --> serve["chart-pp serve"]
     serve -- "PUT with If-Match:<br/>written, or 412" --> disk[("the file")]
 ```
 
@@ -85,7 +85,7 @@ mark in the gutter. Hovering over the underline shows the compiler's message and
 
 The studio saves a text that does not parse too, as a text editor would; the file on disk
 said `  title: [The OSI model, edited in the studio` one second later. The message is the one
-`lonely-chart validate` prints for that file:
+`chart-pp validate` prints for that file:
 
 ```text
 error[LCL-P010]: This collection continues on the next line. Close it on its line, or write it as a block with one item a line.
@@ -183,7 +183,7 @@ for the template's comment:
 <?xml version="1.0" encoding="UTF-8"?>
 <lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 https://raw.githubusercontent.com/ortisun/lonely-chart/main/packages/contracts/lcl-1.0.xsd"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 https://raw.githubusercontent.com/ortisun/chart-pp/main/packages/contracts/lcl-1.0.xsd"
      version="1.0">
   <document id="how-tea-is-made" title="How tea is made" language="en"/>
 
@@ -240,7 +240,7 @@ for the template's comment:
 The canvas writes XML, the spelling of the blank template; a document of YAML gets the same
 story in YAML. The same file written by hand compiles to the same plan, byte for byte:
 `apps/studio/test/same-story.test.tsx` makes the story on the canvas and compares the two
-plans at every run, and on 2026-12-12, in YAML, `lonely-chart build` gave both 5,012 bytes
+plans at every run, and on 2026-12-12, in YAML, `chart-pp build` gave both 5,012 bytes
 with the same SHA-256 ([the note](../../verification/2026-12-12-the-same-story-twice.md)).
 A box keeps the words of its thing when its **Text** is empty, so the code above writes no
 `text`.
@@ -251,7 +251,7 @@ A box keeps the words of its thing when its **Text** is empty, so the code above
 
 | What you see | Why, and what to do |
 |---|---|
-| "Not saved: The studio cannot reach lonely-chart serve. Start it again; the studio saves when it answers." | `serve` stopped. Start it again and open the address it prints; the text you typed is in the page until you leave it. **Retry**, beside the save state, tries again, and so does the next edit |
+| "Not saved: The studio cannot reach chart-pp serve. Start it again; the studio saves when it answers." | `serve` stopped. Start it again and open the address it prints; the text you typed is in the page until you leave it. **Retry**, beside the save state, tries again, and so does the next edit |
 | "Not saved: " and a message of `serve` | `serve` refused the write, for example a text past 8 MiB ([Commands, `serve`](../../reference/commands.md#serve)). Retry after correcting what it names |
 | "The file changed on disk since the studio read it. Nothing is written until you choose." | Another program saved the file while the studio had text it had not saved. Choose whose text to keep, as above |
 | The browser asks whether to leave the page | You are closing or reloading the studio while a write waits, runs or failed. Stay, and leave when the save state says "Saved" |

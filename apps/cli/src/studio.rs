@@ -1,5 +1,5 @@
 //! The studio, carried inside the binary
-//! ([design 10](https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/designs/10-the-studio.md),
+//! ([design 10](https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/designs/10-the-studio.md),
 //! decision 8).
 //!
 //! `pnpm studio` builds it into `apps/cli/assets/studio/`, and `pnpm studio:check` in
@@ -117,7 +117,7 @@ mod tests {
     fn the_page_and_each_file_are_served_under_the_policy_of_the_studio() {
         let page = file("").expect("the page of the studio");
         assert_eq!(page.content_type, "text/html; charset=utf-8");
-        assert!(String::from_utf8_lossy(&page.body).contains("<title>lonely-chart studio</title>"));
+        assert!(String::from_utf8_lossy(&page.body).contains("<title>chart++ studio</title>"));
         for (name, content_type, _) in FILES {
             let reply = file(name).expect("a file of the studio");
             assert_eq!((reply.status, reply.content_type), (200, content_type));

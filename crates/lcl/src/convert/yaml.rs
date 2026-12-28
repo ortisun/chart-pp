@@ -1,5 +1,5 @@
 //! The writer of LCL in YAML: a tree of either spelling written as YAML, then given to the
-//! formatter, so the result is the canonical form of `lonely-chart fmt`.
+//! formatter, so the result is the canonical form of `chart-pp fmt`.
 //!
 //! A part is a block mapping. An item of a list whose values all fit on a line, with no
 //! comment and no line break inside it, is a flow mapping, `- {id: pod, title: Pod}`; a list of values is a

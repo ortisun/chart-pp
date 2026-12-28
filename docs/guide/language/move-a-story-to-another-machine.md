@@ -11,7 +11,7 @@ summary: "Pack a document and the files its views name into a bundle with `build
 A story is a document and the files its views draw from, such as a Mermaid source. To give
 it to someone, or to open it on another computer, you pack it into one file, a bundle, and
 the other side checks that nothing is missing and nothing was changed before it uses a
-byte. This page shows how to write a bundle with `lonely-chart build --package`, check it
+byte. This page shows how to write a bundle with `chart-pp build --package`, check it
 with `validate`, write its files into a folder with `unpack`, and correct what the command
 line reports when a bundle is refused.
 
@@ -45,7 +45,7 @@ files against the document, and each library against the one the compiler holds.
 1.  Build the document with `--package`:
 
     ```bash
-    lonely-chart build --package payment-flow/document.lcl
+    chart-pp build --package payment-flow/document.lcl
     ```
 
     The plan and the bundle are written beside the document:
@@ -66,7 +66,7 @@ again writes the same bytes, so two bundles can be compared.
 1.  Check the bundle. Nothing is written:
 
     ```bash
-    lonely-chart validate payment-flow.lcpkg
+    chart-pp validate payment-flow.lcpkg
     ```
 
     ```text
@@ -76,7 +76,7 @@ again writes the same bytes, so two bundles can be compared.
 2.  Write its files into a new folder. The command makes the folder:
 
     ```bash
-    lonely-chart unpack payment-flow.lcpkg payment-flow
+    chart-pp unpack payment-flow.lcpkg payment-flow
     ```
 
     ```text
@@ -87,7 +87,7 @@ again writes the same bytes, so two bundles can be compared.
     first machine. The manifest is not written: `build --package` writes it again from the
     files.
 
-3.  Use the folder as any other: `lonely-chart validate payment-flow` prints
+3.  Use the folder as any other: `chart-pp validate payment-flow` prints
     `Checked 1 file: no problems.`
 
 On the other machine, the studio's home page does the same as `unpack`, into a new folder
@@ -99,7 +99,7 @@ To play the story without unpacking it, build the bundle itself. Its plan and it
 file are written beside it:
 
 ```bash
-lonely-chart build --html payment-flow.lcpkg
+chart-pp build --html payment-flow.lcpkg
 ```
 
 ```text
@@ -110,17 +110,17 @@ Checked 1 file: no problems. Built 1 plan.
 
 ## A worked example
 
-The story of [fixture 11](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/11-mermaid-view),
+The story of [fixture 11](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/11-mermaid-view),
 a payment that moves through a Mermaid flowchart, was copied into `payment-flow/` and run
 on 2026-12-12 with the commands above. Its bundle has 1,085 bytes, and its manifest reads:
 
 ```yaml
-# The manifest of a bundle of lonely-chart (design 21): every other file of the archive,
+# The manifest of a bundle of chart++ (design 21): every other file of the archive,
 # with its size and SHA-256, and the libraries it was written with.
 bundle: 1
 kind: presentation
 document: document.lcl
-written-by: lonely-chart 0.0.0
+written-by: chart++ 0.0.0
 files:
   - {path: diagrams/payment.mmd, size: 118, sha256: e5b29f21e9ecdd436d1aee2563f77f8bdc0b8dca1a06a9a0a6aff35f42477be5}
   - {path: document.lcl, size: 778, sha256: 440568c1320aac29f88c635fb7e18ff4ce40ad2d7b970d084a6e85a7990a6aec}
@@ -138,9 +138,9 @@ Unpacking it a second time into the same folder writes nothing and ends with the
 Build the refund story from the checkout and unpack its archive in a new folder.
 
 ```sh
-lonely-chart build --package examples/golden/refund-journey/document.lcl.xml
-lonely-chart unpack examples/golden/refund-journey/document.lcpkg refund-copy
-lonely-chart build --html refund-copy/document.lcl.xml
+chart-pp build --package examples/golden/refund-journey/document.lcl.xml
+chart-pp unpack examples/golden/refund-journey/document.lcpkg refund-copy
+chart-pp build --html refund-copy/document.lcl.xml
 ```
 
 Open `refund-copy/document.html`. The page hook on the sketch shows the refund form.
@@ -199,7 +199,7 @@ advice to unpack it first.
 *   [Diagnostics, Resolution](../../reference/diagnostics.md#resolution-lcl-r): the codes
     `LCL-R020` to `LCL-R032`.
 *   [Share a story as one file](../player/share-a-story-as-one-file.md): the offline file,
-    which a viewer opens with no lonely-chart installed.
+    which a viewer opens with no chart++ installed.
 *   [Design 21](../../architecture/designs/21-bundles.md) and
     [decision record 27](../../architecture/decisions/0027-a-bundle-is-a-strict-zip-checked-whole-before-use.md):
     why a bundle is made this way.

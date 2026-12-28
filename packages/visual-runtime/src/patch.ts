@@ -1,4 +1,4 @@
-import type { Appearance, Document, Model, PatchChange, Plan, Scene, Story, View } from "@lonely-chart/contracts";
+import type { Appearance, Document, Model, PatchChange, Plan, Scene, Story, View } from "@chart-pp/contracts";
 
 /**
  * Apply the patch of a transaction to a plan (design 10, contract 4). Each change replaces one

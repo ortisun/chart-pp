@@ -6,7 +6,7 @@
 // members alike, and in the `members` of a group around it. A `move` takes a group as one
 // block, its `to` the corner of the members' bounds, so its meaning would change: it is
 // refused, with the reason.
-import type { Operation, Plan } from "@lonely-chart/contracts";
+import type { Operation, Plan } from "@chart-pp/contracts";
 
 import { freshName, takenNames } from "./clipboard.ts";
 import type { Unmovable } from "./move.ts";

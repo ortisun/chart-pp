@@ -1,6 +1,6 @@
 // This module also runs in a blank Chromium page. Keep its only input serializable.
-import type { Plan } from "@lonely-chart/contracts";
-import { frameAt, PlanIndex } from "@lonely-chart/visual-runtime";
+import type { Plan } from "@chart-pp/contracts";
+import { frameAt, PlanIndex } from "@chart-pp/visual-runtime";
 
 /** Collect a story's step boundaries, including the waits that the compiler folds into a scene. */
 export function schedule(plan: Plan) {

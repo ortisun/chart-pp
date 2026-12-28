@@ -4,7 +4,7 @@
 //! a browser needs as JSON: [`compile()`], the diagnostics and the plan of a document, and
 //! [`format()`], its canonical form. The same functions run natively, which is how the tests
 //! prove that the browser and the command line give the same output
-//! ([decision record 2](https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0002-one-compiler-in-rust-for-native-and-browser.md)).
+//! ([decision record 2](https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0002-one-compiler-in-rust-for-native-and-browser.md)).
 //!
 //! ```
 //! let answer: serde_json::Value =
@@ -16,10 +16,10 @@
 //!
 //! A studio keeps a document open in an [`Editing`] session, which applies transactions and
 //! answers where a path is written and which path holds a place
-//! ([design 10](https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/designs/10-the-studio.md),
+//! ([design 10](https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/designs/10-the-studio.md),
 //! contract 1).
 //!
-//! The module `exports` gives these functions to JavaScript; `@lonely-chart/compiler` is the
+//! The module `exports` gives these functions to JavaScript; `@chart-pp/compiler` is the
 //! TypeScript side. [`compiler_schema`] is the JSON Schema of the answers, from which the
 //! TypeScript types are generated.
 
@@ -38,12 +38,12 @@ use schemars::JsonSchema;
 use serde::Serialize;
 
 /// The answer of [`compile()`], for its schema: [`compile()`] writes it directly, with the
-/// text of the plan placed as `lonely-chart build` writes it, never parsed again.
+/// text of the plan placed as `chart-pp build` writes it, never parsed again.
 #[derive(JsonSchema)]
 pub struct Compiled {
     /// Every diagnostic of the passes that ran, in the order of their spans.
     pub diagnostics: Vec<Reported>,
-    /// The plan, as `lonely-chart build` writes it, or `null` when a diagnostic is an error.
+    /// The plan, as `chart-pp build` writes it, or `null` when a diagnostic is an error.
     pub plan: Option<serde_json::Value>,
 }
 
@@ -214,7 +214,7 @@ pub struct Missing {
 }
 
 /// Give the compiler the drawings of an official asset set, a bundle in JSON as
-/// `lonely-chart serve` gives it at `studio/sets/<folder>.json`. Gives a [`Provided`] in JSON.
+/// `chart-pp serve` gives it at `studio/sets/<folder>.json`. Gives a [`Provided`] in JSON.
 /// The WebAssembly module carries no drawing; a page gives it each set a document imports
 /// (decision record 42).
 ///

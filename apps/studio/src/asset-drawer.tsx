@@ -4,10 +4,10 @@
 // screen; a drag places it where it is let go on the canvas. Opened to replace a box, a press
 // on a drawing draws the box with it instead, and the library is not offered. Escape closes the
 // drawer and gives the focus back to the button Assets.
-import type { OfferedAsset, OfferedDrawing, OfferedSet } from "@lonely-chart/contracts";
-import { Field, IconButton } from "@lonely-chart/design-system";
-import { themeFromTokens } from "@lonely-chart/renderer-svg";
-import { MARK_MARGIN, badgeEdge, badgeInk, keptColors, keptPlate, markPlate } from "@lonely-chart/visual-runtime";
+import type { OfferedAsset, OfferedDrawing, OfferedSet } from "@chart-pp/contracts";
+import { Field, IconButton } from "@chart-pp/design-system";
+import { themeFromTokens } from "@chart-pp/renderer-svg";
+import { MARK_MARGIN, badgeEdge, badgeInk, keptColors, keptPlate, markPlate } from "@chart-pp/visual-runtime";
 import { X } from "lucide-react";
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 
@@ -274,7 +274,7 @@ export function AssetDrawer({ sets, onPlace, onClose, tokens = null, initialQuer
       {absent.length > 0 ? (
         <p className="studio-drawer-absent" role="status">
           {absent.length === 1 ? `The set ${absent[0]?.name} did not arrive` : `The sets ${absent.map((set) => set.name).join(", ")} did not arrive`}. Reload the page,
-          and if this stays, start lonely-chart serve again.
+          and if this stays, start chart-pp serve again.
         </p>
       ) : null}
       {sets === null ? (

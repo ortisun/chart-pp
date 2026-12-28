@@ -1,8 +1,8 @@
-// The launcher of a capture of `lonely-chart explore --capture` (decision record 48), run by
+// The launcher of a capture of `chart-pp explore --capture` (decision record 48), run by
 // the same `node` as the tests, inside the same sandbox. It starts the application with the
 // file its `scripts.start` names, listening on the port it is given, and the browser with the
 // two pipes of the Chrome DevTools Protocol on its descriptors 3 and 4, and relays that
-// protocol between its own input and output and the browser. lonely-chart drives the
+// protocol between its own input and output and the browser. chart++ drives the
 // browser from outside the sandbox through this relay; no port of the protocol is opened.
 // What the application and the browser print goes to the launcher's error output, never to
 // its output, which carries the protocol only.
@@ -27,11 +27,11 @@ function stop(code) {
 }
 process.stdin.on("end", () => stop(0));
 chrome.on("exit", (code) => {
-  process.stderr.write(`lonely-chart: the browser stopped with ${code}\n`);
+  process.stderr.write(`chart++: the browser stopped with ${code}\n`);
   stop(0);
 });
-app.on("exit", (code) => process.stderr.write(`lonely-chart: the application stopped with ${code}\n`));
+app.on("exit", (code) => process.stderr.write(`chart++: the application stopped with ${code}\n`));
 chrome.on("error", (error) => {
-  process.stderr.write(`lonely-chart: the browser cannot start: ${error.message}\n`);
+  process.stderr.write(`chart++: the browser cannot start: ${error.message}\n`);
   stop(1);
 });

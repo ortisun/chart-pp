@@ -5,7 +5,7 @@
 // offered only to a document that was blank when it was first opened, and is kept per
 // document in the browser: open, folded to one line, or closed once every step is done. This
 // module holds no state of its own: it reads the plan and the kept value.
-import type { Plan } from "@lonely-chart/contracts";
+import type { Plan } from "@chart-pp/contracts";
 
 /** One step of the checklist. */
 export interface FirstStep {

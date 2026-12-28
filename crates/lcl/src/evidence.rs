@@ -14,7 +14,7 @@
 //! assert!(revision_problem("main").is_some(), "a branch moves");
 //! ```
 //!
-//! [decision record 32]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0032-a-story-cites-its-evidence-in-the-document.md
+//! [decision record 32]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0032-a-story-cites-its-evidence-in-the-document.md
 
 use crate::mermaid::label::hidden;
 
@@ -260,7 +260,7 @@ mod tests {
 
     #[test]
     fn a_url_is_https_with_a_host_and_nothing_hidden() {
-        assert_eq!(url_problem("https://github.com/ortisun/lonely-chart"), None);
+        assert_eq!(url_problem("https://github.com/ortisun/chart-pp"), None);
         assert_eq!(url_problem("https://git.example.com:8443/team/repo"), None);
         for bad in [
             "http://github.com/x",

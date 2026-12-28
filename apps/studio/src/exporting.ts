@@ -1,9 +1,9 @@
 // The picture of what the canvas shows, for Export image (design 13): the things a picture of
 // a selection holds, the region they draw over, and the frame the renderer's export draws.
 // Without state, so the dialog and its tests read the same rules.
-import type { Plan } from "@lonely-chart/contracts";
-import { labelRegion } from "@lonely-chart/renderer-svg";
-import { type Frame, type NodeFrame, keyOf } from "@lonely-chart/visual-runtime";
+import type { Plan } from "@chart-pp/contracts";
+import { labelRegion } from "@chart-pp/renderer-svg";
+import { type Frame, type NodeFrame, keyOf } from "@chart-pp/visual-runtime";
 
 /** The room left around what a picture shows, in scene units, as Excalidraw leaves around an export. */
 export const EXPORT_PADDING = 16;

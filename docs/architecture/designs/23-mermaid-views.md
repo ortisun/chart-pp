@@ -180,12 +180,12 @@ diagram kinds, Markdown in labels, labels on several lines, and binding a note.
 *   **Contract 5. The browser's compiler.** `lcl_wasm::compile_with`,
     `lcl_wasm::Editing::open_with`, the third length of `lcl_compile` and `lcl_open`, and
     `compile(source, files?, texts?)` and `open(source, files?, texts?)` of
-    `@lonely-chart/compiler` ([the guide](../../guide/language/compile-in-the-browser.md)).
+    `@chart-pp/compiler` ([the guide](../../guide/language/compile-in-the-browser.md)).
 *   **Contract 6. The runtime and the renderer.** `NodeFrame.shape` adds `rounded`,
     `diamond` and `note`; `NodeFrame` gains `line`, `head`, `lifeline` and `backdrop`; the
     renderer draws the tips `lc-arrow`, `lc-open` and `lc-cross`, dashed lines with `DASH`,
     thick lines at twice the stroke, and lifelines
-    ([the player reference](../../reference/player.md#lonely-chartrenderer-svg)).
+    ([the player reference](../../reference/player.md#chart++renderer-svg)).
 
 ## 4. Build steps
 

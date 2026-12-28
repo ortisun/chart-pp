@@ -1,6 +1,6 @@
 import { describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
+import type { Plan } from "@chart-pp/contracts";
 import {
   CONNECTOR_END_GAP,
   CURVE_PIECES,

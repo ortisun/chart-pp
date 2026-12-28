@@ -47,7 +47,7 @@ into the studio, which waits for the asset drawer.
     `tools/import_excalidrawlib.py`. Today's user is a maintainer adding an official set,
     and the rules of a set already live in `tools/check_content.py`, which the importer
     calls, so what it writes passes `make assets` by construction. A command of
-    `lonely-chart` would write a folder nothing in the product reads, which the rule against
+    `chart++` would write a folder nothing in the product reads, which the rule against
     commands that do nothing forbids. The conversion is pure, bytes in and text out, so it
     can move to `crates/lcl-package` when the asset drawer needs it in the browser, with the
     same fixtures.

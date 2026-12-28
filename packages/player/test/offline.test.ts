@@ -139,7 +139,7 @@ describe("the page with an embedded plan", () => {
     page(plan);
     await import("../src/main.ts");
     expect(document.querySelector("h1")?.textContent).toBe("The OSI model, and what TCP/IP implements");
-    expect(document.title).toBe("The OSI model, and what TCP/IP implements · lonely-chart");
+    expect(document.title).toBe("The OSI model, and what TCP/IP implements · chart++");
     expect(document.querySelectorAll("nav button[data-scene]")).toHaveLength(6);
     expect(document.querySelector("#lc-file")).toBeNull();
   });

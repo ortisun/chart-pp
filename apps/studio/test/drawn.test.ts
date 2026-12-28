@@ -1,4 +1,4 @@
-import type { Plan } from "@lonely-chart/contracts";
+import type { Plan } from "@chart-pp/contracts";
 import { describe, expect, test } from "vitest";
 
 import { boxAddition } from "../src/adding.ts";

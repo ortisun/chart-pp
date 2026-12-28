@@ -54,7 +54,7 @@ drawing of every set.
 A badge is the other exception, and has no file: the player draws the product's name, bold,
 in the theme's typeface, on the product's color, in a box as round as it is high, with the name
 in white or black, whichever reads on that color
-([lonely-chart/badges](#lonely-chartbadges-a-product-by-its-name)).
+([lonely-chart/badges](#chart++badges-a-product-by-its-name)).
 
 ## How a set reaches the compiler
 
@@ -66,7 +66,7 @@ file of a set. For the WebAssembly module it compiles in each set's name and ver
 
 ```mermaid
 flowchart LR
-    folders["libraries/assets/&lt;folder&gt;"] -->|build.rs: name, version, manifest, files| native["lonely-chart,<br/>the native binary"]
+    folders["libraries/assets/&lt;folder&gt;"] -->|build.rs: name, version, manifest, files| native["chart++,<br/>the native binary"]
     folders -->|build.rs: name, version| module["lcl_wasm.wasm"]
     native -->|"GET studio/sets/&lt;folder&gt;.json"| worker["the studio's worker,<br/>the editor of a page of serve"]
     native -->|"build --html: the sets imported"| file["an editable offline file"]

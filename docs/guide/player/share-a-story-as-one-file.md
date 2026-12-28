@@ -16,8 +16,8 @@ what the file can and cannot do.
 
 ## What it does
 
-`lonely-chart build --html` writes the plan of a document as `build` always does, then a
-second file beside it, `<name>.html`. That page is the player of the version of lonely-chart
+`chart-pp build --html` writes the plan of a document as `build` always does, then a
+second file beside it, `<name>.html`. That page is the player of the version of chart++
 that wrote it, with the plan inside it. It plays the same story as the player of
 [Play a story](play-a-story.md), with the same controls and keys. It also carries the text of
 the document, comments included, and the compiler, so **Edit** opens the source beside the
@@ -26,8 +26,8 @@ stage and saves a new copy of the file ([Edit a presentation](edit-a-presentatio
 
 ```mermaid
 flowchart LR
-    doc["document.lcl"] -- "lonely-chart build --html" --> plan["document.plan.json"]
-    doc -- "lonely-chart build --html" --> page["document.html<br/>(player + plan<br/>+ text + compiler)"]
+    doc["document.lcl"] -- "chart-pp build --html" --> plan["document.plan.json"]
+    doc -- "chart-pp build --html" --> page["document.html<br/>(player + plan<br/>+ text + compiler)"]
     page -- "sent by mail, a chat or a folder" --> browser["a browser<br/>(no server, no network)"]
 ```
 
@@ -36,10 +36,10 @@ needs nothing beside it.
 
 ## Write the offline file
 
-From the root of the repository, or with the binary `lonely-chart` anywhere:
+From the root of the repository, or with the binary `chart-pp` anywhere:
 
 ```bash
-cargo run -q -p lonely-chart -- build --html examples/golden/osi-model
+cargo run -q -p chart-pp -- build --html examples/golden/osi-model
 ```
 
 ```text
@@ -71,7 +71,7 @@ and the texts of the files it reads, so send it only where that text may go. To 
 to an audience that should see only what it shows, write it without the source:
 
 ```bash
-lonely-chart build --html --play-only examples/golden/osi-model
+chart-pp build --html --play-only examples/golden/osi-model
 ```
 
 ```text
@@ -86,16 +86,16 @@ of its files, the names of its symbols and tests and its revision, and shows the
 person who explores an entity: leave `url` out of a story about a private repository before
 you send it outside its team.
 
-The file keeps playing after lonely-chart changes, because it carries its own player. To
+The file keeps playing after chart++ changes, because it carries its own player. To
 give someone a later version of the story, build again and send the new file.
 
-The file also carries, in a comment at its end, the license notice of lonely-chart and of the
+The file also carries, in a comment at its end, the license notice of chart++ and of the
 third-party code inside its player, today the color module of D3, `d3-color`, under the ISC
 license. Those licenses ask that every copy keep the notice, so send the file whole. A person
 who opens the source of the page reads it:
 
 ```text
-lonely-chart (MIT)
+chart-pp (MIT)
 
 MIT License
 ...

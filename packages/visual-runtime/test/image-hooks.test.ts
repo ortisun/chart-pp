@@ -7,7 +7,7 @@
 // `the-check` opens `the-receipt` from 500 to 1,300 ms and closes it from 1,300 to 2,100 ms.
 import { describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
+import type { Plan } from "@chart-pp/contracts";
 import { IMAGE_MISSING, type ImageMark, PlanIndex, type TextMark, frameAt, hookOf } from "../src/index.ts";
 
 const plan = (): Plan => {

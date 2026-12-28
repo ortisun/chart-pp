@@ -14,7 +14,7 @@ fn sample() -> PathBuf {
 }
 
 /// The address of this repository, whose `root` the sample is.
-const URL: &str = "https://github.com/ortisun/lonely-chart";
+const URL: &str = "https://github.com/ortisun/chart-pp";
 
 fn options() -> Options {
     Options {

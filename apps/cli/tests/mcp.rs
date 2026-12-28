@@ -1,5 +1,5 @@
-//! `lonely-chart mcp` as an agent's client drives it, over its standard input and output, and
-//! `lonely-chart apply` as the person runs it (design 29, Build step 8; decision record 49).
+//! `chart-pp mcp` as an agent's client drives it, over its standard input and output, and
+//! `chart-pp apply` as the person runs it (design 29, Build step 8; decision record 49).
 
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
@@ -49,7 +49,7 @@ struct Server {
 
 impl Server {
     fn start(root: &Path) -> Self {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_lonely-chart"))
+        let mut child = Command::new(env!("CARGO_BIN_EXE_chart-pp"))
             .args(["mcp", "--root"])
             .arg(root)
             .stdin(Stdio::piped())
@@ -132,7 +132,7 @@ impl Drop for Server {
 }
 
 fn apply(arguments: &[&str], folder: &Path) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_lonely-chart"))
+    Command::new(env!("CARGO_BIN_EXE_chart-pp"))
         .arg("apply")
         .args(arguments)
         .current_dir(folder)
@@ -170,7 +170,7 @@ fn the_server_answers_the_handshake_and_lists_the_ten_tools() {
         &json!({"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "test", "version": "1"}}),
     );
     assert_eq!(answer["result"]["protocolVersion"], "2025-06-18");
-    assert_eq!(answer["result"]["serverInfo"]["name"], "lonely-chart");
+    assert_eq!(answer["result"]["serverInfo"]["name"], "chart-pp");
     assert!(answer["result"]["capabilities"]["tools"].is_object());
     // The agent is told what is data: what a repository quotes, and the words of a document.
     let instructions = answer["result"]["instructions"]

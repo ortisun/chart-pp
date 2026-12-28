@@ -34,11 +34,11 @@ is asked for by its time.
 
 ## Write a first timeline
 
-The engine is exported by `@lonely-chart/visual-runtime`. A program receives a stage, puts
+The engine is exported by `@chart-pp/visual-runtime`. A program receives a stage, puts
 objects on it and plays animations:
 
 ```ts
-import { BLUE, Circle, DOWN, ORANGE, Square, create, fadeOut, record, transform } from "@lonely-chart/visual-runtime";
+import { BLUE, Circle, DOWN, ORANGE, Square, create, fadeOut, record, transform } from "@chart-pp/visual-runtime";
 
 const timeline = record((stage) => {
   const square = new Square({ color: BLUE });
@@ -164,8 +164,8 @@ formula to the next. MathJax is given to `record` as a port, `tex`, because it i
 starts once, asynchronously; the program itself stays synchronous:
 
 ```ts
-import { BLUE, MathTex, ORANGE, record, transformMatchingTex, write } from "@lonely-chart/visual-runtime";
-import { createMathJaxRenderer } from "@lonely-chart/visual-runtime/mathjax";
+import { BLUE, MathTex, ORANGE, record, transformMatchingTex, write } from "@chart-pp/visual-runtime";
+import { createMathJaxRenderer } from "@chart-pp/visual-runtime/mathjax";
 
 const tex = await createMathJaxRenderer();
 const timeline = record(
@@ -228,7 +228,7 @@ The engine refuses what it cannot record, with a sentence that says what to do:
 | `stage.play()` | play needs an animation: use wait to let time pass. |
 | `stage.wait(-1)` | wait takes a time of 0 or more seconds. |
 | `new Text("two\nlines")` | A Text holds one line: use Paragraph for several lines. |
-| `new MathTex("x^2")` in a recording without `tex` | This recording has no TeX renderer to typeset "x^2": give record a TeX renderer: `record(construct, { tex: await createMathJaxRenderer() })`, with createMathJaxRenderer from `@lonely-chart/visual-runtime/mathjax`. |
+| `new MathTex("x^2")` in a recording without `tex` | This recording has no TeX renderer to typeset "x^2": give record a TeX renderer: `record(construct, { tex: await createMathJaxRenderer() })`, with createMathJaxRenderer from `@chart-pp/visual-runtime/mathjax`. |
 | Two objects named `"same"` on one stage | Two objects on the stage are named "same": a name is the key of one object. |
 | `record` inside a program given to `record` | A timeline is already being recorded: record one at a time. |
 | A color token the theme does not have, such as `token("category.pink")` | The theme has no color token `category.pink`. (when the renderer draws) |

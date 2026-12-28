@@ -1,7 +1,7 @@
 // The proposals an agent wrote for the open document, read and accepted through
-// `lonely-chart serve` (design 29, Decision 7; decision record 49). An agent never changes a
+// `chart-pp serve` (design 29, Decision 7; decision record 49). An agent never changes a
 // document: it writes a proposal into `proposals/` of the folder, and the person accepts it
-// here or with `lonely-chart apply`, by the same rule: never when the document changed since.
+// here or with `chart-pp apply`, by the same rule: never when the document changed since.
 import { encodePath } from "./address.ts";
 
 /** How a proposal stands against the document on disk, as `serve` says. */
@@ -48,12 +48,12 @@ export async function readProposals(fetcher: typeof fetch, root: string, path: s
   try {
     response = await fetcher(proposalsAddress(root, path), { headers: { "X-Lonely-Chart": "1" }, cache: "no-store" });
   } catch {
-    return { kind: "failed", message: "The studio cannot reach lonely-chart serve." };
+    return { kind: "failed", message: "The studio cannot reach chart-pp serve." };
   }
-  if (!response.ok) return { kind: "failed", message: (await response.text()).trim() || `lonely-chart serve answered ${response.status}.` };
+  if (!response.ok) return { kind: "failed", message: (await response.text()).trim() || `chart-pp serve answered ${response.status}.` };
   const read = (await response.json().catch(() => null)) as { proposals?: unknown } | null;
   // An answer without a list is not from a serve that lists proposals: nothing is shown.
-  if (!Array.isArray(read?.proposals)) return { kind: "failed", message: "lonely-chart serve gave no list of proposals." };
+  if (!Array.isArray(read?.proposals)) return { kind: "failed", message: "chart-pp serve gave no list of proposals." };
   return { kind: "listed", proposals: read.proposals as ListedProposal[] };
 }
 
@@ -74,10 +74,10 @@ export async function acceptProposal(fetcher: typeof fetch, root: string, path: 
       cache: "no-store",
     });
   } catch {
-    return { kind: "refused", message: "The studio cannot reach lonely-chart serve, so nothing was written. Start it again, then accept." };
+    return { kind: "refused", message: "The studio cannot reach chart-pp serve, so nothing was written. Start it again, then accept." };
   }
   if (response.ok) return { kind: "accepted", message: ((await response.json()) as { message: string }).message };
-  return { kind: "refused", message: (await response.text()).trim() || `lonely-chart serve answered ${response.status}, and nothing was written.` };
+  return { kind: "refused", message: (await response.text()).trim() || `chart-pp serve answered ${response.status}, and nothing was written.` };
 }
 
 /** The proposals the studio shows: every one but those already applied. */

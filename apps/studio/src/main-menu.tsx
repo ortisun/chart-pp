@@ -3,7 +3,7 @@
 // It holds only what works: the way home, Play, the keys of the studio, Export image and the
 // two modes of design 13, the theme of the studio, and the background of the view on screen,
 // which is written into the document.
-import { ChoiceGroup, type ChoiceOption, ColorChoice, Keys, PopoverButton } from "@lonely-chart/design-system";
+import { ChoiceGroup, type ChoiceOption, ColorChoice, Keys, PopoverButton } from "@chart-pp/design-system";
 import { Eye, FolderOpen, ImageDown, Keyboard, Maximize, Menu, Monitor, Moon, Pencil, Play, Sun } from "lucide-react";
 
 import { CANVAS_COLORS, QUICK_CANVAS } from "./colors.ts";

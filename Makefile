@@ -82,10 +82,10 @@ fixtures: ## Check the language fixtures, their expected diagnostics, the refere
 # Rule 1 of docs/architecture/monorepo.md: every file of content compiles, and is written
 # in the canonical form.
 content: ## Validate and format-check every document under libraries/ and examples/
-	cargo run -q -p lonely-chart -- validate libraries
-	cargo run -q -p lonely-chart -- fmt --check libraries
-	cargo run -q -p lonely-chart -- validate examples
-	cargo run -q -p lonely-chart -- fmt --check examples
+	cargo run -q -p chart-pp -- validate libraries
+	cargo run -q -p chart-pp -- fmt --check libraries
+	cargo run -q -p chart-pp -- validate examples
+	cargo run -q -p chart-pp -- fmt --check examples
 
 # Decision record 39: the XSD of LCL is the normative contract of a document of XML. Every
 # document of XML of the repository validates against it with xmllint of libxml2 (MIT
@@ -124,8 +124,8 @@ assets: ## Check the manifests and files of the asset sets under libraries/asset
 # offers; the manifests parse and start the server. `make test` runs it with the other
 # tests, so `make check` does; this runs it alone.
 agent-kit: ## Check the kit for agents against its rules and the tools the server offers
-	cargo test -p lonely-chart --test agent_kit
-	cargo test -p lonely-chart --test mcp audien
+	cargo test -p chart-pp --test agent_kit
+	cargo test -p chart-pp --test mcp audien
 
 hooks: ## Install the hook that checks commit messages
 	git config core.hooksPath .githooks

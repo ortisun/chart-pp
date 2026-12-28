@@ -347,7 +347,7 @@ struct Bundle {
     files: BTreeMap<String, String>,
 }
 
-/// The bundle of an official set compiled in, as JSON: what `lonely-chart serve` gives a page
+/// The bundle of an official set compiled in, as JSON: what `chart-pp serve` gives a page
 /// that asks for the set. `None` for a name that is not an official set, and in the
 /// WebAssembly module, which holds no set.
 ///

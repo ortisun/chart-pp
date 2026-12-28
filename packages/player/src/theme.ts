@@ -1,7 +1,7 @@
 // The themes of the page: the light theme by default, the dark one when the system asks for
 // a dark appearance. Both are token files of `libraries/themes/`, and the page reads them only
 // through the CSS variables set here and through the renderer's theme.
-import { type Theme, themeFromTokens } from "@lonely-chart/renderer-svg";
+import { type Theme, themeFromTokens } from "@chart-pp/renderer-svg";
 
 import dark from "../../../libraries/themes/dark/tokens.json" with { type: "json" };
 import light from "../../../libraries/themes/light/tokens.json" with { type: "json" };

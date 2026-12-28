@@ -9,8 +9,8 @@
 // scene starts empty and shows what it reveals, and the canvas shows the end of a scene, so a
 // paste ends that scene with one `reveal` of the copies: what is put on the canvas is seen
 // there, and the storyboard is where the moment of its entrance is chosen.
-import type { Operation, Plan } from "@lonely-chart/contracts";
-import { appearanceAt } from "@lonely-chart/visual-runtime";
+import type { Operation, Plan } from "@chart-pp/contracts";
+import { appearanceAt } from "@chart-pp/visual-runtime";
 
 import { type Unmovable, appearanceOf } from "./move.ts";
 import { titleOf } from "./selection.ts";

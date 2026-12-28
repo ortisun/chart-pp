@@ -4,9 +4,9 @@
 // closes any milestone (the roadmap, "What closes any milestone").
 import { afterEach, beforeEach, describe, expect, inject, test } from "vitest";
 
-import type { Plan, Scene, Story } from "@lonely-chart/contracts";
-import { themeFromTokens } from "@lonely-chart/renderer-svg";
-import { type Frame, PlanIndex, frameAt, onlyNext } from "@lonely-chart/visual-runtime";
+import type { Plan, Scene, Story } from "@chart-pp/contracts";
+import { themeFromTokens } from "@chart-pp/renderer-svg";
+import { type Frame, PlanIndex, frameAt, onlyNext } from "@chart-pp/visual-runtime";
 
 import tokens from "../../../libraries/themes/light/tokens.json" with { type: "json" };
 import { Player } from "../src/player.ts";

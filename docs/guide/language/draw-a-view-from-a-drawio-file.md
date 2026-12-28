@@ -100,7 +100,7 @@ default.
     </scene>
     ```
 
-The whole document is [fixture 120](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/120-drawio-view).
+The whole document is [fixture 120](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/120-drawio-view).
 For a larger drawing to start from, with lanes, a group and every line and end, copy
 [the reference `drawio` of the diagram gallery](../libraries/start-from-a-diagram-reference.md).
 
@@ -125,8 +125,8 @@ title differs.
 Run `validate`, then `build`, from the folder above the story:
 
 ```bash
-lonely-chart validate checkout
-lonely-chart build checkout
+chart-pp validate checkout
+chart-pp build checkout
 ```
 
 From a run on 2026-12-13:
@@ -209,7 +209,7 @@ Checked 1 file: 2 errors, 0 warnings, 0 info.
 | `` warning[LCL-R083]: Line 28 of `drawings/checkout.drawio`: two cells have the `id` `routes`, ... `` | A part's id is shared or has characters a document cannot write, or a tag is not an identifier | Give the shape another id or a tag in Edit Data |
 | `` error[LCL-R084]: Line 3 of `drawings/long-label.drawio`: the label of the cell `policy` has 512 characters, ... `` | A limit is passed: 2,000 parts a page, 500 characters a label, cells nested 32 deep, a number past 1,000,000 | Split the drawing into pages, each a view |
 | `` warning[LCL-R085]: The parts `support-lane` and `finance-lane` of `drawings/refunds.drawio` have colors written in the file: ... `` | The file has colors, fonts, shadows, rotations, curves, or a shape or an end the reader does not draw | Nothing, if the view reads well in the theme |
-| `` warning[LCL-R087]: The Draw.io file `services.drawio` was not read here: ... `` | A browser's compiler was given the path without the text | Give it the text ([Compile in the browser](compile-in-the-browser.md)), or run `lonely-chart validate` |
+| `` warning[LCL-R087]: The Draw.io file `services.drawio` was not read here: ... `` | A browser's compiler was given the path without the text | Give it the text ([Compile in the browser](compile-in-the-browser.md)), or run `chart-pp validate` |
 | `` error[LCL-R088]: `drawings/checkout.drawio` has no part tagged `ledgr`. Write `ledger`. `` | A `tag` or a `part` names nothing in the drawing | Accept the fix, or write a tag or an id the drawing has |
 | `` error[LCL-R089]: The tag `money` marks 2 parts of `drawings/checkout.drawio`, ... `` | A tag of several parts, an entity on a line, a relation on a box, a part drawn twice, or a relation whose ends are not its entities | Name one part, draw entities with boxes and relations with lines, once each |
 

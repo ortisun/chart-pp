@@ -1,7 +1,7 @@
 // The offline file: one HTML page that holds the player and one plan, and plays with no
 // network. `scripts/offline.mjs` builds the player into the template this module writes, and
 // the command line fills the template with the title and the plan of a document
-// (`lonely-chart build --html`), what the editor of the page edits, and in an editable file the
+// (`chart-pp build --html`), what the editor of the page edits, and in an editable file the
 // compiler. `serve` sends the same template for each document. An editable file fills it again
 // itself, with fillPage, to save a new copy of itself (design 28).
 
@@ -71,7 +71,7 @@ export interface FileSource {
   readonly texts: Readonly<Record<string, string>>;
   /**
    * The bundles of the asset sets the document imported when the file was built, each as
-   * `lonely-chart serve` gives it: the compiler the file carries holds no drawing, and the file
+   * `chart-pp serve` gives it: the compiler the file carries holds no drawing, and the file
    * makes no request (decision record 42). Absent in a file built before the sets were bundles.
    */
   readonly sets?: readonly SetBundle[];
@@ -124,7 +124,7 @@ function escapeText(text: string): string {
 }
 
 /**
- * Fill the template as `lonely-chart build --html` fills it for an editable file: the policy
+ * Fill the template as `chart-pp build --html` fills it for an editable file: the policy
  * of an editable file, the title escaped, the plan and the source as JSON with every `<`
  * escaped, and the compiler in base 64. The page saves a new copy of itself with it.
  *
@@ -242,7 +242,7 @@ export function offlineTemplate(player: BuiltPlayer): string {
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     `<meta http-equiv="Content-Security-Policy" content="${policy}">`,
-    '<meta name="generator" content="lonely-chart">',
+    '<meta name="generator" content="chart++">',
     `<title>${TITLE_MARKER}</title>`,
     `<style>${player.style}</style>`,
     "</head>",

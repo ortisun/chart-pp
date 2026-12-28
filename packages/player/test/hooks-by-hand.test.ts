@@ -5,8 +5,8 @@
 // "In this view", the panel of exploring, the slide show and what is said.
 import { afterEach, beforeEach, describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
-import { themeFromTokens } from "@lonely-chart/renderer-svg";
+import type { Plan } from "@chart-pp/contracts";
+import { themeFromTokens } from "@chart-pp/renderer-svg";
 
 import tokens from "../../../libraries/themes/light/tokens.json" with { type: "json" };
 import { Player } from "../src/player.ts";

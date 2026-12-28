@@ -1,5 +1,5 @@
-import type { Frame, PlanIndex, Position } from "@lonely-chart/visual-runtime";
-import { signalReader, stateAt } from "@lonely-chart/visual-runtime";
+import type { Frame, PlanIndex, Position } from "@chart-pp/visual-runtime";
+import { signalReader, stateAt } from "@chart-pp/visual-runtime";
 
 type Override = { studyValue?: number; hindsight?: boolean };
 

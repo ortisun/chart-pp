@@ -17,8 +17,8 @@ calls the tracer followed. Only a test or a capture can tell you what ran.
 From the root of the checkout, choose a fresh output folder and run these commands.
 
 ```bash
-lonely-chart discover examples/repositories/payment-platform --pattern flows --form overview --slides 8 --out target/tour/document.lcl.xml
-lonely-chart build --html target/tour/document.lcl.xml
+chart-pp discover examples/repositories/payment-platform --pattern flows --form overview --slides 8 --out target/tour/document.lcl.xml
+chart-pp build --html target/tour/document.lcl.xml
 ```
 
 Discovery reports `Read 14 of 15 files and 620 of 620 lines of source`. The build ends with
@@ -42,7 +42,7 @@ and refund. The former limits what the issuer can take, the latter what can go b
 The last slide lists gaps, inferred matches, unread file kinds and embedded scripts.
 Read [the flows](../../reference/flows.md) for the exact call where each walk stopped.
 For a presentation with an author's own words, open
-[Payment Lifecycle](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/payment-lifecycle)
+[Payment Lifecycle](https://github.com/ortisun/chart-pp/tree/develop/examples/golden/payment-lifecycle)
 in the showroom. Its first story uses a capture, a BPMN process and the diagrams of the
 generated layer. The layer and the author's changes stay in separate files.
 

@@ -13,8 +13,8 @@
 //! use std::path::Path;
 //!
 //! let jail = Jail {
-//!     scratch: Path::new("/tmp/lonely-chart-explore-1"),
-//!     folder: Path::new("/tmp/lonely-chart-explore-1/repository"),
+//!     scratch: Path::new("/tmp/chart-pp-explore-1"),
+//!     folder: Path::new("/tmp/chart-pp-explore-1/repository"),
 //!     readable: vec![Path::new("/opt/node").to_path_buf()],
 //!     services: Vec::new(),
 //!     moved: Vec::new(),
@@ -25,7 +25,7 @@
 //! assert!(!variables.iter().any(|(name, _)| name == "NODE_OPTIONS"));
 //! ```
 //!
-//! [decision record 36]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0036-a-repositorys-code-runs-only-inside-the-sandbox-of-the-operating-system.md
+//! [decision record 36]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0036-a-repositorys-code-runs-only-inside-the-sandbox-of-the-operating-system.md
 
 use std::ffi::OsString;
 use std::fmt::Write as _;
@@ -83,7 +83,7 @@ pub struct Jail<'a> {
     /// look up: empty for tests; for a capture, the one Chromium's processes meet through
     /// ([decision record 48]). Bubblewrap has no such services and ignores it.
     ///
-    /// [decision record 48]: https://github.com/ortisun/lonely-chart/blob/develop/docs/architecture/decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md
+    /// [decision record 48]: https://github.com/ortisun/chart-pp/blob/develop/docs/architecture/decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md
     pub services: Vec<String>,
     /// Folders the code may read at another place than their own: each folder outside, and
     /// where the code finds it. Bubblewrap binds it there, so that a folder in the person's
@@ -163,7 +163,7 @@ impl Sandbox {
             };
         }
         Err(Unavailable(
-            "only macOS and Linux have a sandbox that lonely-chart drives".to_owned(),
+            "only macOS and Linux have a sandbox that chart++ drives".to_owned(),
         ))
     }
 

@@ -3,13 +3,13 @@ title: "The plan"
 type: reference
 area: reference
 date: 2026-12-11
-summary: "Every key of the written plan, the JSON that lonely-chart build writes and the player reads, with its type and its meaning."
+summary: "Every key of the written plan, the JSON that chart-pp build writes and the player reads, with its type and its meaning."
 ---
 
 # The plan
 
 This page lists every key of the written plan: the JSON file that
-[`lonely-chart build`](commands.md#build) writes beside a document and the player reads. It
+[`chart-pp build`](commands.md#build) writes beside a document and the player reads. It
 is complete for version 0 of the form. The keys are in the order the file writes them, from
 the top of the file down. [Build a plan](../guide/language/build-a-plan.md) builds one and
 reads it.
@@ -169,7 +169,7 @@ drawing.
 | `caption` | string, absent when written none | The line shown under the callout and read by a screen reader and the outline; always present for `image`, as the picture's text alternative |
 | `callout` | array of four whole numbers, absent for a dive | `[x, y, width, height]` of the callout, in scene units of the hook's view: the target view or the picture drawn at the scale that fits it, keeping its proportions (16 by 9 for a picture whose bytes the compiler was not given), at most half the width and two thirds of the height of the view, 40 from the region on the first side that holds it, in the order right, below, left, above, otherwise to the right of the view |
 
-The hooks of the view `journey` of [fixture 134](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/134-hooks-open-a-view-and-dive):
+The hooks of the view `journey` of [fixture 134](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/134-hooks-open-a-view-and-dive):
 
 ```json
 [
@@ -179,7 +179,7 @@ The hooks of the view `journey` of [fixture 134](https://github.com/ortisun/lone
 ]
 ```
 
-The drill-down of the view `process` of [fixture 139](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/139-bpmn-subprocess-dives-by-itself),
+The drill-down of the view `process` of [fixture 139](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/139-bpmn-subprocess-dives-by-itself),
 which writes no hook, and the head of the view it dives into:
 
 ```json
@@ -191,7 +191,7 @@ which writes no hook, and the head of the view it dives into:
  "properties": {"source": "diagrams/refund.bpmn", "diagram": "SubProcess_return", "title": "Check the return"}}
 ```
 
-A hook that shows a picture, of [fixture 137](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/137-hook-opens-an-image):
+A hook that shows a picture, of [fixture 137](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/137-hook-opens-an-image):
 
 ```json
 {"id": "the-form", "kind": "image", "target": "screens/refund-form.png", "region": [700, 460, 180, 90],
@@ -269,7 +269,7 @@ addition and multiplication into coefficient arrays and compares each coefficien
 within 10⁻¹². After cancellation it multiplies by h before comparing. The result is
 conditional on h being nonzero. At zero the line uses the limit `2ax`.
 
-The [market example](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/market-structure-and-trading)
+The [market example](https://github.com/ortisun/chart-pp/tree/develop/examples/golden/market-structure-and-trading)
 writes `market` with the following fields. In XML each `candle` is inside `candles`.
 
 | Key | Meaning |
@@ -331,19 +331,19 @@ and no paths: the player draws the product's name on its color in that frame.
 | `drawing.paths[].stroke_width` | number, absent when the drawing's | The width of the path's line, in the units of the `viewBox`, its transform already applied |
 | `drawing.paths[].even_odd` | `true`, absent when false | The path fills by the rule even-odd, so a shape inside another cuts a hole |
 
-Three examples. A badge of [fixture 103](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/103-name-badges), as the compiler writes it:
+Three examples. A badge of [fixture 103](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/103-name-badges), as the compiler writes it:
 
 ```json
 {"id": "badges.python", "set": "lonely-chart/badges", "version": "0.1.0", "title": "Python", "license": "CC0-1.0", "badge": {"name": "Python", "color": "#3776AB"}, "drawing": {"view_box": [0.0, 0.0, 104.0, 40.0], "stroke_width": 0.0, "paths": []}}
 ```
 
-The first path of AWS Lambda of [fixture 116](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/116-cloud-icons), a drawing that keeps its colors:
+The first path of AWS Lambda of [fixture 116](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/116-cloud-icons), a drawing that keeps its colors:
 
 ```json
 {"d": "M0 0 L80 0 L80 80 L0 80 Z", "filled": true, "stroked": false, "fill": "#ED7100", "even_odd": true}
 ```
 
-The first path of the server of [fixture 60](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/60-asset-on-a-canvas), a drawing in the theme's color, for comparison:
+The first path of the server of [fixture 60](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/60-asset-on-a-canvas), a drawing in the theme's color, for comparison:
 
 ```json
 {"d": "M26.2 2 L74.5 2 C87.87 2 98.7 12.83 98.7 26.2 L98.7 93.8 C98.7 107.17 87.87 118 74.5 118 L26.2 118 C12.83 118 2 107.17 2 93.8 L2 26.2 C2 12.83 12.83 2 26.2 2 Z", "filled": false, "stroked": true}
@@ -376,21 +376,21 @@ size.
 | `label` | object, absent but for a line of a drawing with a label and a BPMN event, gateway or data element with a name | Where the drawing puts the label of a line, or of a BPMN shape whose label stands outside it: `at` and `size`, the box of its text in scene units. A BPMN shape whose diagram gives no box has one of 90 by 20 centered under it |
 | `lifeline` | whole number, absent but for a participant | How far below the participant's box its lifeline reaches, in scene units |
 
-An example, the diamond and an edge of [fixture 82](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/82-mermaid-flowchart-and-canvas):
+An example, the diamond and an edge of [fixture 82](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/82-mermaid-flowchart-and-canvas):
 
 ```json
 {"name": "stock-check", "part": {"kind": "node", "address": "check", "text": "In stock?", "shape": "diamond"}}
 {"name": "~check>wait", "part": {"kind": "edge", "address": "check>wait", "backdrop": true, "text": "no", "joins": ["stock-check", "~wait"], "line": "solid", "head": "arrow"}}
 ```
 
-A box and a line of the Draw.io file of [fixture 121](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/121-drawio-pages-containers-and-routes):
+A box and a line of the Draw.io file of [fixture 121](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/121-drawio-pages-containers-and-routes):
 
 ```json
 {"name": "payment", "part": {"kind": "node", "address": "pay-back", "text": "Pay back", "shape": "rounded", "tags": ["refund", "money"]}}
 {"name": "records", "part": {"kind": "edge", "address": "records", "text": "records", "joins": ["payment", "ledger"], "line": "dotted", "head": "hollow-diamond", "tail": "circle", "label": {"at": [1157, 775], "size": [107, 30]}}}
 ```
 
-A pool, an event and a message flow of the BPMN file of [fixture 130](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/130-bpmn-view):
+A pool, an event and a message flow of the BPMN file of [fixture 130](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/130-bpmn-view):
 
 ```json
 {"name": "~Participant_shop", "part": {"kind": "node", "address": "Participant_shop", "backdrop": true, "text": "Shop", "shape": "frame", "title": "left"}}
@@ -413,7 +413,7 @@ LCL.
 | The `via` of a connector: `1600,180` in XML, `[[1600, 180]]` in YAML | An array of bends, each an array of two numbers in units of the scene: `[[1600, 180]]`. With `from-side` and `to-side`, a word of `top`, `right`, `bottom`, `left`, it replaces the `route` of the layout ([build a plan](../guide/language/build-a-plan.md#bend-a-connector-fix-its-sides-and-route-it-around)) |
 | A Boolean: `locked="true"` in XML, `locked: true` in YAML | The word as a string: `"true"`, since a value of `properties` holds no Boolean. The studio reads `"true"` as locked; the player ignores the key |
 | An expression: `=height * 2` | A binding: `{"expression": "=height * 2", "tree": {"op": "*", "args": [{"signal": "height"}, {"number": 2}]}}`, the text as written and the tree the runtime evaluates ([the expressions](expressions.md#in-the-plan)) |
-| A text, a color or a word of a choice: `rectangle` | A string: `"rectangle"`. A color stays as written, `"#E8F1FD"` or a word of the theme such as `"accent"`, which the renderer draws in the color of its theme (`COLOR_WORDS` of `@lonely-chart/visual-runtime`) |
+| A text, a color or a word of a choice: `rectangle` | A string: `"rectangle"`. A color stays as written, `"#E8F1FD"` or a word of the theme such as `"accent"`, which the renderer draws in the color of its theme (`COLOR_WORDS` of `@chart-pp/visual-runtime`) |
 
 A number without a fraction is written as an integer: `560`, not `560.0`.
 

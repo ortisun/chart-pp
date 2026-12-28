@@ -336,7 +336,7 @@ describe.skipIf(chromePath === undefined && !required)("the OSI model in Google 
     const letters = wider ? `, with letters ${wider} pixels wider` : "";
     test(`plays inside a frame of ${width} by ${height}${letters}, sandboxed, with its stage in view and no control over another`, async () => {
       const page = await chrome.page(WIDTH, HEIGHT);
-      const folder = mkdtempSync(join(tmpdir(), "lonely-chart-embed-"));
+      const folder = mkdtempSync(join(tmpdir(), "chart-pp-embed-"));
       const host = join(folder, "host.html");
       writeFileSync(
         host,
@@ -446,7 +446,7 @@ describe.skipIf(chromePath === undefined && !required)("the OSI model in Google 
     await page.close();
 
     // The copy opens under the same policy and plays the edited story.
-    const folder = mkdtempSync(join(tmpdir(), "lonely-chart-copy-"));
+    const folder = mkdtempSync(join(tmpdir(), "chart-pp-copy-"));
     writeFileSync(join(folder, "copy.html"), written.text);
     const copy = await chrome.page(WIDTH, HEIGHT);
     await copy.open(`file://${join(folder, "copy.html")}`);

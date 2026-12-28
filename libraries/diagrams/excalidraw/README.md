@@ -33,7 +33,7 @@ Copy the folder, open `diagrams/ticket.excalidraw` in Excalidraw (Open, or drag 
 the canvas), and draw your own. To tag a shape, select it, choose Link (Control-K or
 Command-K), and write `#` and the tag, as `#payment`; several tags are written apart by
 spaces. Save with Save to, which writes a `.excalidraw` file. Then bind each part your story
-tells with `tag="<tag>"` or `part="<id>"`, and run `lonely-chart validate` on the folder.
+tells with `tag="<tag>"` or `part="<id>"`, and run `chart-pp validate` on the folder.
 
 ## What it leaves out
 

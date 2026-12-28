@@ -2,7 +2,7 @@
 // of a mark, closes the innermost thing with Escape, and rises along the breadcrumb. Opening a
 // hook by hand enters exploring, so the story's position never moves: every function here
 // gives an exploration, and `exploreState` draws it, with a motion between two of them.
-import type { Hook, HookKind } from "@lonely-chart/contracts";
+import type { Hook, HookKind } from "@chart-pp/contracts";
 
 import type { Exploration } from "./explore.ts";
 import { hookOf, rectOf } from "./hooks.ts";

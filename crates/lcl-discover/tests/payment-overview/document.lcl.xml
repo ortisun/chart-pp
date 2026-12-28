@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 https://raw.githubusercontent.com/ortisun/lonely-chart/main/packages/contracts/lcl-1.0.xsd"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 https://raw.githubusercontent.com/ortisun/chart-pp/main/packages/contracts/lcl-1.0.xsd"
      version="1.0">
   <document id="payment-platform-discovered" title="Overview of payment-platform"/>
   <repositories>
-    <repository id="payment-platform" revision="076d833c88aebe2da6ed245dddd7b36daf2badcd" url="https://github.com/ortisun/lonely-chart" root="examples/repositories/payment-platform"/>
+    <repository id="payment-platform" revision="076d833c88aebe2da6ed245dddd7b36daf2badcd" url="https://github.com/ortisun/chart-pp" root="examples/repositories/payment-platform"/>
   </repositories>
   <evidence>
     <source id="src-config-sign-request" claim="unverified" repository="payment-platform" path="src/config.ts" symbol="signRequest" lines="13, 19"/>

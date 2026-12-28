@@ -1,6 +1,6 @@
 // The region a picture of a scene shows, for the cards of the templates on the home page and
 // for the showroom, which draws the same pictures without React.
-import type { Frame } from "@lonely-chart/visual-runtime";
+import type { Frame } from "@chart-pp/visual-runtime";
 
 /** The share of the drawing's longer side left around it in a picture. */
 const PICTURE_MARGIN = 0.1;

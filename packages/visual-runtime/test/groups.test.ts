@@ -3,7 +3,7 @@
 // its members, and a pan keeps the size of the camera and ends where its target ends.
 import { describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
+import type { Plan } from "@chart-pp/contracts";
 import { type NodeFrame, PlanIndex, frameAt, outlineAt, stateAt } from "../src/index.ts";
 
 function load(name: string): PlanIndex {

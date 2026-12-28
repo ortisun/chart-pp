@@ -60,7 +60,7 @@ Mermaid file the document names; when a block titled with a path comes before it
   fix: replace it with `<text>`
 ```
 
-The command line that prints diagnostics, `lonely-chart validate`, is not built yet; this is
+The command line that prints diagnostics, `chart-pp validate`, is not built yet; this is
 the form of this page.
 
 ## Parse: `LCL-P`
@@ -83,7 +83,7 @@ An anchor, `&name`, marks a value so that an alias can repeat it. LCL has no anc
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [fixture 13](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/13-anchor-and-alias) |
+| **Fixture** | [fixture 13](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/13-anchor-and-alias) |
 | **Since** | 2026-12-11, [the parser spike](../verification/2026-12-11-the-parser-spike.md) |
 
 **Why.** An anchor lets a small file expand without bound, and an edit in one place silently changes another. A value is written where it is used.
@@ -114,7 +114,7 @@ An alias, `*name`, repeats the value of an anchor. LCL has no aliases.
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [fixture 13](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/13-anchor-and-alias) |
+| **Fixture** | [fixture 13](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/13-anchor-and-alias) |
 | **Since** | 2026-12-11, [the parser spike](../verification/2026-12-11-the-parser-spike.md) |
 
 **Why.** The same reasons as `LCL-P001`.
@@ -145,7 +145,7 @@ A tag, such as `!!str` or `!custom`, names the type of a value. LCL has no tags.
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [fixture 14](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/14-tag) |
+| **Fixture** | [fixture 14](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/14-tag) |
 | **Since** | 2026-12-11, [the parser spike](../verification/2026-12-11-the-parser-spike.md) |
 
 **Why.** The field gives the type of its value ([design 3, contract 3](../architecture/designs/03-the-lcl-subset-of-yaml-and-the-language-fixtures.md#3-contracts)), so a tag could only contradict it or name a type the reader does not expect.
@@ -194,7 +194,7 @@ error LCL-P004 at 1:1: Directives are not part of LCL. The version of the langua
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [fixture 15](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/15-several-documents), and [fixture 41](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/41-marker-before-the-document) for a marker before the document |
+| **Fixture** | [fixture 15](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/15-several-documents), and [fixture 41](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/41-marker-before-the-document) for a marker before the document |
 | **Since** | 2026-12-11, [the parser spike](../verification/2026-12-11-the-parser-spike.md) |
 
 **Why.** One file is one document, so a path names one document and a diagnostic names one file ([design 3, decision 3](../architecture/designs/03-the-lcl-subset-of-yaml-and-the-language-fixtures.md)). The parser stops at the marker, so the second document adds no other diagnostic.
@@ -262,7 +262,7 @@ A key appears twice in the same mapping.
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [fixture 16](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/16-duplicate-key) |
+| **Fixture** | [fixture 16](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/16-duplicate-key) |
 | **Since** | 2026-12-11, [the parser spike](../verification/2026-12-11-the-parser-spike.md) |
 
 **Why.** YAML forbids it, and many parsers keep the last value without a word, so the first is lost. The diagnostic points at the second key and names the first.
@@ -289,7 +289,7 @@ A line is indented with a tab.
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [fixture 17](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/17-tab-indentation) |
+| **Fixture** | [fixture 17](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/17-tab-indentation) |
 | **Since** | 2026-12-11, [the parser spike](../verification/2026-12-11-the-parser-spike.md) |
 
 **Why.** YAML indents with spaces only, and a tab looks like spaces in most editors, so the structure the reader sees is not the one the parser reads. Each tab of the indentation is reported.
@@ -314,7 +314,7 @@ A plain text, written without quotes, goes on to the next line.
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [fixture 18](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/18-multiline-plain-scalar) |
+| **Fixture** | [fixture 18](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/18-multiline-plain-scalar) |
 | **Since** | 2026-12-11, [the parser spike](../verification/2026-12-11-the-parser-spike.md) |
 
 **Why.** YAML would join the lines, but a reader cannot see where the value ends, and a line that looks like a new key could be part of the text ([design 3, decision 5](../architecture/designs/03-the-lcl-subset-of-yaml-and-the-language-fixtures.md)). The fix joins the lines with a space, unless the joined text would read as something else, such as a text that contains `: `.
@@ -366,7 +366,7 @@ Collections are nested deeper than 64 levels, where the root mapping is level 1.
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [fixture 19](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/19-depth-limit) |
+| **Fixture** | [fixture 19](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/19-depth-limit) |
 | **Since** | 2026-12-11, [the parser spike](../verification/2026-12-11-the-parser-spike.md) |
 
 **Why.** A limit of the grammar keeps a hostile file from exhausting the stack of the parser ([design 3, contract 2](../architecture/designs/03-the-lcl-subset-of-yaml-and-the-language-fixtures.md#3-contracts)). The parser reports the bracket or the line where level 65 starts and passes over the rest of that collection. It was measured with 100,000 levels ([the parser spike](../verification/2026-12-11-the-parser-spike.md)).
@@ -571,7 +571,7 @@ compiled: 120 warnings of `LCL-S011` followed by one error report "1 error, 99 w
 showing a diagnostic grows with its line. Without a limit, a file of 429 kilobytes, under the
 size limit, whose `title` ran on over 40,000 lines indented by a tab, each with a `: ` inside
 the text, took 18 seconds to report in a
-release build, and a single line of 40,000 repeated keys took 16 seconds; `lonely-chart serve`
+release build, and a single line of 40,000 repeated keys took 16 seconds; `chart-pp serve`
 did the same work for a page. A person never reads past the first problems anyway: correcting
 them often removes the rest. The span has no width, at the first problem not shown, so it may come before a problem
 shown; it is always given last.
@@ -615,7 +615,7 @@ which it reports and reads past.
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [XML fixture 1](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/xml/invalid/01-not-well-formed) |
+| **Fixture** | [XML fixture 1](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/xml/invalid/01-not-well-formed) |
 | **Since** | 2026-12-12 ([decision record 39](../architecture/decisions/0039-xml-is-the-primary-syntax-of-lcl-and-its-xsd-the-normative-contract.md)) |
 
 **Why.** A file that is not well-formed is not XML: every reader of XML, an editor, `xmllint`
@@ -643,7 +643,7 @@ The document holds a document type declaration, `<!DOCTYPE ...>`.
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [XML fixture 2](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/xml/invalid/02-document-type) |
+| **Fixture** | [XML fixture 2](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/xml/invalid/02-document-type) |
 | **Since** | 2026-12-12 |
 
 **Why.** A document type declares entities, and entities are the two classic attacks on a
@@ -678,7 +678,7 @@ A text or an attribute holds an entity reference, `&name;`, other than `&lt;`, `
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [XML fixture 3](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/xml/invalid/03-entity-reference) |
+| **Fixture** | [XML fixture 3](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/xml/invalid/03-entity-reference) |
 | **Since** | 2026-12-12 |
 
 **Why.** Any other entity needs a document type to declare it, and a document of LCL has
@@ -710,7 +710,7 @@ The document holds a processing instruction, `<?target ...?>`, other than the de
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [XML fixture 4](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/xml/invalid/04-processing-instruction) |
+| **Fixture** | [XML fixture 4](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/xml/invalid/04-processing-instruction) |
 | **Since** | 2026-12-12 |
 
 **Why.** A processing instruction asks some program to do something, such as applying a
@@ -742,7 +742,7 @@ namespace; or the data of a plugin under `<ext>` is not in the namespace of its 
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [XML fixture 5](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/xml/invalid/05-no-namespace) and [XML fixture 11](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/xml/invalid/11-plugin-outside-its-namespace) |
+| **Fixture** | [XML fixture 5](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/xml/invalid/05-no-namespace) and [XML fixture 11](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/xml/invalid/11-plugin-outside-its-namespace) |
 | **Since** | 2026-12-12 |
 
 **Why.** The namespace says which language, and which version of it, a file of XML is
@@ -776,7 +776,7 @@ than its items.
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [XML fixture 6](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/xml/invalid/06-element-for-an-attribute) and [XML fixture 10](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/xml/invalid/10-wrong-item) |
+| **Fixture** | [XML fixture 6](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/xml/invalid/06-element-for-an-attribute) and [XML fixture 10](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/xml/invalid/10-wrong-item) |
 | **Since** | 2026-12-12 |
 
 **Why.** Each field of LCL has one place in XML, so that a document has one canonical form
@@ -808,7 +808,7 @@ other than white space.
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [XML fixture 7](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/xml/invalid/07-text-where-none-belongs) |
+| **Fixture** | [XML fixture 7](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/xml/invalid/07-text-where-none-belongs) |
 | **Since** | 2026-12-12 |
 
 **Why.** Such a text belongs to no field, so the compiler would drop it, and the YAML of the
@@ -843,7 +843,7 @@ The declaration `<?xml ...?>` names a version other than `1.0` or an encoding ot
 |---|---|
 | **Severity** | error |
 | **Pass** | parse |
-| **Fixture** | [XML fixture 8](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/xml/invalid/08-declaration-encoding) |
+| **Fixture** | [XML fixture 8](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/xml/invalid/08-declaration-encoding) |
 | **Since** | 2026-12-12 |
 
 **Why.** The compiler reads UTF-8 only, as for YAML ([`LCL-P015`](#lcl-p015-the-file-is-not-utf-8)),
@@ -866,7 +866,7 @@ remove the declaration: XML is UTF-8 without one.
 
 ### `LCL-P026` A conversion would change what the document means
 
-`lonely-chart convert` was asked to write a document in the other spelling, and the result
+`chart-pp convert` was asked to write a document in the other spelling, and the result
 would not mean what the document means: it would give other diagnostics or another plan, or
 a value holds a character the other spelling cannot hold.
 
@@ -882,7 +882,7 @@ compiles the document and its conversion with the files of the document's folder
 nothing unless both give the same diagnostics and the same plan.
 
 ```bash
-lonely-chart convert --to xml bell.lcl
+chart-pp convert --to xml bell.lcl
 ```
 
 ```text
@@ -916,7 +916,7 @@ The file does not start with `lcl:`, the version of the language.
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 20](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/20-missing-version) |
+| **Fixture** | [fixture 20](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/20-missing-version) |
 | **Since** | 2026-12-11 |
 
 **Why.** A tool reads the version first, so it knows how to read the rest, and a document stays readable when the language changes.
@@ -994,7 +994,7 @@ A key is not one the schema knows in this place.
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 21](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/21-unknown-key) |
+| **Fixture** | [fixture 21](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/21-unknown-key) |
 | **Since** | 2026-12-11 |
 
 **Why.** A misspelled key would otherwise be ignored without a word. The message proposes the nearest known key when one is close.
@@ -1108,7 +1108,7 @@ A duration has no unit, such as `800` instead of `800ms`.
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 22](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/22-missing-unit) |
+| **Fixture** | [fixture 22](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/22-missing-unit) |
 | **Since** | 2026-12-11 |
 
 **Why.** `800` could be milliseconds or seconds; the unit removes the doubt ([design 3, contract 3](../architecture/designs/03-the-lcl-subset-of-yaml-and-the-language-fixtures.md#3-contracts)).
@@ -1174,7 +1174,7 @@ A value that names something is not an identifier: lowercase letters from a to z
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 23](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/23-invalid-identifier) |
+| **Fixture** | [fixture 23](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/23-invalid-identifier) |
 | **Since** | 2026-12-11 |
 
 **Why.** Identifiers are typed in references and in addresses, so they keep to letters every keyboard has ([design 3, decision 6](../architecture/designs/03-the-lcl-subset-of-yaml-and-the-language-fixtures.md)). The fix proposes the identifier without accents and in lowercase.
@@ -1206,7 +1206,7 @@ A field that takes `true` or `false` holds another word, such as `yes`.
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 24](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/24-boolean-spelling) |
+| **Fixture** | [fixture 24](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/24-boolean-spelling) |
 | **Since** | 2026-12-11 |
 
 **Why.** YAML 1.1 read `yes`, `no`, `on` and `off` as booleans and YAML 1.2 does not, so the same file meant two things. LCL accepts only `true` and `false`.
@@ -1237,7 +1237,7 @@ The document holds data under `ext:` for a plugin that no installed plugin decla
 |---|---|
 | **Severity** | warning |
 | **Pass** | schema |
-| **Fixture** | [fixture 12](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/12-extension-namespace) |
+| **Fixture** | [fixture 12](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/12-extension-namespace) |
 | **Since** | 2026-12-11 |
 
 **Why.** The data is kept as written and not checked, so a document opens in a studio without the plugin and loses nothing.
@@ -1266,7 +1266,7 @@ A color field is empty because its value, written `#1F6FEB` without quotes, was 
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 25](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/25-color-read-as-comment) |
+| **Fixture** | [fixture 25](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/25-color-read-as-comment) |
 | **Since** | 2026-12-11 |
 
 **Why.** After a space, `#` starts a comment in YAML. The parser keeps the comment, so the schema can say why the field is empty instead of only that it is.
@@ -1300,7 +1300,7 @@ An appearance with `members` is a group, and it has a key that only an appearanc
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 36](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/36-group-key-refused), [fixture 148](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/148-a-container-without-its-size) |
+| **Fixture** | [fixture 36](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/36-group-key-refused), [fixture 148](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/148-a-container-without-its-size) |
 | **Since** | 2026-12-11; the container on 2026-12-14 |
 
 **Why.** A group takes its place and its size from its members, so `entity`, `rotate`, `from`, `to` and the other keys of a drawn appearance would say something its members already say, and could contradict them. A group keeps `id`, `members`, `locked`, and the keys of its frame: `shape`, which is `rectangle`, `stroke`, `stroke-width` and `fill`. A container is a group with a frame of its own: it writes `at` and `size` together, the place and the size of its frame, and `text`, its title ([design 11](../architecture/designs/11-structure-on-the-canvas.md)). A place alone would leave the frame without a size, and a size alone without a place.
@@ -1339,10 +1339,10 @@ A color field holds a word that is not one of the colors of the theme, such as `
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 42](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/42-color-not-of-the-theme) |
+| **Fixture** | [fixture 42](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/42-color-not-of-the-theme) |
 | **Since** | 2026-12-11 |
 
-**Why.** A color is a quoted hexadecimal or one of twelve words of the theme, which the player draws in the colors of the current theme: `foreground`, `background`, `muted`, `accent`, and the categorical palette `blue`, `orange`, `teal`, `vermilion`, `purple`, `sky`, `yellow` and `gray` ([`libraries/themes/colors.json`](https://github.com/ortisun/lonely-chart/tree/develop/libraries/themes/colors.json)). Any other word would reach the drawing as written, where the browser draws nothing for it. A hexadecimal color has no second form, such as `rgb(...)`, so a plain word is never a color of CSS by accident ([design 3, question 4](../architecture/designs/03-the-lcl-subset-of-yaml-and-the-language-fixtures.md)).
+**Why.** A color is a quoted hexadecimal or one of twelve words of the theme, which the player draws in the colors of the current theme: `foreground`, `background`, `muted`, `accent`, and the categorical palette `blue`, `orange`, `teal`, `vermilion`, `purple`, `sky`, `yellow` and `gray` ([`libraries/themes/colors.json`](https://github.com/ortisun/chart-pp/tree/develop/libraries/themes/colors.json)). Any other word would reach the drawing as written, where the browser draws nothing for it. A hexadecimal color has no second form, such as `rgb(...)`, so a plain word is never a color of CSS by accident ([design 3, question 4](../architecture/designs/03-the-lcl-subset-of-yaml-and-the-language-fixtures.md)).
 
 ```yaml
 lcl: 1.0
@@ -1370,7 +1370,7 @@ An element of a list `[...]` starts with `=` and opens a parenthesis that it doe
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 43](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/43-expression-split-by-a-comma) |
+| **Fixture** | [fixture 43](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/43-expression-split-by-a-comma) |
 | **Since** | 2026-12-11 |
 
 **Why.** In a flow list a comma ends an element, so `[=max(width, 120), 490]` is three elements, `=max(width`, `120)` and `490`. Without this diagnostic the field would only say that it takes two numbers and has three. A quoted expression is still an expression, because the field, not the spelling, decides the type ([design 3, decision 8](../architecture/designs/03-the-lcl-subset-of-yaml-and-the-language-fixtures.md)).
@@ -1401,7 +1401,7 @@ A Mermaid or an image view writes `layout`, which only a canvas view takes.
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 57](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/57-layout-on-a-mermaid-view) |
+| **Fixture** | [fixture 57](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/57-layout-on-a-mermaid-view) |
 | **Since** | 2026-12-12 |
 
 **Why.** `layout` names the direction in which the compiler arranges the boxes of a canvas
@@ -1440,7 +1440,7 @@ An appearance drawn by an `asset` also writes `shape`, `fill`, `from`, `to`, `co
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 62](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/62-asset-drawn-twice) |
+| **Fixture** | [fixture 62](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/62-asset-drawn-twice) |
 | **Since** | 2026-12-12 |
 
 **Why.** The drawing of an asset is the look of its box ([decision record 35](../architecture/decisions/0035-a-document-places-an-asset-of-an-imported-set.md)):
@@ -1483,7 +1483,7 @@ An entry of `imports` writes two of `library`, `theme` and `assets`.
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 62](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/62-asset-drawn-twice) |
+| **Fixture** | [fixture 62](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/62-asset-drawn-twice) |
 | **Since** | 2026-12-12 |
 
 **Why.** An import brings one library, one theme or one asset set, under one version and one
@@ -1517,7 +1517,7 @@ The `path` of a record of evidence, or the `root` of a repository, is not a rela
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 99](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/99-evidence-places) |
+| **Fixture** | [fixture 99](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/99-evidence-places) |
 | **Since** | 2026-12-12 |
 
 **Why.** A reviewer opens the file a record points at, and a later command reads it in the repository. A path that climbs out of the repository, or starts from the root of a machine, could point at a file outside it; a hidden character could make two paths look the same. Spaces and characters outside ASCII are kept as written, with no normalization, since Git tells names apart byte by byte ([decision record 32](../architecture/decisions/0032-a-story-cites-its-evidence-in-the-document.md)).
@@ -1556,7 +1556,7 @@ The `revision` of a repository or of a record, or its `stale`, is not 40 or 64 l
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 99](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/99-evidence-places) |
+| **Fixture** | [fixture 99](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/99-evidence-places) |
 | **Since** | 2026-12-12 |
 
 **Why.** A branch moves and a short hash can come to name two commits, so a reviewer could open other code than the code the claim was read in. A full hash names one commit for good. A hash in capitals is the same commit written otherwise; the fix writes it in lowercase ([decision record 32](../architecture/decisions/0032-a-story-cites-its-evidence-in-the-document.md)).
@@ -1585,7 +1585,7 @@ The `lines` of a record are not `[first, last]` with two whole numbers from 1 an
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 99](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/99-evidence-places) |
+| **Fixture** | [fixture 99](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/99-evidence-places) |
 | **Since** | 2026-12-12 |
 
 **Why.** Lines locate a claim inside a file: `1.5`, `0` or a range backwards locate nothing. A range written backwards has a fix, the same two numbers in order.
@@ -1626,7 +1626,7 @@ The `operation` of a record of the kind `interface` is not a method of OpenAPI i
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 99](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/99-evidence-places) |
+| **Fixture** | [fixture 99](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/99-evidence-places) |
 | **Since** | 2026-12-12 |
 
 **Why.** An operation names one entry of an interface description, such as `POST /payments/{id}/capture`, written as the description writes it, so a later command finds it there. A method in lowercase has a fix, the same method in capitals.
@@ -1666,7 +1666,7 @@ The `url` of a repository is not an `https` address with a host, or it holds a u
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 99](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/99-evidence-places) |
+| **Fixture** | [fixture 99](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/99-evidence-places) |
 | **Since** | 2026-12-12 |
 
 **Why.** The address travels in every copy of the story, its plan, its bundle and its offline file, and a player builds links from it. A token in the address would be published with the story; a scheme other than `https`, such as `javascript:`, could run code when a reviewer opens it; a query or a fragment would change what a link opens.
@@ -1696,7 +1696,7 @@ The `symbol` of a record of the kind `source` is not names joined by `.`, each a
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 99](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/99-evidence-places) |
+| **Fixture** | [fixture 99](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/99-evidence-places) |
 | **Since** | 2026-12-12 |
 
 **Why.** A symbol names one declaration of the file, such as `capturePayment` or `PaymentStore.save`, so a later command can find it and say when it moved or vanished. A space, a call or an empty name cannot name a declaration. Two declarations with the same name are told apart by `lines`.
@@ -1735,7 +1735,7 @@ A value that starts with `=` is not an expression the compiler can read: a paren
 |---|---|
 | **Severity** | error |
 | **Pass** | schema |
-| **Fixture** | [fixture 110](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/110-expression-cannot-be-read) |
+| **Fixture** | [fixture 110](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/110-expression-cannot-be-read) |
 | **Since** | 2026-12-12 |
 
 **Why.** The player evaluates an expression at every frame from the tree the compiler writes into the plan, so an expression the compiler cannot read would leave its part with no value. In this version an expression reads numbers and signals; reading the property of a part, such as `origin.x`, is not built, and the message says so rather than reading nothing.
@@ -1780,7 +1780,7 @@ A reference names nothing in the document.
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 26](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/26-dangling-reference) |
+| **Fixture** | [fixture 26](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/26-dangling-reference) |
 | **Since** | 2026-12-11 |
 
 **Why.** A reference that names nothing would show nothing at play time. The message proposes the nearest identifier when one is close.
@@ -1874,7 +1874,7 @@ An identifier names two things.
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 27](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/27-duplicate-identifier) |
+| **Fixture** | [fixture 27](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/27-duplicate-identifier) |
 | **Since** | 2026-12-11 |
 
 **Why.** Identifiers are global in a document, so a reference has one meaning. A document and the generated layers it reads share one set of identifiers, so an object of the author's own may not take a generated identifier. The same code is given for a layer named twice under `generated` and for an object overridden twice, whose changes belong in one override ([decision record 34](../architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md)).
@@ -1908,7 +1908,7 @@ A path leaves the folder of the package, with `..` or as an absolute path: the `
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 28](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/28-path-outside-package) |
+| **Fixture** | [fixture 28](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/28-path-outside-package) |
 | **Since** | 2026-12-11 |
 
 **Why.** A document must not read files outside its package: a shared story could otherwise read the files of the person who opens it.
@@ -1972,7 +1972,7 @@ An import names a library that is not among the official libraries the compiler 
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 32](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/32-unknown-library) |
+| **Fixture** | [fixture 32](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/32-unknown-library) |
 | **Since** | 2026-12-11 |
 
 **Why.** A component of a library that is not there would have no states to show. The official libraries are compiled into the compiler, so the answer is the same on the command line and in a browser, and no file is read to find one ([decision record 12](../architecture/decisions/0012-an-import-resolves-to-an-official-library-compiled-into-the-compiler.md)). A library of your own, named `<owner>/<name>` with an owner other than `lonely-chart`, is looked for in one place only, the story's folder at `libraries/<owner>/<name>/library.lcl.xml`, or `library.lcl` in YAML, so that the story finds the same library on every machine and in its bundle ([decision record 31](../architecture/decisions/0031-a-library-of-the-authors-own-lives-in-the-storys-folder.md)).
@@ -2011,7 +2011,7 @@ imports:
 error LCL-R005 at 6:14: There is no library `databases`. The libraries are `lonely-chart/kubernetes`, `lonely-chart/math` and `lonely-chart/networking`.
 ```
 
-A library of your own names the file it was looked for in ([fixture 93](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/93-own-library-missing)):
+A library of your own names the file it was looked for in ([fixture 93](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/93-own-library-missing)):
 
 ```yaml
 lcl: 1.0
@@ -2024,10 +2024,10 @@ imports:
 ```
 
 ```text
-error LCL-R005 at 6:14: There is no library `acme/databases`: the story's folder holds no `libraries/acme/databases/library.lcl.xml`, nor `libraries/acme/databases/library.lcl` in YAML. Unpack the library's bundle into the folder with `lonely-chart unpack`, or write the library there.
+error LCL-R005 at 6:14: There is no library `acme/databases`: the story's folder holds no `libraries/acme/databases/library.lcl.xml`, nor `libraries/acme/databases/library.lcl` in YAML. Unpack the library's bundle into the folder with `chart-pp unpack`, or write the library there.
 ```
 
-**What to do.** Correct the name; the fix writes the closest official one. For a library of your own, put its file where the message says: `lonely-chart unpack <library>.lcpkg <story folder>` writes it there ([Make and share a library of your own](../guide/libraries/make-and-share-a-library.md)). A reference through the alias of an import that names no library is not reported until the import is corrected, because it cannot be bound.
+**What to do.** Correct the name; the fix writes the closest official one. For a library of your own, put its file where the message says: `chart-pp unpack <library>.lcpkg <story folder>` writes it there ([Make and share a library of your own](../guide/libraries/make-and-share-a-library.md)). A reference through the alias of an import that names no library is not reported until the import is corrected, because it cannot be bound.
 
 ### `LCL-R006` The version an import asks for is not available
 
@@ -2037,7 +2037,7 @@ An import asks for a version that the library the compiler holds, or the library
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 33](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/33-library-version-not-available) |
+| **Fixture** | [fixture 33](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/33-library-version-not-available) |
 | **Since** | 2026-12-11 |
 
 **Why.** A library changes between versions, and a document was written for one. The version of an import follows the rules of Semantic Versioning for a caret requirement: the library must have the same major version, the same minor version while the major is 0, and be no older than asked. A newer patch or minor version keeps the components and states the document uses; another major version, or another minor version before 1.0.0, may remove them.
@@ -2066,7 +2066,7 @@ A member of a group names an appearance that the view of the group does not show
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 37](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/37-member-outside-the-view) |
+| **Fixture** | [fixture 37](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/37-member-outside-the-view) |
 | **Since** | 2026-12-11 |
 
 **Why.** A group is drawn and moved in its view, from the places of its members there. A member shown only in another view has no place in this one, so the group could not frame it or move it.
@@ -2113,17 +2113,17 @@ The archive is not a ZIP of the one strict form that `build --package` writes: i
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `an_archive_of_another_form_is_refused` and `an_entry_outside_the_strict_form_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl-package/tests/hostile.rs) |
+| **Fixture** | None: the test `an_archive_of_another_form_is_refused` and `an_entry_outside_the_strict_form_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl-package/tests/hostile.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** Two programs that read one ZIP differently can be shown two different contents, and archive readers have been tricked this way before. The reader accepts only the form the writer gives: entries back to back from the first byte, the central directory right after them, the end record as the last 22 bytes, stored or deflate, a local header equal to its entry of the directory, a correct CRC-32, and no encryption, data descriptor, extra field, comment, second disk or ZIP64. Everything else is refused by name rather than guessed at.
 
 ```text
-error[LCL-R020]: The archive is not a bundle that this version reads: its end record is not its last 22 bytes: it has a comment, trailing data, or is not a ZIP. Write it again with `lonely-chart build --package`.
+error[LCL-R020]: The archive is not a bundle that this version reads: its end record is not its last 22 bytes: it has a comment, trailing data, or is not a ZIP. Write it again with `chart-pp build --package`.
   --> r020.lcpkg
 ```
 
-**What to do.** Write the bundle again with `lonely-chart build --package` from its document. A bundle made or changed by another archiver is refused even when its files are right, because its form is not the strict one.
+**What to do.** Write the bundle again with `chart-pp build --package` from its document. A bundle made or changed by another archiver is refused even when its files are right, because its form is not the strict one.
 
 ### `LCL-R021` An entry of a bundle has a name a bundle refuses
 
@@ -2133,7 +2133,7 @@ The name of an entry, or the `source` of a view being packed, is not a path that
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `a_name_that_leaves_or_tricks_the_folder_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl-package/tests/hostile.rs) |
+| **Fixture** | None: the test `a_name_that_leaves_or_tricks_the_folder_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl-package/tests/hostile.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** A name such as `../outside.mmd`, `C:/x`, `a\b`, `con.png` or one with a letter outside ASCII is read differently by different systems, and on some it writes outside the folder a bundle is unpacked into. A path of a bundle is an allowlist: parts of ASCII letters, digits, `.`, `_` and `-`, none starting or ending with `.`, joined by `/`, at most 8 levels and 240 bytes, and no name Windows keeps for a device.
@@ -2153,7 +2153,7 @@ An entry of the archive is marked as a symbolic link, a folder or a special file
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `an_entry_that_is_not_a_regular_file_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl-package/tests/hostile.rs) |
+| **Fixture** | None: the test `an_entry_that_is_not_a_regular_file_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl-package/tests/hostile.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** A link unpacked from an archive can point anywhere on the machine, and a file written through it later lands there. A bundle holds regular files only, and the attributes of an archive are never applied to what is written.
@@ -2163,7 +2163,7 @@ error[LCL-R022]: The archive is refused: the entry `diagrams/link.mmd` is a symb
   --> r022.lcpkg
 ```
 
-**What to do.** Write the bundle again with `lonely-chart build --package`, which packs only regular files.
+**What to do.** Write the bundle again with `chart-pp build --package`, which packs only regular files.
 
 ### `LCL-R023` Two entries of a bundle collide
 
@@ -2173,7 +2173,7 @@ Two entries have the same name, names that differ only in case, or one is a file
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `entries_that_collide_are_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl-package/tests/hostile.rs) |
+| **Fixture** | None: the test `entries_that_collide_are_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl-package/tests/hostile.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** On a system that ignores case, two names that differ only in case are one file, and which content wins depends on the order of writing. A reader that took the first and an unpacker that took the last would show two different stories.
@@ -2193,7 +2193,7 @@ The archive, an entry, all entries together, or the growth of an entry when infl
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `an_archive_past_a_limit_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl-package/tests/hostile.rs) |
+| **Fixture** | None: the test `an_archive_past_a_limit_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl-package/tests/hostile.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** An archive of a few kilobytes can inflate to gigabytes and stop the machine that opens it. The limits are checked from what the archive declares, before a byte is inflated, and the inflated size is counted again while inflating: 64 MiB for an archive, 1,024 entries, 128 MiB inflated in all, 8 MiB for the document, 1 MiB for the manifest, a `.mmd` or an `.svg`, 16 MiB for a `.png`, and no entry over 64 KiB that grows more than 100 times. They are strict on purpose: raising a limit later breaks no bundle, lowering one would.
@@ -2207,23 +2207,23 @@ error[LCL-R024]: The entry `bomb.png` grows from 10203 to 10485760 bytes, more t
 
 ### `LCL-R025` The manifest of a bundle is missing or refused
 
-The first entry is not `manifest.yaml`, or the manifest is not in the LCL subset of YAML, has a key or a version this lonely-chart does not read, or is of a kind other than `presentation` and `library`. The manifest of a library names a library of your own with `library`, and its document is `library.lcl.xml` or `library.lcl`; the manifest of a presentation names none, and its document is `document.lcl.xml` or `document.lcl`. A bundle written before [decision record 43](../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md) may hold a document of XML under `document.lcl`, and is read.
+The first entry is not `manifest.yaml`, or the manifest is not in the LCL subset of YAML, has a key or a version this chart++ does not read, or is of a kind other than `presentation` and `library`. The manifest of a library names a library of your own with `library`, and its document is `library.lcl.xml` or `library.lcl`; the manifest of a presentation names none, and its document is `document.lcl.xml` or `document.lcl`. A bundle written before [decision record 43](../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md) may hold a document of XML under `document.lcl`, and is read.
 
 | | |
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `a_manifest_missing_or_wrong_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl-package/tests/hostile.rs) |
+| **Fixture** | None: the test `a_manifest_missing_or_wrong_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl-package/tests/hostile.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** The manifest is what the rest of the bundle is checked against, so a bundle without one it understands cannot be checked at all. A manifest of a newer version is refused rather than half read.
 
 ```text
-error[LCL-R025]: The archive does not start with `manifest.yaml`. Write it again with `lonely-chart build --package`.
+error[LCL-R025]: The archive does not start with `manifest.yaml`. Write it again with `chart-pp build --package`.
   --> r025.lcpkg
 ```
 
-**What to do.** Write the bundle again with `lonely-chart build --package`. For a bundle written by a newer lonely-chart, read it with that version.
+**What to do.** Write the bundle again with `chart-pp build --package`. For a bundle written by a newer chart++, read it with that version.
 
 ### `LCL-R026` The manifest of a bundle disagrees with its files
 
@@ -2233,7 +2233,7 @@ The manifest lists a file the archive does not hold, the archive holds one the m
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `a_manifest_and_an_archive_that_disagree_are_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl-package/tests/hostile.rs) |
+| **Fixture** | None: the test `a_manifest_and_an_archive_that_disagree_are_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl-package/tests/hostile.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** A file that changed after the bundle was written is not the story its author checked. The checksums catch a file damaged on the way or changed by hand; they do not prove who wrote the bundle, since whoever changes a file can change the manifest too.
@@ -2253,7 +2253,7 @@ A file is not `manifest.yaml`, the document, `document.lcl.xml` or `document.lcl
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `a_file_of_another_kind_or_content_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl-package/tests/hostile.rs) |
+| **Fixture** | None: the test `a_file_of_another_kind_or_content_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl-package/tests/hostile.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** A bundle holds the files a story can show and nothing that could run. A file renamed to look like an image, such as an archive called `photo.png`, is refused by its bytes, and a small PNG that asks for gigabytes of pixels is refused by its header.
@@ -2273,7 +2273,7 @@ An SVG holds an element or an attribute outside the shapes and text a bundle all
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `an_svg_that_could_run_or_load_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl-package/tests/hostile.rs), and the unit tests of `lcl_package::content` |
+| **Fixture** | None: the test `an_svg_that_could_run_or_load_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl-package/tests/hostile.rs), and the unit tests of `lcl_package::content` |
 | **Since** | 2026-12-12 |
 
 **Why.** An SVG is a document that can hold scripts, links and requests to other sites. The SVG of a bundle is refused, not cleaned: cleaning would change its bytes and its checksum without telling the author, and cleaners have been bypassed many times. The elements allowed are `svg`, `g`, `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `text`, `tspan`, `title` and `desc`, with attributes of geometry, paint and type only.
@@ -2293,7 +2293,7 @@ The bundle holds a file that no `source` of the document names and that is not a
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `a_file_the_document_does_not_name_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl-package/tests/hostile.rs) |
+| **Fixture** | None: the test `a_file_the_document_does_not_name_is_refused` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl-package/tests/hostile.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** A bundle carries the story and nothing else. A file nothing uses could only be there to travel unseen, and a writer that walked a folder would pack what its author never meant to share, such as a file of secrets.
@@ -2303,7 +2303,7 @@ error[LCL-R029]: The bundle holds `notes.mmd`, which the document does not name.
   --> r029.lcpkg: notes.mmd
 ```
 
-**What to do.** Write the bundle again with `lonely-chart build --package`, which packs only the files the document names.
+**What to do.** Write the bundle again with `chart-pp build --package`, which packs only the files the document names.
 
 ### `LCL-R030` A bundle was written with another text of a library
 
@@ -2313,17 +2313,17 @@ The manifest locks a library at the version this compiler holds, with another SH
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `a_library_whose_text_changed_is_refused_and_a_newer_one_is_a_warning` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl-package/tests/hostile.rs) |
+| **Fixture** | None: the test `a_library_whose_text_changed_is_refused_and_a_newer_one_is_a_warning` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl-package/tests/hostile.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** An official library is compiled into the compiler, so a version names one text. The same version with another text means the library changed without a new version, and the story would not show what its author saw.
 
 ```text
-error[LCL-R030]: The bundle was written with another text of the library `lonely-chart/networking` 0.1.0 than this compiler holds, so the story may not show what its author saw. Read it with the program that wrote it, lonely-chart 0.0.0.
+error[LCL-R030]: The bundle was written with another text of the library `lonely-chart/networking` 0.1.0 than this compiler holds, so the story may not show what its author saw. Read it with the program that wrote it, chart++ 0.0.0.
   --> r030.lcpkg: manifest.yaml
 ```
 
-**What to do.** Read the bundle with the lonely-chart that wrote it, which the message names.
+**What to do.** Read the bundle with the chart++ that wrote it, which the message names.
 
 ### `LCL-R031` A bundle was written with another version of a library
 
@@ -2333,7 +2333,7 @@ The manifest locks a library at a version other than the one this compiler holds
 |---|---|
 | **Severity** | warning |
 | **Pass** | resolution |
-| **Fixture** | None: the test `a_library_whose_text_changed_is_refused_and_a_newer_one_is_a_warning` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl-package/tests/hostile.rs) |
+| **Fixture** | None: the test `a_library_whose_text_changed_is_refused_and_a_newer_one_is_a_warning` in [`crates/lcl-package/tests/hostile.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl-package/tests/hostile.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** A newer version that keeps the promises of the import plays the story, but its components may look a little different from what the author saw. The bundle stays usable.
@@ -2353,7 +2353,7 @@ warning[LCL-R031]: The bundle was written with the library `lonely-chart/network
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `build_package_refuses_an_image_that_is_a_symbolic_link` in [`apps/cli/tests/cli.rs`](https://github.com/ortisun/lonely-chart/blob/develop/apps/cli/tests/cli.rs) |
+| **Fixture** | None: the test `build_package_refuses_an_image_that_is_a_symbolic_link` in [`apps/cli/tests/cli.rs`](https://github.com/ortisun/chart-pp/blob/develop/apps/cli/tests/cli.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** A link planted in a folder that came from someone else could put any file of the machine into the bundle that its author then shares. The writer looks at every part of the path without following it, and packs only regular files inside the folder.
@@ -2373,7 +2373,7 @@ The file a Mermaid view names is in the package but cannot be read as its text: 
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 84](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/84-mermaid-file-not-text) |
+| **Fixture** | [fixture 84](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/84-mermaid-file-not-text) |
 | **Since** | 2026-12-12 |
 
 **Why.** The compiler reads a foreign file as data before anything else, and reads no more than its limit. It follows no link, so a link planted in a folder from someone else cannot make it read a file outside the folder ([design 23](../architecture/designs/23-mermaid-views.md), decision 15). It reads each part of the path as the folder writes it, so a story that macOS or Windows read, blind to case, is read the same on Linux.
@@ -2392,7 +2392,7 @@ A line of the Mermaid file is Mermaid that a view does not draw: a subgraph, a s
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 85](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/85-mermaid-unsupported) |
+| **Fixture** | [fixture 85](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/85-mermaid-unsupported) |
 | **Since** | 2026-12-12 |
 
 **Why.** Each of these changes what the diagram means: a subgraph drawn without its box, or a `loop` without its frame, would say something else than the author drew. What is outside the list is refused, never rewritten into something close ([decision record 29](../architecture/decisions/0029-a-mermaid-file-is-read-by-a-subset-reader-in-the-compiler.md)).
@@ -2429,7 +2429,7 @@ A line of the Mermaid file is not a statement the reader knows: a bracket that i
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 86](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/86-mermaid-unreadable) |
+| **Fixture** | [fixture 86](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/86-mermaid-unreadable) |
 | **Since** | 2026-12-12 |
 
 **Why.** A line the reader cannot read is never guessed at: a misspelled arrow that vanished from the drawing would be harder to find than an error with its line.
@@ -2464,7 +2464,7 @@ A node or a participant has a name that a document could not name safely: a char
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 87](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/87-mermaid-name-refused) |
+| **Fixture** | [fixture 87](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/87-mermaid-name-refused) |
 | **Since** | 2026-12-12 |
 
 **Why.** An appearance names a part by its name. A Cyrillic letter that looks like a Latin one, or `Etcd` beside `etcd`, would let a document draw the wrong part without anyone seeing it.
@@ -2499,7 +2499,7 @@ The Mermaid file has more of something than the reader takes: 10,000 lines, 8 Ki
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 88](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/88-mermaid-limit) |
+| **Fixture** | [fixture 88](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/88-mermaid-limit) |
 | **Since** | 2026-12-12 |
 
 **Why.** A file is read in the command line, the studio and the browser of anyone the story is shared with; each limit keeps a hostile file from holding the compiler, and 500 nodes is the most boxes [automatic layout](../architecture/designs/08-automatic-layout.md) places, so a large file never falls back to a grid.
@@ -2518,7 +2518,7 @@ A statement of the Mermaid file would run, link, style or set up the diagram, an
 |---|---|
 | **Severity** | warning |
 | **Pass** | resolution |
-| **Fixture** | [fixture 89](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/89-mermaid-dropped-and-changed) |
+| **Fixture** | [fixture 89](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/89-mermaid-dropped-and-changed) |
 | **Since** | 2026-12-12 |
 
 **Why.** A callback, a link or a directive is code or configuration for Mermaid's own renderer, which never runs here; dropping it keeps the drawing, and the warning says what the author will not see.
@@ -2555,7 +2555,7 @@ A label holds a tag other than `<br>`, `<b>`, `<i>`, `<strong>`, `<em>` and `<u>
 |---|---|
 | **Severity** | warning |
 | **Pass** | resolution |
-| **Fixture** | [fixture 89](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/89-mermaid-dropped-and-changed) |
+| **Fixture** | [fixture 89](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/89-mermaid-dropped-and-changed) |
 | **Since** | 2026-12-12 |
 
 **Why.** A label is text, never markup: the renderer writes it with `textContent`, so a tag cannot run. The five tags of emphasis are removed and `<br>` becomes a space without a warning; the characters that hide or reorder text are removed in the same pass ([design 23](../architecture/designs/23-mermaid-views.md), decision 6).
@@ -2590,7 +2590,7 @@ An appearance's `node` names no node or participant of the file, or its `edge` n
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 90](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/90-mermaid-unknown-part) |
+| **Fixture** | [fixture 90](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/90-mermaid-unknown-part) |
 | **Since** | 2026-12-12 |
 
 **Why.** A binding that names nothing would draw nothing. When a near name exists, the fix offers it; when the pair has several links, the message names each address and offers none, because which one is meant is the author's choice.
@@ -2661,7 +2661,7 @@ An appearance of a Mermaid view names no part, names both a node and an edge, ha
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 91](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/91-mermaid-binding-conflict) |
+| **Fixture** | [fixture 91](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/91-mermaid-binding-conflict) |
 | **Since** | 2026-12-12 |
 
 **Why.** An entity is a box and a relation is a line between the boxes of its entities, in a Mermaid view as on a canvas, so a morph can carry them between views.
@@ -2703,15 +2703,15 @@ The compiler was given the path of a Mermaid file and not its text, as a browser
 |---|---|
 | **Severity** | warning |
 | **Pass** | resolution |
-| **Fixture** | None: the test `a_mermaid_view_whose_file_was_not_read_is_drawn_as_a_note_with_a_warning` in [`crates/lcl/tests/resolution.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl/tests/resolution.rs) |
+| **Fixture** | None: the test `a_mermaid_view_whose_file_was_not_read_is_drawn_as_a_note_with_a_warning` in [`crates/lcl/tests/resolution.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl/tests/resolution.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** A studio shows a plan while it loads, and the command line, which reads every file, checks the bindings. The warning says why the drawing is missing, and its plan keeps the written appearances in a row.
 
-**What to do.** Give the compiler the file's text: the command line reads it, and `compile(source, files, texts)` of `@lonely-chart/compiler` takes it in the browser ([the guide](../guide/language/compile-in-the-browser.md)).
+**What to do.** Give the compiler the file's text: the command line reads it, and `compile(source, files, texts)` of `@chart-pp/compiler` takes it in the browser ([the guide](../guide/language/compile-in-the-browser.md)).
 
 ```text
-warning[LCL-R042]: The Mermaid file `flow.mmd` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `node` and `edge` are not checked. `lonely-chart validate` reads it.
+warning[LCL-R042]: The Mermaid file `flow.mmd` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `node` and `edge` are not checked. `chart-pp validate` reads it.
 ```
 
 ### `LCL-R043` The file of a library of the author's own cannot be read
@@ -2722,7 +2722,7 @@ An import names a library of your own whose file is in the story's folder, and t
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 95](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/95-own-library-unreadable) |
+| **Fixture** | [fixture 95](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/95-own-library-unreadable) |
 | **Since** | 2026-12-12 |
 
 **Why.** A library gives the components, states and transitions the story names. Without its text the compiler cannot check the story or lower its plan, so it is an error. A folder in another case is found by macOS and Windows and not by Linux, so the story would play on one machine and not on the next. The limit of 1 MiB is far above the few kilobytes of a library, and stops a hostile folder from making the compiler read a large file ([decision record 31](../architecture/decisions/0031-a-library-of-the-authors-own-lives-in-the-storys-folder.md)).
@@ -2741,7 +2741,7 @@ The library of your own that an import names was read, and it is not a library t
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 94](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/94-own-library-with-a-problem), and [fixture 106](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/106-own-library-in-both-spellings) for the library held twice |
+| **Fixture** | [fixture 94](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/94-own-library-with-a-problem), and [fixture 106](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/106-own-library-in-both-spellings) for the library held twice |
 | **Since** | 2026-12-12 |
 
 **Why.** A library of your own has the form of an official one, so that it is imported, named and versioned the same way ([decision record 12](../architecture/decisions/0012-an-import-resolves-to-an-official-library-compiled-into-the-compiler.md)). A library that holds a model or stories would hide part of a story in another file, and an id that differs from the name would let two names stand for one library. At the import the message gives the first problem, with its line in the library; `validate` on the library's file gives each of them where it is. A library held in both spellings is refused rather than read in one of them, because the two texts may differ and the compiler would choose which one plays without a word ([decision record 43](../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)):
@@ -2771,7 +2771,7 @@ imports:
 ```
 
 ```text
-error LCL-R044 at 6:14: The library `acme/billing` has a problem at line 3 of `libraries/acme/billing/library.lcl`, LCL-R044: Its id is `bills`, and a library named `acme/billing` has the id `billing`, the part of its name after the `/`. Run `lonely-chart validate libraries/acme/billing/library.lcl`.
+error LCL-R044 at 6:14: The library `acme/billing` has a problem at line 3 of `libraries/acme/billing/library.lcl`, LCL-R044: Its id is `bills`, and a library named `acme/billing` has the id `billing`, the part of its name after the `/`. Run `chart-pp validate libraries/acme/billing/library.lcl`.
 ```
 
 **What to do.** Run the command the message gives, and correct each problem in the library: move a `model`, `views` or `stories` into the story, remove its `imports`, add `version: 0.1.0` to its `document`, and give it the id the message names. Of a library held twice, remove one file: keep the XML one unless the YAML one is the newer. `unpack` refuses the bundle of such a library before it writes anything.
@@ -2784,16 +2784,16 @@ An import names a library of your own, and this compiler was given the document 
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `a_library_of_the_authors_own_not_given_to_the_compiler_is_an_error_of_its_own` in [`crates/lcl/tests/resolution.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl/tests/resolution.rs) |
+| **Fixture** | None: the test `a_library_of_the_authors_own_not_given_to_the_compiler_is_an_error_of_its_own` in [`crates/lcl/tests/resolution.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl/tests/resolution.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** The story cannot be checked or lowered without the library, so it is an error, unlike a Mermaid file that was not read (`LCL-R042`), which is drawn as a note. It has its own code because the remedy is the host, not the file: the file may be perfectly sound ([decision record 31](../architecture/decisions/0031-a-library-of-the-authors-own-lives-in-the-storys-folder.md)).
 
 ```text
-error[LCL-R045]: The library `acme/billing` was not read: this compiler was given the document without its folder, which holds `libraries/acme/billing/library.lcl.xml`. `lonely-chart validate` reads it.
+error[LCL-R045]: The library `acme/billing` was not read: this compiler was given the document without its folder, which holds `libraries/acme/billing/library.lcl.xml`. `chart-pp validate` reads it.
 ```
 
-**What to do.** Compile the document with its folder: `lonely-chart validate` and `serve` read it, and `serve` gives the studio the texts of the libraries a document imports. In the browser, give `compile(source, files, texts)` of `@lonely-chart/compiler` the library's text ([the guide](../guide/language/compile-in-the-browser.md)).
+**What to do.** Compile the document with its folder: `chart-pp validate` and `serve` read it, and `serve` gives the studio the texts of the libraries a document imports. In the browser, give `compile(source, files, texts)` of `@chart-pp/compiler` the library's text ([the guide](../guide/language/compile-in-the-browser.md)).
 
 ### `LCL-R046` A record of evidence is cited by nothing
 
@@ -2803,7 +2803,7 @@ A record of `evidence` is named by no entity and no relation.
 |---|---|
 | **Severity** | warning |
 | **Pass** | resolution |
-| **Fixture** | [fixture 97](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/97-evidence-names-nothing) |
+| **Fixture** | [fixture 97](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/97-evidence-names-nothing) |
 | **Since** | 2026-12-12 |
 
 **Why.** A record backs a claim only when something cites it, so one that nothing cites is likely a mistake: a citation forgotten, or a record left behind when a claim was removed. It is harmless, so it is a warning. It is not a code of the semantic pass, since every code of that pass is an error ([decision record 32](../architecture/decisions/0032-a-story-cites-its-evidence-in-the-document.md)).
@@ -2839,7 +2839,7 @@ An item of `generated` names a repository, and the story's folder holds no `gene
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 47](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/47-generated-layer-missing) |
+| **Fixture** | [fixture 47](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/47-generated-layer-missing) |
 | **Since** | 2026-12-12 |
 
 **Why.** The author's document is played over the layer, so without it the story's generated entities, views and stories do not exist. The message gives the command that writes the file, since the usual cause is that discovery has not run yet ([decision record 34](../architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md)).
@@ -2854,10 +2854,10 @@ generated:
 ```
 
 ```text
-error LCL-R047 at 6:17: The story's folder holds no `generated/platform.lcl.xml`, the generated layer of `platform`. Write it with `lonely-chart discover <repository> --id platform --out generated/platform.lcl.xml`, or remove this item.
+error LCL-R047 at 6:17: The story's folder holds no `generated/platform.lcl.xml`, the generated layer of `platform`. Write it with `chart-pp discover <repository> --id platform --out generated/platform.lcl.xml`, or remove this item.
 ```
 
-**What to do.** Write the layer with `lonely-chart discover <repository> --id <repository> --out generated/<repository>.lcl.xml` from the story's folder, or remove the item.
+**What to do.** Write the layer with `chart-pp discover <repository> --id <repository> --out generated/<repository>.lcl.xml` from the story's folder, or remove the item.
 
 ### `LCL-R048` A generated layer was not read here
 
@@ -2867,16 +2867,16 @@ An item of `generated` names a repository, and this compiler was given the docum
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | None: the test `a_layer_that_was_not_read_says_why` in [`crates/lcl/tests/layers.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl/tests/layers.rs) |
+| **Fixture** | None: the test `a_layer_that_was_not_read_says_why` in [`crates/lcl/tests/layers.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl/tests/layers.rs) |
 | **Since** | 2026-12-12 |
 
 **Why.** The story cannot be checked without its layer, so it is an error. It has its own code because the remedy is usually the host, not the file, as for a library of the author's own that was not read (`LCL-R045`, [decision record 34](../architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md)).
 
 ```text
-error[LCL-R048]: The generated layer `generated/payment-platform.lcl.xml` was not read: this compiler was given the document without its folder. `lonely-chart validate` reads it.
+error[LCL-R048]: The generated layer `generated/payment-platform.lcl.xml` was not read: this compiler was given the document without its folder. `chart-pp validate` reads it.
 ```
 
-**What to do.** Compile the document with its folder: `lonely-chart validate`, `build` and `serve` read it. When the message says the file cannot be read, write it again with `lonely-chart discover`.
+**What to do.** Compile the document with its folder: `chart-pp validate`, `build` and `serve` read it. When the message says the file cannot be read, write it again with `chart-pp discover`.
 
 ### `LCL-R049` A generated layer has a problem
 
@@ -2886,10 +2886,10 @@ The file of a generated layer holds `generated`, `overrides` or `imports`, has a
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 48](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/48-generated-layer-with-a-problem), and [fixture 107](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/107-generated-layer-in-both-spellings) for the layer held twice |
+| **Fixture** | [fixture 48](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/48-generated-layer-with-a-problem), and [fixture 107](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/107-generated-layer-in-both-spellings) for the layer held twice |
 | **Since** | 2026-12-12 |
 
-**Why.** A layer is written by a generator and read whole, so it must be sound alone. It reads no layer and corrects nothing, so that layers never chain and every correction is in one place, the author's document. The diagnostic sits at the item that names the layer, and gives the line of the layer's first error, so `lonely-chart validate` on the layer shows it in full ([decision record 34](../architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md)). Discovery writes the layer in XML; a layer of YAML that an earlier discovery wrote is still read, and a folder that holds both is refused, since only one of them is the last discovery ([decision record 43](../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)). The example below writes the layer in YAML, which the compiler reads as it reads XML.
+**Why.** A layer is written by a generator and read whole, so it must be sound alone. It reads no layer and corrects nothing, so that layers never chain and every correction is in one place, the author's document. The diagnostic sits at the item that names the layer, and gives the line of the layer's first error, so `chart-pp validate` on the layer shows it in full ([decision record 34](../architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md)). Discovery writes the layer in XML; a layer of YAML that an earlier discovery wrote is still read, and a folder that holds both is refused, since only one of them is the last discovery ([decision record 43](../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)). The example below writes the layer in YAML, which the compiler reads as it reads XML.
 
 ```yaml title="generated/platform.lcl"
 lcl: 1.0
@@ -2916,10 +2916,10 @@ generated:
 ```
 
 ```text
-error LCL-R049 at 6:17: The generated layer `generated/platform.lcl` holds `imports`, which a generated layer does not hold: it is written by a generator, reads no layer and imports no library. Run `lonely-chart validate generated/platform.lcl`.
+error LCL-R049 at 6:17: The generated layer `generated/platform.lcl` holds `imports`, which a generated layer does not hold: it is written by a generator, reads no layer and imports no library. Run `chart-pp validate generated/platform.lcl`.
 ```
 
-**What to do.** Run `lonely-chart validate generated/<repository>.lcl.xml`, and write the layer again with `lonely-chart discover` rather than by hand. A correction goes under `overrides` in the author's document.
+**What to do.** Run `chart-pp validate generated/<repository>.lcl.xml`, and write the layer again with `chart-pp discover` rather than by hand. A correction goes under `overrides` in the author's document.
 
 ### `LCL-R050` An override names nothing generated
 
@@ -2932,7 +2932,7 @@ entity, names itself, or forms a cycle of merges.
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 49](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/49-override-names-nothing), [fixture 153](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/153-invalid-drawing-merges) |
+| **Fixture** | [fixture 49](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/49-override-names-nothing), [fixture 153](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/153-invalid-drawing-merges) |
 | **Since** | 2026-12-12 |
 
 **Why.** An override changes a generated object by its identifier, so one that names nothing
@@ -2984,7 +2984,7 @@ An override names an entity, a relation, a view or a record of evidence that the
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 50](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/50-override-of-the-documents-own) |
+| **Fixture** | [fixture 50](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/50-override-of-the-documents-own) |
 | **Since** | 2026-12-12 |
 
 **Why.** An override exists for what the author cannot edit, the generated layer. An object of the document's own is changed where it is written, so that each value has one place ([decision record 34](../architecture/decisions/0034-an-authors-document-reads-a-generated-layer-and-overrides-it-by-id.md)).
@@ -3017,7 +3017,7 @@ An import names with `assets` a set that the compiler does not hold.
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 61](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/61-asset-not-found) |
+| **Fixture** | [fixture 61](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/61-asset-not-found) |
 | **Since** | 2026-12-12 |
 
 **Why.** The official asset sets of `libraries/assets/` are compiled into the compiler, so an
@@ -3055,7 +3055,7 @@ An appearance drawn by the mark of a product writes a `stroke` or a `stroke-widt
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 101](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/101-product-mark-recolored) |
+| **Fixture** | [fixture 101](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/101-product-mark-recolored) |
 | **Since** | 2026-12-12 |
 
 **Why.** A mark, such as `messaging.kafka`, is a trademark of its owner, and owners ask that
@@ -3068,7 +3068,7 @@ A `stroke` or a `stroke-width` that the player would ignore would mislead the au
 compiler refuses it. The message names the owner and the color the mark is drawn in; a logo
 of `lonely-chart/logos`, whose owner its set does not record, is called "the mark of a
 product", as in `` `logos.postgresql` is the mark of a product, drawn as its owner draws it, in
-`#4169E1` `` ([fixture 109](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/109-logo-recolored),
+`#4169E1` `` ([fixture 109](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/109-logo-recolored),
 [decision record 44](../architecture/decisions/0044-the-logos-of-products-are-held-as-trademarks-outside-the-projects-licenses.md)).
 
 ```yaml
@@ -3102,7 +3102,7 @@ An appearance drawn by a badge writes a `stroke` or a `stroke-width`.
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 104](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/104-badge-recolored) |
+| **Fixture** | [fixture 104](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/104-badge-recolored) |
 | **Since** | 2026-12-12 |
 
 **Why.** A badge, such as `badges.postgresql`, shows a product by its name on the product's
@@ -3154,7 +3154,7 @@ knows every official set by its name and version and carries none of its drawing
 gives it the bundle of each set a document imports, so a page loads only the sets its
 documents use
 ([decision record 42](../architecture/decisions/0042-asset-sets-reach-the-browser-as-bundles-loaded-on-demand.md)).
-The studio fetches the bundle from `lonely-chart serve` before it opens the document, and an
+The studio fetches the bundle from `chart-pp serve` before it opens the document, and an
 editable offline file carries the bundles of the sets its document imported when it was
 built. When a bundle did not arrive, the server was stopped or the file was built before the
 import was written, the compiler cannot check the names written after the alias, and says so
@@ -3173,12 +3173,12 @@ imports:
 ```
 
 ```text
-error LCL-R063 at 6:13: The drawings of the asset set `lonely-chart/shapes` have not reached this compiler. The page that runs it gives them when a document imports the set: reload the page, and if this stays, start `lonely-chart serve` again.
+error LCL-R063 at 6:13: The drawings of the asset set `lonely-chart/shapes` have not reached this compiler. The page that runs it gives them when a document imports the set: reload the page, and if this stays, start `chart-pp serve` again.
 ```
 
 **What to do.** In the studio, reload the page; if the error stays, start
-`lonely-chart serve` again, since the page reaches the sets through it. In an editable offline
-file, build the file again with `lonely-chart build --html` after writing the import: the file
+`chart-pp serve` again, since the page reaches the sets through it. In an editable offline
+file, build the file again with `chart-pp build --html` after writing the import: the file
 makes no request, so it holds only the sets its document imported when it was built.
 
 ### `LCL-R070` An expression reads a name that is not a signal
@@ -3189,7 +3189,7 @@ A name in an expression is not the identifier of a signal of the document.
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 111](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/111-expression-reads-an-unknown-name) |
+| **Fixture** | [fixture 111](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/111-expression-reads-an-unknown-name) |
 | **Since** | 2026-12-12 |
 
 **Why.** An expression reads signals by their identifiers, and an identifier may hold hyphens, so `secant-end-x-10` is one name, not `secant-end-x` minus 10. When the name splits at its hyphens into signals and numbers, the fix writes the spaces of a minus sign around them; otherwise it offers the nearest signal.
@@ -3222,7 +3222,7 @@ A name followed by `(` is not one of the functions of an expression.
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 112](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/112-expression-calls-an-unknown-function) |
+| **Fixture** | [fixture 112](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/112-expression-calls-an-unknown-function) |
 | **Since** | 2026-12-12 |
 
 **Why.** The functions of an expression are a fixed list, compiled into the compiler and the player, so that an expression cannot run code of its own (design 1, decision 5). The message lists them, and offers the nearest when the name is misspelled.
@@ -3255,7 +3255,7 @@ The file a Draw.io, an Excalidraw or a BPMN view names is in the package but can
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 122](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/122-drawio-file-cannot-be-read) |
+| **Fixture** | [fixture 122](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/122-drawio-file-cannot-be-read) |
 | **Since** | 2026-12-13 |
 
 **Why.** The compiler reads a foreign file as data, and no more than its limit, before anything reads its XML. 8 MiB is far above a drawing of the 2,000 parts a page may have, and stops a hostile folder from making the compiler read a large file. It follows no link and reads each part of the path in the folder's case, as for a Mermaid file ([design 30](../architecture/designs/30-drawings-with-hooks.md), decision 7).
@@ -3274,7 +3274,7 @@ The file holds something the reader of its kind does not read and whose loss wou
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 122](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/122-drawio-file-cannot-be-read), [fixture 128](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/128-excalidraw-file-cannot-be-read), [fixture 132](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/132-bpmn-file-cannot-be-read) |
+| **Fixture** | [fixture 122](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/122-drawio-file-cannot-be-read), [fixture 128](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/128-excalidraw-file-cannot-be-read), [fixture 132](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/132-bpmn-file-cannot-be-read) |
 | **Since** | 2026-12-13 |
 
 **Why.** A compressed page is the page's XML deflated and encoded in Base64. Reading it would bring a decompressor into the compiler and a way for a small file to expand without bound; Draw.io writes the page plain when told to, so the compiler asks for that instead ([decision record 47](../architecture/decisions/0047-drawings-are-read-by-readers-in-the-compiler-and-open-hooks.md)).
@@ -3320,7 +3320,7 @@ The file is not a drawing its reader can read: its XML or its JSON is broken, an
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 122](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/122-drawio-file-cannot-be-read), [fixture 128](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/128-excalidraw-file-cannot-be-read), [fixture 132](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/132-bpmn-file-cannot-be-read) |
+| **Fixture** | [fixture 122](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/122-drawio-file-cannot-be-read), [fixture 128](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/128-excalidraw-file-cannot-be-read), [fixture 132](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/132-bpmn-file-cannot-be-read) |
 | **Since** | 2026-12-13 |
 
 **Why.** The reader takes the places, labels and links of a drawing as the file gives them, so a part it cannot read would leave a hole in the drawing or a line to nowhere. A document type is refused, since its entities can make a small file expand without bound or read other files of the machine, and Draw.io never writes one. A page is found by its id, then by its name; a name two pages share does not say which page is meant.
@@ -3367,7 +3367,7 @@ A part is drawn, but a document cannot name it: its id has a character other tha
 |---|---|
 | **Severity** | warning |
 | **Pass** | resolution |
-| **Fixture** | [fixture 124](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/124-drawio-parts-bound-twice-or-wrongly), [fixture 127](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/127-excalidraw-labels-strokes-and-dropped-parts), [fixture 131](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/131-bpmn-notation-and-dropped-parts) |
+| **Fixture** | [fixture 124](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/124-drawio-parts-bound-twice-or-wrongly), [fixture 127](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/127-excalidraw-labels-strokes-and-dropped-parts), [fixture 131](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/131-bpmn-notation-and-dropped-parts) |
 | **Since** | 2026-12-13 |
 
 **Why.** A drawing's ids are written by its tool, not by the author, and the document names a part by them. A part that cannot be named still belongs to the drawing, so it is drawn as backdrop, and the warning says why no appearance can reach it ([design 30](../architecture/designs/30-drawings-with-hooks.md), decision 6).
@@ -3411,7 +3411,7 @@ The file passes a limit of its reader: 50,000 elements of XML, 2,000 shapes and 
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 125](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/125-drawio-past-a-limit), [fixture 128](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/128-excalidraw-file-cannot-be-read), [fixture 132](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/132-bpmn-file-cannot-be-read) |
+| **Fixture** | [fixture 125](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/125-drawio-past-a-limit), [fixture 128](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/128-excalidraw-file-cannot-be-read), [fixture 132](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/132-bpmn-file-cannot-be-read) |
 | **Since** | 2026-12-13 |
 
 **Why.** Every limit is far above what a page a person reads holds, and each one stops a hostile file from making the compiler, the studio or the player work without bound. The limits are counted while the file is read, so a file of many small elements builds nothing past the limit ([design 30](../architecture/designs/30-drawings-with-hooks.md), decision 7).
@@ -3452,7 +3452,7 @@ Parts of the drawing have something the player does not draw as the file does: c
 |---|---|
 | **Severity** | warning |
 | **Pass** | resolution |
-| **Fixture** | [fixture 121](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/121-drawio-pages-containers-and-routes), [fixture 127](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/127-excalidraw-labels-strokes-and-dropped-parts), [fixture 131](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/131-bpmn-notation-and-dropped-parts) |
+| **Fixture** | [fixture 121](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/121-drawio-pages-containers-and-routes), [fixture 127](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/127-excalidraw-labels-strokes-and-dropped-parts), [fixture 131](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/131-bpmn-notation-and-dropped-parts) |
 | **Since** | 2026-12-13 |
 
 **Why.** A story draws every view in its theme, so the same entity looks the same in a drawing and on a canvas, and a morph between them keeps it. What is dropped does not change what the drawing says; what would is refused with `LCL-R081`. One warning a kind keeps a drawing of many colored parts from burying the other diagnostics ([design 30](../architecture/designs/30-drawings-with-hooks.md), decision 5).
@@ -3494,15 +3494,15 @@ The compiler was given the path of a Draw.io, an Excalidraw or a BPMN file and n
 |---|---|
 | **Severity** | warning |
 | **Pass** | resolution |
-| **Fixture** | None: the test `a_drawio_view_whose_file_was_not_read_is_drawn_as_a_note_with_a_warning` in [`crates/lcl/tests/resolution.rs`](https://github.com/ortisun/lonely-chart/blob/develop/crates/lcl/tests/resolution.rs) |
+| **Fixture** | None: the test `a_drawio_view_whose_file_was_not_read_is_drawn_as_a_note_with_a_warning` in [`crates/lcl/tests/resolution.rs`](https://github.com/ortisun/chart-pp/blob/develop/crates/lcl/tests/resolution.rs) |
 | **Since** | 2026-12-13 |
 
 **Why.** A studio shows a plan while it loads, and the command line, which reads every file, checks the bindings. The warning says why the drawing is missing, and the plan keeps the written appearances in a row so the story still plays.
 
-**What to do.** Give the compiler the file's text: the command line reads it, and `compile(source, files, texts)` of `@lonely-chart/compiler` takes it in the browser ([the guide](../guide/language/compile-in-the-browser.md)).
+**What to do.** Give the compiler the file's text: the command line reads it, and `compile(source, files, texts)` of `@chart-pp/compiler` takes it in the browser ([the guide](../guide/language/compile-in-the-browser.md)).
 
 ```text
-warning[LCL-R087]: The Draw.io file `services.drawio` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `part` and `tag` are not checked. `lonely-chart validate` reads it.
+warning[LCL-R087]: The Draw.io file `services.drawio` was not read here: this compiler was given its path and not its text, so the view is drawn as a note and its `part` and `tag` are not checked. `chart-pp validate` reads it.
 ```
 
 ### `LCL-R088` An appearance names a part or a tag its drawing does not have
@@ -3513,7 +3513,7 @@ An appearance of a drawn view names with `part` an id no part of the file has, o
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 123](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/123-drawio-part-or-tag-not-found), [fixture 129](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/129-excalidraw-tag-not-found-or-bound-wrongly), [fixture 133](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/133-bpmn-tag-not-found-or-bound-wrongly) |
+| **Fixture** | [fixture 123](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/123-drawio-part-or-tag-not-found), [fixture 129](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/129-excalidraw-tag-not-found-or-bound-wrongly), [fixture 133](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/133-bpmn-tag-not-found-or-bound-wrongly) |
 | **Since** | 2026-12-13 |
 
 **Why.** A story reveals and points at what its appearances name, so a name that binds nothing would leave a scene acting on nothing. The message offers the nearest tag or id when one is close, says when a tag was written with `part` or an id with `tag`, and lists the drawing's tags when it has ten or fewer.
@@ -3567,7 +3567,7 @@ An appearance binds a part of a drawn view in a way the view cannot draw: a tag 
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 124](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/124-drawio-parts-bound-twice-or-wrongly), [fixture 129](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/129-excalidraw-tag-not-found-or-bound-wrongly), [fixture 133](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/133-bpmn-tag-not-found-or-bound-wrongly) |
+| **Fixture** | [fixture 124](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/124-drawio-parts-bound-twice-or-wrongly), [fixture 129](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/129-excalidraw-tag-not-found-or-bound-wrongly), [fixture 133](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/133-bpmn-tag-not-found-or-bound-wrongly) |
 | **Since** | 2026-12-13 |
 
 **Why.** An appearance draws one part, an entity is a box and a relation a line between the boxes of its entities, either way round, so a morph carries each to its place in another view. A tag that marks several parts is a region, which a later step of [design 30](../architecture/designs/30-drawings-with-hooks.md) uses to open a hook, and not one thing an appearance can draw. A line whose box failed to bind is not checked against its relation, which would only repeat the first error.
@@ -3625,7 +3625,7 @@ A hook names a tag or a part its drawing does not have, writes `tag` or `part` o
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 135](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/135-hook-hangs-on-nothing-or-opens-nothing) |
+| **Fixture** | [fixture 135](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/135-hook-hangs-on-nothing-or-opens-nothing) |
 | **Since** | 2026-12-13 |
 
 **Why.** A hook opens its view from a region of the drawing, the smallest rectangle around what it hangs on, and a name that matches nothing gives no region. Only a drawn view has tags and parts; any view has appearances, so a canvas, a Mermaid view or an image view hangs a hook `on` one of them ([design 30](../architecture/designs/30-drawings-with-hooks.md), decision 11).
@@ -3673,7 +3673,7 @@ A hook's `view` or `dive` names a view the document does not have, or the hook's
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 135](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/135-hook-hangs-on-nothing-or-opens-nothing) |
+| **Fixture** | [fixture 135](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/135-hook-hangs-on-nothing-or-opens-nothing) |
 | **Since** | 2026-12-13 |
 
 **Why.** A hook shows another view beside the region or dives into it; a view that does not exist cannot be drawn, and a view that opens itself would draw itself inside itself.
@@ -3721,7 +3721,7 @@ A hook writes both `tag` and `part`, or two of `tag`, `part` and `on`, or none o
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 135](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/135-hook-hangs-on-nothing-or-opens-nothing) |
+| **Fixture** | [fixture 135](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/135-hook-hangs-on-nothing-or-opens-nothing) |
 | **Since** | 2026-12-13 |
 
 **Why.** A hook hangs on one thing and opens one view or picture in one way, so a story that opens it means one thing. `open` names a hook by its `id`, or by the tag, part or appearance it hangs on, so two hooks of a view cannot share a name. 64 hooks are more than a viewer can tell apart on one drawing. The caption of a picture is its text alternative, which a screen reader and the outline read (WCAG 2.2, success criterion 1.1.1).
@@ -3769,7 +3769,7 @@ A hook hangs `on` an appearance that a `move` of some scene moves, or whose `at`
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 135](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/135-hook-hangs-on-nothing-or-opens-nothing) |
+| **Fixture** | [fixture 135](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/135-hook-hangs-on-nothing-or-opens-nothing) |
 | **Since** | 2026-12-13 |
 
 **Why.** The compiler works out the region of a hook, and the place of its callout beside it, once, from where the appearance is written; an appearance that moves, by a `move` or by a signal while the story plays, would leave its hook and its callout behind.
@@ -3834,7 +3834,7 @@ document past 16 MiB or 67,108,864 pixels together.
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 138](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/138-image-refused-or-cleaned) |
+| **Fixture** | [fixture 138](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/138-image-refused-or-cleaned) |
 | **Since** | 2026-12-13 |
 
 **Why.** A picture enters a story that others open, so the compiler reads its bytes as
@@ -3888,7 +3888,7 @@ bytes after its end, which the copy in the plan leaves out.
 |---|---|
 | **Severity** | warning |
 | **Pass** | resolution |
-| **Fixture** | [fixture 138](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/138-image-refused-or-cleaned) |
+| **Fixture** | [fixture 138](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/138-image-refused-or-cleaned) |
 | **Since** | 2026-12-13 |
 
 **Why.** A photograph's EXIF can hold where and when it was taken and with what camera, and
@@ -3978,11 +3978,11 @@ holds.
 ```
 
 ```text
-warning LCL-R096 at 15:32: The image `screens/form.png` was not read here: this compiler was given its path and not its bytes, so its callout shows the caption and says the image is not with the plan. `lonely-chart validate` reads it.
+warning LCL-R096 at 15:32: The image `screens/form.png` was not read here: this compiler was given its path and not its bytes, so its callout shows the caption and says the image is not with the plan. `chart-pp validate` reads it.
 ```
 
 **What to do.** Nothing in the document. Play it from the offline file of
-`lonely-chart build --html` or from `lonely-chart serve`, which carry the picture.
+`chart-pp build --html` or from `chart-pp serve`, which carry the picture.
 
 ### `LCL-R097` A mathematics study has invalid inputs
 
@@ -3993,7 +3993,7 @@ be the polynomial identity it claims to be.
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixtures** | [fixture 151](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/151-derivative-input), [fixture 154](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/154-false-mathematics) |
+| **Fixtures** | [fixture 151](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/151-derivative-input), [fixture 154](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/154-false-mathematics) |
 | **Since** | 2026-12-26 |
 
 **Why.** See the [bounds of a study](plan.md#studies-on-a-canvas). The following
@@ -4042,7 +4042,7 @@ A close outside the range makes the simulated price path inconsistent.
 |---|---|
 | **Severity** | error |
 | **Pass** | resolution |
-| **Fixture** | [fixture 152](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/152-impossible-candle) |
+| **Fixture** | [fixture 152](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/152-impossible-candle) |
 | **Since** | 2026-12-26 |
 
 **Why.** See the [bounds of a study](plan.md#studies-on-a-canvas). The following
@@ -4106,7 +4106,7 @@ A scene sets a component to a state that the component cannot reach from its cur
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 29](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/29-undeclared-state-transition) |
+| **Fixture** | [fixture 29](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/29-undeclared-state-transition) |
 | **Since** | 2026-12-11 |
 
 **Why.** A component declares its transitions, so a story cannot show a state change the model does not allow. For a component of an imported library, the related place is the import, because the transitions are declared in the library.
@@ -4183,7 +4183,7 @@ Two or more values are defined by each other.
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 30](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/30-binding-cycle) |
+| **Fixture** | [fixture 30](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/30-binding-cycle) |
 | **Since** | 2026-12-11 |
 
 **Why.** A cycle has no value to start from, so the player could not compute it.
@@ -4249,7 +4249,7 @@ A group is one of its own members, directly or through groups it holds.
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 38](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/38-group-holds-itself) |
+| **Fixture** | [fixture 38](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/38-group-holds-itself) |
 | **Since** | 2026-12-11 |
 
 **Why.** An action on a group acts on its members, and on the members of the groups it holds. A group that holds itself has no end to that list, and no bounds to frame. The cycle is reported once, at the first group of the document that is in it.
@@ -4288,7 +4288,7 @@ The `members` of a group name the same appearance twice.
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 39](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/39-member-listed-twice) |
+| **Fixture** | [fixture 39](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/39-member-listed-twice) |
 | **Since** | 2026-12-11 |
 
 **Why.** The second mention adds nothing, and it is most often a slip for another member, so the compiler asks rather than guess.
@@ -4326,7 +4326,7 @@ A record's `claim` is a class its `kind` does not take. A `source` takes `source
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 98](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/98-evidence-claims-too-much) |
+| **Fixture** | [fixture 98](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/98-evidence-claims-too-much) |
 | **Since** | 2026-12-12 |
 
 **Why.** A reader trusts a story by its classes, so a class must not claim more than its pointer shows. An interface description is written by hand and states intent, not what the code does; `test-backed` means that a test asserts the claim and passed in a recorded run, which a line of source cannot show; `observed` means that a browser saw the running application do it ([decision record 48](../architecture/decisions/0048-explore-captures-the-running-application-with-a-headless-chromium-in-the-sandbox.md), [decision record 32](../architecture/decisions/0032-a-story-cites-its-evidence-in-the-document.md)). The message offers no fix: which weaker class is right is the author's to choose.
@@ -4365,7 +4365,7 @@ Two appearances of one view show the same entity, or the same relation.
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 45](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/45-an-entity-twice-in-a-view) |
+| **Fixture** | [fixture 45](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/45-an-entity-twice-in-a-view) |
 | **Since** | 2026-12-12 |
 
 **Why.** The player knows what it draws by the entity or the relation an appearance shows,
@@ -4407,7 +4407,7 @@ Two states of one component have the same `name`.
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 78](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/78-state-named-twice) |
+| **Fixture** | [fixture 78](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/78-state-named-twice) |
 | **Since** | 2026-12-12 |
 
 **Why.** An action asks for a state by its name, as `<set-state target="message" state="data"/>`;
@@ -4447,7 +4447,7 @@ state the component does not declare in `states`.
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 79](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/79-state-not-declared) |
+| **Fixture** | [fixture 79](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/79-state-not-declared) |
 | **Since** | 2026-12-12 |
 
 **Why.** A transition to a state that does not exist could never be played, and a component
@@ -4488,7 +4488,7 @@ A function is called with fewer or more values than it takes.
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 113](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/113-function-given-the-wrong-count) |
+| **Fixture** | [fixture 113](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/113-function-given-the-wrong-count) |
 | **Since** | 2026-12-12 |
 
 **Why.** Each function takes a fixed number of values, or at least two for `min` and `max`. A missing value has no default, since a guess would draw a part where the author did not mean it.
@@ -4520,7 +4520,7 @@ A comparison, which gives true or false, is the value of a field or of an operat
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 114](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/114-comparison-where-a-number-is-needed) |
+| **Fixture** | [fixture 114](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/114-comparison-where-a-number-is-needed) |
 | **Since** | 2026-12-12 |
 
 **Why.** A position, a size or a signal is a number, and true or false is not one. Taking true as 1 without saying so would draw a part at a place the author did not write.
@@ -4552,7 +4552,7 @@ An expression costs more than 500 operations, counting one for each number, name
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 115](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/115-expression-costs-too-much) |
+| **Fixture** | [fixture 115](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/115-expression-costs-too-much) |
 | **Since** | 2026-12-12 |
 
 **Why.** The player evaluates every binding at every frame, and a frame has 16 milliseconds. A limit known when compiling keeps a story that plays on one machine playing on every other: 200 bindings of 479 operations each take a median of 0.44 milliseconds a frame in Node on an Apple M3 Max ([the note](../verification/2026-12-12-two-hundred-bindings-a-frame.md)).
@@ -4585,7 +4585,7 @@ error LCL-V022 at 8:29: This expression costs 527 operations with the signals it
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 136](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/136-hook-opened-where-it-is-not) |
+| **Fixture** | [fixture 136](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/136-hook-opened-where-it-is-not) |
 | **Since** | 2026-12-13 |
 
 **Why.** A hook belongs to its view: the story opens what the viewer can see, the region the callout or the dive starts from. The semantic pass follows the view on screen along every path, through each transition, dive and rise, and reports `open` only where every path agrees on the view.
@@ -4649,7 +4649,7 @@ A BPMN view has hooks no line writes, its drill-downs, named by the `id` of each
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 136](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/136-hook-opened-where-it-is-not) |
+| **Fixture** | [fixture 136](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/136-hook-opened-where-it-is-not) |
 | **Since** | 2026-12-13 |
 
 **Why.** `close` closes the callout open, otherwise rises out of the last dive. With neither, it would do nothing, and an action that does nothing misleads the author reading the story.
@@ -4711,7 +4711,7 @@ The views a document dives into form a cycle: a view dives, through one or more 
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 136](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/136-hook-opened-where-it-is-not) |
+| **Fixture** | [fixture 136](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/136-hook-opened-where-it-is-not) |
 | **Since** | 2026-12-13 |
 
 **Why.** A dive goes down into a view, and `close` rises back up the same way. A cycle of dives has no top: a story could dive forever, and the viewer loses where they are. The pass reports each cycle once, at the dive that closes it.
@@ -4761,7 +4761,7 @@ A view is reached by more than 3 dives from a view no dive enters. A drill-down 
 |---|---|
 | **Severity** | error |
 | **Pass** | semantic |
-| **Fixture** | [fixture 136](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/invalid/136-hook-opened-where-it-is-not) |
+| **Fixture** | [fixture 136](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/invalid/136-hook-opened-where-it-is-not) |
 | **Since** | 2026-12-13 |
 
 **Why.** Each dive takes the viewer one level further from the overview, and each `close` climbs one level back. The limit of 3 keeps the way back to the overview short; [design 30](../architecture/designs/30-drawings-with-hooks.md), decision 14, sets it.
@@ -4847,7 +4847,7 @@ A story states an objective that no scene names in its `covers`.
 |---|---|
 | **Severity** | warning |
 | **Pass** | didactic |
-| **Fixture** | [fixture 80](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/80-objectives-and-new-things) |
+| **Fixture** | [fixture 80](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/80-objectives-and-new-things) |
 | **Since** | 2026-12-12 |
 
 **Why.** An objective says what a viewer can do at the end, and a scene that teaches it says so in `covers`. An objective no scene covers is either taught without being named, or not taught at all, and a reader of the story cannot tell which (Mager, *Preparing Instructional Objectives*; design 20, section 3).
@@ -4881,7 +4881,7 @@ Every scene that covers an objective is on a branch, so a viewer can reach the e
 |---|---|
 | **Severity** | info |
 | **Pass** | didactic |
-| **Fixture** | [fixture 80](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/80-objectives-and-new-things) |
+| **Fixture** | [fixture 80](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/80-objectives-and-new-things) |
 | **Since** | 2026-12-12 |
 
 **Why.** A choice lets the viewer skip a scene. When only skipped scenes cover an objective, some viewers finish without it. That is often what the author wants, for a detour that goes deeper, so it is an information, not a warning (design 20, section 3).
@@ -4923,7 +4923,7 @@ A story states objectives, and one of its scenes names none of them in `covers`.
 |---|---|
 | **Severity** | info |
 | **Pass** | didactic |
-| **Fixture** | [fixture 80](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/80-objectives-and-new-things) |
+| **Fixture** | [fixture 80](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/80-objectives-and-new-things) |
 | **Since** | 2026-12-12 |
 
 **Why.** A scene that serves no objective is a candidate for removal: what does not serve the objective competes with what does (Mayer, the coherence principle). A short scene of transition or a closing can still be right, so it is an information. A story that states no objectives gets no finding of this kind.
@@ -4957,7 +4957,7 @@ A scene shows more than seven things of the model that the viewer has not met be
 |---|---|
 | **Severity** | warning |
 | **Pass** | didactic |
-| **Fixture** | [fixture 80](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/80-objectives-and-new-things) |
+| **Fixture** | [fixture 80](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/80-objectives-and-new-things) |
 | **Since** | 2026-12-12 |
 
 **Why.** What a viewer must take in at once is limited (Sweller, cognitive load theory). Working memory holds about four chunks unaided (Cowan, 2001); a diagram stays on screen and reveals come one after another, so the limit is seven. A thing met before, even if it was hidden since, is not new. The connectors of one label count once, and the entities of one component revealed in one action count once, because a pattern repeated is learned once. A group frame and a shape of the view only are not counted.
@@ -5013,7 +5013,7 @@ A `spotlight`, `move`, `set-state` or `fade` names something the viewer cannot s
 |---|---|
 | **Severity** | warning |
 | **Pass** | didactic |
-| **Fixture** | [fixture 81](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/81-shown-before-used) |
+| **Fixture** | [fixture 81](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/81-shown-before-used) |
 | **Since** | 2026-12-12 |
 
 **Why.** A change to something hidden happens out of sight, so the viewer sees nothing change. An action before a `reveal` of the same target later in the scene is staging, and is not reported: a thing can be moved into place, or given its state, before it appears. A target is shown when it was revealed and not hidden or faded to 0 since; a group is shown when every member is.
@@ -5060,7 +5060,7 @@ A `zoom` or a `pan` stops on something the viewer cannot see.
 |---|---|
 | **Severity** | warning |
 | **Pass** | didactic |
-| **Fixture** | [fixture 81](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/81-shown-before-used) |
+| **Fixture** | [fixture 81](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/81-shown-before-used) |
 | **Since** | 2026-12-12 |
 
 **Why.** The camera tells the viewer where to look. Framing something hidden shows an empty area, and a later reveal does not excuse it, because the camera has already stopped there.
@@ -5107,7 +5107,7 @@ A `reveal` shows a relation while one of its two ends is hidden.
 |---|---|
 | **Severity** | warning |
 | **Pass** | didactic |
-| **Fixture** | [fixture 81](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/81-shown-before-used) |
+| **Fixture** | [fixture 81](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/81-shown-before-used) |
 | **Since** | 2026-12-12 |
 
 **Why.** A connector is drawn to the box of each end. With one end hidden, it points at an empty place, and the viewer reads a relation to nothing. An end revealed in the same step, in the same `together` or the same `reveal`, counts as shown.
@@ -5161,7 +5161,7 @@ A morph between two views has no entity in common, so it plays as a crossfade.
 |---|---|
 | **Severity** | info |
 | **Pass** | lowering |
-| **Fixture** | [fixture 05](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/05-morph-between-views) |
+| **Fixture** | [fixture 05](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/05-morph-between-views) |
 | **Since** | 2026-12-11 |
 
 **Why.** A morph moves the shapes of the same entities from one view to the other. With none in common there is nothing to move, and the player says so instead of failing.
@@ -5207,7 +5207,7 @@ A `pan` comes after a transition and before any zoom in its scene, so the camera
 |---|---|
 | **Severity** | warning |
 | **Pass** | lowering |
-| **Fixture** | [fixture 40](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/40-pan-without-a-camera) |
+| **Fixture** | [fixture 40](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/40-pan-without-a-camera) |
 | **Since** | 2026-12-11 |
 
 **Why.** A pan keeps the scale of the camera and moves it, and a camera that shows the whole view has nowhere to go inside it. A transition always ends on the whole view. The compiler knows this only after a transition; at the start of a scene the camera may come from the scene before, so no warning is given there.

@@ -206,7 +206,7 @@ describe("objects", () => {
     text.scale(0.5);
     expect(text.getFontSize()).toBeCloseTo(50, 6);
     const left = text.getLeft()[0];
-    text.setText("lonely-chart");
+    text.setText("chart++");
     expect(text.getLeft()[0]).toBeCloseTo(left, 9);
     expect(() => new Text("two\nlines")).toThrow("Paragraph");
   });

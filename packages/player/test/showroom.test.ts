@@ -8,11 +8,11 @@ import { resolve } from "node:path";
 
 import { beforeAll, describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
-import { createRenderer, themeFromTokens } from "@lonely-chart/renderer-svg";
-import * as runtime from "@lonely-chart/visual-runtime";
-import { COLOR_WORDS, PlanIndex, type RecordOptions, type Timeline, record } from "@lonely-chart/visual-runtime";
-import { createMathJaxRenderer } from "@lonely-chart/visual-runtime/mathjax";
+import type { Plan } from "@chart-pp/contracts";
+import { createRenderer, themeFromTokens } from "@chart-pp/renderer-svg";
+import * as runtime from "@chart-pp/visual-runtime";
+import { COLOR_WORDS, PlanIndex, type RecordOptions, type Timeline, record } from "@chart-pp/visual-runtime";
+import { createMathJaxRenderer } from "@chart-pp/visual-runtime/mathjax";
 
 import darkTokens from "../../../libraries/themes/dark/tokens.json" with { type: "json" };
 import lightTokens from "../../../libraries/themes/light/tokens.json" with { type: "json" };

@@ -1,6 +1,6 @@
 // The specimens of text and groups: a line of text in each style the theme offers, a paragraph
 // in three alignments, and groups arranged in a row and in a grid.
-import { BLUE, DOWN, Group, LEFT, ORANGE, Paragraph, RIGHT, Square, TEAL, Text, UP, VGroup, fadeIn, transform, write } from "@lonely-chart/visual-runtime";
+import { BLUE, DOWN, Group, LEFT, ORANGE, Paragraph, RIGHT, Square, TEAL, Text, UP, VGroup, fadeIn, transform, write } from "@chart-pp/visual-runtime";
 
 import type { Specimen } from "../entry.ts";
 

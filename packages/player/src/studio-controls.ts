@@ -6,13 +6,13 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { createCompiler } from "@lonely-chart/compiler";
-import { folderSets } from "@lonely-chart/compiler/folder";
+import { createCompiler } from "@chart-pp/compiler";
+import { folderSets } from "@chart-pp/compiler/folder";
 import type { Plugin } from "vite";
 import { runnerImport } from "vite";
 
-import type { RenderedSpecimen } from "@lonely-chart/design-system/specimens";
-import type { RenderedHomeState, RenderedShellState } from "@lonely-chart/studio/specimens";
+import type { RenderedSpecimen } from "@chart-pp/design-system/specimens";
+import type { RenderedHomeState, RenderedShellState } from "@chart-pp/studio/specimens";
 
 import { compileDocuments } from "./golden-stories.ts";
 import { EDITED_DOCUMENT, editorStates } from "./showroom/presentation-edit.ts";
@@ -156,7 +156,7 @@ export async function renderedPresentationEdit(repository: string): Promise<Retu
 export function studioControls(repository: string): Plugin {
   const resolved = `\0${STUDIO_MODULE}`;
   return {
-    name: "lonely-chart-studio-controls",
+    name: "chart-pp-studio-controls",
     resolveId: (source) => (source === STUDIO_MODULE ? resolved : undefined),
     async load(id) {
       if (id !== resolved) return undefined;

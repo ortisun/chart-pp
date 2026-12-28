@@ -21,9 +21,9 @@ them on a worked example, with an editor that checks the document as it is typed
 ## How to read this page
 
 Each section gives a rule, its reason, and an example taken from
-[the OSI Model](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/osi-model/document.lcl.xml),
+[the OSI Model](https://github.com/ortisun/chart-pp/tree/develop/examples/golden/osi-model/document.lcl.xml),
 the first golden presentation, which is written in XML. Where YAML is shown, it is the same
-document as `lonely-chart convert --to yaml` writes it.
+document as `chart-pp convert --to yaml` writes it.
 
 ## The file
 
@@ -35,7 +35,7 @@ document as `lonely-chart convert --to yaml` writes it.
 | **Root** | `<lcl version="1.0">` in the namespace of LCL 1.0. `version` is the version of the language, as `lcl: 1.0` is in YAML. A root without it gives `LCL-S001`, and the formatter and the converter write it without one, so the error stays where the author left it |
 | **Namespace** | `https://github.com/ortisun/lonely-chart/lcl/1.0`. The last part is the version of the language: a document of LCL 2.0 would have another namespace, so an editor never checks it against the wrong XSD |
 | **Plugins** | The data of a plugin, under `<ext>`, is in `https://github.com/ortisun/lonely-chart/lcl/plugin/<name>` |
-| **XSD** | `packages/contracts/lcl-1.0.xsd`, named by `xsi:schemaLocation`. A new document names `https://raw.githubusercontent.com/ortisun/lonely-chart/main/packages/contracts/lcl-1.0.xsd`; a document of the repository names the file by its relative path. The writer keeps the location a document already names. The address answers 404 until the repository is public and a release puts the XSD on `main`, so an editor finds the XSD of a new document only through a setting, such as `xml.fileAssociations` of the Red Hat extension ([the note](../verification/2026-12-12-editor-checks-from-the-xsd.md), [Write a document in XML](../guide/language/write-a-document-in-xml.md#have-an-editor-check-it-as-you-type)) |
+| **XSD** | `packages/contracts/lcl-1.0.xsd`, named by `xsi:schemaLocation`. A new document names `https://raw.githubusercontent.com/ortisun/chart-pp/main/packages/contracts/lcl-1.0.xsd`; a document of the repository names the file by its relative path. The writer keeps the location a document already names. The address answers 404 until the repository is public and a release puts the XSD on `main`, so an editor finds the XSD of a new document only through a setting, such as `xml.fileAssociations` of the Red Hat extension ([the note](../verification/2026-12-12-editor-checks-from-the-xsd.md), [Write a document in XML](../guide/language/write-a-document-in-xml.md#have-an-editor-check-it-as-you-type)) |
 | **Kinds** | A story's document, a library of components (`library.lcl.xml`, which holds only `<document>` and `<components>`), a reference of the diagram gallery (`document.lcl.xml`) and a generated layer (`generated/<repository>.lcl.xml`) are all documents of LCL, checked by this one XSD with the root `<lcl>`. What only a library or a layer may hold is checked by the compiler, `LCL-R044` and `LCL-R049`. A file that is not a document of LCL has an XSD of its own, in a namespace of its own ([decision record 43](../architecture/decisions/0043-every-file-of-lcl-is-written-in-xml-and-checked-by-a-generated-xsd.md)): the manifest of an asset set, `manifest.xml`, is checked by `asset-manifest-1.0.xsd` ([the manifest of an asset set](asset-manifest.md), [decision record 45](../architecture/decisions/0045-the-manifest-of-an-asset-set-is-xml-checked-by-an-xsd-of-its-own.md)) |
 | **Both spellings** | A folder that holds a library or a generated layer as `.lcl.xml` and as `.lcl` is refused, `LCL-R044` or `LCL-R049`, and a bundle is not written from it, `LCL-R023`: the compiler never chooses one of two texts |
 | **Limits** | Those of YAML: at most 8,388,608 bytes (`LCL-P012`), 64 levels of elements (`LCL-P011`), and 100 diagnostics (`LCL-P017`) |
@@ -108,7 +108,7 @@ it, so the three cannot spell a field in two ways.
 The XSD of LCL 1.0 is the normative contract of a document of XML for everything XSD 1.0 can
 say. It is generated from the schema of the compiler, `crates/lcl/src/schema/definition.rs`,
 by `lcl::xml::xsd()`, and committed as
-[`packages/contracts/lcl-1.0.xsd`](https://github.com/ortisun/lonely-chart/tree/develop/packages/contracts/lcl-1.0.xsd),
+[`packages/contracts/lcl-1.0.xsd`](https://github.com/ortisun/chart-pp/tree/develop/packages/contracts/lcl-1.0.xsd),
 beside the JSON Schemas of the plan.
 
 | | |
@@ -136,7 +136,7 @@ beside the JSON Schemas of the plan.
 
 XSD 1.0 checks each document alone, by the form of its elements and values. What follows is
 checked by the compiler only, and a document can be valid against the XSD and still have
-errors that `lonely-chart validate` reports.
+errors that `chart-pp validate` reports.
 
 | Rule | Why XSD cannot say it | Diagnostics |
 |---|---|---|
@@ -184,7 +184,7 @@ part of the tree.
 | The XSD has no drift | `cargo test -p lcl --test xml` | The committed XSD is the one the schema gives |
 | The XSD compiles | the same test, with `xmllint` | The generated file is a valid XSD 1.0 |
 | The XSD of a manifest has no drift, and every manifest is XML | the same test | `asset-manifest-1.0.xsd` is the one `lcl::assets::manifest::xsd` gives, no folder of `libraries/assets/` holds a `manifest.yaml`, and `xmllint` validates each `manifest.xml` |
-| The fixtures are in XML | `cargo test -p lcl --test fixtures` | Every language fixture of `tests/fixtures/valid/` and `invalid/` is a `document.lcl.xml`, but the 13 whose subject is YAML, kept as `document.lcl` and listed in [the fixtures' readme](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures) |
+| The fixtures are in XML | `cargo test -p lcl --test fixtures` | Every language fixture of `tests/fixtures/valid/` and `invalid/` is a `document.lcl.xml`, but the 13 whose subject is YAML, kept as `document.lcl` and listed in [the fixtures' readme](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures) |
 | Every valid fixture means the same in both spellings | `cargo test -p lcl --test xml` | Each valid fixture, written in the other spelling, gives the same diagnostics and plan; its XML written in YAML and in XML again is the same text; the XML is canonical, its tokens cover every byte, and the XSD accepts it. Fixture 02, kept in YAML for its layout, holds a twin, `document.lcl.xml`, that is its YAML in XML, comments included |
 | A layer gives one plan in both spellings | `cargo test -p lcl --test layers` | A document over the layer of fixture 46 in XML and over the same layer in YAML gives one plan |
 | A bundle keeps each spelling's name | `cargo test -p lcl-package --test hostile` | A document, a library and a layer travel under `.lcl.xml` or `.lcl` as the folder holds them, once; a bundle that keeps XML at `document.lcl` is still read |

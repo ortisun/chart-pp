@@ -1,8 +1,8 @@
 // The components the golden presentations use, as the showroom lists them: each component of
 // a library or of a document, its states, and how a thing of it reads in each one. A new
 // library enters by itself when a golden presentation imports it.
-import type { Plan } from "@lonely-chart/contracts";
-import { stateLabel } from "@lonely-chart/visual-runtime";
+import type { Plan } from "@chart-pp/contracts";
+import { stateLabel } from "@chart-pp/visual-runtime";
 
 /** One state of a component, with the label a thing of it shows. */
 export interface ShownState {

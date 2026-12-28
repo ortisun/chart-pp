@@ -45,7 +45,7 @@ summary: "The specification of the editor of a presentation: the source of a sto
 ## 2. Decisions
 
 *   **Decision 1. One editor, in the player.** The editor is a panel of
-    `@lonely-chart/player`, beside the stage, built on the same CodeMirror 6 as the studio
+    `@chart-pp/player`, beside the stage, built on the same CodeMirror 6 as the studio
     and the same compiler in WebAssembly, so a diagnostic in the panel is the one
     `validate` prints. A link from the player to the studio was refused: the offline file
     has no studio, and the request asks to edit where the story plays.

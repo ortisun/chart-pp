@@ -11,7 +11,7 @@ import { syntaxHighlighting } from "@codemirror/language";
 import { type Diagnostic, lintGutter, setDiagnostics } from "@codemirror/lint";
 import { Compartment, EditorSelection, EditorState } from "@codemirror/state";
 import { EditorView, drawSelection, highlightActiveLine, keymap, lineNumbers } from "@codemirror/view";
-import type { Reported } from "@lonely-chart/contracts";
+import type { Reported } from "@chart-pp/contracts";
 import { classHighlighter } from "@lezer/highlight";
 
 import "./adopted-styles.ts";

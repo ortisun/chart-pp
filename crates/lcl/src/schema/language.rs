@@ -1,6 +1,6 @@
 //! The parts of the language and the keys each takes, read from the schema itself: what a
 //! person or an agent who writes a document from nothing needs to know before a document
-//! exists to [`describe`](super::describe). The tool `guide` of `lonely-chart mcp` gives it
+//! exists to [`describe`](super::describe). The tool `guide` of `chart-pp mcp` gives it
 //! to an agent, so what it teaches is what the compiler checks.
 //!
 //! ```

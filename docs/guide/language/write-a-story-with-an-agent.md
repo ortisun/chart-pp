@@ -8,7 +8,7 @@ summary: "Give an agent a subject and receive a story: install the kit of skills
 
 # Write a story with an agent
 
-An agent, such as the assistant of your code editor, can write a story of lonely-chart from
+An agent, such as the assistant of your code editor, can write a story of chart++ from
 a subject you name: it learns the language from the compiler, writes the document, checks
 what it teaches, and builds the file you open in a browser. This page installs the kit that
 teaches it how, follows one whole session call by call on a story about how a name becomes
@@ -17,7 +17,7 @@ of code, read [Work with an agent](../repository/work-with-an-agent.md).
 
 ## What it does
 
-The agent reaches lonely-chart through `lonely-chart mcp`, a server of tools that keeps
+The agent reaches chart++ through `chart-pp mcp`, a server of tools that keeps
 every path inside one folder, the root. Five of its tools make the path from a subject to a
 story ([the tools for agents](../../reference/agent-tools.md)):
 
@@ -36,7 +36,7 @@ to ask you first.
 sequenceDiagram
     actor You
     participant Agent as Agent, with the skill write-a-story
-    participant Server as lonely-chart mcp
+    participant Server as chart-pp mcp
     participant Folder as The folder of the project
     You->>Agent: a subject, an audience
     Agent->>Server: guide
@@ -75,7 +75,7 @@ agent may call a tool that writes.
 
 ## Before you start
 
-You need the command `lonely-chart` on your path and an agent whose client speaks the Model
+You need the command `chart-pp` on your path and an agent whose client speaks the Model
 Context Protocol. Build the command from a clone of the repository:
 
 ```bash
@@ -83,7 +83,7 @@ cargo install --path apps/cli
 ```
 
 The examples use Claude Code, for which the kit is a plugin. Another client starts the same
-server with `lonely-chart mcp --root <folder>` and reads a skill as a page of instructions
+server with `chart-pp mcp --root <folder>` and reads a skill as a page of instructions
 ([Start the server](../repository/work-with-an-agent.md#start-the-server)).
 
 ## Install the kit
@@ -94,19 +94,19 @@ the server, and seven skills.
 1.  Check the kit. The command reads the manifest, the file `.mcp.json` and every skill:
 
     ```bash
-    claude plugin validate --strict /Users/you/lonely-chart/apps/agent-kit
+    claude plugin validate --strict /Users/you/chart-pp/apps/agent-kit
     ```
 
     ```text
-    Validating plugin manifest: /Users/you/lonely-chart/apps/agent-kit/.claude-plugin/plugin.json
+    Validating plugin manifest: /Users/you/chart-pp/apps/agent-kit/.claude-plugin/plugin.json
 
     Provides:
 
-      ❯ mcpServers: lonely-chart stdio lonely-chart ["mcp","--root","${CLAUDE_PROJECT_DIR}"]
-      ❯ skills: lonely-chart:correct-a-drawing
-      ❯ skills: lonely-chart:name-and-explain
-      ❯ skills: lonely-chart:review-the-deck
-      ❯ skills: lonely-chart:write-a-story
+      ❯ mcpServers: chart-pp stdio chart-pp ["mcp","--root","${CLAUDE_PROJECT_DIR}"]
+      ❯ skills: chart-pp:correct-a-drawing
+      ❯ skills: chart-pp:name-and-explain
+      ❯ skills: chart-pp:review-the-deck
+      ❯ skills: chart-pp:write-a-story
     ```
 
     It ends with "Validation passed". It also notes that the plugin has no icon and no line
@@ -116,24 +116,24 @@ the server, and seven skills.
 
     ```bash
     cd /Users/you/stories
-    claude --plugin-dir /Users/you/lonely-chart/apps/agent-kit
+    claude --plugin-dir /Users/you/chart-pp/apps/agent-kit
     ```
 
     The server starts over that folder: `${CLAUDE_PROJECT_DIR}` in `.mcp.json` is the folder
     Claude Code was started in. To see the line it runs:
 
     ```bash
-    claude --plugin-dir /Users/you/lonely-chart/apps/agent-kit mcp list
+    claude --plugin-dir /Users/you/chart-pp/apps/agent-kit mcp list
     ```
 
     ```text
-    plugin:lonely-chart:lonely-chart: lonely-chart mcp --root /Users/you/stories - - Not checked (folder not trusted; run `claude` here)
+    plugin:chart-pp:chart-pp: chart-pp mcp --root /Users/you/stories - - Not checked (folder not trusted; run `claude` here)
     ```
 
 3.  Ask for a story, in your words, or call the skill by its name:
 
     ```text
-    /lonely-chart:write-a-story how a name becomes an address, for people who use the web
+    /chart-pp:write-a-story how a name becomes an address, for people who use the web
     ```
 
 The agent first asks what the skill needs and you did not say: the audience and what it
@@ -201,7 +201,7 @@ mistake, an end of a relation named `browsr`:
 ```
 
 The call above is shortened: `text` holds the 4,385 bytes of the document. The answer is a
-refusal, with the diagnostic as `lonely-chart validate` prints it:
+refusal, with the diagnostic as `chart-pp validate` prints it:
 
 ```text
 The text has 1 error, so nothing was written. Correct it and call `draft` again.
@@ -373,7 +373,7 @@ The picture is the story of this session at the end of its last scene. It also s
 no tool told the agent: the question and the answer between Browser and Resolver are two
 connectors between the same boxes, and their labels are written one over the other. Look at
 a story before you show it. To move a label or to edit the story on a canvas, run
-`lonely-chart serve stories` and open the document in the studio.
+`chart-pp serve stories` and open the document in the studio.
 
 ## Start from a template
 
@@ -405,7 +405,7 @@ through proposals once the file exists, or on the canvas of the studio.
 
 Once written, the document is yours. The agent changes it as it changes any document: it
 calls `propose`, which writes a proposal into `proposals/`, and you accept it with
-**Accept** in the studio or with `lonely-chart apply`
+**Accept** in the studio or with `chart-pp apply`
 ([Let the agent propose a change](../repository/work-with-an-agent.md#let-the-agent-propose-a-change)).
 To have a story checked before you show it, ask for a review: the skill `review-the-deck`
 reads it with `validate` and `storyboard`, and reports what to change without changing it.

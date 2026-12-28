@@ -30,7 +30,7 @@ export function buildWasm() {
   const flags = [
     `--remap-path-prefix=${sysroot}=/rust`,
     `--remap-path-prefix=${cargoHome}=/cargo`,
-    `--remap-path-prefix=${repository}=/lonely-chart`,
+    `--remap-path-prefix=${repository}=/chart++`,
   ];
   execFileSync("cargo", ["build", "-q", "-p", "lcl-wasm", "--target", "wasm32-unknown-unknown", "--profile", "wasm", "--target-dir", join(repository, "target/lcl-wasm")], {
     cwd: repository,
@@ -41,7 +41,7 @@ export function buildWasm() {
 }
 
 /** The name of the custom section that holds the fingerprint of the module's sources. */
-export const INPUTS_SECTION = "lonely-chart-inputs";
+export const INPUTS_SECTION = "chart-pp-inputs";
 
 /**
  * The files the module is built from, as paths or folders of the repository: the sources of

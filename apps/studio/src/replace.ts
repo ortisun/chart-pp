@@ -5,8 +5,8 @@
 // its flows in place. A drawing takes its own size around the middle the box had; a shape keeps
 // the size the drawing had. This module holds no state: it reads the plan and writes the
 // operations.
-import type { OfferedAsset, OfferedSet, Operation, Plan } from "@lonely-chart/contracts";
-import { appearanceAt, appearanceSize } from "@lonely-chart/visual-runtime";
+import type { OfferedAsset, OfferedSet, Operation, Plan } from "@chart-pp/contracts";
+import { appearanceAt, appearanceSize } from "@chart-pp/visual-runtime";
 
 import { placedSize } from "./drawer.ts";
 import { appearanceOf } from "./move.ts";

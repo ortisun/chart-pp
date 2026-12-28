@@ -1,4 +1,4 @@
-// What the home page reads and writes through `lonely-chart serve`: the list of the documents
+// What the home page reads and writes through `chart-pp serve`: the list of the documents
 // of the folder, the most recently changed first, and a new document made from a template
 // (design 10, build step 11). A new document is written only where no file is: `serve` refuses
 // a name that is taken, and the home page then tries the next one. A bundle, `.lcpkg`, comes in
@@ -31,7 +31,7 @@ export type DocumentList =
     }
   | { readonly kind: "failed"; readonly message: string };
 
-const UNREACHABLE = "The studio cannot reach lonely-chart serve. Start it again, then reload this page.";
+const UNREACHABLE = "The studio cannot reach chart-pp serve. Start it again, then reload this page.";
 
 /**
  * Read the list of the documents of the folder.
@@ -49,7 +49,7 @@ export async function readList(fetcher: typeof fetch, root: string): Promise<Doc
   }
   if (!response.ok) {
     const said = (await response.text()).trim();
-    return { kind: "failed", message: said || `lonely-chart serve answered ${response.status}.` };
+    return { kind: "failed", message: said || `chart-pp serve answered ${response.status}.` };
   }
   const read = (await response.json()) as Omit<Extract<DocumentList, { kind: "list" }>, "kind">;
   return { kind: "list", folder: read.folder, creates: read.creates, total: read.total, documents: read.documents };
@@ -81,15 +81,15 @@ export async function createDocument(fetcher: typeof fetch, root: string, path: 
         cache: "no-store",
       });
     } catch {
-      return { kind: "failed", message: "The studio cannot reach lonely-chart serve, so the story was not made. Start it again, then press Create." };
+      return { kind: "failed", message: "The studio cannot reach chart-pp serve, so the story was not made. Start it again, then press Create." };
     }
     if (response.ok) return { kind: "created", path: wanted };
     if (response.status !== 412) {
       const said = (await response.text()).trim();
       const message =
         response.status === 404
-          ? `lonely-chart serve does not make ${wanted} in this folder. Serve a folder you can write in, then press Create.`
-          : said || `lonely-chart serve answered ${response.status}, so the story was not made.`;
+          ? `chart-pp serve does not make ${wanted} in this folder. Serve a folder you can write in, then press Create.`
+          : said || `chart-pp serve answered ${response.status}, so the story was not made.`;
       return { kind: "failed", message };
     }
     wanted = nextFileName(wanted);
@@ -122,7 +122,7 @@ export type Imported =
       /** Its count of errors as this version of the compiler reads it. */
       readonly errors: number;
       readonly warnings: readonly BundleProblem[];
-      /** The program that wrote the bundle, such as `lonely-chart 0.1.0`. */
+      /** The program that wrote the bundle, such as `chart++ 0.1.0`. */
       readonly writtenBy: string;
     }
   | { readonly kind: "refused"; readonly refusals: readonly BundleProblem[] }
@@ -137,11 +137,11 @@ export const IMPORT_MAX_BYTES = 8 * 1024 * 1024;
  *
  * @example
  * await importBundle(fetch, "/abc/", file); // file is payments.lcpkg
- * // { kind: "imported", folder: "payments", path: "payments/document.lcl", files: ["document.lcl"], title: "Payments", errors: 0, warnings: [], writtenBy: "lonely-chart 0.0.0" }
+ * // { kind: "imported", folder: "payments", path: "payments/document.lcl", files: ["document.lcl"], title: "Payments", errors: 0, warnings: [], writtenBy: "chart++ 0.0.0" }
  */
 export async function importBundle(fetcher: typeof fetch, root: string, file: Pick<File, "name" | "size" | "arrayBuffer">): Promise<Imported> {
   if (file.size > IMPORT_MAX_BYTES) {
-    return { kind: "failed", message: `${file.name} has more than 8 MiB, the most the studio imports. Unpack it with lonely-chart unpack.` };
+    return { kind: "failed", message: `${file.name} has more than 8 MiB, the most the studio imports. Unpack it with chart-pp unpack.` };
   }
   const name = nameOf(file.name.replace(/\.lcpkg$/i, ""));
   let response: Response;
@@ -153,12 +153,12 @@ export async function importBundle(fetcher: typeof fetch, root: string, file: Pi
       cache: "no-store",
     });
   } catch {
-    return { kind: "failed", message: "The studio cannot reach lonely-chart serve, so nothing was imported. Start it again, then open the bundle again." };
+    return { kind: "failed", message: "The studio cannot reach chart-pp serve, so nothing was imported. Start it again, then open the bundle again." };
   }
   if (response.status === 201) return { kind: "imported", ...((await response.json()) as Omit<Extract<Imported, { kind: "imported" }>, "kind">) };
   if (response.status === 422) return { kind: "refused", refusals: ((await response.json()) as { refusals: BundleProblem[] }).refusals };
   const said = (await response.text()).trim();
-  return { kind: "failed", message: said || `lonely-chart serve answered ${response.status}, so nothing was imported.` };
+  return { kind: "failed", message: said || `chart-pp serve answered ${response.status}, so nothing was imported.` };
 }
 
 /** The address of the home page. */

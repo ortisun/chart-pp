@@ -8,7 +8,7 @@
 // from 800 to 1,600 ms, and rises from 1,600 to 2,800 ms.
 import { describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
+import type { Plan } from "@chart-pp/contracts";
 import { CALLOUT_MARGIN, type NodeFrame, PlanIndex, calloutCamera, frameAt, hookOf, outlineAt, stateAt, zoomRect } from "../src/index.ts";
 
 function load(name: string): PlanIndex {

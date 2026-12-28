@@ -1,8 +1,8 @@
 // The edits the showroom shows: a golden presentation drawn before and after the patch of an
 // edit, as the studio's canvas will redraw it. The patch has the form the compiler's session
 // gives (design 10, contract 4), and `applyPatch` of the runtime applies it.
-import type { PatchChange, Plan } from "@lonely-chart/contracts";
-import { PlanIndex, appearanceAt, applyPatch, frameAt, keyOf } from "@lonely-chart/visual-runtime";
+import type { PatchChange, Plan } from "@chart-pp/contracts";
+import { PlanIndex, appearanceAt, applyPatch, frameAt, keyOf } from "@chart-pp/visual-runtime";
 
 /** How far the drag of the showroom moves a box, in scene units. */
 export const DRAG_DISTANCE = 160;

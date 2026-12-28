@@ -5,8 +5,8 @@
 // 4); the panel of the layers lists the view (decision 5); and the space tool moves what stands
 // beyond a line (decision 6). This module holds no state: it reads the plan and writes the
 // operations, so the canvas, the menus and the tests share one rule.
-import type { Appearance, Operation, Plan } from "@lonely-chart/contracts";
-import { appearanceAt, appearanceSize, keyOf } from "@lonely-chart/visual-runtime";
+import type { Appearance, Operation, Plan } from "@chart-pp/contracts";
+import { appearanceAt, appearanceSize, keyOf } from "@chart-pp/visual-runtime";
 
 import { freshName, takenNames } from "./clipboard.ts";
 import type { Movable } from "./move.ts";

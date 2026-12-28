@@ -2,7 +2,7 @@
 // a view the compiler laid out and its routed connectors, a view drawn from a Mermaid file, the groups of its views, the actions of its scenes, the effects of its transitions, and its
 // checkpoints and choices. A story shows its capabilities by playing them; the list says which
 // ones to look for.
-import type { Plan, PropertyValue } from "@lonely-chart/contracts";
+import type { Plan, PropertyValue } from "@chart-pp/contracts";
 
 /**
  * The fixtures of the language that the showroom shows in its section on automatic layout,
@@ -83,7 +83,7 @@ export interface Finding {
 }
 
 /**
- * The findings of the didactic pass in the output of `lonely-chart build` or `validate`: each
+ * The findings of the didactic pass in the output of `chart-pp build` or `validate`: each
  * line `warning[LCL-D...]: <message>` or `info[LCL-D...]: <message>`, in the order printed.
  * The didactic pass gives no error, and the findings of the other passes are left out.
  *

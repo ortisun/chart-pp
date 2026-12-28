@@ -5,11 +5,11 @@
 // and is always the template's. Creating writes the template with the title its author typed,
 // at a name no file has, then opens it in the studio. A bundle opened here comes in as a new
 // folder, and a report says what came in and what did not (design 2, contract 1).
-import type { Plan } from "@lonely-chart/contracts";
-import { Button, Field, ModalDialog } from "@lonely-chart/design-system";
-import type { CompilerSession } from "@lonely-chart/editor";
-import { createRenderer, themeFromTokens } from "@lonely-chart/renderer-svg";
-import { PlanIndex, frameAt, pathTo } from "@lonely-chart/visual-runtime";
+import type { Plan } from "@chart-pp/contracts";
+import { Button, Field, ModalDialog } from "@chart-pp/design-system";
+import type { CompilerSession } from "@chart-pp/editor";
+import { createRenderer, themeFromTokens } from "@chart-pp/renderer-svg";
+import { PlanIndex, frameAt, pathTo } from "@chart-pp/visual-runtime";
 import { type FormEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { playAddress } from "./address.ts";
@@ -98,7 +98,7 @@ export function HomePage({ list, plans, tokens, root, now, starting, onStart, on
     <div className="studio-home-page">
       <header className="studio-top" aria-label="Top bar">
         <nav className="studio-place" aria-label="Where you are">
-          <span className="studio-home-product">lonely-chart studio</span>
+          <span className="studio-home-product">chart++ studio</span>
           {folder ? <span className="studio-crumb">{folder}</span> : null}
         </nav>
       </header>
@@ -130,7 +130,7 @@ export function HomePage({ list, plans, tokens, root, now, starting, onStart, on
             </>
           ) : (
             <p className="studio-home-lead" role="note">
-              lonely-chart serve was given one file, so the studio makes no new document here. Serve a folder to start a story in it.
+              chart-pp serve was given one file, so the studio makes no new document here. Serve a folder to start a story in it.
             </p>
           )}
         </section>
@@ -255,7 +255,7 @@ export function ImportReport({ importing }: { readonly importing: ImportState | 
       )}
       {importing.errors > 0 ? (
         <p role="note">
-          The story has {importing.errors} {importing.errors === 1 ? "error" : "errors"} as this version of lonely-chart reads it. Open it to see {importing.errors === 1 ? "it" : "them"} in the code.
+          The story has {importing.errors} {importing.errors === 1 ? "error" : "errors"} as this version of chart++ reads it. Open it to see {importing.errors === 1 ? "it" : "them"} in the code.
         </p>
       ) : null}
       <p className="studio-muted">Written by {importing.writtenBy}.</p>

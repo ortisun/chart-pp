@@ -204,10 +204,10 @@ const heading = (notice: Notice): string => `${notice.name}${notice.version ? ` 
  *
  * @example
  * noticesComment(
- *   { name: "lonely-chart", version: "", license: "MIT", text: "MIT License ..." },
+ *   { name: "chart-pp", version: "", license: "MIT", text: "MIT License ..." },
  *   [{ name: "d3-color", version: "3.1.1", license: "ISC", text: "Copyright ..." }],
  * );
- * // "lonely-chart (MIT)\n\nMIT License ...\n\nThird-party software in this file, with its license:\n\nd3-color 3.1.1 (ISC)\n\nCopyright ..."
+ * // "chart-pp (MIT)\n\nMIT License ...\n\nThird-party software in this file, with its license:\n\nd3-color 3.1.1 (ISC)\n\nCopyright ..."
  *
  * @throws Error when a text holds `-->`, which would end the comment early.
  */

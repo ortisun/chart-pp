@@ -1,4 +1,4 @@
-//! `lonely-chart serve`: a local server that plays the documents of a folder in the browser.
+//! `chart-pp serve`: a local server that plays the documents of a folder in the browser.
 //!
 //! The server answers only on `127.0.0.1`, only to a `Host` of `127.0.0.1` or `localhost`
 //! with its port, and only under a secret token made for the session, so that a web page open
@@ -125,7 +125,7 @@ pub fn serve(path: &Path, port: u16) -> ExitCode {
     };
     let session = Session::new(path.to_path_buf(), token, address.port());
     // Written without `println!`, which stops the process when its output is closed, as by
-    // `lonely-chart serve | head -1`: the server goes on serving without being heard.
+    // `chart-pp serve | head -1`: the server goes on serving without being heard.
     let mut out = std::io::stdout().lock();
     let _ = writeln!(
         out,
@@ -490,7 +490,7 @@ fn play(session: &Session, wanted: &str) -> Reply {
 /// A page of the server around its content, styled by the tokens of the light theme.
 fn shell(title: &str, content: &str) -> String {
     format!(
-        "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>{} · lonely-chart</title>\n<style>{}</style>\n</head>\n<body>\n<main>{content}</main>\n</body>\n</html>\n",
+        "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>{} · chart++</title>\n<style>{}</style>\n</head>\n<body>\n<main>{content}</main>\n</body>\n</html>\n",
         escape(title),
         style()
     )

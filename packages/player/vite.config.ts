@@ -16,7 +16,7 @@ const repository = resolve(import.meta.dirname, "../..");
  */
 function plans(): Plugin {
   return {
-    name: "lonely-chart-plans",
+    name: "chart-pp-plans",
     configureServer(server) {
       server.middlewares.use("/plans/", async (request, response) => {
         const file = await planFile(repository, request.url ?? "");

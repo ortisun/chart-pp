@@ -2,8 +2,8 @@
 // (design 10, contract 2); as the keys of the nodes the canvas draws; and as a place in the
 // code. This module turns one into the other, with no state, so the code and the canvas show
 // the same selection (design 2, decision 6).
-import type { Plan } from "@lonely-chart/contracts";
-import { keyOf } from "@lonely-chart/visual-runtime";
+import type { Plan } from "@chart-pp/contracts";
+import { keyOf } from "@chart-pp/visual-runtime";
 
 /**
  * The selectable path that holds `path`: an appearance of a view, an entity or a relation of

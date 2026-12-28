@@ -3,9 +3,9 @@
 // This module says, with no state, whether a box can be resized, and computes the place and
 // the size a drag of a handle gives, so the canvas, its preview and the transaction share one
 // rule.
-import type { Operation, Plan } from "@lonely-chart/contracts";
-import type { Handle } from "@lonely-chart/renderer-svg";
-import { appearanceSize } from "@lonely-chart/visual-runtime";
+import type { Operation, Plan } from "@chart-pp/contracts";
+import type { Handle } from "@chart-pp/renderer-svg";
+import { appearanceSize } from "@chart-pp/visual-runtime";
 
 import { type Unmovable, movable } from "./move.ts";
 

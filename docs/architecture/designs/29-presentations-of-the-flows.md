@@ -5,7 +5,7 @@ area: architecture
 number: 29
 status: partly-built
 date: 2026-12-13
-summary: "The specification of the structure of plugins and skills with which lonely-chart sweeps a whole repository, finds its flows, and defines the drawings and the slides of a presentation of them."
+summary: "The specification of the structure of plugins and skills with which chart++ sweeps a whole repository, finds its flows, and defines the drawings and the slides of a presentation of them."
 ---
 
 # Design 29: Presentations of the flows of a repository
@@ -16,7 +16,7 @@ summary: "The specification of the structure of plugins and skills with which lo
     built on 2026-12-13, and Build step 8 the same day, its **Accept** in the studio on
     2026-12-14. Build step 6 followed on 2026-12-15 and step 7 on 2026-12-26. Step 9 has
     the skills. Step 10 followed on 2026-12-26. Recorded answers are checked offline.
-*   **What works:** `lonely-chart discover` sweeps every file the index of Git tracks, gives
+*   **What works:** `chart-pp discover` sweeps every file the index of Git tracks, gives
     each a kind and writes `<repository>.inventory.json` with the analyzer that read it or
     the reason none did, and the coverage; past a budget it reads in part, and `--scope`
     limits it ([the inventory](../../reference/inventory.md)). Its analyzers read Python, TypeScript,
@@ -27,8 +27,8 @@ summary: "The specification of the structure of plugins and skills with which lo
     `decision-<flow>` into the layer, the last three as Mermaid files in
     `generated/<repository>/` ([discovery](../discovery.md#recipes)). The story follows the flows
     when there are operations and a map. With `--pattern code` it reveals a single canvas
-    ([design 26](26-from-a-repository-to-a-story.md)). `lonely-chart mcp --root`
-    serves the seven tools of Contract 5 to an agent, and `lonely-chart apply` accepts the
+    ([design 26](26-from-a-repository-to-a-story.md)). `chart-pp mcp --root`
+    serves the seven tools of Contract 5 to an agent, and `chart-pp apply` accepts the
     proposal an agent wrote ([the tools for agents](../../reference/agent-tools.md)). Since
     2026-12-24 the server also serves `guide`, `storyboard` and `draft`, and the kit of
     Contract 6 exists in `apps/agent-kit/` with seven skills, including
@@ -289,7 +289,7 @@ slides of the group, so the didactic pass checks that no group is left untaught.
 
 ### Decision 7. The MCP server is a command with a fixed root, and acceptance stays with the person
 
-The tools for agents are served by `lonely-chart mcp --root <folder>`, a command of the
+The tools for agents are served by `chart-pp mcp --root <folder>`, a command of the
 command line over standard input and output, because only `apps/cli` may depend on
 `crates/lcl-discover`
 ([decision record 33](../decisions/0033-discovery-reads-typescript-with-tree-sitter-in-a-crate-of-its-own.md))
@@ -306,7 +306,7 @@ every string a tool returns passes. The planted instruction of the sample is a c
 
 An agent proposes and never accepts. The tool `propose` writes a proposal, a transaction
 with the digest of the document it applies to, into `proposals/` of the project and returns
-its diff; nothing in MCP keeps it. The person accepts it with `lonely-chart apply <proposal>`
+its diff; nothing in MCP keeps it. The person accepts it with `chart-pp apply <proposal>`
 in a terminal or with **Accept** in the studio, which refuses a proposal whose document
 changed since. A client that runs its agent with every permission granted still cannot keep
 a proposal. Every tool that writes has a dry run.
@@ -322,7 +322,7 @@ read from the repository being presented.
     ([decision record 9](../decisions/0009-the-product-is-open-source-under-the-mit-license.md)).
 *   **Refused.** A tool `apply` in MCP, gated by the client's permission.
 *   **Refused.** Skills inside `.claude/skills/` of this repository. Those teach the agents
-    that build lonely-chart; the kit teaches the agents of the people who use it.
+    that build chart++; the kit teaches the agents of the people who use it.
 
 ## 3. Contracts
 
@@ -446,7 +446,7 @@ commands the person runs.
 apps/agent-kit/
   README.md                    what the kit is, how an agent installs it from a release
   .claude-plugin/plugin.json   the manifest of Claude Code: the skills and the server
-  .mcp.json                    starts `lonely-chart mcp --root .`
+  .mcp.json                    starts `chart-pp mcp --root .`
   skills/
     present-the-flows/SKILL.md   the whole path: sweep, discover, fit, review, propose
     fit-an-audience/SKILL.md     which form, which flows to raise or lower, for whom
@@ -492,8 +492,8 @@ from a comment; nothing is kept without the person's acceptance.
 7.  **Build step 7. The pattern `flows`.** Both forms, the budget, the grouping, the detours;
     no didactic finding on either sample; the guide page *Present the flows of a repository*;
     the specimens of the showroom. Build step 1 passes whole.
-8.  **Build step 8. `lonely-chart mcp` and `apply`.** The tools of Contract 5 with the fixed
-    root and the dry runs, proposals, `lonely-chart apply`, and **Accept** in the studio.
+8.  **Build step 8. `chart-pp mcp` and `apply`.** The tools of Contract 5 with the fixed
+    root and the dry runs, proposals, `chart-pp apply`, and **Accept** in the studio.
     This step is Build step 7 of design 26.
 9.  **Build step 9. The kit.** The six skills, the manifests, and evaluations that run them
     on the sample for three audiences and check that every sentence cites a record and that
@@ -601,7 +601,7 @@ from a comment; nothing is kept without the person's acceptance.
     gap, and its router's call `route.handler(...)` is a step of kind `routes` in
     `every-request` ([the flows](../../reference/flows.md),
     [discovery](../discovery.md)).
-*   **Build step 8, the server and `apply`, without Accept.** `lonely-chart mcp` is written
+*   **Build step 8, the server and `apply`, without Accept.** `chart-pp mcp` is written
     in `apps/cli/src/mcp.rs` with `serde_json` and no library of the protocol: it answers
     `initialize`, `ping`, `tools/list` and `tools/call`, and speaks the versions 2025-11-25,
     2025-06-18, 2025-03-26 and 2024-11-05. `sweep`, `flows`, `facts` and `validate` run in its
@@ -646,7 +646,7 @@ from a comment; nothing is kept without the person's acceptance.
     other means, before they show it. A secret in an answer of a tool was already refused
     ([the note](../../verification/2026-12-14-the-traps-of-the-sample-reach-no-file.md)).
 *   **Three tools beside Contract 5, for a story from a subject.** The owner asked on
-    2026-12-23 for MCP for lonely-chart
+    2026-12-23 for MCP for chart++
     ([the brief](../../project/briefs/2026-12-23-the-owner-asks-for-mcp-for-lonely-chart-and-lonely-wiki.md)).
     The seven tools start from a repository, so an agent asked to explain a subject had no
     way to learn the language, to start a document or to read a story back. `guide`,
@@ -672,7 +672,7 @@ from a comment; nothing is kept without the person's acceptance.
     as data ([the note](../../verification/2026-12-24-an-agent-writes-a-story-through-the-server.md)).
 *   **Build step 9, the first four skills on 2026-12-24.**
     `apps/agent-kit/` holds the manifest of a plugin of Claude Code, `.mcp.json`, and four
-    skills. Its server is started with `lonely-chart mcp --root ${CLAUDE_PROJECT_DIR}` and
+    skills. Its server is started with `chart-pp mcp --root ${CLAUDE_PROJECT_DIR}` and
     not with `--root .` as Contract 6 wrote it: the documents of Claude Code do not say in
     which folder the server of a plugin starts, and they say that this variable is the
     folder of the project, so the line says what the contract means. Claude Code 2.1.358

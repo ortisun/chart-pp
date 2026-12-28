@@ -258,7 +258,7 @@ The bytes travel beside the plan: `build --html` puts the cleaned copy of each p
 offline file, and `serve` in the page it sends. A plan played alone, dropped on the player
 without its pictures, shows the caption and the words "The image is not with this plan." in
 the callout. The whole document is
-[fixture 137](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/137-hook-opens-an-image),
+[fixture 137](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/137-hook-opens-an-image),
 with its three pictures.
 
 ## Open it by hand
@@ -275,13 +275,13 @@ marks, with the keys and what a screen reader hears, is in
 
 ## Check it and read the plan
 
-The whole document is [fixture 134](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/134-hooks-open-a-view-and-dive),
+The whole document is [fixture 134](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/134-hooks-open-a-view-and-dive),
 with the sketch and the process beside it. Copy its folder, then validate and build it:
 
 ```console
-$ lonely-chart validate document.lcl.xml
+$ chart-pp validate document.lcl.xml
 Checked 1 file: no problems.
-$ lonely-chart build document.lcl.xml
+$ chart-pp build document.lcl.xml
 Wrote `document.plan.json`.
 Checked 1 file: no problems. Built 1 plan.
 ```
@@ -309,7 +309,7 @@ payment matched, and the region as its `anchor`:
  "anchor": [1280, 460, 180, 90]}
 ```
 
-`lonely-chart build --html document.lcl.xml` writes the offline file that plays it; the
+`chart-pp build --html document.lcl.xml` writes the offline file that plays it; the
 pictures on this page come from it. With reduced motion, a callout fades in where it stands
 and a dive or a rise is a short crossfade.
 

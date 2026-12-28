@@ -27,7 +27,7 @@ states from `data` to `bits`
 
 The document compiles without a diagnostic, and the test `golden.rs` of `crates/lcl` checks
 its plan: the scenes in order, the two morphs of the seven layers, the packet of the
-library and the eight changes of its state, and prints the lengths above. `lonely-chart build
+library and the eight changes of its state, and prints the lengths above. `chart-pp build
 examples` writes its plan, `document.plan.json`, and `build --html` its offline file. The
 player plays it ([Play a story](../../../docs/guide/player/play-a-story.md)).
 

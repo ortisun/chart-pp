@@ -3,12 +3,12 @@ title: "The inventory"
 type: reference
 area: reference
 date: 2026-12-13
-summary: "Every key of the inventory that lonely-chart discover writes beside a document: each file of the repository, its kind, the analyzer that read it or the reason none did, and the coverage."
+summary: "Every key of the inventory that chart-pp discover writes beside a document: each file of the repository, its kind, the analyzer that read it or the reason none did, and the coverage."
 ---
 
 # The inventory
 
-`lonely-chart discover` sweeps every file of a repository before it reads one, and writes
+`chart-pp discover` sweeps every file of a repository before it reads one, and writes
 what it found to `<repository>.inventory.json`, beside the document. This page gives every
 key of that file, every kind a file can have and every reason a file was not read. The form
 is version 1, and its JSON Schema is `packages/contracts/discovery.schema.json`, generated
@@ -17,10 +17,10 @@ from the Rust types of `crates/lcl-discover/src/sweep.rs`
 
 ## An example
 
-The sample repository of lonely-chart, swept from the index of Git:
+The sample repository of chart++, swept from the index of Git:
 
 ```bash
-lonely-chart discover examples/repositories/payment-platform --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd
+chart-pp discover examples/repositories/payment-platform --revision 076d833c88aebe2da6ed245dddd7b36daf2badcd
 ```
 
 ```json

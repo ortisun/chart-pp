@@ -9,7 +9,7 @@ import { describe, expect, test } from "vitest";
 
 const packages = resolve(import.meta.dirname, "../..");
 const KEPT = ["visual-runtime", "renderer-svg", "player", "compiler"];
-const STUDIO = /^(react|react-dom|react-aria-components|lucide-react|@lonely-chart\/design-system|@lonely-chart\/editor|@lonely-chart\/studio)(\/|$)/;
+const STUDIO = /^(react|react-dom|react-aria-components|lucide-react|@chart-pp\/design-system|@chart-pp\/editor|@chart-pp\/studio)(\/|$)/;
 
 /** The source files of a package, every `.ts` and `.tsx` under `src/`. */
 function sources(folder: string): string[] {
@@ -45,13 +45,13 @@ describe("the boundary of the studio", () => {
 
   test("the showroom takes from the design system and the studio only their markup, their style sheets and the code view", () => {
     const main = imports(join(packages, "player/src/showroom-main.ts")).filter((module) => STUDIO.test(module));
-    expect(main).toEqual(["@lonely-chart/studio/code", "@lonely-chart/studio/picture", "@lonely-chart/design-system/styles.css", "@lonely-chart/studio/shell.css", "@lonely-chart/studio/code.css", "@lonely-chart/studio/home.css"]);
+    expect(main).toEqual(["@chart-pp/studio/code", "@chart-pp/studio/picture", "@chart-pp/design-system/styles.css", "@chart-pp/studio/shell.css", "@chart-pp/studio/code.css", "@chart-pp/studio/home.css"]);
     // The code view is CodeMirror and the studio's plain TypeScript: no React reaches the page.
     const code = imports(join(packages, "../apps/studio/src/code.ts"));
     expect(code.filter((module) => /^react|\.tsx$/.test(module))).toEqual([]);
     expect(imports(join(packages, "../apps/studio/src/picture.ts")).filter((module) => /^react|\.tsx$/.test(module))).toEqual([]);
     const tiles = imports(join(packages, "player/src/showroom/studio.ts"));
     expect(readFileSync(join(packages, "player/src/showroom/studio.ts"), "utf8")).toContain('import type { RenderedSpecimen }');
-    expect(tiles.filter((module) => STUDIO.test(module))).toEqual(["@lonely-chart/design-system/specimens"]);
+    expect(tiles.filter((module) => STUDIO.test(module))).toEqual(["@chart-pp/design-system/specimens"]);
   });
 });

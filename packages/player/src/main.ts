@@ -1,13 +1,13 @@
 // The page of the player: it plays the plan embedded in the page, as in the offline file that
-// `lonely-chart build --html` writes and the page `serve` sends; otherwise it loads one from the
+// `chart-pp build --html` writes and the page `serve` sends; otherwise it loads one from the
 // address `?plan=<url>` or from a file the viewer opens or drops on the page. Without a plan it
 // says how to make one. It draws with the light theme, or the dark one when the system asks
 // for it, and follows a change at once, unless the address names a theme with `?theme=`. A page
 // that says what its editor edits offers Edit, which opens the source of the story beside it
 // (design 28). With `?embed` in its address it is the player that goes inside another page: the
 // stage over one line of controls, with no header and no editor.
-import { createCompiler } from "@lonely-chart/compiler";
-import type { Plan } from "@lonely-chart/contracts";
+import { createCompiler } from "@chart-pp/compiler";
+import type { Plan } from "@chart-pp/contracts";
 
 import { acceptDrops, choosePlan } from "./drop.ts";
 import { EditPanel } from "./edit/panel.ts";
@@ -94,7 +94,7 @@ function start(plan: Plan): void {
   // A team preview can open at the presenter's scene. The plan still chooses the path.
   const startScene = root.dataset.startScene;
   if (startScene) next.jump(startScene);
-  document.title = `${plan.document.title} · lonely-chart`;
+  document.title = `${plan.document.title} · chart++`;
   const header = root.querySelector<HTMLElement>(".lc-header");
   if (editor && header) editor.attach(header);
   // Exposed for the tests in a browser and for the console; not an interface.
@@ -265,7 +265,7 @@ function empty(): void {
     return element;
   };
   const how = document.createElement("p");
-  how.append("A plan is the file that ", code("lonely-chart build <document>"), " writes beside a document, named ", code("<name>.plan.json"), ".");
+  how.append("A plan is the file that ", code("chart-pp build <document>"), " writes beside a document, named ", code("<name>.plan.json"), ".");
   const drop = document.createElement("p");
   drop.textContent = "Open one, or drop it anywhere on this page.";
   message("Open a plan to play it", "", [how, drop, ...openControls()]);

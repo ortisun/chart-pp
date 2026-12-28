@@ -1,6 +1,6 @@
 import { describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
+import type { Plan } from "@chart-pp/contracts";
 import { type CanvasObject, PlanIndex, describeObject, nearest, objectsAt, pathTo } from "../src/index.ts";
 
 const osi = new PlanIndex(JSON.parse(inject("plans")["osi-model"] as string) as Plan);

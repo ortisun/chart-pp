@@ -8,7 +8,7 @@
 // 1,200 to 2,200 ms; `the-payment` rises from 0 to 1,200 ms and from 1,200 to 2,400 ms.
 import { describe, expect, inject, test } from "vitest";
 
-import type { Plan } from "@lonely-chart/contracts";
+import type { Plan } from "@chart-pp/contracts";
 import { PlanIndex, frameAt, hookOf, outlineAt, stateAt } from "../src/index.ts";
 
 function plan(): Plan {

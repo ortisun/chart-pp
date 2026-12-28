@@ -18,7 +18,7 @@ to build a manual and a public site.
 The standard applies from the first page of the project, written on 2026-12-10
 ([decision record 1](../architecture/decisions/0001-the-documents-follow-one-standard.md)).
 It comes from the owner's documentation skill and was adapted to this project: the areas of
-the guide, the examples and the commands are those of lonely-chart.
+the guide, the examples and the commands are those of chart++.
 
 ## The four ideas behind it
 
@@ -293,10 +293,10 @@ shows it under the title. It names no history ("this page was added when...") an
 
 *   **Plain words and short sentences.** One idea in a sentence. Prefer the common word:
     "use", not "utilize"; "before", not "prior to".
-*   **Present tense, active voice, a named subject.** "`lonely-chart build` writes the bundle to
+*   **Present tense, active voice, a named subject.** "`chart-pp build` writes the bundle to
     the output folder", not "the bundle will be written". The subject is the command, the part or
     the person who acts.
-*   **Steps are orders.** "Run `lonely-chart validate`." In a tutorial and in the steps of a guide
+*   **Steps are orders.** "Run `chart-pp validate`." In a tutorial and in the steps of a guide
     the reader may be addressed as "you". Elsewhere the page describes the system and names no
     reader.
 *   **Say what is, then what is not.** State the behavior first. Limits, exceptions and what
@@ -390,7 +390,7 @@ The rules above are what makes the same files usable outside the repository.
 The site is built from the repository with no change to the pages:
 
 ```bash
-uvx --with mkdocs-material mkdocs build --site-dir /tmp/lonely-chart-site
+uvx --with mkdocs-material mkdocs build --site-dir /tmp/chart-pp-site
 ```
 
 A link that leaves `docs/` for a file of the repository (a settings file, a source file) is

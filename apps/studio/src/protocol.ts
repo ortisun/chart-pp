@@ -1,9 +1,9 @@
 // The messages between the page and the compiler's worker: a request names one method of the
 // session, and the answer gives its result or the message of its error. Only the methods of
 // the session cross, so a message cannot reach anything else of the module.
-import { type Compiler, joinRefresh, waitsForSets } from "@lonely-chart/compiler";
-import type { ApplyAnswer } from "@lonely-chart/contracts";
-import type { CompilerSession } from "@lonely-chart/editor";
+import { type Compiler, joinRefresh, waitsForSets } from "@chart-pp/compiler";
+import type { ApplyAnswer } from "@chart-pp/contracts";
+import type { CompilerSession } from "@chart-pp/editor";
 
 /** The methods of the session the worker answers. */
 export const METHODS = ["open", "apply", "locate", "pathAt", "describe", "assetSets", "assetCatalog", "assetDrawings", "assetImports"] as const;

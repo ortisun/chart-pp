@@ -3,12 +3,12 @@ title: "Format a document"
 type: guide
 area: language
 date: 2026-12-11
-summary: "Rewrite a document in the canonical form of LCL with lonely-chart fmt, check a folder in continuous integration with --check, and know what the formatter keeps."
+summary: "Rewrite a document in the canonical form of LCL with chart-pp fmt, check a folder in continuous integration with --check, and know what the formatter keeps."
 ---
 
 # Format a document
 
-`lonely-chart fmt` rewrites documents of LCL in the one canonical form, so that every story
+`chart-pp fmt` rewrites documents of LCL in the one canonical form, so that every story
 reads the same way and a review shows only what changed. It keeps the meaning, every comment
 and your blank lines. This page shows how to format a document, how to check a folder
 without changing it, and what the canonical form is.
@@ -51,7 +51,7 @@ with four spaces, single quotes and `title` first:
 ```
 
 ```bash
-lonely-chart fmt story.lcl.xml
+chart-pp fmt story.lcl.xml
 ```
 
 ```text
@@ -63,7 +63,7 @@ Checked 1 file: formatted 1.
 <?xml version="1.0" encoding="UTF-8"?>
 <lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 https://raw.githubusercontent.com/ortisun/lonely-chart/main/packages/contracts/lcl-1.0.xsd"
+     xsi:schemaLocation="https://github.com/ortisun/lonely-chart/lcl/1.0 https://raw.githubusercontent.com/ortisun/chart-pp/main/packages/contracts/lcl-1.0.xsd"
      version="1.0">
   <document id="a-story" title="A story"/>
   <model>
@@ -95,7 +95,7 @@ flowchart LR
 
 The diagram shows the path of one document. A document the parser refuses is not formatted,
 because what the parser could not read cannot be written back faithfully: run
-[`lonely-chart validate`](check-a-document.md) to see why. For every value, the formatter
+[`chart-pp validate`](check-a-document.md) to see why. For every value, the formatter
 asks the parser whether the value would read back the same without quotes, so the two never
 disagree.
 
@@ -105,7 +105,7 @@ In continuous integration, or before a commit, check that every document is in t
 canonical form:
 
 ```bash
-lonely-chart fmt --check payment
+chart-pp fmt --check payment
 ```
 
 This document was written quickly, with four spaces, quotes it does not need and `title`
@@ -137,7 +137,7 @@ Checked 1 file: 1 not in the canonical form.
 Run the command without `--check` to rewrite the files:
 
 ```bash
-lonely-chart fmt payment
+chart-pp fmt payment
 ```
 
 ```text
@@ -162,7 +162,7 @@ model:
 ```
 
 The comments are where they were, the blank line before `model` stays, and the meaning is
-the same: `lonely-chart validate payment` gives the same result before and after. Run the
+the same: `chart-pp validate payment` gives the same result before and after. Run the
 check again and it passes:
 
 ```text

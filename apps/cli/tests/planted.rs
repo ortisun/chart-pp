@@ -54,7 +54,7 @@ fn copy(from: &Path, to: &Path) {
 }
 
 fn run(arguments: &[&str], folder: &Path) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_lonely-chart"))
+    Command::new(env!("CARGO_BIN_EXE_chart-pp"))
         .args(arguments)
         .current_dir(folder)
         .output()

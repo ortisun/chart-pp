@@ -59,7 +59,7 @@ imports:
     version: 0.1.0
 ```
 
-Source: [`libraries/components/kubernetes/library.lcl.xml`](https://github.com/ortisun/lonely-chart/blob/develop/libraries/components/kubernetes/library.lcl.xml),
+Source: [`libraries/components/kubernetes/library.lcl.xml`](https://github.com/ortisun/chart-pp/blob/develop/libraries/components/kubernetes/library.lcl.xml),
 under CC0 1.0.
 
 ### `pod` Pod
@@ -103,7 +103,7 @@ imports:
     version: 0.1.0
 ```
 
-Source: [`libraries/components/math/library.lcl.xml`](https://github.com/ortisun/lonely-chart/blob/develop/libraries/components/math/library.lcl.xml),
+Source: [`libraries/components/math/library.lcl.xml`](https://github.com/ortisun/chart-pp/blob/develop/libraries/components/math/library.lcl.xml),
 under CC0 1.0.
 
 The components each have one inert state because their mathematical properties, not a
@@ -150,7 +150,7 @@ imports:
     version: 0.1.0
 ```
 
-Source: [`libraries/components/networking/library.lcl.xml`](https://github.com/ortisun/lonely-chart/blob/develop/libraries/components/networking/library.lcl.xml),
+Source: [`libraries/components/networking/library.lcl.xml`](https://github.com/ortisun/chart-pp/blob/develop/libraries/components/networking/library.lcl.xml),
 under CC0 1.0.
 
 ### `packet` Network packet

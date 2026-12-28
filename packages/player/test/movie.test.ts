@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import type { Story } from "@lonely-chart/contracts";
+import type { Story } from "@chart-pp/contracts";
 import { movieSamples, webm } from "../src/movie.ts";
 
 function story(...durations: number[]): Story {

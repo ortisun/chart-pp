@@ -166,7 +166,7 @@ views:
 ```
 
 ```bash
-cargo run -q -p lonely-chart -- validate story.lcl
+cargo run -q -p chart-pp -- validate story.lcl
 ```
 
 ```text

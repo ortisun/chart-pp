@@ -3,8 +3,8 @@
 // of the theme, so a color keeps its contrast in the light and the dark theme. A shade too
 // light for a line on the canvas, or too dark for words on it, says so in its tooltip; the
 // test of the colors measures it against the tokens of both themes.
-import type { ChoiceOption, ColorFamily } from "@lonely-chart/design-system";
-import type { Plan } from "@lonely-chart/contracts";
+import type { ChoiceOption, ColorFamily } from "@chart-pp/design-system";
+import type { Plan } from "@chart-pp/contracts";
 
 import { DEFAULT_COLOR } from "./style.ts";
 

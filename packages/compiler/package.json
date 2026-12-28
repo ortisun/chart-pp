@@ -1,5 +1,5 @@
 {
-  "name": "@lonely-chart/compiler",
+  "name": "@chart-pp/compiler",
   "private": true,
   "version": "0.0.0",
   "license": "MIT",
@@ -9,6 +9,6 @@
     "./folder": "./src/folder.ts"
   },
   "dependencies": {
-    "@lonely-chart/contracts": "workspace:*"
+    "@chart-pp/contracts": "workspace:*"
   }
 }

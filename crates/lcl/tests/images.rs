@@ -199,7 +199,7 @@ fn a_package_that_gives_no_bytes_leaves_a_plan_with_no_images_and_a_callout_of_1
         messages(&compilation),
         [(
             "LCL-R096",
-            "The image `shot0.png` was not read here: this compiler was given its path and not its bytes, so its callout shows the caption and says the image is not with the plan. `lonely-chart validate` reads it."
+            "The image `shot0.png` was not read here: this compiler was given its path and not its bytes, so its callout shows the caption and says the image is not with the plan. `chart-pp validate` reads it."
         )]
     );
     let plan = compilation.plan.expect("a plan");

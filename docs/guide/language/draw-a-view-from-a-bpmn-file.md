@@ -108,7 +108,7 @@ an element it made, which you can rename in the panel to something that reads.
     </scene>
     ```
 
-The whole document is [fixture 130](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/130-bpmn-view).
+The whole document is [fixture 130](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/130-bpmn-view).
 For a larger process to start from, with parallel gateways, a call activity, a data object
 and an escalation, copy [the reference `bpmn` of the diagram gallery](../libraries/start-from-a-diagram-reference.md).
 
@@ -116,7 +116,7 @@ and an escalation, copy [the reference `bpmn` of the diagram gallery](../librari
 
 A BPMN file can hold several diagrams: a modeler gives a collapsed subprocess a diagram of
 its own, which you open in the modeler by drilling into it (bpmn.io and Camunda Modeler draw
-the arrow at the subprocess's bottom-right corner). lonely-chart reads those diagrams too: a
+the arrow at the subprocess's bottom-right corner). chart++ reads those diagrams too: a
 collapsed subprocess whose file has a diagram for it is a **drill-down**, a hook of the view
 that no line of the document writes. Its name is the subprocess's `id`, and it dives into a
 view drawn from that diagram, named `<view>.<subprocess id>` and titled by the subprocess's
@@ -161,7 +161,7 @@ own, down to three levels below the view.
     ```
 
 The plan holds the hook on the box of the subprocess and the views it dives into, from
-[fixture 139](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/139-bpmn-subprocess-dives-by-itself)
+[fixture 139](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/139-bpmn-subprocess-dives-by-itself)
 built on 2026-12-14:
 
 | View | Its `title` and `diagram` | Its hooks |
@@ -226,8 +226,8 @@ the store `DataStoreReference_ledger`, so it can draw the relation `records` fro
 Run `validate`, then `build`, from the folder above the story:
 
 ```bash
-lonely-chart validate refund
-lonely-chart build refund
+chart-pp validate refund
+chart-pp build refund
 ```
 
 From a run on 2026-12-13:

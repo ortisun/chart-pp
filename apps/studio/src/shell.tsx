@@ -3,10 +3,10 @@
 // behind a window splitter. Each surface has its empty state, which names the next action, its loading
 // state after 300 milliseconds, and its error state, which says what failed and what to do.
 // The other regions arrive with their build steps, so no control here does nothing.
-import type { Plan, Reported } from "@lonely-chart/contracts";
-import { Banner, Button, CommandPalette, Keys, ModalDialog, ProblemCount, SaveState, type SaveStatus, Splitter, Tip, ToolButton, ToolDivider, ToolGroup } from "@lonely-chart/design-system";
+import type { Plan, Reported } from "@chart-pp/contracts";
+import { Banner, Button, CommandPalette, Keys, ModalDialog, ProblemCount, SaveState, type SaveStatus, Splitter, Tip, ToolButton, ToolDivider, ToolGroup } from "@chart-pp/design-system";
 import { Circle, Code, Diamond, Search, Eraser, Frame, GalleryHorizontal, Hand, Layers, Lock, LockOpen, Minus, MousePointer2, MoveHorizontal, MoveUpRight, Pencil, Shapes, SlidersHorizontal, Square, Type } from "lucide-react";
-import type { Handle, HandleKinds } from "@lonely-chart/renderer-svg";
+import type { Handle, HandleKinds } from "@chart-pp/renderer-svg";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { Canvas, type CanvasProps, type ClipboardVerb, type MoveSession, type ResizeSession, type RotateSession } from "./canvas.tsx";

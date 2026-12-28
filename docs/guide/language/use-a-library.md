@@ -106,8 +106,8 @@ stories:
 Check it and build its plan:
 
 ```bash
-lonely-chart validate story.lcl
-lonely-chart build story.lcl
+chart-pp validate story.lcl
+chart-pp build story.lcl
 ```
 
 ```text
@@ -137,7 +137,7 @@ library, and the entity names it:
 ```
 
 The block shows the states on one line each to save room; the file indents every key.
-Play it with `lonely-chart serve` ([Preview a folder with serve](../player/preview-a-folder-with-serve.md)):
+Play it with `chart-pp serve` ([Preview a folder with serve](../player/preview-a-folder-with-serve.md)):
 the box of the message shows `DATA`, then `TCP | DATA`, `IP | TCP | DATA` and
 `ETH | IP | TCP | DATA | FCS`. The OSI Model of `examples/golden/osi-model/` imports the
 packet the same way.
@@ -179,7 +179,7 @@ stories:
 ```
 
 ```bash
-lonely-chart build pods
+chart-pp build pods
 ```
 
 ```text
@@ -190,7 +190,7 @@ Checked 1 file: no problems. Built 1 plan.
 At the end of the scene the player shows `web-1: Running` and `web-2: Pending`. During the
 change the two texts crossfade, `web-1: Pending` into `web-1: Running`. Kubernetes
 Internals names its Pods this way
-([the golden presentation](https://github.com/ortisun/lonely-chart/tree/develop/examples/golden/kubernetes-internals)).
+([the golden presentation](https://github.com/ortisun/chart-pp/tree/develop/examples/golden/kubernetes-internals)).
 
 ## When it goes wrong
 
@@ -221,7 +221,7 @@ error[LCL-V001]: `networking.packet` declares no transition from `segment` to `b
     `libraries/<owner>/<name>/library.lcl.xml`, or `library.lcl` in YAML, and is imported the same way:
     [Make and share a library of your own](../libraries/make-and-share-a-library.md). To use
     a component in one story only, declare it under `components` in the document, as
-    [fixture 8](https://github.com/ortisun/lonely-chart/tree/develop/tests/fixtures/valid/08-component-states)
+    [fixture 8](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/08-component-states)
     does.
 *   **The compiler holds one version of each official library.** A document cannot ask for an older
     version than the compiler has once the library moves to a version that breaks it.

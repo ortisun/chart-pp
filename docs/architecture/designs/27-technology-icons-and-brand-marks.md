@@ -149,7 +149,7 @@ logos; a registry with accounts and versions resolved on a server, which stays i
     document, with a `manifest.yaml` and its SVG files, read through the package and never
     outside the story. A document imports it as it imports an official set, `assets:
     acme/brand`; `build --package` carries it, locked by version and SHA-256; `unpack` writes
-    the bundle of a set into another story. The owner `lonely-chart` stays reserved. One
+    the bundle of a set into another story. The owner `chart++` stays reserved. One
     rule for libraries and sets keeps the story's folder the one place a compilation reads.
 *   **Decision 10. The importer moves into `crates/lcl-package`.** Design 24 kept the
     conversion pure so that it could move. The Rust importer reads an Excalidraw library, an
@@ -158,7 +158,7 @@ logos; a registry with accounts and versions resolved on a server, which stays i
     hostile input design 24 refuses, with the same fixtures. The Python tool calls it, so one
     conversion serves the maintainer, the command line and the studio, and the two
     allowlists of SVG, the check's and the bundles', become one.
-*   **Decision 11. `lonely-chart assets import` writes a set into a story.** `lonely-chart
+*   **Decision 11. `chart++ assets import` writes a set into a story.** `chart++
     assets import <file or folder> --into <story folder> --set <owner>/<name> --license
     <id>` writes `assets/<owner>/<name>/`, refuses a set that exists, and prints the
     fidelity report. `--add` adds new drawings to a set of the author's own and raises its
@@ -324,7 +324,7 @@ starts. The stages are in the order an author meets them.
     SVG files and Iconify collections with the fixtures of design 24 and new ones for SVG
     and Iconify; the Python tool calls it; the two allowlists of SVG become one.
 *   **Build step 5. A set of the author's own.** Fixtures of a story with `assets/acme/brand/`,
-    its bundle, its `unpack`, and each refusal; `lonely-chart assets import`; the decision
+    its bundle, its `unpack`, and each refusal; `chart++ assets import`; the decision
     record of Decision 9.
 *   **Build step 6. The drawer imports by a drop.** The dialog of Decision 12, the section
     **This story**, and a usability check with a real Excalidraw library.

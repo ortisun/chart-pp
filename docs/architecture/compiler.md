@@ -74,7 +74,7 @@ This example is the one at the top of the crate's documentation, which `cargo te
 | `syntax` | `parse`, `parse_as`, `Syntax`, `SyntaxTree`, `Node`, `Token` | The parse pass: the subset of YAML read into a tree that keeps every byte, and the choice of the spelling, by the extension of a file or the first character of a text |
 | `xml` | `xsd`, `format`, `NAMESPACE`, `SCHEMA_LOCATION` | The XML spelling: the reader, which refuses document types, entities and processing instructions and gives the same tree as YAML; the canonical writer; the table of where each field goes; and the generator of the XSD ([the XML spelling](../reference/xml.md)) |
 | `convert` | `convert`, `convert_in` | A document written in the other spelling, with its comments, refused with `LCL-P026` when the two would not give the same diagnostics and plan |
-| `schema` | `schema::check`, the schema of LCL 1.0 as data, and `schema::parts` and `schema::actions`, which list it | The schema pass: each key against its part of the document, each value against the type of its field. The two lists give every part and every action with their keys, in the words of one spelling, to a caller that teaches the language, as the tool `guide` of `lonely-chart mcp` does |
+| `schema` | `schema::check`, the schema of LCL 1.0 as data, and `schema::parts` and `schema::actions`, which list it | The schema pass: each key against its part of the document, each value against the type of its field. The two lists give every part and every action with their keys, in the words of one spelling, to a caller that teaches the language, as the tool `guide` of `chart-pp mcp` does |
 | `resolution` | `resolution::check`, `Package`, `Folder`, `Text`, `Bytes` | The resolution pass: imports, identifiers, references and paths, the files of a package, their text and their bytes, and the binding of the appearances of a Mermaid, a Draw.io, an Excalidraw or a BPMN view to the parts of its file, by address, by `part` or by `tag` |
 | `image` | `check`, `Image`, `Kind` and the limits | The checker of the pictures hooks show: it reads the type from the first bytes, walks the header of a PNG, a JPEG or a WebP file for its size, refuses animation, a turned JPEG and what passes the limits, and copies the picture without its metadata, chunk by chunk, with no decoding and no dependency ([design 30](designs/30-drawings-with-hooks.md), decision 17) |
 | `mermaid` | `read`, `place`, `address`, `Diagram`, `Placed`, `Part`, `Finding` and the limits | The reader of a strict subset of Mermaid flowcharts and sequence diagrams, and the placement of their parts, pure and with no dependency ([design 23](designs/23-mermaid-views.md)) |
@@ -582,7 +582,7 @@ plan with ([the runtime and the player](runtime-and-player.md)). A Rust test com
 generated schema with the committed one, and `pnpm contracts:check` compares the TypeScript
 types with the schema, so a change to the form is seen in review. Every default is written in, so the player never
 chooses a duration or an easing. [The plan](../reference/plan.md) lists every key, and
-`lonely-chart build` writes the file ([Build a plan](../guide/language/build-a-plan.md)).
+`chart-pp build` writes the file ([Build a plan](../guide/language/build-a-plan.md)).
 
 ### How a transaction changes a document
 
@@ -722,7 +722,7 @@ once when it loads ([the slow drags](../verification/2026-12-11-the-slow-drags.m
 ### How it runs in the browser
 
 The crate `crates/lcl-wasm` builds `lcl`, unchanged, into a WebAssembly module, and the
-package `@lonely-chart/compiler` loads it in a browser. The module has two functions, one to
+package `@chart-pp/compiler` loads it in a browser. The module has two functions, one to
 compile and one to format, and answers each with JSON. A browser has no folder, so the page
 gives the paths of the files it has, and the texts of its Mermaid files, and the resolution
 looks a path up in that list where the command line asks the disk.
@@ -730,7 +730,7 @@ looks a path up in that list where the command line asks the disk.
 ```mermaid
 sequenceDiagram
     participant page as Page or studio
-    participant ts as "@lonely-chart/compiler"
+    participant ts as "@chart-pp/compiler"
     participant wasm as lcl_wasm.wasm
     participant lcl as crate lcl
     page->>ts: compile(source, files)
@@ -751,7 +751,7 @@ imports nothing, so it needs no code generated beside it.
 The answer gives every diagnostic with its places counted three ways, because each reader
 counts differently: `offset` in bytes of UTF-8, as the compiler counts, `index` in units of
 UTF-16, as a JavaScript string counts, and `line` and `column`, as a person reads them. The
-plan is the text that `lonely-chart build` writes, placed in the answer as it is. Its
+plan is the text that `chart-pp build` writes, placed in the answer as it is. Its
 schema, `packages/contracts/compiler.schema.json`, comes from the Rust types of
 `crates/lcl-wasm`, and the TypeScript types come from the schema, the same one-way flow as
 the plan. [The compiler in the browser](../reference/compiler.md) lists the functions and
@@ -828,7 +828,7 @@ presentations, at every step of a rehearsal of seven edits and their undo.
     The crate's only dependencies are serde, serde_json and schemars, which write the plan
     and its schema ([decision record 10](decisions/0010-the-compiled-plan-is-versioned-json-generated-from-the-rust-types.md)).
 *   **The browser and the command line give the same answer.** It is the same code built
-    twice. A test of `@lonely-chart/compiler` builds the module and compares its answer to
+    twice. A test of `@chart-pp/compiler` builds the module and compares its answer to
     the native answer on every fixture and on the OSI Model, diagnostics, places and plan
     included, so a difference fails `make check`.
 *   **`unsafe` stays out.** The workspace forbids `unsafe_code`. Only the module `exports`
@@ -868,17 +868,17 @@ median of 3.5 to 3.9 milliseconds on an Apple M3 Max, and every built pass toget
 *   **Transactions have one client.** The studio's code sends what is typed as transactions
     of splices; no command or agent tool sends one yet, and two people's transactions at
     once are not merged.
-*   **Five commands run it.** `lonely-chart validate` prints its diagnostics,
-    `lonely-chart fmt` writes a document in the canonical form, `lonely-chart convert`
-    writes it in the other spelling, `lonely-chart build` writes its plan, and
-    `lonely-chart serve` compiles each document when it is opened
+*   **Five commands run it.** `chart-pp validate` prints its diagnostics,
+    `chart-pp fmt` writes a document in the canonical form, `chart-pp convert`
+    writes it in the other spelling, `chart-pp build` writes its plan, and
+    `chart-pp serve` compiles each document when it is opened
     ([Commands](../reference/commands.md)).
 
 ## Related pages
 
 *   [Diagnostics](../reference/diagnostics.md): every code, with an example and its message.
 *   [The compiler in the browser](../reference/compiler.md): the functions of
-    `@lonely-chart/compiler`, the exports of the module, and every key of its answers.
+    `@chart-pp/compiler`, the exports of the module, and every key of its answers.
 *   [Design 1, the Lonely Chart Language](designs/01-the-lonely-chart-language.md): the
     pipeline and the build steps.
 *   [Design 3, the subset of YAML and the fixtures](designs/03-the-lcl-subset-of-yaml-and-the-language-fixtures.md):
@@ -927,7 +927,7 @@ median of 3.5 to 3.9 milliseconds on an Apple M3 Max, and every built pass toget
 | 2026-12-11 | The slow drags are explained: other work on the machine, not memory or V8 warming; transactions go to a worker ([the note](../verification/2026-12-11-the-slow-drags.md)). |
 | 2026-12-11 | The fuzzer of the whole compiler, and the rule that the same document gives the same bytes: hints break ties by name, and plan properties take the order of the schema ([the fuzzer](../verification/2026-12-11-the-fuzzer.md)). |
 | 2026-12-11 | Imports of libraries are resolved: the module `library` holds the official libraries, compiled in from `libraries/components/`, and the resolution stage reports `LCL-R005` and `LCL-R006` ([decision record 12](decisions/0012-an-import-resolves-to-an-official-library-compiled-into-the-compiler.md), proposed). The sentence that said imports are not resolved is corrected. |
-| 2026-12-11 | The compiler runs in the browser: `crates/lcl-wasm` and `@lonely-chart/compiler`, with the same answer as natively on every fixture ([the compiler in the browser](../verification/2026-12-11-the-compiler-in-the-browser.md)). The sentences that said no command writes a plan and that the crate has no dependency are corrected. |
+| 2026-12-11 | The compiler runs in the browser: `crates/lcl-wasm` and `@chart-pp/compiler`, with the same answer as natively on every fixture ([the compiler in the browser](../verification/2026-12-11-the-compiler-in-the-browser.md)). The sentences that said no command writes a plan and that the crate has no dependency are corrected. |
 | 2026-12-11 | The plan carries the document, the model, story titles, and the choices and `from-checkpoint` of scenes; the patch sends the document or the model when only they change, and no longer misses a change of a view's own fields or of a story's title. |
 | 2026-12-11 | The plan is written as JSON with a generated schema, and the values of views and appearances are typed ([the written plan](../verification/2026-12-11-the-written-plan.md)). |
 | 2026-12-11 | Corrected: a scene that names its `view` started where the scenes before it left the story, so the first scene of a story had no view; it now starts in the view it names ([the written plan](../verification/2026-12-11-the-written-plan.md)). |

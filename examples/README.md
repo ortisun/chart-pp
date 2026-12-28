@@ -1,6 +1,6 @@
 # Examples
 
-The documents of lonely-chart that are stories, not tests: the golden presentations under
+The documents of chart++ that are stories, not tests: the golden presentations under
 `golden/`, which define what "works" means for each milestone of
 [the roadmap](../docs/project/roadmap.md), and later the short samples that the guide
 quotes.

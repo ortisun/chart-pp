@@ -1,6 +1,6 @@
 // A study and its controls always read the same clock. Geometry, text and the numbers
 // in the exported frame are produced by the same functions as the interactive view.
-import type { Derivative, Math as MathStudy, MathFormula, Market, View } from "@lonely-chart/contracts";
+import type { Derivative, Math as MathStudy, MathFormula, Market, View } from "@chart-pp/contracts";
 import { curvePath, height as curveAt, slopeBetween, validCurve } from "./study-polynomial.ts";
 import { estimateText } from "./environment.ts";
 import type { Mark } from "./marks.ts";

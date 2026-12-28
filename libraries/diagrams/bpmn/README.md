@@ -33,7 +33,7 @@ Camunda Modeler. To tag an element, select it, open the properties panel, and wr
 the tag in its documentation, such as `#payment`; several tags are written apart by spaces,
 among other words. Save the diagram as a `.bpmn` file. Then bind each part your story tells
 with `tag="<tag>"` or `part="<id>"`, where the id is the one the panel shows, and run
-`lonely-chart validate` on the folder.
+`chart-pp validate` on the folder.
 
 ## What it leaves out
 

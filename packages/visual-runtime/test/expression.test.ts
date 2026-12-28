@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, inject, test } from "vitest";
 
-import type { Expression, Plan } from "@lonely-chart/contracts";
+import type { Expression, Plan } from "@chart-pp/contracts";
 import { type NodeFrame, PlanIndex, bound, ease, evaluate, frameAt, signalReader, stateAt } from "../src/index.ts";
 
 interface Case {

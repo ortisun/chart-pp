@@ -5,7 +5,7 @@
     {
       "code": "LCL-R049",
       "severity": "error",
-      "message": "The generated layer `generated/payment-platform.lcl` holds `overrides`, which a generated layer does not hold: it is written by a generator, reads no layer and imports no library. Run `lonely-chart validate generated/payment-platform.lcl`.",
+      "message": "The generated layer `generated/payment-platform.lcl` holds `overrides`, which a generated layer does not hold: it is written by a generator, reads no layer and imports no library. Run `chart-pp validate generated/payment-platform.lcl`.",
       "span": {
         "start": {
           "line": 11,

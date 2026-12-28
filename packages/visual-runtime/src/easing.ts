@@ -1,4 +1,4 @@
-import type { Easing } from "@lonely-chart/contracts";
+import type { Easing } from "@chart-pp/contracts";
 
 /** The control points of the CSS easing curves, `cubic-bezier(x1, y1, x2, y2)`. */
 const CURVES: Record<Exclude<Easing, "linear">, readonly [number, number, number, number]> = {

@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 fn run(arguments: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_lonely-chart"))
+    Command::new(env!("CARGO_BIN_EXE_chart-pp"))
         .args(arguments)
         .current_dir(root())
         .output()
@@ -56,7 +56,7 @@ fn prints_the_version_of_the_workspace() {
     assert!(output.status.success());
     assert_eq!(
         stdout(&output),
-        format!("lonely-chart {}\n", env!("CARGO_PKG_VERSION"))
+        format!("chart-pp {}\n", env!("CARGO_PKG_VERSION"))
     );
 }
 
@@ -65,7 +65,7 @@ fn without_arguments_shows_the_help_with_its_commands() {
     let output = run(&[]);
     assert_eq!(output.status.code(), Some(2));
     let help = stderr(&output);
-    assert!(help.contains("Usage: lonely-chart"), "{help}");
+    assert!(help.contains("Usage: chart-pp"), "{help}");
     assert!(help.contains("validate"), "{help}");
     assert!(help.contains("fmt"), "{help}");
     assert!(help.contains("build"), "{help}");
@@ -441,7 +441,7 @@ fn build_replaces_a_hard_link_in_its_place_and_leaves_the_other_name_alone() {
             entry
                 .file_name()
                 .to_string_lossy()
-                .starts_with(".lonely-chart-")
+                .starts_with(".chart-pp-")
         })
         .collect();
     assert!(leftovers.is_empty(), "no temporary file is left");
@@ -628,7 +628,7 @@ struct Served {
 impl Served {
     fn start(path: &str) -> Served {
         use std::io::BufRead as _;
-        let mut child = Command::new(env!("CARGO_BIN_EXE_lonely-chart"))
+        let mut child = Command::new(env!("CARGO_BIN_EXE_chart-pp"))
             .args(["serve", "--port", "0", path])
             .current_dir(root())
             .stdout(std::process::Stdio::piped())
@@ -798,7 +798,7 @@ fn serve_serves_an_empty_folder_so_the_studio_can_start_a_story_in_it() {
 
 #[test]
 fn serve_keeps_serving_when_its_output_is_closed() {
-    // As `lonely-chart serve | head -1` does once it has read its line: the server's output
+    // As `chart-pp serve | head -1` does once it has read its line: the server's output
     // goes nowhere. Here it is closed before the server writes anything, so the server cannot
     // say its port, and the test chooses one. Nothing holds a port for another process:
     // another program may take it between the choice and the server's bind, and then the
@@ -809,7 +809,7 @@ fn serve_keeps_serving_when_its_output_is_closed() {
             .local_addr()
             .unwrap()
             .port();
-        let mut child = Command::new(env!("CARGO_BIN_EXE_lonely-chart"))
+        let mut child = Command::new(env!("CARGO_BIN_EXE_chart-pp"))
             .args(["serve", "--port", &port.to_string(), "examples/golden"])
             .current_dir(root())
             .stdout(std::process::Stdio::piped())
@@ -1076,17 +1076,14 @@ fn serve_serves_the_studio_it_carries() {
         b"",
     );
     assert_eq!(status, "HTTP/1.1 200 OK", "{page}");
-    assert!(
-        page.contains("<title>lonely-chart studio</title>"),
-        "{page}"
-    );
+    assert!(page.contains("<title>chart++ studio</title>"), "{page}");
     assert!(page.contains("src=\"./studio.js\""), "{page}");
     for file in ["studio.js", "studio.css", "worker.js"] {
         let (status, body) = served.send("GET", &format!("{studio}{file}"), &[], b"");
         assert_eq!(status, "HTTP/1.1 200 OK", "{file}");
         // A large file comes in chunks, so the notice is looked for in the body.
         assert!(
-            file == "studio.css" || body.contains("/*!\nlonely-chart (MIT)"),
+            file == "studio.css" || body.contains("/*!\nchart-pp (MIT)"),
             "{file}"
         );
     }
@@ -1704,7 +1701,7 @@ fn commands_that_work_on_documents_refuse_a_bundle() {
         let output = run(&[command, "story.lcpkg"]);
         assert_eq!(output.status.code(), Some(2), "{command}");
         assert!(
-            stderr(&output).contains("lonely-chart unpack"),
+            stderr(&output).contains("chart-pp unpack"),
             "{command}: {}",
             stderr(&output)
         );
@@ -1919,7 +1916,7 @@ fn a_library_is_a_library_from_any_folder_and_has_no_plan() {
     let story = copy_fixture("valid/92-own-library", "own-library-any-folder");
     let library = story.join("libraries/acme/billing");
     // Run from the library's own folder, with the file named alone.
-    let output = Command::new(env!("CARGO_BIN_EXE_lonely-chart"))
+    let output = Command::new(env!("CARGO_BIN_EXE_chart-pp"))
         .args(["build", "--package", "library.lcl"])
         .current_dir(&library)
         .output()
@@ -1960,7 +1957,7 @@ fn unpack_checks_a_library_before_it_writes_it() {
     let bundle = folder.join("bad.lcpkg");
     std::fs::write(
         &bundle,
-        lcl_package::write_library("acme/billing", &library, "lonely-chart 0.0.0").unwrap(),
+        lcl_package::write_library("acme/billing", &library, "chart++ 0.0.0").unwrap(),
     )
     .unwrap();
     let story = Path::new(env!("CARGO_TARGET_TMPDIR")).join("own-library-bad-story");
@@ -1990,7 +1987,7 @@ fn discover_writes_the_document_of_the_sample_and_never_overwrites_it() {
         "--revision",
         "076d833c88aebe2da6ed245dddd7b36daf2badcd",
         "--url",
-        "https://github.com/ortisun/lonely-chart",
+        "https://github.com/ortisun/chart-pp",
         "--out",
         &out_text,
         "--facts",

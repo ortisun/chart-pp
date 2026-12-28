@@ -1,6 +1,6 @@
 import { describe, expect, inject, test } from "vitest";
 
-import type { Evidence, Plan, Repository } from "@lonely-chart/contracts";
+import type { Evidence, Plan, Repository } from "@chart-pp/contracts";
 import { PlanIndex, detailsOf, evidenceOf, pathTo, sourceLink } from "../src/index.ts";
 
 const REVISION = "076d833c88aebe2da6ed245dddd7b36daf2badcd";
