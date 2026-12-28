@@ -12,6 +12,8 @@ This tutorial takes chart++ 0.1.0 from a source checkout to a story that plays i
 You validate the included OSI Model example, open it in the player and the studio, and export
 it as one offline HTML file. The steps take about ten minutes after Rust has been installed.
 
+[Watch the examples](visual-tour.md) to preview the player and the studio before building the command.
+
 ## Before you start
 
 Install Git, Rust 1.98 or later, and a current browser. You do not need Node.js to follow this
@@ -86,16 +88,25 @@ Serving `examples/golden/osi-model` at http://127.0.0.1:<port>/<secret>/
 Open http://127.0.0.1:<port>/<secret>/studio/ to start a story or edit one in the studio, or the first address to play the documents. Both work for this session only. Press Control-C to stop.
 ```
 
-Open the first address in a browser, choose **The OSI Model**, and press **Play**. Use
+Open the first address in a browser, choose **The OSI model, and what TCP/IP implements**, and press **Play**. Use
 **Previous** and **Next** to move between scenes. The server listens only on this computer,
 and the address stops working when the command stops. [Play a story](player/play-a-story.md)
 describes every player control and keyboard command.
 
+Choose **Down the sender**. As the message travels down the stack, watch the active layer and the time control below the canvas.
+
+[![Player paused on Down the sender with Transport highlighted and the time control below the diagram.](../assets/tour/packet-player.jpg)](../assets/tour/packet-player.jpg)
+
+![A message descends the sender’s network stack, crosses the cable as bits and rises through the receiver’s layers.](../assets/tour/packet.png)
+
+[Download GIF](../assets/tour/packet.gif)
+
 ## Step 4: Open the studio
 
 Keep the server running and open the second address, the one that ends in `/studio/`. Choose
-`document.lcl.xml` from the list. The studio shows the source beside the rendered story and
-reports compiler problems as you edit.
+`document.lcl.xml` from the list. Choose **Code** to show the source beside the rendered story. The studio reports compiler problems as you edit.
+
+[![Studio with the OSI source on the left, the seven layers on the canvas and the six scene cards below.](../assets/tour/source.jpg)](../assets/tour/source.jpg)
 
 Change the document title, wait for the preview to update, and use **Save** only if you want
 to keep the change in the clone. [Open a document in the studio](studio/open-a-document-in-the-studio.md)
@@ -152,4 +163,5 @@ studio. The [command reference](../reference/commands.md) lists every command an
 
 | Date | What changed |
 |---|---|
+| 2026-12-28 | Show the OSI story in motion and the source beside its preview. |
 | 2026-12-28 | First written for chart++ 0.1.0. |

@@ -102,6 +102,12 @@ chart-pp build --html examples/golden/essence-of-derivatives/document.lcl.xml
 Open the HTML file and move **Horizontal step h**. The same plan produces the same marks
 when played forward, backward or sought directly.
 
+Watch the orange point approach the blue one in **The tangent at one**. The slope falls from 2 to 1.
+
+![The secant through two points on a parabola approaches the tangent at x = 1 as h decreases from 2 to 0.](../../assets/tour/slope.png)
+
+[Download GIF](../../assets/tour/slope.gif)
+
 ## Plot a high power
 
 Open the study in [fixture 155](https://github.com/ortisun/chart-pp/tree/develop/tests/fixtures/valid/155-high-powers).
@@ -150,5 +156,6 @@ that did not pass through the compiler.
 
 | Date | What changed |
 |---|---|
+| 2026-12-28 | Illustrate the secant approaching the tangent with a recording of the player. |
 | 2026-12-27 | Show how to plot and check high powers with fixture 155. |
 | 2026-12-27 | First written with the bounded polynomial vocabulary, identified formula terms, compiler statuses and runtime limits. |

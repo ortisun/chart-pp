@@ -10,6 +10,8 @@ hide: [navigation, toc]
 
 # The documents of chart++
 
+Watch [four animated examples](guide/visual-tour.md) and see the same model in the player and Studio.
+
 Start with [your first story](guide/quick-start.md). Open the example in the player,
 edit its model in Studio and export an offline file. Use the [command reference](reference/commands.md)
 for automation or [set up a team server](operations/run-a-team-server.md) for shared work.
