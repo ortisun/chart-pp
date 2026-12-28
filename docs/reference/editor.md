@@ -12,7 +12,7 @@ This page lists everything `@chart-pp/editor` gives: the function that creates t
 editor, every method of the editor, the state it holds, and the types of its edits and its
 history. It is complete for 2026-12-12. Why the core is built this way is in
 [the editor's core](../architecture/editor.md); the patch it applies is `applyPatch` of
-[the runtime](player.md#chart++visual-runtime).
+[the runtime](player.md#chart-ppvisual-runtime).
 
 ## How to read an entry
 

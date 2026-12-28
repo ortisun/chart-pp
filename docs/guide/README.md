@@ -13,6 +13,7 @@ its first page in the milestone of [the roadmap](../project/roadmap.md) that bui
 
 | Page | What you learn |
 |---|---|
+| [Quick start](quick-start.md) | Build the command line and share your first story |
 | [The language](language/README.md) | Writing a story in LCL and checking it |
 | [Check a document](language/check-a-document.md) | Run `chart-pp validate`, read what it reports, and use its exit status |
 | [Format a document](language/format-a-document.md) | Rewrite a document in the canonical form with `chart-pp fmt` |

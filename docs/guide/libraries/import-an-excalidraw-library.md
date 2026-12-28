@@ -16,7 +16,7 @@ page imports a library step by step, reads what the import changed, and ends wit
 
 A document places the drawings of an imported set with `asset`
 ([Place an asset on a canvas](../language/place-an-asset.md)); a new set is also added to the
-list the compiler carries ([Add an asset to a set](add-an-asset.md#compile-it-into-the-compiler)).
+list the compiler carries ([Add an asset to a set](add-an-asset.md#add-its-entry)).
 
 ## What it does
 

@@ -115,7 +115,7 @@ drawings from other tools, before the third: it proves that a story can be told 
 drawings a team already keeps in Excalidraw, Draw.io and BPMN, whose tags open a picture, a
 diagram beside them, or a dive into a process two levels deep, as Prezi does
 ([design 30](../architecture/designs/30-drawings-with-hooks.md),
-[the presentation](../../examples/golden/refund-journey/README.md)).
+[the presentation](https://github.com/ortisun/chart-pp/blob/develop/examples/golden/refund-journey/README.md)).
 
 ## The license
 

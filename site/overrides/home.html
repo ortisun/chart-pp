@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="manual-cover">
+  <div class="manual-intro">
+    <small>chart++ &nbsp; / &nbsp; Documentation</small>
+    <h1>Explain a system one scene at a time.</h1>
+    <p>Describe a model once. Turn it into a guided story with diagrams, source code and equations, then share it as one offline file.</p>
+    <div class="manual-actions"><a href="guide/quick-start/">Quick start &nbsp; →</a><a href="reference/commands/">Browse commands</a></div>
+  </div>
+  <img src="assets/overview.svg" width="412" height="300" alt="">
+</section>
+<h2 class="manual-title">Explore by task</h2>
+<section class="manual-grid">
+  <a href="guide/player/present-a-story/"><span class="manual-icon">{% include ".icons/material/play-box-outline.svg" %}</span>
+    <strong>Present a story</strong><span>Move through scenes, follow choices and use keyboard controls.</span></a>
+  <a href="guide/player/edit-a-presentation/"><span class="manual-icon">{% include ".icons/material/pencil-outline.svg" %}</span>
+    <strong>Edit in Studio</strong><span>Edit the source and the diagram in the same workspace.</span></a>
+  <a href="guide/language/write-a-mathematics-study/"><span class="manual-icon">{% include ".icons/material/function-variant.svg" %}</span>
+    <strong>Mathematics</strong><span>Plot a polynomial and check the steps in a derivation.</span></a>
+  <a href="guide/repository/discover-a-repository/"><span class="manual-icon">{% include ".icons/material/source-branch.svg" %}</span>
+    <strong>Repositories</strong><span>Connect claims in a story to evidence in the source.</span></a>
+  <a href="operations/run-a-team-server/"><span class="manual-icon">{% include ".icons/material/account-group-outline.svg" %}</span>
+    <strong>Team workspace</strong><span>Set up a shared server and review revisions together.</span></a>
+  <a href="guide/player/share-a-story-as-one-file/"><span class="manual-icon">{% include ".icons/material/file-export-outline.svg" %}</span>
+    <strong>Share offline</strong><span>Build a single HTML file that runs without a server.</span></a>
+</section>
+<details class="manual-index" open>
+  <summary>Documentation index</summary>
+  {{ page.content }}
+</details>
+{% endblock %}

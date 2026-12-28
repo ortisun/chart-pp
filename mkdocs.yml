@@ -1,26 +1,78 @@
 site_name: chart++
-site_description: >-
-  A tool for explaining complex things as stories over one model.
+site_description: Build interactive stories from diagrams, code and equations.
+site_url: https://ortisun.github.io/chart-pp/
+repo_name: ortisun/chart-pp
+repo_url: https://github.com/ortisun/chart-pp
+edit_uri: edit/develop/docs/
 docs_dir: docs
-# The order of the living pages: the chapters of a manual and the menu of a site.
-# A new living page is added at its place in the learning order
-# (docs/contributing/documentation-standard.md).
+site_dir: site/build
 theme:
   name: material
+  custom_dir: site/overrides
+  language: en
+  font: false
+  logo: assets/brand.svg
+  favicon: assets/brand.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Use dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Use light theme
   features:
-    - navigation.sections
-    - navigation.indexes
+    - content.action.edit
     - content.code.copy
+    - navigation.footer
+    - navigation.indexes
+    - navigation.sections
+    - navigation.tabs
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.suggest
+    - toc.follow
+plugins:
+  - search:
+      lang: [en, pt]
+extra_css:
+  - assets/manual.css
 markdown_extensions:
-  - tables
   - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - github-callouts
+  - md_in_html
+  - tables
   - toc:
       permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+validation:
+  nav:
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
 nav:
   - Home: README.md
   - Overview:
@@ -28,6 +80,7 @@ nav:
       - "The product": overview/product.md
   - Guide:
       - guide/README.md
+      - "Quick start": guide/quick-start.md
       - Language:
           - guide/language/README.md
           - "Check a document": guide/language/check-a-document.md

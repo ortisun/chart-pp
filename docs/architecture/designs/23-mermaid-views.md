@@ -185,7 +185,7 @@ diagram kinds, Markdown in labels, labels on several lines, and binding a note.
     `diamond` and `note`; `NodeFrame` gains `line`, `head`, `lifeline` and `backdrop`; the
     renderer draws the tips `lc-arrow`, `lc-open` and `lc-cross`, dashed lines with `DASH`,
     thick lines at twice the stroke, and lifelines
-    ([the player reference](../../reference/player.md#chart++renderer-svg)).
+    ([the player reference](../../reference/player.md#chart-pprenderer-svg)).
 
 ## 4. Build steps
 

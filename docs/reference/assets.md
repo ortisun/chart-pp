@@ -54,7 +54,7 @@ drawing of every set.
 A badge is the other exception, and has no file: the player draws the product's name, bold,
 in the theme's typeface, on the product's color, in a box as round as it is high, with the name
 in white or black, whichever reads on that color
-([lonely-chart/badges](#chart++badges-a-product-by-its-name)).
+([lonely-chart/badges](#lonely-chartbadges-a-product-by-its-name)).
 
 ## How a set reaches the compiler
 

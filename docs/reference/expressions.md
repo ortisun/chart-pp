@@ -42,8 +42,8 @@ the characters of an expression:
 
 | Character | In XML | In YAML |
 |---|---|---|
-| A comma inside the parentheses of a function, in a point, a size or a region | Belongs to the expression: `at="=max(h, 120), 490"` | Ends an element of a list on one line, so the expression is quoted: `at: ["=max(h, 120)", 490]` ([`LCL-S015`](diagnostics.md#lcl-s015)) |
-| `<` of a comparison | Written `&lt;`, since an attribute cannot hold `<` ([`LCL-P018`](diagnostics.md#lcl-p018)): `value="=if(h &lt; 0.5, 1, 0)"` | Written as it is, in a quoted value when the expression holds a comma: `value: "=if(h < 0.5, 1, 0)"` |
+| A comma inside the parentheses of a function, in a point, a size or a region | Belongs to the expression: `at="=max(h, 120), 490"` | Ends an element of a list on one line, so the expression is quoted: `at: ["=max(h, 120)", 490]` ([`LCL-S015`](diagnostics.md#lcl-s015-an-expression-in-a-list-is-split-by-a-comma)) |
+| `<` of a comparison | Written `&lt;`, since an attribute cannot hold `<` ([`LCL-P018`](diagnostics.md#lcl-p018-the-text-is-not-well-formed-xml)): `value="=if(h &lt; 0.5, 1, 0)"` | Written as it is, in a quoted value when the expression holds a comma: `value: "=if(h < 0.5, 1, 0)"` |
 
 `chart-pp convert` writes each form from the other, and both give the same plan. A
 diagnostic points at the part of the expression it is about in either spelling, also after
@@ -118,7 +118,7 @@ machine that compiled it.
 | True or false | A comparison | Only the first value of `if` |
 
 A comparison where a number is needed, or a number where `if` needs a comparison, is
-[`LCL-V021`](diagnostics.md#lcl-v021): taking true as 1 without saying so would draw a part
+[`LCL-V021`](diagnostics.md#lcl-v021-a-comparison-stands-where-a-number-is-needed-or-a-number-where-a-comparison-is): taking true as 1 without saying so would draw a part
 where the author did not write it.
 
 ## The limits
@@ -128,7 +128,7 @@ where the author did not write it.
 | Nesting, in parentheses, calls and operators | 32 levels | Reading and evaluating stay within a small stack, on every machine |
 | Length | 1,000 numbers, names and signs | An expression longer than this costs more than 500 operations anyway; refusing it while reading keeps every pass that walks its tree within a small stack |
 | Cost, with the derived signals it reads | 500 operations | The player evaluates each binding at every frame: one operation for each number, name, operator and call, and the cost of each derived signal read, each time it is read |
-| Signals defined by each other | Refused | A cycle has no value to start from ([`LCL-V002`](diagnostics.md#lcl-v002)) |
+| Signals defined by each other | Refused | A cycle has no value to start from ([`LCL-V002`](diagnostics.md#lcl-v002-bindings-form-a-cycle)) |
 
 A division by zero is not refused, since it depends on the values of signals: it gives an
 infinity, or a value that is not a number for `0 / 0`.
@@ -137,13 +137,13 @@ infinity, or a value that is not a number for `0 / 0`.
 
 | Pass | Code | What it refuses |
 |---|---|---|
-| Schema | [`LCL-S040`](diagnostics.md#lcl-s040) | An expression that cannot be read: a parenthesis left open, an operator with no value after it, two values with no operator between them, a chained comparison, too deep a nesting, more than 1,000 parts, or the property of a part, such as `origin.x`, which an expression cannot read in this version |
-| Resolution | [`LCL-R070`](diagnostics.md#lcl-r070) | A name that is not a signal of the document |
-| Resolution | [`LCL-R071`](diagnostics.md#lcl-r071) | A call of a function that is not in the table above |
-| Semantic | [`LCL-V020`](diagnostics.md#lcl-v020) | A function given fewer or more values than it takes |
-| Semantic | [`LCL-V021`](diagnostics.md#lcl-v021) | A comparison where a number is needed, or a number where `if` needs a comparison |
-| Semantic | [`LCL-V022`](diagnostics.md#lcl-v022) | An expression that costs more than 500 operations |
-| Semantic | [`LCL-V002`](diagnostics.md#lcl-v002) | Derived signals defined by each other |
+| Schema | [`LCL-S040`](diagnostics.md#lcl-s040-an-expression-cannot-be-read) | An expression that cannot be read: a parenthesis left open, an operator with no value after it, two values with no operator between them, a chained comparison, too deep a nesting, more than 1,000 parts, or the property of a part, such as `origin.x`, which an expression cannot read in this version |
+| Resolution | [`LCL-R070`](diagnostics.md#lcl-r070-an-expression-reads-a-name-that-is-not-a-signal) | A name that is not a signal of the document |
+| Resolution | [`LCL-R071`](diagnostics.md#lcl-r071-an-expression-calls-a-function-that-expressions-do-not-have) | A call of a function that is not in the table above |
+| Semantic | [`LCL-V020`](diagnostics.md#lcl-v020-a-function-of-an-expression-is-given-the-wrong-number-of-values) | A function given fewer or more values than it takes |
+| Semantic | [`LCL-V021`](diagnostics.md#lcl-v021-a-comparison-stands-where-a-number-is-needed-or-a-number-where-a-comparison-is) | A comparison where a number is needed, or a number where `if` needs a comparison |
+| Semantic | [`LCL-V022`](diagnostics.md#lcl-v022-an-expression-costs-more-than-a-binding-may) | An expression that costs more than 500 operations |
+| Semantic | [`LCL-V002`](diagnostics.md#lcl-v002-bindings-form-a-cycle) | Derived signals defined by each other |
 
 ## In the plan
 
@@ -164,7 +164,7 @@ its tree, so the runtime evaluates the tree and never reads LCL:
 
 The runtime evaluates every binding of a view at the time of each frame, from the value each
 signal has then (`evaluate`, `signalReader` and `bound` of
-[`@chart-pp/visual-runtime`](player.md#chart++visual-runtime)):
+[`@chart-pp/visual-runtime`](player.md#chart-ppvisual-runtime)):
 
 | Rule | What it means |
 |---|---|

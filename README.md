@@ -1,5 +1,7 @@
 # chart++
 
+[Documentation](https://ortisun.github.io/chart-pp/) · [Contributing to the manual](docs/contributing/development.md)
+
 > Make the complex intuitive. Don't just present. Make people understand.
 
 chart++ is a tool for explaining complex things: a software system, a protocol, a

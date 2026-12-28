@@ -298,7 +298,7 @@ controls.
 The golden presentation "A refund, from the sketch to the process" is a story to try all of
 this on: an Excalidraw sketch whose marks open a picture of the refund page, a Draw.io
 drawing of the services and the BPMN process, two levels deep
-([the presentation](../../../examples/golden/refund-journey/README.md)).
+([the presentation](https://github.com/ortisun/chart-pp/blob/develop/examples/golden/refund-journey/README.md)).
 
 ![The refund page of the golden presentation on a phone: the box "Refund page" of the sketch outlined at the top with its mark and tick, and the picture of the page in a sheet over the lower half, with its caption "The refund page, as the customer fills it in" inside the sheet.](../../assets/drawings/refund-journey-phone-page.jpg)
 

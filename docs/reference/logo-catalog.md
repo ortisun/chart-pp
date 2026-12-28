@@ -15,7 +15,7 @@ chart++ is under MIT and its content under CC0 1.0, and this set is under neithe
 ([decision record 44](../architecture/decisions/0044-the-logos-of-products-are-held-as-trademarks-outside-the-projects-licenses.md)).
 The list is complete: `make assets` compares its rows with the set's manifest, in the same
 order. How a document places a logo, and the rules every set follows, are in
-[the asset sets](assets.md#chart++logos-the-logo-of-a-product).
+[the asset sets](assets.md#lonely-chartlogos-the-logo-of-a-product).
 
 ## How to read an entry
 
@@ -50,7 +50,7 @@ A logo is drawn in its owner's color, never in the theme's, so it takes no `colo
 *   **Check the logos under restrictive terms**, in the table below. Their licenses ask what
     the project's own content never asks: to share alike, not to sell, not to change, or the
     terms of the GPL. A story that shows one may have to follow those terms.
-*   **The notice** of the set, [`libraries/assets/logos/LICENSE`](../../libraries/assets/logos/LICENSE),
+*   **The notice** of the set, [`libraries/assets/logos/LICENSE`](https://github.com/ortisun/chart-pp/blob/develop/libraries/assets/logos/LICENSE),
     lists every logo by the license Simple Icons records for it.
 
 ## The logos under restrictive terms
