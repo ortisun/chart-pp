@@ -710,9 +710,10 @@ these exports; a page calls them only to load the module without the package.
 | `lcl_source` | `() → length` | Writes the text of the open document as the answer |
 | `lcl_output` | `() → address` | Where the answer of the last call starts: JSON in UTF-8 of the given length |
 
-Lengths and addresses are counted in bytes. A length larger than the input is cut to the
-input, and bytes that are not UTF-8 are read with the replacement character, so no call
-reads outside the module's own buffers.
+Lengths and addresses are counted in bytes. Each part of the input stops at the end of
+the buffer even when the sum of the lengths exceeds the largest 32-bit address.
+Only the remaining bytes can belong to the next part. Bytes outside UTF-8 become
+the replacement character.
 
 ## `crates/lcl-wasm`
 

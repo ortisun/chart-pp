@@ -36,8 +36,8 @@ fn parts(
     texts: usize,
 ) -> (String, String, Vec<(String, String)>) {
     let source_end = source.min(input.len());
-    let files_end = (source_end + files).min(input.len());
-    let texts_end = (files_end + texts).min(input.len());
+    let files_end = source_end.saturating_add(files).min(input.len());
+    let texts_end = files_end.saturating_add(texts).min(input.len());
     let text = String::from_utf8_lossy(&input[..source_end]).into_owned();
     let paths = String::from_utf8_lossy(&input[source_end..files_end]).into_owned();
     let given = String::from_utf8_lossy(&input[files_end..texts_end]);
@@ -227,4 +227,17 @@ fn give(answer: String) -> usize {
         *output = answer.into_bytes();
         output.len()
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parts;
+
+    #[test]
+    fn hostile_lengths_stop_at_the_input_without_overflowing() {
+        let (source, paths, texts) = parts(b"a", 1, usize::MAX, usize::MAX);
+        assert_eq!(source, "a");
+        assert_eq!(paths, "");
+        assert!(texts.is_empty());
+    }
 }

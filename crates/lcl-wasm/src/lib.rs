@@ -23,7 +23,7 @@
 //! TypeScript side. [`compiler_schema`] is the JSON Schema of the answers, from which the
 //! TypeScript types are generated.
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(any(target_arch = "wasm32", test))]
 mod exports;
 mod session;
 
