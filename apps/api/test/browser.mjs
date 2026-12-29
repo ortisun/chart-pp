@@ -122,6 +122,55 @@ try {
     await b.until(`${source}.value.includes("<!-- Alice -->")`, 20000);
     assert.equal(await b.evaluate(source + ".value"), saved + "<!-- Alice -->");
     console.log("Shared XML, source pointers, local undo and publication to a viewer passed.");
+    assert(await b.evaluate('document.getElementById("canvas-tab").hidden'));
+    const transport = 'document.querySelector("#drawing [data-key=transport]")';
+    for (const page of [a, c]) {
+        await page.until('document.getElementById("story-revision").textContent === "Revision 2"', 12000);
+        await page.evaluate(`{
+            const select = document.getElementById("scene-select");
+            select.selectedIndex = 0;
+            select.dispatchEvent(new Event("change"));
+            document.getElementById("canvas-tab").click();
+        }`);
+        await page.until(transport, 10000);
+    }
+    const waitForDrawing = version => Promise.all([a, c].map(page =>
+        page.until(`document.getElementById("drawing").dataset.version === "${version}"`, 9000)));
+    const drag = async (page, dx) => {
+        const { x, y, width, height } = await page.evaluate(transport + ".getBoundingClientRect().toJSON()");
+        const point = { x: x + width / 2, y: y + height / 2, button: "left", clickCount: 1 };
+        await page.send("Input.dispatchMouseEvent", { ...point, type: "mousePressed", buttons: 1 });
+        point.x += dx;
+        await page.send("Input.dispatchMouseEvent", { ...point, type: "mouseMoved", buttons: 1 });
+        return () => page.send("Input.dispatchMouseEvent", { ...point, type: "mouseReleased", buttons: 0 });
+    };
+    const published = await b.evaluate(source + ".value");
+    const before = await c.evaluate(transport + ".getBoundingClientRect().x");
+    const release = await drag(a, 42);
+    await c.until(transport + ".getBoundingClientRect().x > " + (before + 10), 6000);
+    assert.equal(await c.evaluate(source + ".value"), published);
+    await release();
+    await waitForDrawing(1);
+    const first = await a.evaluate(source + ".value");
+    assert.notEqual(first, published);
+    await a.evaluate('document.getElementById("canvas-undo").click()');
+    await waitForDrawing(2);
+    assert.equal(await c.evaluate(source + ".value"), published);
+    await a.evaluate('document.getElementById("canvas-redo").click()');
+    await waitForDrawing(3);
+    assert.equal(await c.evaluate(source + ".value"), first);
+    await (await drag(c, -19))();
+    await waitForDrawing(4);
+    const latest = await c.evaluate(source + ".value");
+    assert.notEqual(latest, first);
+    await a.evaluate('document.getElementById("canvas-undo").click()');
+    await a.until('document.getElementById("notice").textContent.includes("newer edit was kept")', 5000);
+    assert.equal(await a.evaluate(source + ".value"), latest);
+    assert.equal(await b.evaluate(source + ".value"), published);
+    await a.evaluate('document.getElementById("canvas-save").click()');
+    await b.until('document.getElementById("story-revision").textContent === "Revision 3"', 18000);
+    assert.equal(await b.evaluate(source + ".value"), latest);
+    console.log("Live dragging, canvas undo, redo, competing edits and publication passed.");
     for (const page of pages) {
         const errors = page.events.filter((e) => ["Runtime.exceptionThrown", "Log.entryAdded"].includes(e.method));
         console.log(

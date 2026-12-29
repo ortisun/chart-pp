@@ -1,3 +1,4 @@
+import { bindCanvas } from "./canvas.js";
 import { bindDraft } from "./draft.js";
 import { sharePointers } from "./pointers.js";
 import { ApiError, TeamsApi, storyPath, workspacePath } from "./api.js";
@@ -9,6 +10,7 @@ const refs = Object.fromEntries([
   "main", "workspace-select", "new-workspace", "connection-state", "identity", "workspace-grid", "workspace-role", "workspace-title",
   "new-story", "stories", "stories-empty", "presence", "presence-count", "story-revision", "story-title", "scene-select",
   "follow-presenter", "present", "history", "preview-tab", "source-tab", "preview-panel", "source-panel", "story-frame", "stage-empty",
+  "canvas-tab", "canvas-panel", "canvas-undo", "canvas-redo", "canvas-save", "canvas-state", "canvas-zoom", "drawing",
   "source-form", "source-title", "source-text", "source-help", "save-state", "download-source", "comment-count", "comment-form",
   "comment-text", "comments", "members", "member-form", "member-user", "member-role", "audit-section", "audit", "repositories",
   "repository-form", "repository-name", "repository-url", "repository-revision", "libraries", "library-form", "library-name",
@@ -20,7 +22,7 @@ const refs = Object.fromEntries([
 
 const link = new URLSearchParams(window.location.search);
 let linkedStory = link.get("story");
-let draft, pointers, renderTimer, saving = false, shownVersion = 0;
+let canvas, draft, pointers, renderTimer, saving = false, shownVersion = 0;
 let activePeers = [];
 function switching() {
   if (!draft || (!saving && !state.dirty)) return true;
@@ -28,6 +30,9 @@ function switching() {
   return false;
 }
 function disconnect() {
+  canvas?.stop();
+  canvas = null;
+  refs["canvas-tab"].hidden = true;
   draft?.stop();
   pointers?.stop();
   draft = pointers = null;
@@ -35,6 +40,7 @@ function disconnect() {
   clearTimeout(renderTimer);
   refs.sharing.hidden = true;
   shownVersion = 0;
+  delete refs["story-frame"].dataset.scene;
 }
 const state = {
   session: null,
@@ -350,7 +356,11 @@ function applyPermissions() {
   refs["download-source"].disabled = !state.story;
   if (draft) {
     refs["source-form"].querySelector("button[type=submit]").disabled = saving || !draft.ready || !draft.version;
-    refs["source-title"].disabled = refs["source-text"].disabled = saving || !edit || draft.version === null;
+    refs["source-title"].disabled = refs["source-text"].disabled = saving || draft.dropping || !edit || draft.version === null;
+    refs["canvas-tab"].hidden = !edit;
+    refs["canvas-save"].disabled = saving || !draft.ready || !draft.version;
+    canvas?.controls();
+    refs["canvas-state"].textContent = saving ? "Saving" : refs["save-state"].textContent;
   }
   formEnabled(refs["member-form"], canManageMembers(state.workspace.role));
   formEnabled(refs["repository-form"], edit);
@@ -397,7 +407,7 @@ async function loadWorkspace(id, quiet = false) {
     const requested = linkedStory;
     linkedStory = null;
     if (workspace.stories.some(s => s.id === requested)) {
-      await loadStory(requested);
+      await loadStory(requested, { scene: link.get("scene"), canvas: link.get("view") === "canvas" });
       return;
     }
     announce("The linked story is not available to this account.", "error");
@@ -423,7 +433,9 @@ function connectStory(workspace,story) {
   refs.sharing.hidden = false;
   pointers = sharePointers({api, url, refs, revision, canWrite, scene:()=>state.scene ?? "",
     people(users) { activePeers = users; renderPresence(); },
-    version:()=>refs["source-panel"].hidden ? shownVersion : draft?.version ?? 0});
+    canvas: () => canvas,
+    version:()=>!refs["canvas-panel"].hidden ? canvas?.version ?? 0 :
+      refs["source-panel"].hidden ? shownVersion : draft?.version ?? 0});
   if (!canWrite) return;
   let previous = 0;
   draft = bindDraft({api,url,revision, fields:{title:refs["source-title"],source:refs["source-text"]},
@@ -438,6 +450,7 @@ function connectStory(workspace,story) {
         renderTimer = setTimeout(()=>{ if (!refs["preview-panel"].hidden) void loadPreview(); },520);
       }
       applyPermissions();
+      if (!pending && !refs["canvas-panel"].hidden) canvas?.refresh();
     },
     stale(error,pending) {
       if (saving) return;
@@ -455,6 +468,9 @@ function connectStory(workspace,story) {
       applyPermissions();
     },
   });
+  canvas = bindCanvas({ api, url, revision, draft, refs, scene: () => state.scene,
+    report: message => announce(message, "error"), share: () => pointers?.refresh(),
+    blocked: () => saving || !draft?.ready });
 }
 
 async function loadStory(id, options = {}) {
@@ -493,7 +509,7 @@ async function loadStory(id, options = {}) {
   refs["story-revision"].textContent = `Revision ${story.revision}`;
   refs["scene-select"].replaceChildren(...(story.scenes ?? []).map((scene) => node("option", { value: scene.id, text: scene.title })));
   refs["scene-select"].disabled = story.scenes?.length === 0;
-  const prior = options.preserveScene ? state.scene : null;
+  const prior = options.preserveScene ? state.scene : options.scene;
   state.scene = story.scenes?.some(({ id: scene }) => scene === prior) ? prior : story.scenes?.[0]?.id ?? null;
   refs["scene-select"].value = state.scene ?? "";
   refs["stage-empty"].hidden = true;
@@ -502,11 +518,17 @@ async function loadStory(id, options = {}) {
   renderComments();
   if (story.live) connectStory(workspace,story);
   applyPermissions();
+  if (options.canvas && canvas) switchStoryView(false, true);
   await loadPreview();
   await sendPresence();
 }
 
 async function loadPreview() {
+  if (!refs["canvas-panel"].hidden && canvas) {
+    delete refs["story-frame"].dataset.scene;
+    canvas.refresh();
+    return;
+  }
   if (!state.story || !state.workspace) return;
   const request = ++state.previewRequest;
   const workspace = state.workspace.id;
@@ -533,6 +555,7 @@ async function loadPreview() {
   if (request !== state.previewRequest || state.workspace?.id !== workspace || state.story?.id !== story) return;
   if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
   shownVersion = version;
+  refs["story-frame"].dataset.scene = state.scene;
   pointers?.refresh(true);
   refs["story-revision"].textContent = "Revision " + state.story.revision + (version ? " · Shared draft " + version : "");
   state.previewUrl = URL.createObjectURL(blob);
@@ -622,16 +645,21 @@ async function inspectLibrary(library) {
   if (result && state.workspace?.id === workspace) refs["library-output"].textContent = JSON.stringify(jsonObject(result.content, "The library"), null, 2);
 }
 
-function switchStoryView(source) {
-  [refs["preview-tab"], refs["source-tab"]].forEach((tab) => {
-    const selected = tab === (source ? refs["source-tab"] : refs["preview-tab"]);
+function switchStoryView(source, drawing = false) {
+  const selectedTab = drawing ? "canvas-tab" : source ? "source-tab" : "preview-tab";
+  [refs["preview-tab"], refs["canvas-tab"], refs["source-tab"]].forEach((tab) => {
+    const selected = tab.id === selectedTab;
     tab.setAttribute("aria-selected", String(selected));
     tab.tabIndex = selected ? 0 : -1;
   });
-  refs["preview-panel"].hidden = source;
+  refs["preview-panel"].hidden = source || drawing;
+  refs["canvas-panel"].hidden = !drawing;
+  if (drawing) { canvas?.paint(); canvas?.refresh(); }
+  else canvas?.hide();
   refs["source-panel"].hidden = !source;
   pointers?.refresh();
-  if (!source && draft?.version && shownVersion !== draft.version) void loadPreview();
+  if (!source && !drawing && state.story && (shownVersion !== (draft?.version ?? 0) ||
+      refs["story-frame"].dataset.scene !== state.scene)) void loadPreview();
 }
 
 function switchDetail(name) {
@@ -646,7 +674,7 @@ function switchDetail(name) {
 function moveTab(event) {
   const keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"];
   if (!keys.includes(event.key)) return;
-  const tabs = [...event.currentTarget.querySelectorAll("[role=tab]")];
+  const tabs = [...event.currentTarget.querySelectorAll("[role=tab]:not([hidden])")];
   const current = event.target.closest?.("[role=tab]");
   const at = tabs.indexOf(current);
   if (at < 0) return;
@@ -769,9 +797,18 @@ refs["download-source"].addEventListener("click", () => {
   }
 });
 refs["copy-story"].addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(window.location.href); announce("Story link copied."); }
-  catch { window.prompt("Copy this story link",window.location.href); }
+  const address = new URL(window.location.href);
+  if (!refs["canvas-panel"].hidden) {
+    address.searchParams.set("view", "canvas");
+    address.searchParams.set("scene", state.scene);
+  }
+  try { await navigator.clipboard.writeText(address.href); announce("Story link copied."); }
+  catch { window.prompt("Copy this story link", address.href); }
 });
+refs["canvas-tab"].addEventListener("click", () => switchStoryView(false, true));
+refs["canvas-save"].addEventListener("click", () => saveStory());
+refs["canvas-undo"].addEventListener("click", () => canvas?.history(false));
+refs["canvas-redo"].addEventListener("click", () => canvas?.history(true));
 refs["preview-tab"].addEventListener("click", () => switchStoryView(false));
 refs["source-tab"].addEventListener("click", () => switchStoryView(true));
 refs["scene-select"].addEventListener("change", async () => { state.scene = refs["scene-select"].value; await loadPreview(); renderComments(); await sendPresence(); });

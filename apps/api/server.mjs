@@ -3,7 +3,8 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { bundle } from "./bundle.mjs";
+import { pathToFileURL } from "node:url";
 import { extname, join } from "node:path";
 import { compile, scriptHash } from "./compiler.mjs";
 import { openStore } from "./store.mjs";
@@ -40,17 +41,7 @@ function authenticator({ keys = {}, proxy }) {
 const client = join(import.meta.dirname, "../teams/public");
 const bridge = await readFile(new URL("./stage.mjs", import.meta.url), "utf8");
 const bridgeHash = "'sha256-" + createHash("sha256").update(bridge).digest("base64") + "'";
-let bundled;
-async function editingLibrary() {
-    const { rolldown } = await import("rolldown");
-    const build = await rolldown({ input: fileURLToPath(import.meta.resolve("yjs")), platform: "browser" });
-    try {
-        const { output } = await build.generate({ format: "es", minify: true });
-        return output[0].code;
-    } finally {
-        await build.close();
-    }
-}
+let bundled, drawing;
 const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml" };
 function fail(status, message) {
     throw Object.assign(new Error(message), { status });
@@ -82,7 +73,9 @@ async function file(path, res) {
     const type = types[extname(name)];
     if (!type || !/^[\w-]+(?:[./][\w-]+)*$/.test(name)) fail(404, "File not found.");
     const file = name === "tokens.css" ? join(import.meta.dirname, "../../packages/design-system/src/tokens.css") : join(client, name);
-    const bytes = name === "yjs.js" ? await (bundled ??= editingLibrary()) : await readFile(file).catch(() => fail(404, "File not found."));
+    const bytes = name === "yjs.js" ? await (bundled ??= bundle("yjs"))
+        : name === "drawing.js" ? await (drawing ??= readFile(file).catch(() => bundle("drawing")))
+        : await readFile(file).catch(() => fail(404, "File not found."));
     // Blob frames inherit the parent policy. Only the compiled player and fixed pointer bridge can run inline.
     res.setHeader(
         "Content-Security-Policy",

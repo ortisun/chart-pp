@@ -15,7 +15,7 @@ summary: "Pages for lookup: every command, the written plan, every diagnostic of
 | [The compiler in the browser](compiler.md) | Every function of `@chart-pp/compiler`, every export of the WebAssembly module and every key of its answers |
 | [The design system](design-system.md) | Every control of `@chart-pp/design-system` with its props, states and keys, and the tokens as CSS variables |
 | [The studio](studio.md) | Every address, file, policy, state, key and build command of the studio that `serve` carries |
-| [Team workspaces](team-workspaces.md) | The storage, HTTP resources, roles, limits, drafts, pointers, presence, review, registry and trace contract of a shared workspace |
+| [Team workspaces](team-workspaces.md) | The storage, HTTP resources, roles, limits, drafts, canvas transactions, pointers, presence, review, registry and trace contract of a shared workspace |
 | [The editor's core](editor.md) | Every function and type of `@chart-pp/editor`: its state, its edits, the history and the selection |
 | [The player](player.md) | Every address, control, key and message of the player, the offline file, and every public function of its three packages |
 | [The animation engine](engine.md) | Every object, animation, rate function, paint and error of the animation engine, and its ports |

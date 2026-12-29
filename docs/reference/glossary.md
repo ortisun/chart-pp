@@ -215,6 +215,7 @@ synonyms for them. The entries are in alphabetical order.
 | Selection | What is chosen in the studio, kept by the editor's core as paths of appearances, entities or relations: the cursor of the code selects one, a click, Shift and Tab on the canvas select one or more, the canvas outlines each thinly in `color.selection`, and the code selects the text of the last one clicked ([the studio](studio.md#the-selection)). |
 | Session of the compiler | A document kept open in the compiler for a studio: its text, its tree and the last plan that compiled, edited by transactions whose splices count units of UTF-16 ([the compiler in the browser](compiler.md#the-session)). Not to be confused with the secret of a session of `serve`, or with a usability session. |
 | Secret of a session | The 32 hexadecimal digits that start every address of a `chart-pp serve` run, made anew at each start, so that a web page cannot guess the addresses of the server. |
+| Shared canvas | The [drawing view](../guide/studio/work-with-a-team.md#arrange-a-scene-together) where editors arrange a scene together and each drop updates the shared draft. |
 | Shared draft | The title and XML that owners and editors of a [team workspace](team-workspaces.md#shared-drafts-and-pointers) can edit together before they publish a story revision. |
 | Signal | A named value of the model: an input with an initial value and a range, which an action `set` or a slider changes, or a value derived from others by an expression. A timeline in a document animates a signal where Manim animates a `ValueTracker` ([design 9](../architecture/designs/09-timelines-in-a-document.md)). |
 | Skill | Written instructions for an agent, in the format of Agent Skills (`SKILL.md`), that use the commands and the MCP tools of chart++ for one task and never run inside the product; those of the agent kit write a story from a subject, review one, and give a discovered story its words and its corrections. Not a plugin ([design 29](../architecture/designs/29-presentations-of-the-flows.md#decision-6-plugins-draw-and-order-skills-judge)). |
@@ -258,6 +259,7 @@ synonyms for them. The entries are in alphabetical order.
 
 | Date | What changed |
 |---|---|
+| 2026-12-29 | Define the shared canvas. |
 | 2026-12-28 | Define a shared draft. |
 | 2026-12-27 | Include sparse powers in a mathematics study. |
 | 2026-12-27 | Define a team workspace. |

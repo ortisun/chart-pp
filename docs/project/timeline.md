@@ -281,3 +281,7 @@ enters it when the tool is run.
 *   **Asked.** [The owner asks for shared authoring in wiki++ and chart++](briefs/2026-12-28-the-owner-asks-for-shared-authoring.md)
 *   **Specified.** [Design 31: Prepare a story together](../architecture/designs/31-shared-authoring.md) (drafted)
 *   **Measured.** [Two editors and a reader open the same story](../verification/2026-12-28-shared-story.md)
+
+## 2026-12-29
+
+*   **Measured.** [Three accounts on one shared canvas](../verification/2026-12-29-shared-canvas.md)

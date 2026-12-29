@@ -24,6 +24,47 @@ export function bindDraft({ api, url, revision, fields, changed, stale, failed }
   const remote = {};
   const binding = {
     version: null, ready: false,
+    pull() {
+      if (!busy && binding.ready) schedule(0);
+    },
+    // Canvas undo is a versioned operation on a property. Never let text
+    // undo resurrect a coordinate replaced by a collaborator.
+    async drop(version, operations) {
+      while (busy && !ended) await new Promise(resolve => setTimeout(resolve, 15));
+      if (ended || !binding.ready) throw new Error("Wait for the draft to sync.");
+      if (version !== binding.version) return false;
+      busy = true;
+      binding.ready = false;
+      binding.dropping = true;
+      changed(version, true);
+      let conflict = false;
+      try {
+        const answer = await api.post(url + "/canvas", { revision, version, operations });
+        if (ended) return false;
+        undo.stopCapturing();
+        Y.applyUpdate(doc, Uint8Array.from(atob(answer.draft), c => c.charCodeAt(0)), remote);
+        binding.version = answer.version;
+        display();
+        return answer.plan;
+      } catch (error) {
+        if (error.status !== 409) throw error;
+        conflict = true;
+        return false;
+      } finally {
+        busy = binding.dropping = false;
+        if (!ended) {
+          binding.ready = true;
+          changed(binding.version, false);
+          if (conflict) await sync();
+          else schedule(100);
+        }
+      }
+    },
+    history(redo) {
+      if (!undo || binding.dropping || ended) return;
+      if (redo) undo.redo(); else undo.undo();
+      display();
+    },
     stop() {
       ended = true;
       clearTimeout(timer);
@@ -121,8 +162,7 @@ export function bindDraft({ api, url, revision, fields, changed, stale, failed }
     field.addEventListener("keydown",event=>{
       if (composing || !undo || !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "z") return;
       event.preventDefault();
-      if (event.shiftKey) undo.redo(); else undo.undo();
-      display();
+      binding.history(event.shiftKey);
     },options);
   }
   void sync();

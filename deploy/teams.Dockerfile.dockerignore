@@ -12,3 +12,10 @@
 !packages/player/src/offline.ts
 !packages/design-system/src/tokens.css
 !libraries/assets/**
+!packages/visual-runtime/package.json
+!packages/contracts/package.json
+!apps/studio/src/*.ts
+!packages/visual-runtime/src/**
+!packages/renderer-svg/src/**
+!packages/player/src/theme.ts
+!libraries/themes/**

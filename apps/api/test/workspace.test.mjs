@@ -196,3 +196,41 @@ test("the OSI story shares pointer positions and a durable editor draft without 
     await call("alice",w+"/members",{user:"cara",role:"remove"});
     await call("cara",path+"/draft",{revision:2},404);
 });
+
+test("canvas gestures update XML atomically, isolate viewers and reject stale drops", async t => {
+    const call = await start(t, ":memory:");
+    const w = "workspaces/" + (await call("alice", "workspaces", { name: "Layout" })).id;
+    await call("alice", w + "/members", { user: "bob", role: "viewer" });
+    await call("alice", w + "/members", { user: "cara", role: "editor" });
+    const path = w + "/stories/" + (await call("alice", w + "/stories", story)).id;
+    const base = { revision: 1, version: 0 };
+    await call("alice", path + "/draft", { revision: 1 });
+    await call("bob", path + "/canvas", base, 403);
+    const { plan } = await call("alice", path + "/canvas", base);
+    assert.equal(plan.views[0].id, "stack");
+    const live = { ...base, surface: "canvas", scene: "seven-layers", pointer: { x: 30, y: 40, ping: 1 },
+        gesture: { key: "transport", dx: 20, dy: 30, handle: "", ratio: false } };
+    await call("alice", path + "/live", live);
+    assert.deepEqual((await call("cara", path + "/live", live)).peers[0].gesture, live.gesture);
+    await call("bob", path + "/live", live, 403);
+    assert.deepEqual((await call("bob", path + "/live", { ...base, surface: "preview", scene: live.scene })).peers, []);
+    await call("cara", path + "/live", { ...live, gesture: { ...live.gesture, dx: "wrong" } }, 400);
+    const set = (field, source) => ({ op: "set", path: "views/stack/appearances/transport/" + field, value: { source } });
+    const drop = { ...base, operations: [set("at", "[780, 520]"), set("size", "[410, 125]")] };
+    await call("bob", path + "/canvas", drop, 403);
+    await call("cara", path + "/canvas", { ...base, operations: [set("text", "oops")] }, 400);
+    const answer = await call("alice", path + "/canvas", drop);
+    assert.equal(answer.version, 1);
+    const box = answer.plan.views[0].appearances.find(item => item.name === "transport");
+    assert.deepEqual(box.properties.at, [780, 520]);
+    assert.deepEqual(box.properties.size, [410, 125]);
+    await call("cara", path + "/canvas", drop, 409);
+    const Y = await import("yjs");
+    const doc = new Y.Doc();
+    Y.applyUpdate(doc, Buffer.from((await call("cara", path + "/draft", { revision: 1 })).draft, "base64"));
+    const xml = doc.getText("source").toString();
+    assert.equal(xml, source.replace('at="760, 490" size="400, 100"', 'at="780, 520" size="410, 125"'));
+    assert.equal((await call("bob", path)).source, source);
+    await call("alice", path, { revision: 1, version: 1, source: xml, title: story.title });
+    assert.equal((await call("bob", path)).source, xml);
+});

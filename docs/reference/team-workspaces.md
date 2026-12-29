@@ -2,7 +2,7 @@
 title: "Team workspaces"
 type: reference
 area: reference
-date: 2026-12-28
+date: 2026-12-29
 summary: "The roles, stored records, API operations, limits, and errors of shared team workspaces."
 ---
 
@@ -52,14 +52,15 @@ submit the same revision cannot both commit.
 ## Shared drafts and pointers
 
 A story response with `live: true` supports the following operations under
-`/api/workspaces/:id/stories/:story`. The story link uses `/?workspace=ID&story=ID`.
+`/api/workspaces/:id/stories/:story`. The story link uses `/?workspace=ID&story=ID`. Add `&view=canvas&scene=ID` to open a drawing.
 The server applies the same membership checks to a link and to a story chosen from the list.
 
 | Operation | Input | Result |
 |---|---|---|
 | `POST /draft` | Current `revision`, optional known `version` and optional base64 Yjs `update` | The server returns `version` and a base64 `draft` checkpoint when the version differs |
 | `GET /html` | Add `draft` and `revision` to preview a specific draft, with optional `scene` | Compiled draft for an owner or editor, or `409` if it changed during compilation |
-| `POST /live` | Current `revision`, `surface` (preview or source), `scene`, optional `version`, `pointer` and `leave` | Other users on this story and revision in `peers`, each with user, surface, scene, version and pointer |
+| `POST /canvas` | Current `revision`, draft `version` and optional array of `operations` | Compiled `plan` and, after a drop, the new draft checkpoint and version |
+| `POST /live` | Current `revision`, `surface` (preview, canvas or source), `scene`, optional `version`, `pointer`, `gesture` and `leave` | Other users on this story and revision in `peers`, each with user, surface, scene, version, pointer and optional gesture |
 
 Owners and editors synchronize two Yjs text fields, `title` and `source`. Version zero
 starts from the saved revision. The server accepts up to 128 title characters, 1 MiB of
@@ -73,6 +74,34 @@ A pointer is null or contains finite coordinates `x` and `y` and an integer clic
 The client shows matching views only. Viewers exchange positions on saved previews only.
 The service keeps one position per person and story in memory for 4.5 seconds. Sending
 `leave: true` removes it early. Workspace presence has its own lifetime.
+
+## Canvas transactions
+
+An owner or editor first synchronizes with `POST /draft`. The canvas uses the returned
+version, including zero. To move Transport in the first OSI scene, the editor sends
+a request to `POST /canvas` with this body.
+
+```json
+{
+  "revision": 1,
+  "version": 0,
+  "operations": [
+    { "op": "set", "path": "views/stack/appearances/transport/at", "value": { "source": "[780, 520]" } }
+  ]
+}
+```
+
+A drop contains 1 to 512 operations on appearance position, size or rotation or a
+movement destination. The compiler applies the operations and checks the resulting XML
+outside the write lock. Under the workspace lock the server rechecks membership,
+revision and draft version before applying the compiler's text changes together.
+A stale version returns `409`. The client retries only when the affected properties
+still match. Saving a revision remains a separate operation.
+
+A canvas gesture contains an object `key`, integer `dx` and `dy`, a `handle` and a
+Boolean `ratio` for the Shift modifier. An empty handle moves the object. A compass
+point resizes it. With `rotate`, `dx` is the angle change in degrees and `dy` is zero.
+The gesture expires with the pointer. Viewers cannot send or receive canvas gestures.
 
 ## Review and presence
 
@@ -129,5 +158,6 @@ the adapters.
 
 | Date | What changed |
 |---|---|
+| 2026-12-29 | Specify the canvas transaction, transient gestures and draft version checks. |
 | 2026-12-28 | Describe draft updates, preview checks, publication and live pointers. |
 | 2026-12-27 | First written for shared team workspaces. |

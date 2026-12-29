@@ -2,7 +2,7 @@
 title: "Work with a team"
 type: guide
 area: studio
-date: 2026-12-28
+date: 2026-12-29
 summary: "How to share editable stories in a workspace, review scenes together, follow a presenter, restore a revision and keep repositories, libraries and traces beside the story."
 ---
 
@@ -13,9 +13,9 @@ guide starts with sign-in, adds a story, follows a presenter, saves without over
 another revision and restores an earlier one. It also shows where a workspace keeps its
 members, repositories, libraries and observed traces.
 
-The teams page complements the local studio. It edits the XML source of a shared story and
-plays the compiled result in an isolated frame. Use the local studio for direct manipulation
-on the canvas. A workspace gives the team one durable revision history and one review.
+The team page offers three views of a story. **Preview** plays the compiled story in an
+isolated frame. Editors can also arrange objects on **Canvas** and edit the XML in
+**Source**. Both write to the same draft. A workspace gives the team one durable revision history and one review.
 
 ## Open a workspace
 
@@ -46,6 +46,39 @@ story starts collaboration. The link grants no additional access. Move over a la
 the OSI Model preview and click it. Anyone looking at the same scene and version sees
 your named pointer and a brief ring. Choose **Live pointers** to stop sending and seeing
 positions. You still appear under **Here now**.
+
+## Arrange a scene together
+
+Open the OSI Model and choose **Two hosts** from **Scene**. Choose **Canvas** and then
+**Copy link**. Another editor opening that link starts on the same drawing. A viewer
+opens the saved preview. The canvas shows the end of the scene, with hidden objects
+faintly visible. Each editor can zoom or switch scenes independently.
+
+Drag **Transport** away from the sender. A colleague with **Live pointers** on sees
+the box and its frame move while you drag. Press Escape to cancel or release to write
+the position to the draft. Open **Source** to see the changed position. When an
+animation places the box, the edit changes the destination of that move.
+
+| To do this | Use this control |
+|---|---|
+| Select another object | Click it, or focus the drawing and press Tab or Shift+Tab |
+| Move precisely | Press an arrow key for one unit or hold Shift for ten |
+| Resize | Drag a square handle. Hold Shift on a corner to keep proportions |
+| Rotate | Drag the round handle. Shift snaps to 15 degrees. Turn the box back to zero to resize it |
+| See a detail | Select the object and choose a zoom level. Drag the background to pan. Choose **Fit** to reset |
+| Undo or redo a canvas edit | Use **Undo** or **Redo**, or Command+Z or Control+Z with the drawing focused. Add Shift to redo |
+
+A group moves its members together. A connector follows its boxes. Locked objects and
+positions computed from expressions stay fixed. For a generated view, edit its source.
+If the XML is incomplete, fix it in **Source** before continuing on the canvas.
+
+Two editors can move different boxes at once. If both change the same position, the
+first accepted drop stays in the draft and the other editor sees a message. Check the
+result before trying again. Canvas undo follows your own gestures in the current scene
+and skips a change that a colleague has since replaced. Text undo is separate. The undo
+history ends when you leave the story or a new revision opens.
+
+Choose **Save changes** on either editing tab to publish the shared draft to viewers.
 
 ## Write together
 
@@ -160,5 +193,6 @@ sign-on policy.
 
 | Date | What changed |
 |---|---|
+| 2026-12-29 | Explain editing a scene on the shared canvas, concurrent gestures and undo. |
 | 2026-12-28 | Explain shared drafts, pointers, publication and restoring XML with other editors. |
 | 2026-12-27 | First written with shared stories, reviews, presence, permissions, registries, repositories and traces. |

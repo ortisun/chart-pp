@@ -60,6 +60,7 @@
           <div class="team-livebar">
           <div class="team-tabs" aria-label="Story view" role="tablist">
             <button type="button" id="preview-tab" role="tab" aria-controls="preview-panel" aria-selected="true">Preview</button>
+            <button type="button" id="canvas-tab" role="tab" aria-controls="canvas-panel" aria-selected="false" tabindex="-1" hidden>Canvas</button>
             <button type="button" id="source-tab" role="tab" aria-controls="source-panel" aria-selected="false" tabindex="-1">Source</button>
           </div>
           <div class="team-sharing" id="sharing" hidden>
@@ -67,6 +68,22 @@
             <button id="pointers" type="button" aria-pressed="true">Live pointers</button>
             <button id="copy-story" type="button">Copy link</button>
           </div>
+          </div>
+          <div class="team-drawing" id="canvas-panel" role="tabpanel" aria-labelledby="canvas-tab" hidden>
+            <div class="team-drawing-tools">
+              <button type="button" id="canvas-undo" title="Undo your last edit" disabled>Undo</button>
+              <button type="button" id="canvas-redo" title="Redo your last edit" disabled>Redo</button>
+              <select id="canvas-zoom" aria-label="Canvas zoom">
+                <option value="1">Fit</option><option value="1.5">150%</option>
+                <option value="2">200%</option><option value="3">300%</option>
+              </select>
+              <span id="canvas-state" role="status"></span>
+              <button type="button" class="team-primary" id="canvas-save" disabled>Save changes</button>
+            </div>
+            <div class="team-artboard">
+              <svg id="drawing" tabindex="0" role="group" aria-label="Editable scene" aria-describedby="canvas-hint"></svg>
+            </div>
+            <p id="canvas-hint" class="team-help">Drag to move. Square handles resize, the round handle rotates. Drag the background to pan when zoomed. Esc cancels.</p>
           </div>
           <div class="team-preview" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab">
             <iframe id="story-frame" title="Shared story preview" sandbox="allow-scripts"></iframe>
