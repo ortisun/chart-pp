@@ -1,7 +1,7 @@
 {
   "name": "@chart-pp/editor",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "description": "The core of the studio's editor, apart from any interface: the history, the selection by path, and the plan kept with its patches.",
   "type": "module",

@@ -3,12 +3,12 @@ title: "Run your first chart++ story"
 type: tutorial
 area: guide
 date: 2026-12-28
-summary: "Build chart++ 0.1.0, validate and play the included example, open it in the studio, and export it as one offline HTML file."
+summary: "Build chart++ 0.2.0, validate and play the included example, open it in the studio, and export it as one offline HTML file."
 ---
 
 # Run your first chart++ story
 
-This tutorial takes chart++ 0.1.0 from a source checkout to a story that plays in a browser.
+This tutorial takes chart++ 0.2.0 from a source checkout to a story that plays in a browser.
 You validate the included OSI Model example, open it in the player and the studio, and export
 it as one offline HTML file. The steps take about ten minutes after Rust has been installed.
 
@@ -42,7 +42,7 @@ Newer compatible versions can print different version and build identifiers.
 Clone the repository and build the release form of the command:
 
 ```bash
-git clone --branch v0.1.0 https://github.com/ortisun/chart-pp.git
+git clone --branch v0.2.0 https://github.com/ortisun/chart-pp.git
 cd chart-pp
 cargo build --release -p chart-pp
 ```
@@ -137,7 +137,7 @@ explains both forms and their limits.
 
 ## What you have now
 
-You have a release build of the chart++ 0.1.0 command, a checked source document, its JSON
+You have a release build of the chart++ 0.2.0 command, a checked source document, its JSON
 plan, and an offline HTML file. You have also used the same story in the player and the
 studio. The [command reference](../reference/commands.md) lists every command and option.
 
@@ -164,4 +164,5 @@ studio. The [command reference](../reference/commands.md) lists every command an
 | Date | What changed |
 |---|---|
 | 2026-12-28 | Show the OSI story in motion and the source beside its preview. |
+| 2026-12-29 | Build the 0.2.0 release. |
 | 2026-12-28 | First written for chart++ 0.1.0. |
