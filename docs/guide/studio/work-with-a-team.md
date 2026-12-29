@@ -2,7 +2,7 @@
 title: "Work with a team"
 type: guide
 area: studio
-date: 2026-12-27
+date: 2026-12-28
 summary: "How to share editable stories in a workspace, review scenes together, follow a presenter, restore a revision and keep repositories, libraries and traces beside the story."
 ---
 
@@ -41,13 +41,30 @@ Choose **Add a story**, give the story a title and paste an LCL document in XML.
 starts with the checked blank template. Choose **Add story**. The preview opens the first
 scene and the source becomes revision 1.
 
-Choose **Source** to edit the document. The state beside the title changes from **Saved** to
-**Unsaved draft**. Choose **Save changes**. The server compiles the source and creates the
-next revision only when the revision you opened is still current.
+Choose **Copy link** and share the address with another workspace member. Opening the
+story starts collaboration. The link grants no additional access. Move over a layer in
+the OSI Model preview and click it. Anyone looking at the same scene and version sees
+your named pointer and a brief ring. Choose **Live pointers** to stop sending and seeing
+positions. You still appear under **Here now**.
 
-When another editor saved first, the page says that the story changed and keeps your text in
-the editor. Open **History** to inspect the current revisions. Copy or download your source,
-compare it with the new revision and save the combined document.
+## Write together
+
+Choose **Source**. Owners and editors share the title and XML. Try changing the title
+while a colleague edits a label. Both edits appear in each editor. Press Command+Z on
+macOS or Control+Z elsewhere to undo your own change. Add Shift to redo it. When both
+people have Source open, their pointers also appear over the XML.
+
+Wait for **Draft synced** before leaving. The server keeps that draft for the next editor
+who opens the link. **Preview** shows the compiled draft to editors. If a half-written
+element prevents compilation, finish it in Source and try the preview again.
+
+Choose **Save changes** when the group is ready. This publishes one new revision to
+viewers. Until then, viewers read the last saved revision. If the draft changes while
+you save, review the latest text before saving again.
+
+Keep the tab open while the page says **Syncing…**. If another person publishes while
+your changes are still on this computer, download your XML before reloading. Compare the
+two versions and apply the changes you still need.
 
 The **Download source** action saves the text in the editor as an XML file. It works for a
 viewer too, while all editing controls remain disabled.
@@ -72,8 +89,9 @@ that a viewer cannot edit or manage members.
 ## Restore an earlier revision
 
 Choose **History**. Select a revision to read its author, time and complete XML source.
-Choose **Restore this revision**. Restoring copies that source into a new revision. The
-intermediate work remains in history and the audit log records the restore.
+Choose **Restore this revision** and confirm that the earlier XML should replace the
+shared draft. Other editors see the replacement immediately. Check the preview and choose
+**Save changes** to record a revision. Intermediate revisions remain in history.
 
 This is also the recovery path for an unwanted edit. A restore never rewrites or deletes an
 earlier revision.
@@ -142,4 +160,5 @@ sign-on policy.
 
 | Date | What changed |
 |---|---|
+| 2026-12-28 | Explain shared drafts, pointers, publication and restoring XML with other editors. |
 | 2026-12-27 | First written with shared stories, reviews, presence, permissions, registries, repositories and traces. |

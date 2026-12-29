@@ -1,3 +1,4 @@
+import { exchange, forget, positions, verifyDraft } from "./live.mjs";
 import { randomUUID } from "node:crypto";
 
 const USER = /^[a-zA-Z0-9][a-zA-Z0-9@_.+-]{0,127}$/;
@@ -99,6 +100,7 @@ async function latestRevision(connection, workspace, story) {
 function storyJson(id, row, history) {
   return {
     id,
+    live: true,
     title: row.title,
     source: row.source,
     revision: Number(row.revision),
@@ -220,6 +222,8 @@ async function updateStory(store, workspace, story, user, data, compile) {
     requireRole(await roleOf(connection, workspace, user), ["owner", "editor"], true);
     const current = await latestRevision(connection, workspace, story);
     if (Number(current.revision) !== expected) failure(409, "The story revision is stale.");
+    await verifyDraft(connection, story, data.version, {title,source});
+    await connection.run("DELETE FROM story_drafts WHERE story = ?", [story]);
     const revision = expected + 1;
     const created = new Date().toISOString();
     await connection.run(
@@ -258,6 +262,38 @@ async function getStory(store, workspace, story, user, revision) {
   });
 }
 
+async function liveStory(store, workspace, story, user, action, data) {
+  const write = action === "draft";
+  const run = write ? store.transaction : store.read;
+  return run(async connection => {
+    if (write) await connection.lockWorkspace(workspace);
+    const role = await roleOf(connection, workspace, user);
+    requireRole(role, write ? ["owner", "editor"] : ["owner", "editor", "viewer"], true);
+    const row = write ? await latestRevision(connection, workspace, story) : await connection.get(
+      "SELECT MAX(r.revision) AS revision FROM stories s JOIN story_revisions r ON s.id=r.story WHERE s.workspace=? AND s.id=?",
+      [workspace,story]);
+    if (!row?.revision) failure(404, "The story was not found.");
+    if (Number(row.revision) !== data.revision) {
+      if (!write) return { peers: [] };
+      failure(409, "The story revision is stale.");
+    }
+    return write ? exchange(connection, story, row, data) : positions(store, workspace, story, user, role, data);
+  });
+}
+
+async function draftHtml(store,workspace,story,user,query,compile) {
+  const read = () => store.read(async connection => {
+    requireRole(await roleOf(connection,workspace,user), ["owner","editor"], true);
+    const row = await latestRevision(connection,workspace,story);
+    if (Number(row.revision) !== integer(query.get("revision"),"The story revision")) failure(409,"The story revision is stale.");
+    return verifyDraft(connection,story,integer(query.get("draft"),"The draft version"));
+  });
+  const result = await compileSource(compile, sourceText(await read()));
+  await read();
+  const scene = query.get("scene");
+  return {html:result.html, scene:result.scenes.some(s => s.id === scene) ? scene : null};
+}
+
 async function storyHtml(store, workspace, story, user, scene, compile) {
   const saved = await getStory(store, workspace, story, user, null);
   const requested = scene === null ? null : text(scene, "The scene identifier", 256);
@@ -279,6 +315,7 @@ async function changeMembers(store, workspace, user, data) {
       if (Number(count.count) <= 1) failure(409, "A workspace must keep an owner.");
     }
     if (role === "remove" || role === "viewer") {
+      forget(store, workspace, member);
       await connection.run("DELETE FROM presence WHERE workspace = ? AND member_user = ?", [workspace, member]);
     }
     if (role === "remove") {
@@ -338,6 +375,7 @@ async function updatePresence(store, workspace, user, data) {
     requireRole(role, ["owner", "editor", "viewer"], true);
     if (data.presenting && role === "viewer") failure(403, "A viewer cannot present a story.");
     if (story === null && !data.presenting) {
+      forget(store, workspace, member);
       await connection.run("DELETE FROM presence WHERE workspace = ? AND member_user = ?", [workspace, user]);
       return { ok: true };
     }
@@ -523,7 +561,11 @@ export async function dispatch({ store, user, method, path, query, data, compile
   if (verb === "POST" && path.length === 3 && path[2] === "stories") return createStory(store, workspace, user, body, compile);
   if (verb === "GET" && path.length === 4 && path[2] === "stories") return getStory(store, workspace, path[3], user, query.get("revision"));
   if (verb === "POST" && path.length === 4 && path[2] === "stories") return updateStory(store, workspace, path[3], user, body, compile);
+  if (verb === "POST" && path.length === 5 && path[2] === "stories" && ["live","draft"].includes(path[4])) {
+    return liveStory(store, workspace, path[3], user, path[4], body);
+  }
   if (verb === "GET" && path.length === 5 && path[2] === "stories" && path[4] === "html") {
+    if (query.has("draft")) return draftHtml(store,workspace,path[3],user,query,compile);
     return storyHtml(store, workspace, path[3], user, query.get("scene"), compile);
   }
   if (verb === "POST" && path.length === 3 && path[2] === "comments") return addComment(store, workspace, user, body);

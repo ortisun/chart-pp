@@ -17,6 +17,7 @@ and the usability sessions.
 
 | Day | Note | Result |
 |---|---|---|
+| 2026-12-28 | [Two editors and a reader open the same story](2026-12-28-shared-story.md) | Concurrent XML edits converge, undo affects one editor and the reader receives the saved revision |
 | 2026-12-27 | [High powers in the compiler and the offline player](2026-12-27-high-powers.md) | A 64th power and a millionth power, checked, bundled and played in Chrome |
 | 2026-12-27 | [A team and a repository](2026-12-27-a-team-and-a-repository.md) | A presentation across two browsers, a separate agent and a story from Lonely Wiki |
 | 2026-12-27 | [The derivative story and gallery share one checked mathematics timeline](2026-12-27-declarative-mathematics.md) | The official mathematics components compile the four-scene derivative, reject an unverified identity, match direct and recorded frames forward and backward, and draw their terms and zero-run control in Chrome without an error |
