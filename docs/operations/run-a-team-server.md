@@ -2,7 +2,7 @@
 title: "Run a team server"
 type: guide
 area: operations
-date: 2026-12-28
+date: 2026-12-29
 summary: "Start a local team workspace, connect a trusted sign-in proxy, and back up the database."
 ---
 
@@ -75,7 +75,11 @@ The named volume persists after the container stops. To use PostgreSQL, pass
 
 Keep everyone editing the same story on one service process for live pointers. The process
 holds positions in memory. A restart clears positions and clients report them again.
-Allow repeated authenticated requests to the draft and live endpoints through the proxy.
+Allow authenticated requests to the draft, live and canvas endpoints through the proxy.
+The container builds the drawing module with the Studio controls, themes, runtime and
+SVG renderer. A checkout builds it on the first request to `/drawing.js`. Install the
+workspace dependencies from the repository root. The canvas uses existing roles and the
+existing draft table. No database migration or additional service is required.
 The service bundles Yjs on the first editor request. Install the locked production
 dependencies, including Yjs and Rolldown (both MIT), on the target platform.
 
@@ -110,5 +114,6 @@ on 503. See the
 
 | Date | What changed |
 |---|---|
+| 2026-12-29 | Describe how the server supplies the shared canvas. |
 | 2026-12-28 | Cover pointer lifetime, service dependencies and recovery of drafts. |
 | 2026-12-27 | Describe local operation, single sign-on, backup and recovery. |

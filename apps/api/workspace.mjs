@@ -1,4 +1,4 @@
-import { exchange, forget, positions, verifyDraft } from "./live.mjs";
+import { applyCanvas, exchange, forget, positions, verifyDraft } from "./live.mjs";
 import { randomUUID } from "node:crypto";
 
 const USER = /^[a-zA-Z0-9][a-zA-Z0-9@_.+-]{0,127}$/;
@@ -278,6 +278,44 @@ async function liveStory(store, workspace, story, user, action, data) {
       failure(409, "The story revision is stale.");
     }
     return write ? exchange(connection, story, row, data) : positions(store, workspace, story, user, role, data);
+  });
+}
+
+function canvasOperation(change) {
+  if (typeof change?.path !== "string" || change.path.length > 1024) return false;
+  const { op, path, value } = change;
+  if (op === "remove") return /^views\/[^/]+\/appearances\/[^/]+\/(at|size|rotate)$/.test(path);
+  if (/^views\/[^/]+\/appearances\/[^/]+\/rotate$/.test(path)) {
+    return op === "set" && typeof value?.source === "string" && /^-?\d{1,3}deg$/.test(value.source);
+  }
+  return op === "set" && /^(views\/[^/]+\/appearances\/[^/]+\/(at|size)|stories\/.+\/move\/to)$/.test(path) &&
+    typeof value?.source === "string" && /^\[-?\d{1,8}(?:\.\d{1,16})?, -?\d{1,8}(?:\.\d{1,16})?\]$/.test(value.source);
+}
+
+// Build outside the transaction. A slow compilation cannot hold the workspace
+// lock or commit splices after a concurrent edit or a change of membership.
+async function canvasStory(store, workspace, story, user, data, compile) {
+  const { revision, version, operations } = data;
+  if (!Number.isSafeInteger(version) || version < 0) failure(400, "Invalid draft version.");
+  async function current(connection) {
+    requireRole(await roleOf(connection, workspace, user), ["owner", "editor"], true);
+    const row = await latestRevision(connection, workspace, story);
+    if (Number(row.revision) !== revision) failure(409, "The story revision is stale.");
+    return verifyDraft(connection, story, version);
+  }
+  const source = await store.read(current);
+  if (operations !== undefined && (!Array.isArray(operations) || !operations.length || operations.length > 512 ||
+      !operations.every(canvasOperation))) failure(400, "Use canvas positions, sizes and angles only.");
+  const result = await compile(source, { operations });
+  if (!operations) {
+    await store.read(current);
+    return { plan: result.plan };
+  }
+  return store.transaction(async connection => {
+    await connection.lockWorkspace(workspace);
+    await current(connection);
+    const checkpoint = await applyCanvas(connection, story, result.splices);
+    return { ...checkpoint, plan: result.plan };
   });
 }
 
@@ -561,6 +599,9 @@ export async function dispatch({ store, user, method, path, query, data, compile
   if (verb === "POST" && path.length === 3 && path[2] === "stories") return createStory(store, workspace, user, body, compile);
   if (verb === "GET" && path.length === 4 && path[2] === "stories") return getStory(store, workspace, path[3], user, query.get("revision"));
   if (verb === "POST" && path.length === 4 && path[2] === "stories") return updateStory(store, workspace, path[3], user, body, compile);
+  if (verb === "POST" && path.length === 5 && path[2] === "stories" && path[4] === "canvas") {
+    return canvasStory(store, workspace, path[3], user, body, compile);
+  }
   if (verb === "POST" && path.length === 5 && path[2] === "stories" && ["live","draft"].includes(path[4])) {
     return liveStory(store, workspace, path[3], user, path[4], body);
   }

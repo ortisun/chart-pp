@@ -9,7 +9,18 @@ const sets = folderSets();
 const compiler = await createCompiler(readFileSync(new URL("../cli/assets/studio/lcl_wasm.wasm", import.meta.url)), {
     sets: (name) => (/^lonely-chart\/[a-z0-9-]+$/.test(name) ? sets(name) : undefined),
 });
-const { plan, diagnostics } = compiler.compile(workerData);
+const { source, operations } = workerData;
+let splices;
+function build() {
+    if (!operations) return compiler.compile(source);
+    const opened = compiler.open(source);
+    if (!opened.plan) return opened;
+    const answer = compiler.apply({ operations });
+    if (!answer.applied) return { diagnostics: [answer.refused] };
+    splices = answer.applied.splices;
+    return compiler.compile(compiler.source());
+}
+const { plan, diagnostics } = build();
 if (!plan?.stories[0]?.scenes?.length) {
     parentPort.postMessage({
         error:
@@ -20,5 +31,5 @@ if (!plan?.stories[0]?.scenes?.length) {
     });
 } else {
     const json = JSON.stringify(plan);
-    parentPort.postMessage(json.length > 8_000_000 ? { error: "Use a smaller story." } : { json });
+    parentPort.postMessage(json.length > 8_000_000 ? { error: "Use a smaller story." } : { json, splices });
 }

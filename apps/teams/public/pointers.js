@@ -1,6 +1,6 @@
 // Each request uses the existing same-origin authenticated client. No credential
 // or source text appears in a link, frame message or pointer update.
-export function sharePointers({api,url,refs,revision,version,scene,canWrite,people}) {
+export function sharePointers({api,url,refs,revision,version,scene,canWrite,people,canvas}) {
   const panel = refs["preview-panel"], frame = refs["story-frame"], source = refs["source-text"];
   const button = refs.pointers, list = refs["live-people"];
   const events = new AbortController();
@@ -9,8 +9,8 @@ export function sharePointers({api,url,refs,revision,version,scene,canWrite,peop
   let box, pointer, ping = 0, ended = false, timer, busy = false, moved = 0;
   let sharing = button.getAttribute("aria-pressed") === "true";
   let lastView = "", roster = "";
-  const surface = () => panel.hidden ? "source" : "preview";
-  const showScene = () => panel.hidden ? "" : box?.scene || scene();
+  const surface = () => !refs["canvas-panel"].hidden ? "canvas" : panel.hidden ? "source" : "preview";
+  const showScene = () => surface() === "canvas" ? scene() : panel.hidden ? "" : box?.scene || scene();
   const color = user => {
     const index = Array.from(user).reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,0);
     return ["blue","purple","teal","vermilion","orange"][index % 5];
@@ -18,6 +18,7 @@ export function sharePointers({api,url,refs,revision,version,scene,canWrite,peop
   function clear() {
     for (const item of peers.values()) item.arrow.remove();
     peers.clear();
+    canvas()?.peers([]);
     list.replaceChildren();
     if (roster) people([]);
     roster = "";
@@ -45,6 +46,14 @@ export function sharePointers({api,url,refs,revision,version,scene,canWrite,peop
       x = frame.offsetLeft + frame.clientLeft + u;
       y = frame.offsetTop + frame.clientTop + v;
       container = panel;
+    } else if (peer.surface === "canvas") {
+      const svg = refs.drawing, matrix = svg.getScreenCTM();
+      if (!matrix) return;
+      const rect = svg.getBoundingClientRect();
+      const screen = new DOMPoint(point.x, point.y).matrixTransform(matrix);
+      container = svg.parentElement;
+      x = screen.x - rect.left;
+      y = screen.y - rect.top;
     } else {
       container = source.parentElement;
       const u = point.x - source.scrollLeft, v = point.y - source.scrollTop;
@@ -67,6 +76,7 @@ export function sharePointers({api,url,refs,revision,version,scene,canWrite,peop
     }
   }
   function draw(entries) {
+    canvas()?.peers(entries);
     for (const [user,item] of peers) {
       if (!entries.some(peer=>peer.user === user)) { item.arrow.remove(); peers.delete(user); }
     }
@@ -99,6 +109,7 @@ export function sharePointers({api,url,refs,revision,version,scene,canWrite,peop
   }
   function body() {
     return {revision, surface:surface(), version:version(), scene:showScene(),
+      gesture:surface() === "canvas" ? canvas()?.gesture : undefined,
       pointer:performance.now()-moved < 4500 ? pointer : null};
   }
   let last = 0;
@@ -145,6 +156,16 @@ export function sharePointers({api,url,refs,revision,version,scene,canWrite,peop
       else if (Number.isFinite(data.x) && Number.isFinite(data.y)) move({x:data.x,y:data.y,ping:data.ping ? ++ping : ping});
     }
   });
+  const overCanvas = event => {
+    if (!sharing || !canWrite || surface() !== "canvas") return;
+    const matrix = refs.drawing.getScreenCTM();
+    if (!matrix) return;
+    const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    move({ x, y, ping: event.type === "pointerdown" ? ++ping : ping });
+  };
+  on(refs.drawing, "pointermove", overCanvas);
+  on(refs.drawing, "pointerdown", overCanvas);
+  on(refs.drawing, "pointerleave", () => move(null));
   const sourceMove = event=>{
     if (!sharing || !canWrite) return;
     const rect = source.getBoundingClientRect();
@@ -159,6 +180,7 @@ export function sharePointers({api,url,refs,revision,version,scene,canWrite,peop
   schedule(0);
   return {
     refresh(reset = false) {
+      if (sharing && surface() === "canvas") schedule(0);
       const view = surface()+":"+version()+":"+scene();
       if (reset) box = null;
       if (view !== lastView || reset) { lastView = view; move(null); for (const item of peers.values()) place(item); }
