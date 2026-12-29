@@ -1,6 +1,6 @@
 # chart++
 
-[Documentation](https://ortisun.github.io/chart-pp/) · [Kubernetes](docs/operations/kubernetes.md) · [Contributing to the manual](docs/contributing/development.md)
+[Documentation](https://ortisun.github.io/chart-pp/) · [Visual tour](https://ortisun.github.io/chart-pp/guide/visual-tour/) · [Kubernetes](docs/operations/kubernetes.md) · [Contributing to the manual](docs/contributing/development.md)
 
 > Make the complex intuitive. Don't just present. Make people understand.
 

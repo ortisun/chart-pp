@@ -395,7 +395,7 @@ def test_the_folder_of_logos_holds_trademarks_outside_the_project_s_licenses(tmp
 
 def test_a_trademark_license_is_refused_outside_the_folder_of_logos(tmp_path):
     problems = problems_of(logo_set(tmp_path / "shapes"))
-    assert any("only the folders logos, aws, azure, gcp and brands hold trademarks" in problem for problem in problems)
+    assert any("only the folders logos, aws, azure, gcp, brands and devicon hold trademarks" in problem for problem in problems)
 
 
 def test_the_folder_of_logos_takes_no_other_license_needs_its_notice_and_marks_only(tmp_path):
@@ -537,7 +537,7 @@ def test_a_set_of_logos_in_xml_holds_logo_entries(tmp_path):
 
 def test_a_logo_outside_the_folder_of_logos_fails(tmp_path):
     problems = problems_of(xml_set(tmp_path / "shapes", LOGO_ENTRY, files={"go.svg": LOGO}))
-    assert any("only the folders logos, aws, azure, gcp and brands hold `<logo>`" in problem for problem in problems), problems
+    assert any("only the folders logos, aws, azure, gcp, brands and devicon hold `<logo>`" in problem for problem in problems), problems
 
 
 def test_a_set_of_badges_in_xml_passes_and_gives_its_rows(tmp_path):

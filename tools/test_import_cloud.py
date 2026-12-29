@@ -65,3 +65,19 @@ def test_the_set_of_aws_takes_the_services_at_64_and_the_groups_in_their_light_v
     assert 'owner="Amazon Web Services" color="#ED7100"' in manifest
     assert 'fill="#232F3E"' in (folder / "group-aws-cloud.svg").read_text()
     assert "Amazon Web Services" in (folder / "LICENSE").read_text()
+
+
+def test_devicon_preserves_the_viewport_and_notice_and_skips_wordmarks(tmp_path: Path):
+    package = tmp_path / "package"
+    package.mkdir()
+    (package / "icons.json").write_text(
+        '{"width":128,"height":128,"icons":{"box":{"width":32,'
+        '"body":"<path fill=\\"#147ACC\\" d=\\"M0 0H32V128H0Z\\"/>"},'
+        '"box-wordmark":{"body":""}},"aliases":{"alt":{"parent":"box"}}}',
+        encoding="utf-8",
+    )
+    assert import_cloud.import_set("devicon", package, "1.2.96", root=tmp_path) == (1, {})
+    folder = tmp_path / "libraries/assets/devicon"
+    assert 'viewBox="0 0 32 128"' in (folder / "box.svg").read_text(encoding="utf-8")
+    assert 'license="MIT"' in (folder / "manifest.xml").read_text(encoding="utf-8")
+    assert "Copyright (c) 2015 konpa" in (folder / "LICENSE").read_text(encoding="utf-8")

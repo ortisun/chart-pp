@@ -39,12 +39,26 @@ describe("the actions In this scene adds", () => {
       "zoom: {target: message}",
     ]);
     // Before its reveal the message is not seen, so Show it; at the end of the scene it is bits, and the next state wraps around.
-    expect(offeredFor(plan, sender, message, 0)?.[0]).toEqual({ label: "Show it", source: "reveal: message", done: "Added Reveal The message." });
+    expect(offeredFor(plan, sender, message, 0)?.[0]).toEqual({ label: "Show it", visibility: { action: "reveal", target: "message" }, source: "reveal: message", done: "Added Reveal The message." });
     expect(offeredFor(plan, sender, message, null)?.find((each) => each.label === "Change its state")?.source).toBe("set-state: {target: message, state: data}");
     // A box with no component has no state to change; a box of another view, or a connector, has no actions here.
     expect(offeredFor(plan, sender, "views/hosts/appearances/receiver-application", null)?.map((each) => each.label)).toEqual(["Hide it", "Put it in the spotlight", "Move it", "Zoom to it"]);
     expect(offeredFor(plan, sender, "views/stack/appearances/transport", null)).toBeNull();
     expect(sceneActions().map((each) => each.source)).toEqual(["wait: 1s", "zoom: {}"]);
+  });
+
+  test("write an entrance and an exit into XML through the editor", () => {
+    const place = { story: "main", scene: "down-the-sender" };
+    for (const [time, action] of [[0, "reveal"], [1500, "hide"]] as const) {
+      const offered = offeredFor(plan, place, "views/hosts/appearances/message", time)?.[0];
+      if (!offered) throw new Error("no visibility action");
+      compiler.open(OSI);
+      const change = addOperation(insertionAt(place, null, null), offered, "spiral");
+      expect(compiler.apply({ operations: [change] }).refused).toBeNull();
+      const edited = compiler.compile(compiler.source(), [], {}).plan as Plan;
+      expect(edited.stories[0]?.scenes.find((s) => s.id === place.scene)?.steps.at(-1))
+        .toMatchObject({ action, motion: "spiral", durationMs: 900, targets: ["message"] });
+    }
   });
 
   test("are one add, and a move added at a moment is the one a drag then changes", () => {

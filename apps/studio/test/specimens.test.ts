@@ -135,7 +135,7 @@ describe("the states of the shell in the showroom", () => {
     expect(said("Proposals, reviewed")).toContain("Ask the agent for a new proposal");
     // The drawer shows every set and the button Assets is pressed only in its own state.
     expect(said("Asset drawer")).toContain('id="studio-drawer"');
-    expect(said("Asset drawer").match(/class="studio-drawer-tile"/g)).toHaveLength(456);
+    expect(said("Asset drawer").match(/class="studio-drawer-tile"/g)).toHaveLength(584);
     expect(said("Asset drawer")).toContain("Placed Cylinder as cylinder");
     // With the word database, the badges named by it come first, Azure SQL Database among them,
     // and among the icons the icon Database, before those only tagged with it.

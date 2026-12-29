@@ -1,7 +1,7 @@
 """Import the official icons of AWS, Azure and Google Cloud and the logos in color of
 gilbarbara/logos into the sets ``aws``, ``azure``, ``gcp`` and ``brands`` (decision record 46).
 
-The four sets keep the colors their owners draw in (``colors="kept"`` in the manifest). Each
+The sets keep the colors their owners draw in (``colors="kept"`` in the manifest). Each
 drawing is a trademark of its owner, held outside the project's licenses under
 ``LicenseRef-Trademark`` as the logos of decision record 44 are, and the owner of the project
 took the risk of the vendors' terms on 2026-12-13. Each file is brought to the shapes the
@@ -14,7 +14,8 @@ Run it on the packages as their owners publish them, unpacked into folders:
 
 and the same with ``azure`` and the ``Azure_Public_Service_Icons`` folder (``V25``), ``gcp``
 and the folder of ``google-cloud-icons.zip`` (``2021-10-15``), and ``brands`` and the folder
-``logos-main`` of gilbarbara/logos (``2026-12-13``).
+``logos-main`` of gilbarbara/logos (``2026-12-13``). For ``devicon`` use the folder containing icons.json from
+``@iconify-json/devicon`` and the package version.
 
 Each run rewrites the set's folder: its SVG files, ``manifest.xml``, ``LICENSE`` and
 ``README.md``, and, with ``--catalog``, the set's rows in the catalog.
@@ -103,6 +104,14 @@ SOURCES = {
         ),
         tags=("gcp", "google", "cloud"),
     ),
+    "devicon": Source(
+        folder="devicon",
+        title="Devicon via @iconify-json/devicon",
+        owner=None,
+        source="https://github.com/devicons/devicon",
+        terms="Devicon is distributed under the MIT license. Trademarks belong to their respective owners.",
+        tags=("logo", "development"),
+    ),
     "brands": Source(
         folder="brands",
         title="gilbarbara/logos",
@@ -130,6 +139,7 @@ class Drawing:
     text: str = ""
     color: str = ""
     extra: dict = field(default_factory=dict)
+    svg: str = ""
 
 
 def title_of(words: str) -> str:
@@ -263,7 +273,24 @@ def brands_drawings(package: Path, source: Source) -> list[Drawing]:
     return unique(found)
 
 
-READERS = {"aws": aws_drawings, "azure": azure_drawings, "gcp": gcp_drawings,
+def devicon_drawings(package: Path, source: Source) -> list[Drawing]:
+    """The compact marks only, omitting text lockups and aliases. Use each icon's viewport."""
+    data = json.loads((package / "icons.json").read_text(encoding="utf-8"))
+    found = []
+    for name, icon in sorted(data["icons"].items()):
+        if "wordmark" in name:
+            continue
+        width = icon.get("width", data.get("width", 16))
+        height = icon.get("height", data.get("height", 16))
+        body = icon["body"]
+        svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">{body}</svg>'
+        tags = [*source.tags, *tag_words(name)]
+        found.append(Drawing(Path(f"{name}.svg"), words_of(name), title_of(name.replace("-", " ")),
+                             tags, source.source, license="MIT", svg=svg))
+    return unique(found)
+
+
+READERS = {"devicon": devicon_drawings, "aws": aws_drawings, "azure": azure_drawings, "gcp": gcp_drawings,
            "brands": brands_drawings}
 
 
@@ -303,6 +330,10 @@ def manifest_text(drawings: list[Drawing], source: Source, version: str) -> str:
 
 
 def license_text(drawings: list[Drawing], source: Source, version: str) -> str:
+    if source.folder == "devicon":
+        notice = Path(__file__).with_name("devicon.LICENSE").read_text(encoding="utf-8")
+        return (f"{source.title} {version} ({source.source})\n{source.terms}\n"
+                "Adapted for chart++ with tools/import_cloud.py.\n\n" + notice)
     owner = source.owner or "its owner"
     return f"""The drawings of this folder are not under the project's licenses.
 
@@ -382,7 +413,7 @@ def import_set(name: str, package: Path, version: str, root: Path = ROOT,
     refused: dict[str, str] = {}
     for drawing in chosen:
         try:
-            normalized = svg_colors.normalize(drawing.path.read_text(encoding="utf-8", errors="replace"),
+            normalized = svg_colors.normalize(drawing.svg or drawing.path.read_text(encoding="utf-8", errors="replace"),
                                               drawing.title)
         except svg_colors.Refused as reason:
             refused[drawing.path.name] = str(reason)

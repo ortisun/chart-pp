@@ -1,0 +1,179 @@
+import type { Motion } from "@chart-pp/contracts";
+
+/** Motion in the node's own coordinate system. Progress runs backwards when hiding. */
+export interface Entrance {
+  readonly style: Motion;
+  readonly progress: number;
+}
+
+/** The names offered in the inspector, in families of related motion. */
+export const MOTIONS = {
+  "rise": "Rise",
+  "drop": "Drop",
+  "slide-left": "Slide left",
+  "slide-right": "Slide right",
+  "north-east": "North east",
+  "north-west": "North west",
+  "south-east": "South east",
+  "south-west": "South west",
+  "glide": "Glide",
+  "launch": "Launch",
+  "pop": "Pop",
+  "zoom": "Zoom",
+  "grow": "Grow",
+  "flip-x": "Flip X",
+  "flip-y": "Flip Y",
+  "stretch-x": "Stretch X",
+  "stretch-y": "Stretch Y",
+  "corner": "Corner",
+  "unfold": "Unfold",
+  "squeeze": "Squeeze",
+  "spin": "Spin",
+  "spiral": "Spiral",
+  "roll": "Roll",
+  "swing": "Swing",
+  "tilt": "Tilt",
+  "hinge": "Hinge",
+  "cartwheel": "Cartwheel",
+  "pendulum": "Pendulum",
+  "tumble": "Tumble",
+  "corkscrew": "Corkscrew",
+  "bounce": "Bounce",
+  "spring": "Spring",
+  "rubber": "Rubber",
+  "jelly": "Jelly",
+  "shake": "Shake",
+  "wobble": "Wobble",
+  "pulse": "Pulse",
+  "heartbeat": "Heartbeat",
+  "ricochet": "Ricochet",
+  "snap": "Snap",
+  "arc": "Arc",
+  "vault": "Vault",
+  "orbit": "Orbit",
+  "wave": "Wave",
+  "zigzag": "Zigzag",
+  "loop": "Loop",
+  "drift": "Drift",
+  "float": "Float",
+  "swoop": "Swoop",
+  "boomerang": "Boomerang",
+  "wipe-left": "Wipe left",
+  "wipe-right": "Wipe right",
+  "wipe-up": "Wipe up",
+  "wipe-down": "Wipe down",
+  "iris": "Iris",
+  "diamond": "Diamond",
+  "curtain": "Curtain",
+  "shutter": "Shutter",
+  "diagonal": "Diagonal",
+  "pinhole": "Pinhole",
+} satisfies Record<Motion, string>;
+
+export const MOTION_FAMILIES = {
+  Travel: ["rise", "drop", "slide-left", "slide-right", "north-east", "north-west", "south-east", "south-west", "glide", "launch"],
+  Scale: ["pop", "zoom", "grow", "flip-x", "flip-y", "stretch-x", "stretch-y", "corner", "unfold", "squeeze"],
+  Rotation: ["spin", "spiral", "roll", "swing", "tilt", "hinge", "cartwheel", "pendulum", "tumble", "corkscrew"],
+  Elastic: ["bounce", "spring", "rubber", "jelly", "shake", "wobble", "pulse", "heartbeat", "ricochet", "snap"],
+  Paths: ["arc", "vault", "orbit", "wave", "zigzag", "loop", "drift", "float", "swoop", "boomerang"],
+  Wipes: ["wipe-left", "wipe-right", "wipe-up", "wipe-down", "iris", "diamond", "curtain", "shutter", "diagonal", "pinhole"],
+} as const satisfies Record<string, readonly Motion[]>;
+
+/** Clip in the painted bounds, including any label beneath an asset. */
+export function motionClip({ style, progress: p }: Entrance): string {
+  if (p >= 1) return "";
+  const rest = (1 - p) * 100;
+  const r = 100 * p;
+  switch (style) {
+    case "wipe-left": return `inset(0 0 0 ${rest}%) fill-box`;
+    case "wipe-right": return `inset(0 ${rest}% 0 0) fill-box`;
+    case "wipe-up": return `inset(${rest}% 0 0 0) fill-box`;
+    case "wipe-down": return `inset(0 0 ${rest}% 0) fill-box`;
+    case "iris": return `circle(${r}% at center) fill-box`;
+    case "diamond": return `polygon(50% ${50-r}%, ${50+r}% 50%, 50% ${50+r}%, ${50-r}% 50%) fill-box`;
+    case "curtain": return `inset(0 ${rest/2}%) fill-box`;
+    case "shutter": return `inset(${rest/2}% 0) fill-box`;
+    case "diagonal": return `polygon(0 0, ${2*r}% 0, 0 ${2*r}%) fill-box`;
+    case "pinhole": return `inset(${rest/2}% round ${rest/2}%) fill-box`;
+    default: return "";
+  }
+}
+
+/**
+ * A deterministic local transform. Keep scale positive, so the canvas can invert it
+ * for hit testing. Layout and connector routing always use the settled geometry.
+ *
+ * @example
+ * motionTransform({ style: "rise", progress: 1 }, 120, 80); // ""
+ */
+export function motionTransform({ style, progress: p }: Entrance, width: number, height: number): string {
+  if (p >= 1) return "";
+  const q = 1 - p;
+  const cx = width / 2;
+  const cy = height / 2;
+  const dx = Math.min(width * 0.85, 180) * q;
+  const dy = Math.min(height * 0.85, 140) * q;
+  const wave = Math.sin(p * Math.PI * 3.5) * q;
+  const t = Math.PI * p;
+  const arc = Math.sin(t);
+  const turn = 2 * t;
+  let x = 0;
+  let y = 0;
+  let angle = 0;
+  let sx = 1;
+  let sy = 1;
+  switch (style) {
+    case "north-east": x = -dx; y = dy; break;
+    case "north-west": x = dx; y = dy; break;
+    case "south-east": x = -dx; y = -dy; break;
+    case "south-west": x = dx; y = -dy; break;
+    case "glide": x = -dx; sx = 1 + 0.7 * q; sy = 1 / sx; break;
+    case "launch": y = dy; sx = sy = 1 - 0.65 * q; break;
+    case "grow": sx = sy = 1 - 0.95 * q; break;
+    case "stretch-x": sx = 1 + 1.1 * q; break;
+    case "stretch-y": sy = 1 + 1.1 * q; break;
+    case "corner": sx = sy = 1 - 0.95 * q; x = cx * (sx - 1); y = cy * (sy - 1); break;
+    case "unfold": sy = 1 - 0.97 * q; y = cy * (sy - 1); break;
+    case "squeeze": sx = 1 - 0.75 * q; sy = 1 + 0.55 * q; break;
+    case "hinge": angle = 90 * q; x = cx * (Math.cos(t / 2 - Math.PI / 2) - 1); y = cx * Math.cos(t / 2); break;
+    case "cartwheel": x = -dx; y = -cy * arc; angle = -360 * q; break;
+    case "pendulum": angle = -70 * q; x = cy * Math.sin(t); y = -dy * q; break;
+    case "tumble": y = -dy; angle = 200 * q; break;
+    case "corkscrew": angle = 540 * q; sy = 1 - 0.88 * q; break;
+    case "jelly": sx = 1 + 0.35 * wave; sy = 1 + 0.35 * q * Math.cos(3.5 * t); break;
+    case "shake": x = dx * 0.32 * Math.sin(8 * t); break;
+    case "wobble": x = dx * 0.45 * Math.cos(5 * t); angle = -28 * wave; break;
+    case "pulse": sx = sy = 1 + 0.24 * arc; break;
+    case "heartbeat": sx = sy = 1 + 0.31 * Math.sin(turn) ** 4; break;
+    case "ricochet": x = -dx * Math.cos(3 * t); y = -dy * Math.abs(Math.sin(3 * t)); break;
+    case "snap": sx = sy = 1 + q * Math.cos(4 * t) * 0.55; angle = 20 * wave; break;
+    case "arc": x = -dx; y = -cy * arc; break;
+    case "vault": x = dx; y = -height * arc; sy = 1 - 0.24 * Math.sin(3 * t); break;
+    case "orbit": x = dx * Math.cos(turn); y = dy * Math.sin(turn); break;
+    case "wave": x = -dx; y = cy * Math.sin(4 * t) * q; break;
+    case "zigzag": x = cx * 0.6 * Math.asin(Math.sin(5 * t)) * q; y = -dy; break;
+    case "loop": x = cx * Math.sin(turn); y = cy * (Math.cos(turn) - 1); break;
+    case "drift": x = dx * q; y = -cy * Math.sin(turn); angle = 12 * q; break;
+    case "float": y = dy * Math.cos(3 * t); break;
+    case "swoop": x = -dx * q; y = dy * Math.cos(t); angle = 38 * q; break;
+    case "boomerang": x = width * arc; angle = 180 * arc; break;
+    case "slide-left": x = dx; break;
+    case "slide-right": x = -dx; break;
+    case "rise": y = dy; break;
+    case "drop": y = -dy; break;
+    case "pop": sx = sy = 1 + q * q * (3.4 * p - 0.85); break;
+    case "zoom": sx = sy = 1 + 0.7 * q; break;
+    case "spin": angle = -270 * q; break;
+    case "tilt": angle = -24 * q; y = dy * 0.55; break;
+    case "roll": x = -dx; angle = -140 * q; break;
+    case "swing": angle = 46 * q * Math.cos(3 * Math.PI * p); x = -cy * Math.sin(angle * Math.PI / 180); break;
+    case "flip-x": sy = 0.04 + 0.96 * Math.sin(Math.PI * p / 2); break;
+    case "flip-y": sx = 0.04 + 0.96 * Math.sin(Math.PI * p / 2); break;
+    case "bounce": y = -dy * Math.abs(Math.cos(2.5 * Math.PI * p)); break;
+    case "spring": sx = sy = 1 - 0.86 * q * q * Math.cos(3.5 * Math.PI * p); break;
+    case "spiral": angle = 310 * q; sx = sy = 1 - 0.92 * q; break;
+    case "rubber": sx = 1 + 0.45 * wave; sy = 1 / sx; break;
+    default: return "";
+  }
+  return `translate(${cx + x} ${cy + y}) rotate(${angle}) scale(${sx} ${sy}) translate(${-cx} ${-cy})`;
+}

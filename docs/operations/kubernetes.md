@@ -17,11 +17,11 @@ Use Kubernetes 1.25 or later, Helm, kubectl and a registry accessible to your no
 Check out the release and replace the registry address. Build for the architecture of your nodes.
 
 ```sh
-git clone --branch v0.1.0 https://github.com/ortisun/chart-pp.git
+git clone --branch v0.2.0 https://github.com/ortisun/chart-pp.git
 cd chart-pp
 IMAGE=registry.example.org/knowledge/chart-pp
-docker build -f deploy/teams.Dockerfile -t "$IMAGE:0.1.0" .
-docker push "$IMAGE:0.1.0"
+docker build -f deploy/teams.Dockerfile -t "$IMAGE:0.2.0" .
+docker push "$IMAGE:0.2.0"
 kubectl config current-context
 kubectl create namespace knowledge
 ```
@@ -72,11 +72,13 @@ kubectl -n knowledge rollout status statefulset/stories-chart-pp
 kubectl -n knowledge get pods,pvc,service,ingress
 ```
 
-You can replace the local chart path with the downloaded [Helm package](https://github.com/ortisun/chart-pp/releases/download/v0.1.0/chart-pp-0.1.0.tgz). The application image is built separately.
+You can replace the local chart path with the downloaded [Helm package](https://github.com/ortisun/chart-pp/releases/download/v0.2.0/chart-pp-0.2.0.tgz). The application image is built separately.
 
 Open the public address, sign in with the individual key and create a workspace. Verify that an unauthenticated call to `/api/session` returns HTTP 401.
 
 ## Upgrade or remove
+
+Follow the [database upgrade plan](run-a-team-server.md#upgrade-the-team-database) before changing the image. Keep traffic closed through the version and data checks.
 
 Back up the database, volume and Secrets. Read the release notes for schema changes. Build and push the new image under the matching version tag and run the same upgrade command from the new checkout. The image tag defaults to the chart's application version. Keep the same Helm release name, namespace and claim settings. A single replica implies a brief interruption. To expand a claim, use the storage provider's procedure, since the StatefulSet volume template is immutable.
 
@@ -88,4 +90,5 @@ Run `helm uninstall stories -n knowledge` to remove the server. The claim, exter
 
 | Date | What changed |
 |---|---|
+| 2026-12-29 | Use the 0.2.0 image and Helm package and link the database upgrade plan. |
 | 2026-12-28 | Install, verify and upgrade the first Helm chart for the team server. |

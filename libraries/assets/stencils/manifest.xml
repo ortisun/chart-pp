@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest xmlns="https://github.com/ortisun/lonely-chart/asset-manifest/1.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="https://github.com/ortisun/lonely-chart/asset-manifest/1.0 ../../../packages/contracts/asset-manifest-1.0.xsd"
+          set="lonely-chart/stencils" version="0.1.0" license="CC0-1.0">
+  <asset id="terminator" file="terminator.svg" title="Terminator" tags="flowchart process" sha256="f734220b0802e4c39596cf7adbd4d617b554296d99671ba3744ba4e5e8544e3e"/>
+  <asset id="subprocess" file="subprocess.svg" title="Subprocess" tags="flowchart process" sha256="2d11be377849bca3cd49e377bd6a3fef4c1363a343d6d1bd288e8ba1029dfe2f"/>
+  <asset id="manual-operation" file="manual-operation.svg" title="Manual operation" tags="flowchart process" sha256="a00939de40db23ecd263efaac1eaf9cd36367caaaec90159003453637049cda3"/>
+  <asset id="manual-input" file="manual-input.svg" title="Manual input" tags="flowchart process" sha256="17ece60db6db3fbecd7df65a4d2eb9b8382286772a961f080225fd232a38cda3"/>
+  <asset id="preparation" file="preparation.svg" title="Preparation" tags="flowchart process" sha256="2f8c823127337042121e453dc6971d9428b64c21e9bcf0f21056c163b8cc3078"/>
+  <asset id="delay" file="delay.svg" title="Delay" tags="flowchart process" sha256="d979d14babefbe04502a60f6e333ad74ac748df65d22466580656d6e67213304"/>
+  <asset id="display" file="display.svg" title="Display" tags="flowchart process" sha256="b1cc6a322b1cc1f405465ed0b2f6744c1142fb76743fc81974a841b2a7f74e17"/>
+  <asset id="document" file="document.svg" title="Document" tags="flowchart process" sha256="11761ba8a00aae4555c892608f1a36ca2233f30721434752815ce8fedf40777a"/>
+  <asset id="multi-document" file="multi-document.svg" title="Multi document" tags="flowchart process" sha256="fc3bcc38777b7a3e76e685289ee70f4b4b4bd83b27a007718d7bed0f6b675e75"/>
+  <asset id="tape" file="tape.svg" title="Tape" tags="flowchart process" sha256="17bba12e301fc244f7bc14ff81233a96aea99cc95b53460be8f271c6496aacee"/>
+  <asset id="off-page" file="off-page.svg" title="Off page" tags="flowchart process" sha256="e1fc58d527424afb58c3668a1c96d650a46482b4957ed3577e1e719c06bd248c"/>
+  <asset id="internal-storage" file="internal-storage.svg" title="Internal storage" tags="flowchart process" sha256="af8048aa0ebf461e5454db140b36e532244286c027f48abaaca953f832e2f306"/>
+  <asset id="sort" file="sort.svg" title="Sort" tags="flowchart process" sha256="7cdcfe59052442e152154f6565b6797b260914522520897be81e68c08c7fa1c8"/>
+  <asset id="merge" file="merge.svg" title="Merge" tags="flowchart process" sha256="adc30c41c92b03f17715126554613f5bd348e7be1ff322e778e49334d4be4360"/>
+  <asset id="extract" file="extract.svg" title="Extract" tags="flowchart process" sha256="0ec4c3e72272513cf4c023d0597a34587e369c00d8c69db72fb1201915709e96"/>
+  <asset id="collate" file="collate.svg" title="Collate" tags="flowchart process" sha256="0f5b24b50897dfbaefc1f211fe2e72492b2ce40ca61ccbc55efeda627028c31e"/>
+  <asset id="card" file="card.svg" title="Card" tags="flowchart process" sha256="194acbac8b8afd29328109e378b924a5e88d0a2e5fb733fb3b74a7de3baf6edb"/>
+  <asset id="stored-data" file="stored-data.svg" title="Stored data" tags="flowchart process" sha256="b563bf17edb6bd567bd5901ca5cc6e79628c2352e96fbe2b58d698bfd2bd26b9"/>
+  <asset id="exclusive-gateway" file="exclusive-gateway.svg" title="Exclusive gateway" tags="bpmn decision workflow" sha256="d0dad46ba80df696898665b797dee2c21bd1d2644d4e3d8ad4173e69030fe63f"/>
+  <asset id="parallel-gateway" file="parallel-gateway.svg" title="Parallel gateway" tags="bpmn decision workflow" sha256="12e5822683b5c0c9d2c0b7a4a2c7ac2372c0f8619fd810f7af398b8a0613f1af"/>
+  <asset id="inclusive-gateway" file="inclusive-gateway.svg" title="Inclusive gateway" tags="bpmn decision workflow" sha256="19f6ec5295680dbc27165d3bb771bf20af018787aff21093d0b8d95df1c77f28"/>
+  <asset id="complex-gateway" file="complex-gateway.svg" title="Complex gateway" tags="bpmn decision workflow" sha256="02c92c9f5c85f7d1d64c526d8d1efaaeb6f288d97ea8692693d44697c0f6063b"/>
+  <asset id="message-event" file="message-event.svg" title="Message event" tags="bpmn event workflow" sha256="d84fa02dc2eb49d41a4ac19c61690463eef3f146e3a0049cd9f501aeecfc6b6f"/>
+  <asset id="timer-event" file="timer-event.svg" title="Timer event" tags="bpmn event workflow" sha256="fea6dedc7dca3d5cbb73bfd4e1a995def9b158a6bb6cf931d78b53eb1fb97f79"/>
+  <asset id="signal-event" file="signal-event.svg" title="Signal event" tags="bpmn event workflow" sha256="5b1b12e086b69f3115c35fca3a687d5e1dfe0b568b733746a0cca41d8642363d"/>
+  <asset id="cancel-event" file="cancel-event.svg" title="Cancel event" tags="bpmn event workflow" sha256="1d6bce891fde8d1b46e572ff4732c472329712967941e839cd8dc5e582cdce84"/>
+  <asset id="link-event" file="link-event.svg" title="Link event" tags="bpmn event workflow" sha256="eb2e4b53baad0eb1d0420fe066df9500b325b67e112d407ff17c7499c4bc66df"/>
+  <asset id="error-event" file="error-event.svg" title="Error event" tags="bpmn event workflow" sha256="b30e5aae514feaed09fec1386bb8494c5ac3e3f345065a4f4349f42ca956644a"/>
+  <asset id="escalation-event" file="escalation-event.svg" title="Escalation event" tags="bpmn event workflow" sha256="2fd8690cb6e27de48f4ea9c256ded15444f7f367abf29e7313711bb8ff71b628"/>
+  <asset id="conditional-event" file="conditional-event.svg" title="Conditional event" tags="bpmn event workflow" sha256="392dd978d9e178de80ab2b24f96acb586486766336edc04052c7ea86e7040f15"/>
+  <asset id="actor" file="actor.svg" title="Actor" tags="uml software" sha256="8a7a0c2a0bd6276e70ed92fd7f5defcf3a91962144dc95e35952e1638213bb50"/>
+  <asset id="class" file="class.svg" title="Class" tags="uml software" sha256="7ef94a61a4edf3d42b4a84aacb64155befff3af85b72711aa38c3e205629aa08"/>
+  <asset id="component" file="component.svg" title="Component" tags="uml software" sha256="f9b7a78c2ceafb4c7ee87e0712407486b9b76e2f0f381ba503deebd3fff6a1ac"/>
+  <asset id="package" file="package.svg" title="Package" tags="uml software" sha256="1f21ea6fba813b84a05be25770f151826247e65294ba8cafba7cfeed0f56b11e"/>
+  <asset id="node" file="node.svg" title="Node" tags="uml software" sha256="e796bf6fefd719b2d51bb4e588003029dc7f55bad5a031d99176e8f6ea20eae7"/>
+  <asset id="interface" file="interface.svg" title="Interface" tags="uml software" sha256="c90fa4b21af38bb44d8baf3d16e4497b0a7876a71b2c34304011a9b7d2de8a78"/>
+  <asset id="swimlanes" file="swimlanes.svg" title="Swimlanes" tags="uml software" sha256="4065be1f6e646ef9e3c9a724574c7a962b9ffa0126b5a966058322e5e9273494"/>
+  <asset id="firewall" file="firewall.svg" title="Firewall" tags="network architecture" sha256="1e286e55f282fdc3eb6a06e92711233614cfa12efb54536b0e3d1cce64ed2970"/>
+  <asset id="rack" file="rack.svg" title="Rack" tags="network architecture" sha256="943a46a717464721382d80557f8deb46784480a1e29cc75ac902ed394c3f9550"/>
+  <asset id="load-balancer" file="load-balancer.svg" title="Load balancer" tags="network architecture" sha256="b23ccfef3749071e5fb4c1ae76e5331d08c6b4a26a57c9bbb11e288f6b6ceba1"/>
+  <asset id="cluster" file="cluster.svg" title="Cluster" tags="network architecture" sha256="cbe04c01268e72516b13e1ead0a74c20284f4d6aceafd67aaff1f854caa0711d"/>
+  <asset id="queue" file="queue.svg" title="Queue" tags="network architecture" sha256="74ac4c153e87e47f5c3c93b274b45f57e50110ee7e1d2b9467cdea7cffe47745"/>
+  <asset id="warehouse" file="warehouse.svg" title="Warehouse" tags="network architecture" sha256="74e3e0fdceb0f4ad44fc16347725e21f00cee9a66afc7bcc881e91efd4b8c806"/>
+  <asset id="bucket" file="bucket.svg" title="Bucket" tags="network architecture" sha256="382391613c71f110f3a7cbc628269ef1f8a72d82b36821f5cf6a25d5547be49a"/>
+  <asset id="container" file="container.svg" title="Container" tags="network architecture" sha256="b98d0247ee6b89da7679a7f6af00d5b8dd15e28e4f30a6bdf65d406bd2591238"/>
+  <asset id="browser" file="browser.svg" title="Browser" tags="network architecture" sha256="6b7ee356c6376ddc95640db007fc9c9711bcd571a8f5631bbe1755623d810f54"/>
+  <asset id="mobile" file="mobile.svg" title="Mobile" tags="network architecture" sha256="77c3de90cc92b2bd7626c2e9c10c7a92534bd6363840ff09c6b7d4d12a53e9cd"/>
+  <asset id="laptop" file="laptop.svg" title="Laptop" tags="network architecture" sha256="28c06f79ed83447b8e9bda11384960c7903c0104ede1e6d193e4a3ff289d8e7a"/>
+  <asset id="shield" file="shield.svg" title="Shield" tags="network architecture" sha256="eaa06389e8f03693c8130dea5e5fae3bd1114f59972c4dce97e1b97501625a00"/>
+  <asset id="chevron" file="chevron.svg" title="Chevron" tags="arrow direction" sha256="91146211845aa6a3fca8e387e47e35213c28773aeeba58b0a04a562b2bd2eb08"/>
+  <asset id="fork" file="fork.svg" title="Fork" tags="arrow direction" sha256="12823b8a509744e0b90bddf21661e9e9364733124dcc8cb55a226eb639de3d5d"/>
+  <asset id="turn" file="turn.svg" title="Turn" tags="arrow direction" sha256="ea03bccf583f8a0f7e279e2c960185ad3ca2fbc7d26069a4089090c5a9376748"/>
+  <asset id="loop" file="loop.svg" title="Loop" tags="arrow direction" sha256="a971355ff26115a11c3ee5c314cb8f6e25ea2a1a8d5aaf8058433153e6ae8abe"/>
+  <asset id="bidirectional" file="bidirectional.svg" title="Bidirectional" tags="arrow direction" sha256="91ad06fc7cb4174540bffd54fe7b8e1f7b39d5a3161d476145f13f6b87382df5"/>
+  <asset id="star-5" file="star-5.svg" title="Star 5" tags="geometry burst" sha256="f3c3761eb934badfacb95b4679fb7ccf6f336de6156ed712a3f6e51410a5edd3"/>
+  <asset id="polygon-5" file="polygon-5.svg" title="Polygon 5" tags="geometry pentagon" sha256="c79865b360705dd3cbe6097a4db5b752129c852d4a8e9d065fe10775ebab55b4"/>
+  <asset id="star-7" file="star-7.svg" title="Star 7" tags="geometry burst" sha256="39edff4c9ce598e56bdb2ba3b4b84a386bd5c89be244e4fd921005cf3f12cdf7"/>
+  <asset id="polygon-7" file="polygon-7.svg" title="Polygon 7" tags="geometry heptagon" sha256="662f3958d9621e5ce8aeb7dcba021d80860420b5515f64474b2b50f8000e2dd0"/>
+  <asset id="star-8" file="star-8.svg" title="Star 8" tags="geometry burst" sha256="9e289ca35cdbf2d0184ef00555dc37a88bc7e4ab6c5173439bf720c260da3701"/>
+  <asset id="polygon-8" file="polygon-8.svg" title="Polygon 8" tags="geometry octagon" sha256="b4d0e5d2d2a5e9c8a880143a569a18c53dfa5f38ed66935ca6053dab1ce376e9"/>
+  <asset id="star-9" file="star-9.svg" title="Star 9" tags="geometry burst" sha256="a26bf5f3caacf16daf9f68963e7321381e99572b6178e918c8c81fd4fc8acee1"/>
+  <asset id="polygon-9" file="polygon-9.svg" title="Polygon 9" tags="geometry nonagon" sha256="416b08058e4185632e2ddf5217cd48a56c36d372aae2253fe838bbefcc579cb6"/>
+  <asset id="star-10" file="star-10.svg" title="Star 10" tags="geometry burst" sha256="18eca1306f8c38f032ef3312f412b5907a0882bedb0db087e4fd0bd628705950"/>
+  <asset id="polygon-10" file="polygon-10.svg" title="Polygon 10" tags="geometry decagon" sha256="7c5eaaa665c360c7b02dcd1e1f64b6c0eebfd6aa502f75c8adf926f498c73679"/>
+  <asset id="star-12" file="star-12.svg" title="Star 12" tags="geometry burst" sha256="9e2e59daa0339fa2388258e74db294e15aecca16027ce3fec80f8a3ff93e22d1"/>
+  <asset id="polygon-12" file="polygon-12.svg" title="Polygon 12" tags="geometry dodecagon" sha256="47c1d98997d538d51ca7988ecb41e3ccc22a20f0ade438f5e0465cc23670b091"/>
+  <asset id="star-16" file="star-16.svg" title="Star 16" tags="geometry burst" sha256="208367bcea80876e0e74b84d93c29122c116b7d4e64eac5281785e606d285e42"/>
+  <asset id="polygon-16" file="polygon-16.svg" title="Polygon 16" tags="geometry hexadecagon" sha256="976888573335b07462379dedf9d38887c62cecb45e4876ba91b13c6119da61d0"/>
+</manifest>

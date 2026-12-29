@@ -275,6 +275,11 @@ describe("the stories of the showroom", () => {
     expect(storyFeatures(osi)).toEqual(["groups", "reveal", "spotlight", "move", "zoom", "pan", "states of a component", "morph", "checkpoints"]);
   });
 
+  test("count each motion once even when both its entrance and exit play", () => {
+    const gallery = JSON.parse(inject("plans")["motion-gallery"] ?? "null") as Plan;
+    expect(storyFeatures(gallery)).toContain("60 motion presets");
+  });
+
   test("identify each interactive study from its compiled view", () => {
     const math = JSON.parse(inject("plans")["essence-of-derivatives"] ?? "null") as Plan;
     const market = JSON.parse(inject("plans")["market-structure-and-trading"] ?? "null") as Plan;
@@ -398,9 +403,9 @@ describe("the stories of the showroom", () => {
     }
   });
 
-  test("show a canvas drawn with assets, from a fixture that exists and imports a set", () => {
+  test("show canvases drawn with assets from documents that exist and import a set", () => {
     const documents = assetDocuments(repository);
-    expect(documents.map((document) => document.split(/[\\/]/).at(-2))).toEqual([...ASSET_FIXTURES]);
+    expect(documents.map((document) => document.split(/[\\/]/).at(-2))).toEqual([...ASSET_FIXTURES, "motion-gallery"]);
     for (const document of documents) {
       expect(existsSync(document)).toBe(true);
       // The import of a set: `<import assets="lonely-chart/...">` in XML, `- assets: lonely-chart/...` in YAML.

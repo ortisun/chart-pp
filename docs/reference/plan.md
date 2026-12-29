@@ -457,7 +457,7 @@ A step holds its place on the timeline and, beside it, the keys of its action.
 |---|---|---|
 | `startMs` | integer | When the action starts |
 | `durationMs` | integer | How long it lasts. When the document names no duration: 800 for `open-hook` and `close-hook`, 1,200 for a dive or a rise, 500 otherwise |
-| `easing` | string | `linear`, `ease-in`, `ease-out` or `ease-in-out`. When the document names none: `ease-out` for what enters, `ease-in` for what leaves, `ease-in-out` for what moves or changes |
+| `easing` | string | `linear`, `ease-in`, `ease-out` or `ease-in-out`, plus `sine`, `cubic` and `quint` with any of the suffixes `-in`, `-out`, `-in-out`. When the document names none: `ease-out` for what enters, `ease-in` for what leaves, `ease-in-out` for what moves or changes |
 | `action` | string | The name of the action, which says which other keys the step has |
 | `source` | string, null or absent | The path of the action of the document that wrote the step, as a [transaction](compiler.md#a-transaction) names it: `stories/main/scenes/two-hosts/actions/#2`, or `stories/main/scenes/two-hosts/actions/#3/together/#1` inside a group written as a list, `.../together/actions/#1` inside one written with `actions`. The compiler always writes it; a step that no text wrote, such as one an engine timeline stages, has none. The studio finds with it the action to change |
 
@@ -465,8 +465,8 @@ A step holds its place on the timeline and, beside it, the keys of its action.
 
 | `action` | Its other keys | What it does |
 |---|---|---|
-| `reveal` | `targets`: array of references | Shows the targets. A target that is a group stands for the group and every member it holds, through the groups it holds; so do the targets of every action below |
-| `hide` | `targets` | Hides the targets |
+| `reveal` | `targets` (references) and optional [`motion`](../guide/motion-gallery.md) | Shows the targets. A target that is a group stands for the group and every member it holds, through the groups it holds; so do the targets of every action below |
+| `hide` | `targets` and optional `motion` | Hides the targets, reversing the entrance if specified |
 | `spotlight` | `targets` | Draws attention to the targets and dims the rest |
 | `zoom` | `targets` | Frames the targets where they are when the zoom ends, kept inside the view, or the whole view when there are none |
 | `pan` | `targets` | Moves the camera, at its scale, so the targets are in its middle where they are when the pan ends, kept inside the view. Does nothing while the camera shows the whole view |
@@ -510,6 +510,7 @@ with a migration of stored plans
 
 | Date | What changed |
 |---|---|
+| 2026-12-28 | Added motion to reveal and hide, and nine timing curves. |
 | 2026-12-27 | Describe sparse powers, the dense form and bounds on both. |
 | 2026-12-26 | Describe a derivative and the inputs and fill rules of a market. |
 | 2026-12-26 | A scene can carry a description for reading beside the diagram. |

@@ -611,8 +611,12 @@ YAML ([the expressions](../reference/expressions.md)).
 The [team workspace](../reference/team-workspaces.md) supports roles, a trusted sign-in
 proxy, revision checks, presence, comments and following the presenter. One workspace can
 reference several repositories, publish private or community libraries and replay spans
-from OpenTelemetry JSON. Two browsers exercised the review loop. Concurrent text edits
-use explicit revision conflicts. No measurement has called for a second renderer.
+from OpenTelemetry JSON. Opening a story starts live pointers and a shared title and XML
+draft for editors. Editors can place boxes and text, edit labels together, move, resize and rotate objects on the
+[shared canvas](../guide/studio/work-with-a-team.md#arrange-a-scene-together).
+Viewers see the saved revision. [Design 31](../architecture/designs/31-shared-authoring.md)
+also proposes an optional assistant and draft review.
+No measurement has called for a second renderer.
 
 ## Postponed without a date
 
@@ -626,6 +630,8 @@ reason for each is in
 
 | Date | What changed |
 |---|---|
+| 2026-12-29 | Record direct editing, boxes and live labels on the shared team canvas. |
+| 2026-12-28 | Record shared editing and link the [shared authoring proposal](../architecture/designs/31-shared-authoring.md) to milestone 8. |
 | 2026-12-27 | Check high powers by the number of terms and the work to expand them. |
 | 2026-12-27 | Record team workspaces, the independent reading of the payment sample, drawing corrections and the mathematics library. |
 | 2026-12-26 | Play the two domain stories from data on a canvas. |

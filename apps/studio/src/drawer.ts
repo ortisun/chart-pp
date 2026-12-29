@@ -17,12 +17,12 @@ export const PLACED_SIDE = 120;
 export const PLACED_BADGE_HEIGHT = 48;
 
 /**
- * A set of more drawings than this shows only its first {@link SAMPLE} until a word is typed:
+ * A set of more drawings than this shows one page of {@link SAMPLE} at a time:
  * drawing thousands of tiles makes the drawer slow to open, and nobody browses them all.
  */
 export const LARGE_SET = 200;
 
-/** How many drawings a large set shows before a word is typed. */
+/** How many drawings a large set shows per page. */
 export const SAMPLE = 60;
 
 /** The step of the search for a free place, in scene units, and the gap kept around the boxes there. */
@@ -72,16 +72,17 @@ export function searchAssets(sets: readonly OfferedSet[], query: string): FoundS
 }
 
 /**
- * The assets a set shows in the drawer: all of them once a word is typed or when the set is
+ * The assets a set shows in the drawer: all of them when the set is
  * small; otherwise the first {@link SAMPLE} of a set of more than {@link LARGE_SET}, with the
  * number left out, which the drawer says.
  *
  * @example
- * shownAssets({ set: badges, assets: badges.assets }, ""); // { shown: the first 60, more: 3477 }
+ * shownAssets({ set: badges, assets: badges.assets }); // { shown: the first 60, more: 3477 }
  */
-export function shownAssets(found: FoundSet, query: string): { shown: readonly OfferedAsset[]; more: number } {
-  if (query.trim() !== "" || found.assets.length <= LARGE_SET) return { shown: found.assets, more: 0 };
-  return { shown: found.assets.slice(0, SAMPLE), more: found.assets.length - SAMPLE };
+export function shownAssets(found: FoundSet, page = 0): { shown: readonly OfferedAsset[]; more: number } {
+  if (found.assets.length <= LARGE_SET) return { shown: found.assets, more: 0 };
+  const start = page * SAMPLE;
+  return { shown: found.assets.slice(start, start + SAMPLE), more: Math.max(0, found.assets.length - start - SAMPLE) };
 }
 
 /**

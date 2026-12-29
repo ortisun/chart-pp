@@ -1,10 +1,11 @@
 // The public client and the authenticated same-origin service share a listener.
 // A reverse proxy must verify the upstream session before asserting an identity.
-import { timingSafeEqual } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { extname, join } from "node:path";
+import { bundle } from "./bundle.mjs";
 import { pathToFileURL } from "node:url";
+import { extname, join } from "node:path";
 import { compile, scriptHash } from "./compiler.mjs";
 import { openStore } from "./store.mjs";
 import { dispatch } from "./workspace.mjs";
@@ -38,6 +39,9 @@ function authenticator({ keys = {}, proxy }) {
 }
 
 const client = join(import.meta.dirname, "../teams/public");
+const bridge = await readFile(new URL("./stage.mjs", import.meta.url), "utf8");
+const bridgeHash = "'sha256-" + createHash("sha256").update(bridge).digest("base64") + "'";
+let bundled, drawing;
 const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml" };
 function fail(status, message) {
     throw Object.assign(new Error(message), { status });
@@ -69,12 +73,14 @@ async function file(path, res) {
     const type = types[extname(name)];
     if (!type || !/^[\w-]+(?:[./][\w-]+)*$/.test(name)) fail(404, "File not found.");
     const file = name === "tokens.css" ? join(import.meta.dirname, "../../packages/design-system/src/tokens.css") : join(client, name);
-    const bytes = await readFile(file).catch(() => fail(404, "File not found."));
-    // Blob frames inherit the parent policy. Only the exact compiled player is allowed inline.
+    const bytes = name === "yjs.js" ? await (bundled ??= bundle("yjs"))
+        : name === "drawing.js" ? await (drawing ??= readFile(file).catch(() => bundle("drawing")))
+        : await readFile(file).catch(() => fail(404, "File not found."));
+    // Blob frames inherit the parent policy. Only the compiled player and fixed pointer bridge can run inline.
     res.setHeader(
         "Content-Security-Policy",
         "default-src 'none'; script-src 'self' " +
-            scriptHash +
+            scriptHash + " " + bridgeHash +
             "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src blob:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
     );
     res.writeHead(200, { "Content-Type": type + "; charset=utf-8" }).end(bytes);
@@ -119,7 +125,10 @@ export function serve(store, config) {
             });
             if (path.at(-1) === "html" && typeof result.html === "string") {
                 const scene = result.scene ?? ""; // Scene identifiers have already passed the restricted name grammar.
-                const html = result.html.replace('<div id="app">', '<div id="app" data-start-scene="' + scene + '">');
+                let html = result.html.replace('<div id="app">', '<div id="app" data-start-scene="' + scene + '">');
+                if (url.searchParams.get("pointers") === "1") {
+                    html = html.replace("script-src ", "script-src " + bridgeHash + " ") + "<script>" + bridge + "</script>";
+                }
                 res.setHeader("Content-Security-Policy", "sandbox allow-scripts; frame-ancestors 'self'");
                 res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }).end(html);
             } else json(200, result);

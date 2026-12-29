@@ -2356,7 +2356,14 @@ describe("in this scene", () => {
     // With a box selected, "In this scene" offers the actions for it, not the list of moments.
     const section = host.querySelector("#studio-inspector section[aria-label='In this scene']");
     expect(section?.querySelector("[role='listbox']")).toBeNull();
-    expect([...(section?.querySelectorAll("button") ?? [])].map((button) => button.textContent)).toEqual(["Hide it", "Put it in the spotlight", "Move it", "Zoom to it"]);
+    const family = section?.querySelector('[aria-label="Effect family"]');
+    expect(family?.querySelectorAll("button")).toHaveLength(7);
+    await act(async () => {
+      family?.querySelectorAll("button")[3]?.click();
+    });
+    expect(section?.querySelectorAll(".studio-effects button")).toHaveLength(10);
+    expect(section?.querySelector(".studio-effects [aria-pressed=true]")?.textContent).toBe("Spin");
+    expect([...(section?.querySelectorAll(".studio-adding-buttons:last-child button") ?? [])].map((button) => button.textContent)).toEqual(["Hide it", "Put it in the spotlight", "Move it", "Zoom to it"]);
     expect(section?.querySelector(".studio-adding p")?.textContent).toBe("New actions go at the end of the scene.");
   });
 
@@ -2470,10 +2477,10 @@ describe("the asset drawer", () => {
     });
     await settle();
     expect(toggle()?.getAttribute("aria-pressed")).toBe("true");
-    expect([...host.querySelectorAll("#studio-drawer .studio-drawer-set")].map((each) => each.getAttribute("aria-label"))).toEqual(["Your library", "lonely-chart/annotations", "lonely-chart/aws", "lonely-chart/azure", "lonely-chart/badges", "lonely-chart/brands", "lonely-chart/gcp", "lonely-chart/icons", "lonely-chart/infrastructure", "lonely-chart/logos", "lonely-chart/messaging", "lonely-chart/shapes"]);
-    // A large set shows its first 60 drawings, and says how many more a word finds.
-    expect(tiles()).toHaveLength(456);
-    expect([...host.querySelectorAll("#studio-drawer .studio-drawer-more")].map((each) => each.textContent)).toEqual(["And 703 more. Type a name to find one.", "And 584 more. Type a name to find one.", "And 3,477 more. Type a name to find one.", "And 2,025 more. Type a name to find one.", "And 156 more. Type a name to find one.", "And 1,370 more. Type a name to find one.", "And 3,417 more. Type a name to find one."]);
+    expect([...host.querySelectorAll("#studio-drawer .studio-drawer-set")].map((each) => each.getAttribute("aria-label"))).toEqual(["Your library", "lonely-chart/annotations", "lonely-chart/aws", "lonely-chart/azure", "lonely-chart/badges", "lonely-chart/brands", "lonely-chart/devicon", "lonely-chart/gcp", "lonely-chart/icons", "lonely-chart/infrastructure", "lonely-chart/logos", "lonely-chart/messaging", "lonely-chart/shapes", "lonely-chart/stencils"]);
+    // A large set shows its first 60 drawings, with page controls for the rest.
+    expect(tiles()).toHaveLength(584);
+    expect([...host.querySelectorAll("#studio-drawer .studio-drawer-more span[aria-live]")].map((each) => each.textContent)).toEqual(["1 / 13", "1 / 11", "1 / 59", "1 / 35", "1 / 14", "1 / 4", "1 / 24", "1 / 58"]);
     // The mark of a product is drawn in its owner's color, and says whose mark it is.
     const kafka = tiles().find((each) => each.textContent === "Apache Kafka");
     expect(kafka?.querySelector("path")?.getAttribute("fill")).toBe("#231F20");
@@ -2538,7 +2545,7 @@ describe("the asset drawer", () => {
           toggle()?.click();
         });
         await settle();
-        expect(tiles()).toHaveLength(456);
+        expect(tiles()).toHaveLength(584);
         await act(async () => {
           toggle()?.click();
         });
@@ -2547,10 +2554,10 @@ describe("the asset drawer", () => {
       expect(catalog).toHaveBeenCalledTimes(1);
       expect(whole).not.toHaveBeenCalled();
       expect(imports).toHaveBeenCalledTimes(2);
-      // The drawings were asked for once, for the tiles on screen and not the 12,000 of the sets.
+      // The drawings were asked for once, for the tiles on screen and not the 13,044 of the sets.
       const asked = drawings.mock.calls.reduce((sum, [, ids]) => sum + ids.length, 0);
       expect(asked).toBeGreaterThan(300);
-      expect(asked).toBeLessThan(456);
+      expect(asked).toBe(524);
     } finally {
       for (const spy of [catalog, whole, imports, drawings]) spy.mockRestore();
     }

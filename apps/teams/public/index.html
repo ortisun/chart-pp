@@ -57,9 +57,46 @@
               <button class="team-quiet" id="history" type="button" disabled>History</button>
             </div>
           </header>
+          <div class="team-livebar">
           <div class="team-tabs" aria-label="Story view" role="tablist">
             <button type="button" id="preview-tab" role="tab" aria-controls="preview-panel" aria-selected="true">Preview</button>
+            <button type="button" id="canvas-tab" role="tab" aria-controls="canvas-panel" aria-selected="false" tabindex="-1" hidden>Canvas</button>
             <button type="button" id="source-tab" role="tab" aria-controls="source-panel" aria-selected="false" tabindex="-1">Source</button>
+          </div>
+          <div class="team-sharing" id="sharing" hidden>
+            <span id="live-people" class="team-peers" aria-label="On this story"></span>
+            <button id="pointers" type="button" aria-pressed="true">Live pointers</button>
+            <button id="copy-story" type="button">Copy link</button>
+          </div>
+          </div>
+          <div class="team-drawing" id="canvas-panel" role="tabpanel" aria-labelledby="canvas-tab" hidden>
+            <div class="team-drawing-tools">
+              <button type="button" id="canvas-box" data-shape="rectangle" aria-pressed="false" disabled>Box</button>
+              <button type="button" id="canvas-text" data-shape="text" aria-pressed="false" disabled>Text</button>
+              <button type="button" id="canvas-label" disabled>Edit label</button>
+              <button type="button" id="canvas-undo" title="Undo your last edit" disabled>Undo</button>
+              <button type="button" id="canvas-redo" title="Redo your last edit" disabled>Redo</button>
+              <select id="canvas-zoom" aria-label="Canvas zoom">
+                <option value="1">Fit</option><option value="1.5">150%</option>
+                <option value="2">200%</option><option value="3">300%</option>
+              </select>
+              <span id="canvas-state" role="status"></span>
+              <button type="button" class="team-primary" id="canvas-save" disabled>Save changes</button>
+            </div>
+            <div class="team-artboard">
+              <svg id="drawing" tabindex="0" role="group" aria-label="Editable scene" aria-describedby="canvas-hint"></svg>
+              <form id="caption-form" hidden>
+                <label><span id="caption-scope"></span>
+                  <input id="caption-value" maxlength="1024" required autocomplete="off" aria-describedby="caption-help">
+                </label>
+                <div class="team-form-actions">
+                  <span id="caption-help">Esc cancels</span>
+                  <button type="button" id="caption-cancel">Cancel</button>
+                  <button class="team-primary" type="submit">Apply</button>
+                </div>
+              </form>
+            </div>
+            <p id="canvas-hint" class="team-help">Double-click to edit a label. Drag to move. Square handles resize and the round handle rotates. Esc cancels.</p>
           </div>
           <div class="team-preview" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab">
             <iframe id="story-frame" title="Shared story preview" sandbox="allow-scripts"></iframe>
@@ -72,11 +109,11 @@
           <div id="source-panel" role="tabpanel" aria-labelledby="source-tab" hidden>
             <form class="team-source" id="source-form">
               <div class="team-field-row">
-                <label>Title <input id="source-title" maxlength="160" required></label>
+                <label>Title <input id="source-title" maxlength="128" required></label>
                 <span class="team-save-state" id="save-state">Saved</span>
               </div>
               <label class="team-code-label">XML source
-                <textarea id="source-text" spellcheck="false" aria-describedby="source-help"></textarea>
+                <textarea id="source-text" wrap="off" spellcheck="false" aria-describedby="source-help"></textarea>
               </label>
               <p class="team-help" id="source-help">Saving checks the revision first. A conflict keeps your text in this editor.</p>
               <div class="team-form-actions">
@@ -175,7 +212,7 @@
     <dialog id="story-dialog" aria-labelledby="story-dialog-heading">
       <form method="dialog" id="new-story-form">
         <h2 id="story-dialog-heading">Add a shared story</h2>
-        <label>Title <input id="new-story-title" maxlength="160" required></label>
+        <label>Title <input id="new-story-title" maxlength="128" required></label>
         <label>XML source <textarea id="new-story-source" spellcheck="false" required></textarea></label>
         <div class="team-form-actions"><button class="team-quiet" value="cancel">Cancel</button><button class="team-primary" value="submit">Add story</button></div>
       </form>

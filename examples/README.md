@@ -2,8 +2,9 @@
 
 The documents of chart++ that are stories, not tests: the golden presentations under
 `golden/`, which define what "works" means for each milestone of
-[the roadmap](../docs/project/roadmap.md), and later the short samples that the guide
-quotes.
+[the roadmap](../docs/project/roadmap.md), and samples for the guide. [Motion gallery](motion-gallery/document.lcl.xml)
+shows 60 effects on shapes and product marks. See the [animated guide](../docs/guide/motion-gallery.md).
+The marks remain the property of their respective owners.
 
 Every document here compiles without a diagnostic and is in the canonical form:
 `make content` checks both, and continuous integration runs it
