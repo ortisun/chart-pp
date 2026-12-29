@@ -1,6 +1,8 @@
+import { createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 
-const schema = [
+// Keep published statements unchanged. Append a new group for each upgrade.
+const baseline = [
   `CREATE TABLE IF NOT EXISTS workspaces (
     id TEXT PRIMARY KEY, name TEXT NOT NULL, created TEXT NOT NULL
   )`,
@@ -48,6 +50,47 @@ const schema = [
   "CREATE INDEX IF NOT EXISTS trace_workspace_trace ON trace_spans (workspace, trace_id)",
 ];
 
+const drafts = [
+  `CREATE TABLE IF NOT EXISTS story_drafts (
+    story TEXT PRIMARY KEY, version INTEGER NOT NULL, checkpoint TEXT NOT NULL
+  )`,
+];
+const migrations = [baseline, drafts].map(statements => ({
+  statements,
+  checksum: createHash("sha256").update(JSON.stringify(statements)).digest("hex"),
+}));
+
+async function migrate(store) {
+  await store.transaction(async db => {
+    // SQLite already holds BEGIN IMMEDIATE. PostgreSQL serializes even the
+    // first two starts, before the history table exists.
+    if (store.kind === "postgresql") await db.get("SELECT pg_advisory_xact_lock(727003)");
+    await db.run(`CREATE TABLE IF NOT EXISTS chart_migrations (
+      version INTEGER PRIMARY KEY, checksum TEXT NOT NULL, applied_at TEXT NOT NULL
+    )`);
+    const history = await db.all("SELECT version, checksum FROM chart_migrations ORDER BY version");
+    for (const [i, row] of history.entries()) {
+      if (row.version !== i + 1 || migrations[i]?.checksum !== row.checksum) {
+        throw new Error("Unexpected chart migration history at version " + row.version +
+          ". Check the database and application versions before restarting.");
+      }
+    }
+    for (let i = history.length; i < migrations.length; i++) {
+      const { statements, checksum } = migrations[i];
+      for (const sql of statements) await db.run(sql);
+      await db.run("INSERT INTO chart_migrations (version, checksum, applied_at) VALUES (?, ?, ?)",
+        [i + 1, checksum, new Date().toISOString()]);
+    }
+    // IF NOT EXISTS adopts unversioned installations. Check the columns
+    // before committing so an incompatible draft table cannot be marked current.
+    await db.all("SELECT id, name, created FROM workspaces LIMIT 0");
+    await db.all("SELECT workspace, member_user, role, created FROM workspace_members LIMIT 0");
+    await db.all("SELECT id, workspace, created FROM stories LIMIT 0");
+    await db.all("SELECT story, revision, title, source, scenes, author, created FROM story_revisions LIMIT 0");
+    await db.all("SELECT story, version, checkpoint FROM story_drafts LIMIT 0");
+  });
+}
+
 function postgresSql(sql) {
   let index = 0;
   return sql.replaceAll("?", () => `$${++index}`);
@@ -56,8 +99,8 @@ function postgresSql(sql) {
 function sqliteConnection(file) {
   const database = new DatabaseSync(file);
   database.exec("PRAGMA foreign_keys = ON");
+  database.exec("PRAGMA busy_timeout = 5000");
   if (file !== ":memory:") database.exec("PRAGMA journal_mode = WAL");
-  for (const statement of schema) database.exec(statement);
 
   const connection = {
     async get(sql, parameters = []) {
@@ -105,7 +148,6 @@ function sqliteConnection(file) {
 async function postgresConnection(url) {
   const { Pool } = await import("pg");
   const pool = new Pool({ connectionString: url });
-  for (const statement of schema) await pool.query(statement);
 
   function connection(client) {
     return {
@@ -157,7 +199,14 @@ export async function openStore(urlOrFile) {
   if (typeof urlOrFile !== "string" || urlOrFile.length === 0) {
     throw new TypeError("A database file or PostgreSQL URL is required.");
   }
-  return /^(?:postgres|postgresql):\/\//.test(urlOrFile)
-    ? postgresConnection(urlOrFile)
+  const store = /^(?:postgres|postgresql):\/\//.test(urlOrFile)
+    ? await postgresConnection(urlOrFile)
     : sqliteConnection(urlOrFile);
+  try {
+    await migrate(store);
+    return store;
+  } catch (error) {
+    await store.close();
+    throw error;
+  }
 }

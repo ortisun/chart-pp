@@ -78,6 +78,8 @@ Open the public address, sign in with the individual key and create a workspace.
 
 ## Upgrade or remove
 
+Follow the [database upgrade plan](run-a-team-server.md#upgrade-the-team-database) before changing the image. Keep traffic closed through the version and data checks.
+
 Back up the database, volume and Secrets. Read the release notes for schema changes. Build and push the new image under the matching version tag and run the same upgrade command from the new checkout. The image tag defaults to the chart's application version. Keep the same Helm release name, namespace and claim settings. A single replica implies a brief interruption. To expand a claim, use the storage provider's procedure, since the StatefulSet volume template is immutable.
 
 Use `helm history stories -n knowledge` to inspect revisions. If the database is compatible, use `helm rollback stories REVISION -n knowledge --wait` with the previous revision number. This only rolls back Kubernetes resources. Restore data separately when needed.
@@ -88,4 +90,5 @@ Run `helm uninstall stories -n knowledge` to remove the server. The claim, exter
 
 | Date | What changed |
 |---|---|
+| 2026-12-29 | Link the migration and recovery steps for an upgrade. |
 | 2026-12-28 | Install, verify and upgrade the first Helm chart for the team server. |

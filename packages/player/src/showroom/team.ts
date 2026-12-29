@@ -27,8 +27,9 @@ export function teamWorkspaceTile(): HTMLElement {
     "section",
     { class: "team-canvas", "aria-label": "Story and scene" },
     make("header", { class: "team-storybar" }, make("div", {}, make("p", { class: "team-eyebrow" }, "Revision 12"), make("h2", {}, "Payment lifecycle")), make("label", { class: "team-check" }, make("input", { type: "checkbox", checked: "" }), "Follow Ari")),
-    make("nav", { class: "team-tabs", "aria-label": "Story view" }, make("button", { type: "button", "aria-selected": "true" }, "Preview"), make("button", { type: "button", "aria-selected": "false" }, "Source")),
-    make("div", { class: "team-demo-stage" }, make("p", { class: "team-eyebrow" }, "Scene 3 · Capture an authorized payment"), make("div", { class: "team-demo-flow" }, make("span", {}, "Checkout"), make("b", { "aria-hidden": "true" }, "→"), make("span", {}, "Payments"), make("b", { "aria-hidden": "true" }, "→"), make("span", {}, "Captured")), make("p", { class: "team-demo-caption" }, "The presenter moved here. Followers see the same deterministic scene.")),
+    make("nav", { class: "team-tabs", "aria-label": "Story view" }, make("button", { type: "button", "aria-selected": "false" }, "Preview"), make("button", { type: "button", "aria-selected": "true" }, "Canvas"), make("button", { type: "button", "aria-selected": "false" }, "Source")),
+    make("div", { class: "team-drawing-tools" }, make("button", { type: "button" }, "Box"), make("button", { type: "button" }, "Text"), make("button", { type: "button" }, "Edit label")),
+    make("div", { class: "team-demo-stage" }, make("p", { class: "team-eyebrow" }, "Scene 3 · Capture an authorized payment"), make("div", { class: "team-demo-flow" }, make("span", {}, "Checkout"), make("b", { "aria-hidden": "true" }, "→"), make("span", { style: "outline:2px solid var(--lc-color-accent);outline-offset:4px;transform:translateY(-8px)" }, "Payments"), make("b", { "aria-hidden": "true" }, "→"), make("span", {}, "Captured")), make("span", { class: "team-pointer", "data-ink": "purple", style: "left:58%;top:42%" }, make("b", {}, "Ari")), make("p", { class: "team-demo-caption" }, "Ari edits the label of the payment step. Both editors see the words as Ari types.")),
   );
   const review = make(
     "aside",
@@ -46,7 +47,7 @@ export function teamWorkspaceTile(): HTMLElement {
     "article",
     { class: "sr-tile sr-controls sr-controls-wide", id: "team-workspace", "aria-label": "Shared workspace preview" },
     make("h3", {}, "A shared workspace"),
-    make("p", { class: "sr-muted" }, "The teams client with stories, presence, follow the presenter, revision-aware source editing and comments in one same-origin page."),
+    make("p", { class: "sr-muted" }, "The teams client with stories, live pointers, presenter following, simultaneous source editing and comments in one same-origin page."),
     screen,
   );
 }

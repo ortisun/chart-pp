@@ -2,7 +2,7 @@
 title: "Work with a team"
 type: guide
 area: studio
-date: 2026-12-27
+date: 2026-12-29
 summary: "How to share editable stories in a workspace, review scenes together, follow a presenter, restore a revision and keep repositories, libraries and traces beside the story."
 ---
 
@@ -13,9 +13,9 @@ guide starts with sign-in, adds a story, follows a presenter, saves without over
 another revision and restores an earlier one. It also shows where a workspace keeps its
 members, repositories, libraries and observed traces.
 
-The teams page complements the local studio. It edits the XML source of a shared story and
-plays the compiled result in an isolated frame. Use the local studio for direct manipulation
-on the canvas. A workspace gives the team one durable revision history and one review.
+The team page offers three views of a story. **Preview** plays the compiled story in an
+isolated frame. Editors can also arrange objects on **Canvas** and edit the XML in
+**Source**. Both write to the same draft. A workspace gives the team one durable revision history and one review.
 
 ## Open a workspace
 
@@ -41,13 +41,89 @@ Choose **Add a story**, give the story a title and paste an LCL document in XML.
 starts with the checked blank template. Choose **Add story**. The preview opens the first
 scene and the source becomes revision 1.
 
-Choose **Source** to edit the document. The state beside the title changes from **Saved** to
-**Unsaved draft**. Choose **Save changes**. The server compiles the source and creates the
-next revision only when the revision you opened is still current.
+Choose **Copy link** and share the address with another workspace member. Opening the
+story starts collaboration. The link grants no additional access. Move over a layer in
+the OSI Model preview and click it. Anyone looking at the same scene and version sees
+your named pointer and a brief ring. Choose **Live pointers** to stop sending and seeing
+positions. You still appear under **Here now**.
 
-When another editor saved first, the page says that the story changed and keeps your text in
-the editor. Open **History** to inspect the current revisions. Copy or download your source,
-compare it with the new revision and save the combined document.
+## Arrange a scene together
+
+Open the OSI Model and choose **Two hosts** from **Scene**. Choose **Canvas** and then
+**Copy link**. Another editor opening that link starts on the same drawing. A viewer
+opens the saved preview. The canvas shows the end of the scene, with hidden objects
+faintly visible. Each editor can zoom or switch scenes independently.
+
+Drag **Transport** away from the sender. A colleague with **Live pointers** on sees
+the box and its frame move while you drag. Press Escape to cancel or release to write
+the position to the draft. Open **Source** to see the changed position. When an
+animation places the box, the edit changes the destination of that move.
+
+| To do this | Use this control |
+|---|---|
+| Select another object | Click it, or focus the drawing and press Tab or Shift+Tab |
+| Move precisely | Press an arrow key for one unit or hold Shift for ten |
+| Resize | Drag a square handle. Hold Shift on a corner to keep proportions |
+| Rotate | Drag the round handle. Shift snaps to 15 degrees. Turn the box back to zero to resize it |
+| See a detail | Select the object and choose a zoom level. Drag the background to pan. Choose **Fit** to reset |
+| Undo or redo a canvas edit | Use **Undo** or **Redo**, or Command+Z or Control+Z with the drawing focused. Add Shift to redo |
+
+A group moves its members together. A connector follows its boxes. Locked objects and
+positions computed from expressions stay fixed. For a generated view, edit its source.
+If the XML is incomplete, fix it in **Source** before continuing on the canvas.
+
+Two editors can move different boxes at once. If both change the same position, the
+first accepted drop stays in the draft and the other editor sees a message. Check the
+result before trying again. Canvas undo follows your own gestures in the current scene
+and skips a change that a colleague has since replaced. Text undo is separate. The undo
+history ends when you leave the story or a new revision opens.
+
+Choose **Save changes** on either editing tab to publish the shared draft to viewers.
+
+## Add boxes and edit labels together
+
+In **Canvas**, choose **Box** or **Text**. Click a spot in the drawing or press Enter
+to place the object at the center of your visible area. Type the caption in the field.
+Press Enter or choose **Apply**. The new object appears at the end of this scene.
+Each addition creates a visual annotation with its own name and a reveal action.
+Use **Source** if the box should represent a new entity in the model.
+
+To edit existing words, double-click the object. You can also select it and press Enter
+or choose **Edit label**. Check the message above the field before changing a shared name.
+
+| Message | What changes |
+|---|---|
+| Text in this view | The words on this appearance |
+| Entity title | Every appearance that uses the entity title |
+| Relation label | Connectors that show that relation label |
+
+For example, change **Transport** on the sender in **Two hosts**. That box has its own
+text. The receiver and the original **Seven layers** label stay the same.
+
+While **Live pointers** is on, editors on the same drawing can see unfinished words
+inside a dashed outline. Escape or **Cancel** dismisses this preview. **Apply** writes
+one undoable change to the shared draft. **Save changes** publishes it to viewers.
+Another editor saving while you type leaves the field open. If someone changes the same
+words first, copy your proposed label before closing the field and review the newer text.
+
+## Write together
+
+Choose **Source**. Owners and editors share the title and XML. Try changing the title
+while a colleague edits a label. Both edits appear in each editor. Press Command+Z on
+macOS or Control+Z elsewhere to undo your own change. Add Shift to redo it. When both
+people have Source open, their pointers also appear over the XML.
+
+Wait for **Draft synced** before leaving. The server keeps that draft for the next editor
+who opens the link. **Preview** shows the compiled draft to editors. If a half-written
+element prevents compilation, finish it in Source and try the preview again.
+
+Choose **Save changes** when the group is ready. This publishes one new revision to
+viewers. Until then, viewers read the last saved revision. If the draft changes while
+you save, review the latest text before saving again.
+
+Keep the tab open while the page says **Syncing…**. If another person publishes while
+your changes are still on this computer, download your XML before reloading. Compare the
+two versions and apply the changes you still need.
 
 The **Download source** action saves the text in the editor as an XML file. It works for a
 viewer too, while all editing controls remain disabled.
@@ -72,8 +148,9 @@ that a viewer cannot edit or manage members.
 ## Restore an earlier revision
 
 Choose **History**. Select a revision to read its author, time and complete XML source.
-Choose **Restore this revision**. Restoring copies that source into a new revision. The
-intermediate work remains in history and the audit log records the restore.
+Choose **Restore this revision** and confirm that the earlier XML should replace the
+shared draft. Other editors see the replacement immediately. Check the preview and choose
+**Save changes** to record a revision. Intermediate revisions remain in history.
 
 This is also the recovery path for an unwanted edit. A restore never rewrites or deletes an
 earlier revision.
@@ -142,4 +219,6 @@ sign-on policy.
 
 | Date | What changed |
 |---|---|
+| 2026-12-29 | Explain canvas gestures, annotations, live captions and undo. |
+| 2026-12-28 | Explain shared drafts, pointers, publication and restoring XML with other editors. |
 | 2026-12-27 | First written with shared stories, reviews, presence, permissions, registries, repositories and traces. |
