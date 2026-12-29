@@ -286,3 +286,4 @@ enters it when the tool is run.
 
 *   **Measured.** [Live labels on the shared canvas](../verification/2026-12-29-live-labels.md)
 *   **Measured.** [Three accounts on one shared canvas](../verification/2026-12-29-shared-canvas.md)
+*   **Measured.** [Upgrade a restored team database](../verification/2026-12-29-team-database.md)
