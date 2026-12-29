@@ -171,6 +171,53 @@ try {
     await b.until('document.getElementById("story-revision").textContent === "Revision 3"', 18000);
     assert.equal(await b.evaluate(source + ".value"), latest);
     console.log("Live dragging, canvas undo, redo, competing edits and publication passed.");
+    for (const page of [a, c]) {
+        await page.until('document.getElementById("story-revision").textContent === "Revision 3"', 12000);
+    }
+    await waitForDrawing(0);
+    const caption = 'document.getElementById("caption-value")';
+    const type = (page, words) => page.evaluate(`{
+        const input = ${caption};
+        if (input.closest("form").hidden) throw new Error("Caption editor did not open");
+        input.value = ${JSON.stringify(words)};
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+    }`);
+    const place = async (page, tool, words) => {
+        await page.evaluate(`{
+            document.getElementById("canvas-${tool}").click();
+            document.getElementById("drawing").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+        }`);
+        await type(page, words);
+    };
+    const apply = page => page.evaluate('document.getElementById("caption-form").requestSubmit()');
+    await place(a, "box", "Client & server");
+    await c.until('document.querySelector(".team-writing span")?.textContent === "Client & server"', 8000);
+    assert.equal(await c.evaluate(source + ".value"), latest);
+    await apply(a);
+    await waitForDrawing(1);
+    assert((await c.evaluate(source + ".value")).includes("Client &amp; server"));
+    await a.evaluate('document.getElementById("canvas-undo").click()');
+    await waitForDrawing(2);
+    assert.equal(await c.evaluate(source + ".value"), latest);
+    await a.evaluate('document.getElementById("canvas-redo").click()');
+    await waitForDrawing(3);
+    await a.evaluate('document.getElementById("canvas-label").click()');
+    await type(a, "Gateway");
+    await apply(a);
+    await waitForDrawing(4);
+    assert((await c.evaluate(source + ".value")).includes('text="Gateway"'));
+    assert.equal(await b.evaluate(source + ".value"), latest);
+    await place(c, "text", "Work in progress");
+    await a.evaluate('document.getElementById("canvas-save").click()');
+    await c.until('document.getElementById("story-revision").textContent === "Revision 4"', 12000);
+    await waitForDrawing(0);
+    assert.equal(await c.evaluate(caption + ".value"), "Work in progress");
+    await apply(c);
+    await waitForDrawing(1);
+    assert((await a.evaluate(source + ".value")).includes('text="Work in progress"'));
+    await b.until(source + '.value.includes("Gateway")', 15000);
+    assert(!(await b.evaluate(source + ".value")).includes("Work in progress"));
+    console.log("Live captions, annotation undo and unpublished input across a save passed.");
     for (const page of pages) {
         const errors = page.events.filter((e) => ["Runtime.exceptionThrown", "Log.entryAdded"].includes(e.method));
         console.log(

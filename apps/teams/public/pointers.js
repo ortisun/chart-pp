@@ -1,5 +1,5 @@
-// Each request uses the existing same-origin authenticated client. No credential
-// or source text appears in a link, frame message or pointer update.
+// The authenticated live channel carries coordinates and transient canvas
+// captions. It never sends credentials or the XML document to another editor.
 export function sharePointers({api,url,refs,revision,version,scene,canWrite,people,canvas}) {
   const panel = refs["preview-panel"], frame = refs["story-frame"], source = refs["source-text"];
   const button = refs.pointers, list = refs["live-people"];

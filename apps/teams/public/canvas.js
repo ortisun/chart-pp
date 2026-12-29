@@ -1,10 +1,26 @@
-// Coordinates are in the drawing's viewBox. Only the drop writes to the draft.
+import { bindCaptions, captionTarget } from "./captions.js";
+
+// Coordinates are in the drawing's viewBox. A drop or a confirmed caption writes to the draft.
 // Intermediate frames, selection and camera state stay out of the document.
 export function bindCanvas({ api, url, revision, draft, refs, scene, report, share, blocked }) {
   const svg = refs.drawing, panel = refs["canvas-panel"], status = refs["canvas-state"];
   const events = new AbortController();
   const on = (name, fn) => svg.addEventListener(name, fn, { signal: events.signal });
   const histories = new Map();
+  const captions = bindCaptions({ refs, signal: events.signal, share, report, update: controls,
+    async submit(step) {
+      if (!available()) {
+        report("Wait for the latest drawing before applying this label.");
+        return false;
+      }
+      const stack = stacks();
+      return apply(step, () => {
+        stack.undo.push(reversed(step));
+        stack.redo.length = 0;
+        selected = step.key;
+      }, () => {});
+    },
+  });
   let engine, renderer, current, selected, drag, dropping, remote = [];
   const zoom = refs["canvas-zoom"];
   let offset = { x: 0, y: 0 }, pan, failed;
@@ -75,6 +91,7 @@ export function bindCanvas({ api, url, revision, draft, refs, scene, report, sha
     const x = camera.x + clamp(offset.x, camera.width - width);
     const y = camera.y + clamp(offset.y, camera.height - height);
     renderer.render({ ...frame, camera: { ...camera, x, y, width, height } });
+    captions.position();
     svg.dataset.version = current.version;
     svg.dataset.scene = current.id;
     controls();
@@ -102,6 +119,7 @@ export function bindCanvas({ api, url, revision, draft, refs, scene, report, sha
       const next = await snapshot(version, id);
       if (!active() || request !== generation || version !== draft.version || id !== scene() || drag) return;
       current = next;
+      captions.previews([]);
       failed = null;
       remote = [];
       if (!next.frame.nodes.some(n => n.key === selected)) selected = null;
@@ -141,19 +159,29 @@ export function bindCanvas({ api, url, revision, draft, refs, scene, report, sha
     return histories.get(id);
   }
   function controls() {
-    const disabled = !available() || !!drag;
+    const disabled = !available() || !!drag || captions.editing;
+    refs["canvas-box"].disabled = disabled;
+    refs["canvas-text"].disabled = disabled;
+    refs["canvas-label"].disabled = disabled || !selected || current.locked.has(selected) ||
+      !!engine.editableText(current.plan, current.frame.view, selected).refused;
+    refs["scene-select"].disabled = captions.editing || !refs["scene-select"].options.length;
+    refs.history.disabled = captions.editing;
+    refs["canvas-save"].disabled = disabled || !draft.version;
     refs["canvas-undo"].disabled = disabled || !stacks().undo.length;
     refs["canvas-redo"].disabled = disabled || !stacks().redo.length;
   }
+  function reversed(step) {
+    return { ...step, operations: step.expected, expected: step.operations, target: step.previous, previous: step.target };
+  }
   function history(redo) {
-    if (!available() || drag) return;
+    if (!available() || drag || captions.editing) return;
     const stack = stacks();
     const from = redo ? stack.redo : stack.undo, to = redo ? stack.undo : stack.redo;
     const step = from.at(-1);
     if (!step) return;
     void apply(step, () => {
       from.pop();
-      to.push({ ...step, operations: step.expected, expected: step.operations, target: step.previous, previous: step.target });
+      to.push(reversed(step));
     }, () => from.pop());
   }
 
@@ -166,8 +194,9 @@ export function bindCanvas({ api, url, revision, draft, refs, scene, report, sha
     share();
     try {
       for (let attempt = 0; attempt < 3 && !stopped; attempt++) {
-        const latest = transform(base, step.gesture);
-        if (latest.refused || JSON.stringify(latest.original) !== step.target) break;
+        const target = step.gesture ? JSON.stringify(transform(base, step.gesture).original)
+          : captionTarget(base, step, engine);
+        if (target !== step.target) break;
         const plan = await draft.drop(base.version, step.operations);
         if (plan) {
           success();
@@ -175,7 +204,8 @@ export function bindCanvas({ api, url, revision, draft, refs, scene, report, sha
           // compilation or a flash of the previous frame.
           current = drawing(plan, draft.version, base.id);
           remote = [];
-          return;
+          captions.previews([]);
+          return true;
         }
         if (stopped) return;
         base = await snapshot(draft.version, base.id);
@@ -225,8 +255,20 @@ export function bindCanvas({ api, url, revision, draft, refs, scene, report, sha
     }
     paint();
   }, { signal: events.signal });
+  function editLabel() {
+    if (selected && !captions.editing && available()) captions.edit(current, selected, engine);
+  }
+  refs["canvas-label"].addEventListener("click", editLabel, { signal: events.signal });
+  // Pointer capture delivers the final click to the SVG. Use the object
+  // selected on pointerdown, even if the click target is the SVG itself.
+  on("dblclick", editLabel);
   on("pointerdown", event => {
-    if (event.button !== 0 || !event.isPrimary || drag || pan || !available()) return;
+    if (event.button !== 0 || !event.isPrimary || drag || pan || !available() || captions.editing) return;
+    if (captions.tool) {
+      event.preventDefault();
+      captions.place(current, point(event));
+      return;
+    }
     const handle = event.target.closest("[data-handle]")?.dataset.handle || "";
     const key = handle ? selected : event.target.closest("[data-key]")?.dataset.key;
     svg.focus({ preventScroll: true });
@@ -283,8 +325,17 @@ export function bindCanvas({ api, url, revision, draft, refs, scene, report, sha
   on("lostpointercapture", () => { pan = null; if (drag) cancel(); });
   on("pointercancel", cancel);
   on("keydown", event => {
-    if (event.key === "Escape") { selected = null; cancel(); return; }
+    if (captions.editing) return;
+    if (event.key === "Escape") { captions.choose(null); selected = null; cancel(); return; }
     if (!available() || drag) return;
+    if (event.key === "Enter") {
+      event.preventDefault();
+      if (captions.tool) {
+        const rect = svg.getBoundingClientRect();
+        captions.place(current, point({ clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 }));
+      } else editLabel();
+      return;
+    }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
       event.preventDefault();
       history(event.shiftKey);
@@ -309,19 +360,25 @@ export function bindCanvas({ api, url, revision, draft, refs, scene, report, sha
   return {
     refresh, controls, history, paint,
     get version() { return draft.dropping ? current?.version : draft.version; },
-    get gesture() { return drag?.gesture ?? dropping; },
+    unfinished: captions.unfinished,
+    resume: captions.resume,
+    get editing() { return captions.editing; },
+    get gesture() { return captions.gesture ?? drag?.gesture ?? dropping; },
     peers(entries) {
       if (!active() || !current) return;
       if (entries.some(peer => peer.version > draft.version)) draft.pull();
       if (entries.some(peer => peer.surface === "canvas" && peer.scene === current.id &&
           peer.version > current.version) && !failed) return;
-      const next = entries.filter(peer => peer.surface === "canvas" && peer.scene === current.id &&
-        peer.version === current?.version && peer.gesture).map(peer => peer.gesture);
+      const visible = entries.filter(peer => peer.surface === "canvas" && peer.scene === current.id &&
+        peer.version === current.version && peer.gesture);
+      captions.previews(visible);
+      const next = visible.map(peer => peer.gesture).filter(gesture => gesture.handle !== "writing");
       if (JSON.stringify(next) === JSON.stringify(remote)) return;
       remote = next;
       paint();
     },
     hide() {
+      captions.clear();
       drag = pan = null;
       failed = null;
       remote = [];
@@ -330,6 +387,7 @@ export function bindCanvas({ api, url, revision, draft, refs, scene, report, sha
     },
     stop() {
       stopped = true;
+      captions.clear();
       events.abort();
       resize.disconnect();
       svg.replaceChildren();

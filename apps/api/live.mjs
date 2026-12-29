@@ -104,7 +104,13 @@ export function positions(store, workspace, story, user, role, data) {
   if (pointer && (![pointer.x, pointer.y].every(v => Number.isFinite(v) && Math.abs(v) <= 1e8)
     || !Number.isSafeInteger(pointer.ping))) reject(400, "Invalid pointer.");
   let gesture;
-  if (data.gesture != null) {
+  if (data.gesture?.handle === "writing") {
+    const { x, y, width, height, shape, text } = data.gesture;
+    if (surface !== "canvas" || ![x, y, width, height].every(n => Number.isFinite(n) && Math.abs(n) <= 1e6) ||
+        width <= 0 || height <= 0 || !["text", "rectangle"].includes(shape) ||
+        typeof text !== "string" || text.length > 1024) reject(400, "Invalid canvas caption.");
+    gesture = { handle: "writing", x, y, width, height, shape, text };
+  } else if (data.gesture != null) {
     const { key, dx, dy, handle, ratio } = data.gesture;
     if (surface !== "canvas" || typeof key !== "string" || !key || key.length > 512 ||
         ![dx, dy].every(v => Number.isSafeInteger(v) && Math.abs(v) <= 1e6) ||

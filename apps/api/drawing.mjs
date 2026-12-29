@@ -6,3 +6,4 @@ export { movables, movedPlan, moveOperations } from "../studio/src/move.ts";
 export { resizable, resized, resizedPlan, resizeOperations, writesAt } from "../studio/src/resize.ts";
 export { lockedKeys } from "../studio/src/structure.ts";
 export { rotatable, rotatedPlan, rotateOperations, turned } from "../studio/src/rotate.ts";
+export { editableText, textOperations } from "../studio/src/text.ts";

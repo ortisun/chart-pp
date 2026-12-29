@@ -234,3 +234,47 @@ test("canvas gestures update XML atomically, isolate viewers and reject stale dr
     await call("alice", path, { revision: 1, version: 1, source: xml, title: story.title });
     assert.equal((await call("bob", path)).source, xml);
 });
+
+test("canvas annotations and labels share one checked draft and preserve XML escaping", async t => {
+    const call = await start(t, ":memory:");
+    const w = "workspaces/" + (await call("alice", "workspaces", { name: "Labels" })).id;
+    await call("alice", w + "/members", { user: "bob", role: "viewer" });
+    await call("alice", w + "/members", { user: "cara", role: "editor" });
+    const path = w + "/stories/" + (await call("alice", w + "/stories", story)).id;
+    await call("alice", path + "/draft", { revision: 1 });
+    const edit = (user, version, op, status = 200) =>
+        call(user, path + "/canvas", { revision: 1, version, operations: [op] }, status);
+    const add = { op: "place", name: "box-abcd1234", view: "hosts", scene: "two-hosts",
+        shape: "rectangle", at: [720, 240], size: [240, 120], text: 'A & B <C> "D" 🌍' };
+    const gesture = { handle: "writing", x: 720, y: 240, width: 240, height: 120, shape: add.shape, text: add.text };
+    const presence = { surface: "canvas", scene: add.scene, revision: 1, version: 0 };
+    await call("alice", path + "/live", { ...presence, gesture });
+    assert.deepEqual((await call("cara", path + "/live", presence)).peers[0].gesture, gesture);
+    assert.deepEqual((await call("bob", path + "/live", { ...presence, surface: "preview" })).peers, []);
+    await call("bob", path + "/live", { ...presence, gesture }, 403);
+    await call("alice", path + "/live", { ...presence, gesture: { ...gesture, text: "a".repeat(1025) } }, 400);
+    await call("alice", path + "/live", presence);
+    assert.equal((await call("cara", path + "/live", presence)).peers[0].gesture, undefined);
+    await edit("bob", 0, add, 403);
+    await edit("alice", 0, { ...add, shape: "invalid" }, 400);
+    await edit("alice", 0, { ...add, name: "box-1, text: attack" }, 400);
+    await edit("alice", 0, { ...add, size: [0, 130] }, 400);
+    const placed = await edit("alice", 0, add);
+    assert.equal(placed.plan.views[1].appearances.at(-1).properties.text, add.text);
+    assert.deepEqual(placed.plan.stories[0].scenes[1].steps.at(-1).targets, [add.name]);
+    const label = { op: "set", path: "views/hosts/appearances/" + add.name + "/text", value: { text: "Rede privada" } };
+    await edit("cara", 0, label, 409);
+    await edit("bob", 1, label, 403);
+    await edit("cara", 1, { ...label, value: { source: "unsafe" } }, 400);
+    const changed = await edit("cara", 1, label);
+    assert.equal(changed.plan.views[1].appearances.at(-1).properties.text, "Rede privada");
+    await edit("alice", 2, { ...add, op: "unplace" }, 409);
+    const removed = await edit("alice", 2, { ...add, op: "unplace", text: "Rede privada" });
+    const Y = await import("yjs");
+    const doc = new Y.Doc();
+    Y.applyUpdate(doc, Buffer.from(removed.draft, "base64"));
+    assert.equal(doc.getText("source").toString(), source);
+    const text = await edit("cara", 3, { ...add, shape: "text", name: "text-a1b2c3d4" });
+    assert.equal(text.plan.views[1].appearances.at(-1).properties.shape, "text");
+    assert.equal((await call("bob", path)).source, source);
+});

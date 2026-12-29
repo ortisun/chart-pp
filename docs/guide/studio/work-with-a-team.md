@@ -80,6 +80,32 @@ history ends when you leave the story or a new revision opens.
 
 Choose **Save changes** on either editing tab to publish the shared draft to viewers.
 
+## Add boxes and edit labels together
+
+In **Canvas**, choose **Box** or **Text**. Click a spot in the drawing or press Enter
+to place the object at the center of your visible area. Type the caption in the field.
+Press Enter or choose **Apply**. The new object appears at the end of this scene.
+Each addition creates a visual annotation with its own name and a reveal action.
+Use **Source** if the box should represent a new entity in the model.
+
+To edit existing words, double-click the object. You can also select it and press Enter
+or choose **Edit label**. Check the message above the field before changing a shared name.
+
+| Message | What changes |
+|---|---|
+| Text in this view | The words on this appearance |
+| Entity title | Every appearance that uses the entity title |
+| Relation label | Connectors that show that relation label |
+
+For example, change **Transport** on the sender in **Two hosts**. That box has its own
+text. The receiver and the original **Seven layers** label stay the same.
+
+While **Live pointers** is on, editors on the same drawing can see unfinished words
+inside a dashed outline. Escape or **Cancel** dismisses this preview. **Apply** writes
+one undoable change to the shared draft. **Save changes** publishes it to viewers.
+Another editor saving while you type leaves the field open. If someone changes the same
+words first, copy your proposed label before closing the field and review the newer text.
+
 ## Write together
 
 Choose **Source**. Owners and editors share the title and XML. Try changing the title
@@ -193,6 +219,6 @@ sign-on policy.
 
 | Date | What changed |
 |---|---|
-| 2026-12-29 | Explain editing a scene on the shared canvas, concurrent gestures and undo. |
+| 2026-12-29 | Explain canvas gestures, annotations, live captions and undo. |
 | 2026-12-28 | Explain shared drafts, pointers, publication and restoring XML with other editors. |
 | 2026-12-27 | First written with shared stories, reviews, presence, permissions, registries, repositories and traces. |
