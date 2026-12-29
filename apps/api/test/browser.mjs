@@ -6,7 +6,7 @@ import { once } from "node:events";
 import { randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
 const store = await openStore(":memory:");
-const keys = { alice: randomUUID(), bob: randomUUID() };
+const keys = { alice: randomUUID(), bob: randomUUID(), cara: randomUUID() };
 const app = serve(store, { keys });
 app.listen(0, "127.0.0.1");
 await once(app, "listening");
@@ -30,10 +30,10 @@ const screenshot = async (p, name) =>
         "target/team-browser-" + name + ".jpg",
         Buffer.from((await p.send("Page.captureScreenshot", { format: "jpeg" })).data, "base64"),
     );
-async function open(name, width) {
+async function open(name, width, address = origin + "/") {
     const p = await chrome.page(width, 880);
     pages.push(p);
-    await p.open(origin + "/");
+    await p.open(address);
     await p.until('document.querySelector("#auth-dialog[open]")!==null', 8000);
     await p.evaluate(
         'document.getElementById("auth-token").value=' +
@@ -92,6 +92,36 @@ try {
     );
     assert.equal(await a.evaluate('document.querySelector(".team-span").dataset.phase'), "failed");
     console.log("Trace playback, pause and seek passed.");
+    await api(w + "/members", { user: "cara", role: "editor" });
+    const c = await open("cara", 1100, await a.evaluate("location.href"));
+    for (const page of [a, c]) {
+        await page.evaluate('document.getElementById("source-tab").click()');
+        await page.until('!document.getElementById("source-text").disabled', 10000);
+    }
+    const source = 'document.getElementById("source-text")';
+    const saved = await b.evaluate(source + ".value");
+    await c.evaluate(`{
+        const field = ${source}, rect = field.getBoundingClientRect();
+        field.dispatchEvent(new PointerEvent("pointermove", { clientX: rect.left + 40, clientY: rect.top + 32 }));
+    }`);
+    await a.until('document.querySelector(".team-pointer:not([hidden])")?.textContent.includes("cara")', 8000);
+    const edit = (page, name) => page.evaluate(`{
+        const field = ${source};
+        field.value += "<!-- ${name} -->";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+    }`);
+    await Promise.all([edit(a, "Alice"), edit(c, "Cara")]);
+    for (const page of [a, c]) {
+        await page.until(`${source}.value.includes("<!-- Alice -->") && ${source}.value.includes("<!-- Cara -->")`, 8000);
+    }
+    assert.equal(await a.evaluate(source + ".value"), await c.evaluate(source + ".value"));
+    assert.equal(await b.evaluate(source + ".value"), saved);
+    await c.evaluate(`${source}.dispatchEvent(new KeyboardEvent("keydown", { key: "z", ctrlKey: true }))`);
+    await a.until(`!${source}.value.includes("<!-- Cara -->") && ${source}.value.includes("<!-- Alice -->")`, 8000);
+    await a.evaluate('document.getElementById("source-form").requestSubmit()');
+    await b.until(`${source}.value.includes("<!-- Alice -->")`, 20000);
+    assert.equal(await b.evaluate(source + ".value"), saved + "<!-- Alice -->");
+    console.log("Shared XML, source pointers, local undo and publication to a viewer passed.");
     for (const page of pages) {
         const errors = page.events.filter((e) => ["Runtime.exceptionThrown", "Log.entryAdded"].includes(e.method));
         console.log(

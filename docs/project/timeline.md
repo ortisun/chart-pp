@@ -275,3 +275,9 @@ enters it when the tool is run.
 *   **Measured.** [A team and a repository](../verification/2026-12-27-a-team-and-a-repository.md)
 *   **Measured.** [The derivative story and gallery share one checked mathematics timeline](../verification/2026-12-27-declarative-mathematics.md)
 *   **Measured.** [High powers in the compiler and the offline player](../verification/2026-12-27-high-powers.md)
+
+## 2026-12-28
+
+*   **Asked.** [The owner asks for shared authoring in wiki++ and chart++](briefs/2026-12-28-the-owner-asks-for-shared-authoring.md)
+*   **Specified.** [Design 31: Prepare a story together](../architecture/designs/31-shared-authoring.md) (drafted)
+*   **Measured.** [Two editors and a reader open the same story](../verification/2026-12-28-shared-story.md)

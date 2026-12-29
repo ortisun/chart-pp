@@ -81,3 +81,12 @@ test("replay hides a failure until the span ends and keeps cyclic records visibl
   assert.equal(cycle.length, 2);
   assert.ok(cycle.every(row => row.partial));
 });
+
+test("source edits replace one range and never split a Unicode pair", async () => {
+  const { change } = await import("../public/draft.js");
+  for (const [a,b] of [["abc","axc"], ["Olá 🌍!","Olá 🌎!"], ["ab","b"], ["","abc"], ["abc","abc"]]) {
+    const { at, remove, insert } = change(a,b);
+    assert.equal(a.slice(0,at)+insert+a.slice(at+remove),b);
+    assert.ok(insert.isWellFormed());
+  }
+});

@@ -57,9 +57,16 @@
               <button class="team-quiet" id="history" type="button" disabled>History</button>
             </div>
           </header>
+          <div class="team-livebar">
           <div class="team-tabs" aria-label="Story view" role="tablist">
             <button type="button" id="preview-tab" role="tab" aria-controls="preview-panel" aria-selected="true">Preview</button>
             <button type="button" id="source-tab" role="tab" aria-controls="source-panel" aria-selected="false" tabindex="-1">Source</button>
+          </div>
+          <div class="team-sharing" id="sharing" hidden>
+            <span id="live-people" class="team-peers" aria-label="On this story"></span>
+            <button id="pointers" type="button" aria-pressed="true">Live pointers</button>
+            <button id="copy-story" type="button">Copy link</button>
+          </div>
           </div>
           <div class="team-preview" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab">
             <iframe id="story-frame" title="Shared story preview" sandbox="allow-scripts"></iframe>
@@ -72,11 +79,11 @@
           <div id="source-panel" role="tabpanel" aria-labelledby="source-tab" hidden>
             <form class="team-source" id="source-form">
               <div class="team-field-row">
-                <label>Title <input id="source-title" maxlength="160" required></label>
+                <label>Title <input id="source-title" maxlength="128" required></label>
                 <span class="team-save-state" id="save-state">Saved</span>
               </div>
               <label class="team-code-label">XML source
-                <textarea id="source-text" spellcheck="false" aria-describedby="source-help"></textarea>
+                <textarea id="source-text" wrap="off" spellcheck="false" aria-describedby="source-help"></textarea>
               </label>
               <p class="team-help" id="source-help">Saving checks the revision first. A conflict keeps your text in this editor.</p>
               <div class="team-form-actions">
@@ -175,7 +182,7 @@
     <dialog id="story-dialog" aria-labelledby="story-dialog-heading">
       <form method="dialog" id="new-story-form">
         <h2 id="story-dialog-heading">Add a shared story</h2>
-        <label>Title <input id="new-story-title" maxlength="160" required></label>
+        <label>Title <input id="new-story-title" maxlength="128" required></label>
         <label>XML source <textarea id="new-story-source" spellcheck="false" required></textarea></label>
         <div class="team-form-actions"><button class="team-quiet" value="cancel">Cancel</button><button class="team-primary" value="submit">Add story</button></div>
       </form>

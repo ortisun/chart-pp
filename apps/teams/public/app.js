@@ -1,3 +1,5 @@
+import { bindDraft } from "./draft.js";
+import { sharePointers } from "./pointers.js";
 import { ApiError, TeamsApi, storyPath, workspacePath } from "./api.js";
 import { activePresenter, canEdit, canManageMembers, jsonObject, otlpBody, relativeTime, spanPhase, traceTree } from "./model.js";
 
@@ -13,9 +15,27 @@ const refs = Object.fromEntries([
   "library-version", "library-visibility", "library-content", "library-output", "traces", "trace-form", "trace-content",
   "auth-dialog", "auth-form", "auth-token", "workspace-dialog", "workspace-form", "workspace-name", "story-dialog", "new-story-form",
   "new-story-title", "new-story-source", "history-dialog", "history-form", "versions", "history-source", "history-help",
-  "restore-version", "notice",
+  "restore-version", "notice", "sharing", "live-people", "pointers", "copy-story",
 ].map((id) => [id, byId(id)]));
 
+const link = new URLSearchParams(window.location.search);
+let linkedStory = link.get("story");
+let draft, pointers, renderTimer, saving = false, shownVersion = 0;
+let activePeers = [];
+function switching() {
+  if (!draft || (!saving && !state.dirty)) return true;
+  announce("Wait for the draft to sync before leaving, or download your changes first.", "error");
+  return false;
+}
+function disconnect() {
+  draft?.stop();
+  pointers?.stop();
+  draft = pointers = null;
+  activePeers = [];
+  clearTimeout(renderTimer);
+  refs.sharing.hidden = true;
+  shownVersion = 0;
+}
 const state = {
   session: null,
   workspace: null,
@@ -60,6 +80,7 @@ function connection(label, condition) {
 }
 
 function clearStoryView() {
+  disconnect();
   state.storyRequest += 1;
   state.previewRequest += 1;
   state.story = null;
@@ -169,6 +190,7 @@ async function loadSession(preferredWorkspace = null) {
   if (!session) return;
   state.session = session;
   const chosen = renderSession();
+  preferredWorkspace ??= linkedStory && link.get("workspace");
   const workspace = preferredWorkspace && session.workspaces.some(({ id }) => id === preferredWorkspace) ? preferredWorkspace : chosen;
   if (workspace) {
     refs["workspace-select"].value = workspace;
@@ -177,7 +199,7 @@ async function loadSession(preferredWorkspace = null) {
 }
 
 function stashDraft() {
-  if (!state.story || !state.dirty) return;
+  if (!state.story || !state.dirty || draft) return;
   state.drafts.set(state.story.id, { title: refs["source-title"].value, source: refs["source-text"].value, revision: state.story.revision });
 }
 
@@ -193,7 +215,12 @@ function renderStories() {
 }
 
 function renderPresence() {
-  const presence = state.workspace.presence ?? [];
+  const presence = [...(state.workspace.presence ?? [])];
+  if (state.story) {
+    for (const user of [state.session.user,...activePeers]) {
+      if (!presence.some(item => item.user === user)) presence.push({user, story:state.story.id});
+    }
+  }
   refs["presence-count"].textContent = String(presence.length);
   refs.presence.replaceChildren(...presence.map((entry) => node("li", {},
     node("span", { text: entry.user }),
@@ -321,6 +348,10 @@ function applyPermissions() {
   refs["new-story"].disabled = !edit;
   formEnabled(refs["source-form"], edit && Boolean(state.story));
   refs["download-source"].disabled = !state.story;
+  if (draft) {
+    refs["source-form"].querySelector("button[type=submit]").disabled = saving || !draft.ready || !draft.version;
+    refs["source-title"].disabled = refs["source-text"].disabled = saving || !edit || draft.version === null;
+  }
   formEnabled(refs["member-form"], canManageMembers(state.workspace.role));
   formEnabled(refs["repository-form"], edit);
   formEnabled(refs["library-form"], edit);
@@ -359,8 +390,19 @@ async function loadWorkspace(id, quiet = false) {
   }
   if (!workspace) return;
   if (request !== state.workspaceRequest || refs["workspace-select"].value !== id) return;
+  const newRole = state.workspace && state.workspace.role !== workspace.role;
   state.workspace = workspace;
   renderWorkspace();
+  if (linkedStory) {
+    const requested = linkedStory;
+    linkedStory = null;
+    if (workspace.stories.some(s => s.id === requested)) {
+      await loadStory(requested);
+      return;
+    }
+    announce("The linked story is not available to this account.", "error");
+  }
+  if (newRole && state.story) { const story = state.story.id; clearStoryView(); await loadStory(story); return; }
   const currentStillExists = workspace.stories.some(({ id: story }) => story === state.story?.id);
   if (!currentStillExists && workspace.stories[0]) await loadStory(workspace.stories[0].id);
   else if (!currentStillExists) clearStoryView();
@@ -371,9 +413,54 @@ async function loadWorkspace(id, quiet = false) {
   await followIfNeeded();
 }
 
+function connectStory(workspace,story) {
+  const url = storyPath(workspace,story.id);
+  const revision = story.revision;
+  const canWrite = canEdit(state.workspace.role);
+  const address = new URL(window.location.href);
+  address.search = new URLSearchParams({workspace,story:story.id});
+  window.history.replaceState(null,"",address);
+  refs.sharing.hidden = false;
+  pointers = sharePointers({api, url, refs, revision, canWrite, scene:()=>state.scene ?? "",
+    people(users) { activePeers = users; renderPresence(); },
+    version:()=>refs["source-panel"].hidden ? shownVersion : draft?.version ?? 0});
+  if (!canWrite) return;
+  let previous = 0;
+  draft = bindDraft({api,url,revision, fields:{title:refs["source-title"],source:refs["source-text"]},
+    changed(version,pending) {
+      if (saving) return;
+      state.dirty = pending;
+      refs["save-state"].textContent = pending ? "Syncing…" : version ? "Draft synced" : "Saved";
+      refs["source-help"].textContent = "Editors share this draft. Save changes to publish a new revision for viewers.";
+      if (version !== previous) {
+        previous = version;
+        clearTimeout(renderTimer);
+        renderTimer = setTimeout(()=>{ if (!refs["preview-panel"].hidden) void loadPreview(); },520);
+      }
+      applyPermissions();
+    },
+    stale(error,pending) {
+      if (saving) return;
+      if (error.status !== 409) { clearStoryView(); void loadWorkspace(workspace,true); return; }
+      if (!pending) { void loadStory(story.id,{preserveScene:true}); return; }
+      state.dirty = true;
+      refs["save-state"].textContent = "New revision";
+      refs["source-help"].textContent = "Someone saved while you were away. Download your text before reopening the story.";
+      refs["source-title"].readOnly = refs["source-text"].readOnly = true;
+      applyPermissions();
+    },
+    failed(error) {
+      refs["save-state"].textContent = "Waiting to sync";
+      refs["source-help"].textContent = error.message + " Keep this tab open while the editor retries.";
+      applyPermissions();
+    },
+  });
+}
+
 async function loadStory(id, options = {}) {
   if (!state.workspace) return;
   const workspace = state.workspace.id;
+  if (!options.preserveScene && !switching()) return;
   if (state.story?.id !== id) {
     stashDraft();
     clearStoryView();
@@ -392,11 +479,15 @@ async function loadStory(id, options = {}) {
   }
   if (!story) return;
   if (request !== state.storyRequest || state.workspace?.id !== workspace) return;
+  // A keystroke may have landed while we were fetching the newer revision.
+  if (draft && state.dirty) return;
+  disconnect();
+  refs["source-title"].readOnly = refs["source-text"].readOnly = false;
   state.story = story;
-  const draft = state.drafts.get(id);
-  refs["source-title"].value = draft?.revision === story.revision ? draft.title : story.title;
-  refs["source-text"].value = draft?.revision === story.revision ? draft.source : story.source;
-  state.dirty = Boolean(draft && draft.revision === story.revision);
+  const local = state.drafts.get(id);
+  refs["source-title"].value = local?.revision === story.revision ? local.title : story.title;
+  refs["source-text"].value = local?.revision === story.revision ? local.source : story.source;
+  state.dirty = Boolean(local && local.revision === story.revision);
   refs["save-state"].textContent = state.dirty ? "Unsaved draft" : "Saved";
   refs["story-title"].textContent = story.title;
   refs["story-revision"].textContent = `Revision ${story.revision}`;
@@ -409,6 +500,7 @@ async function loadStory(id, options = {}) {
   refs.history.disabled = false;
   renderStories();
   renderComments();
+  if (story.live) connectStory(workspace,story);
   applyPermissions();
   await loadPreview();
   await sendPresence();
@@ -420,7 +512,9 @@ async function loadPreview() {
   const workspace = state.workspace.id;
   const story = state.story.id;
   refs["story-frame"].setAttribute("aria-busy", "true");
-  const query = state.scene ? `?scene=${encodeURIComponent(state.scene)}` : "";
+  const version = draft?.version ?? 0;
+  const query = "?" + new URLSearchParams({pointers:"1", ...(state.scene ? {scene:state.scene} : {}),
+    ...(version ? {draft:version,revision:state.story.revision} : {})});
   let blob;
   try {
     blob = await authorized(
@@ -428,13 +522,19 @@ async function loadPreview() {
       () => request === state.previewRequest && state.workspace?.id === workspace && state.story?.id === story,
     );
   } catch (error) {
-    if (request === state.previewRequest && state.workspace?.id === workspace && state.story?.id === story
-      && error instanceof ApiError && (error.status === 403 || error.status === 404)) clearStoryView();
+    if (request === state.previewRequest && state.workspace?.id === workspace && state.story?.id === story) {
+      refs["story-frame"].removeAttribute("aria-busy");
+      if (error.status === 403 || error.status === 404) clearStoryView();
+      else if (version) refs["story-revision"].textContent = "Draft " + version + " needs attention · Showing " + (shownVersion ? "draft " + shownVersion : "saved revision");
+    }
     return;
   }
-  if (!blob) return;
+  if (!blob || (version && version !== draft?.version)) return;
   if (request !== state.previewRequest || state.workspace?.id !== workspace || state.story?.id !== story) return;
   if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+  shownVersion = version;
+  pointers?.refresh(true);
+  refs["story-revision"].textContent = "Revision " + state.story.revision + (version ? " · Shared draft " + version : "");
   state.previewUrl = URL.createObjectURL(blob);
   refs["story-frame"].src = state.previewUrl;
   refs["story-frame"].removeAttribute("aria-busy");
@@ -456,6 +556,7 @@ async function followIfNeeded() {
   const presenter = activePresenter(state.workspace.presence ?? [], state.session.user);
   if (!presenter?.story) return;
   if (state.story?.id !== presenter.story) await loadStory(presenter.story);
+  if (state.story?.id !== presenter.story) return;
   if (presenter.scene && state.story?.scenes.some(({ id }) => id === presenter.scene) && state.scene !== presenter.scene) {
     state.scene = presenter.scene;
     refs["scene-select"].value = state.scene;
@@ -469,13 +570,24 @@ async function saveStory(title = refs["source-title"].value, source = refs["sour
   const workspace = state.workspace.id;
   const story = state.story.id;
   const revision = state.story.revision;
+  if (draft && (!draft.ready || saving)) return;
+  const version = draft?.version;
+  saving = true;
+  applyPermissions();
   refs["save-state"].textContent = "Saving";
   try {
     const saved = await authorized(
-      () => api.post(storyPath(workspace, story), { title, source, revision }),
+      () => api.post(storyPath(workspace, story), { title, source, revision, version }),
       () => state.workspace?.id === workspace && state.story?.id === story,
     );
     if (!saved || state.workspace?.id !== workspace || state.story?.id !== story) return;
+    if (draft) {
+      disconnect();
+      state.dirty = false;
+      announce("Saved as a new revision.");
+      await loadStory(story,{preserveScene:true});
+      return;
+    }
     state.story = saved.id ? saved : { ...state.story, ...saved, title, source };
     state.dirty = false;
     state.drafts.delete(state.story.id);
@@ -489,9 +601,12 @@ async function saveStory(title = refs["source-title"].value, source = refs["sour
     if (state.workspace?.id !== workspace || state.story?.id !== story) return;
     refs["save-state"].textContent = "Not saved";
     if (error instanceof ApiError && error.status === 409) {
-      state.dirty = true;
+      state.dirty = !draft;
       refs["source-help"].textContent = "This story changed in the workspace. Your text is still here. Open History to compare it with the newest revision.";
     }
+  } finally {
+    saving = false;
+    if (state.workspace) applyPermissions();
   }
 }
 
@@ -515,6 +630,8 @@ function switchStoryView(source) {
   });
   refs["preview-panel"].hidden = source;
   refs["source-panel"].hidden = !source;
+  pointers?.refresh();
+  if (!source && draft?.version && shownVersion !== draft.version) void loadPreview();
 }
 
 function switchDetail(name) {
@@ -584,7 +701,7 @@ refs["auth-form"].addEventListener("submit", async (event) => {
   } else await loadSession();
 });
 
-refs["new-workspace"].addEventListener("click", () => refs["workspace-dialog"].showModal());
+refs["new-workspace"].addEventListener("click", () => switching() && refs["workspace-dialog"].showModal());
 refs["workspace-form"].addEventListener("submit", async (event) => {
   event.preventDefault();
   if (event.submitter?.value === "cancel") { refs["workspace-dialog"].close(); return; }
@@ -596,12 +713,14 @@ refs["workspace-form"].addEventListener("submit", async (event) => {
 });
 
 refs["workspace-select"].addEventListener("change", () => {
+  if (!switching()) { refs["workspace-select"].value = state.workspace.id; return; }
   stashDraft();
   clearWorkspaceView(false);
   loadWorkspace(refs["workspace-select"].value);
 });
 
 refs["new-story"].addEventListener("click", () => {
+  if (!switching()) return;
   refs["new-story-title"].value = "Shared story";
   refs["new-story-source"].value = `<?xml version="1.0" encoding="UTF-8"?>
 <lcl xmlns="https://github.com/ortisun/lonely-chart/lcl/1.0"
@@ -635,14 +754,23 @@ refs["new-story-form"].addEventListener("submit", async (event) => {
   await loadStory(created.id);
 });
 
-refs["source-text"].addEventListener("input", () => { state.dirty = true; refs["save-state"].textContent = "Unsaved draft"; });
-refs["source-title"].addEventListener("input", () => { state.dirty = true; refs["save-state"].textContent = "Unsaved draft"; });
+refs["source-text"].addEventListener("input", () => { if (draft) return; state.dirty = true; refs["save-state"].textContent = "Unsaved draft"; });
+refs["source-title"].addEventListener("input", () => { if (draft) return; state.dirty = true; refs["save-state"].textContent = "Unsaved draft"; });
 refs["source-form"].addEventListener("submit", (event) => { event.preventDefault(); saveStory(); });
 refs["download-source"].addEventListener("click", () => {
   const address = URL.createObjectURL(new Blob([refs["source-text"].value], { type: "application/xml" }));
   const link = node("a", { href: address, download: `${state.story?.id ?? "story"}.lcl.xml` });
   link.click();
   URL.revokeObjectURL(address);
+  if (draft && state.dirty && refs["source-text"].readOnly &&
+      window.confirm("After checking the downloaded XML, open the latest revision and discard the local copy in this tab?")) {
+    state.dirty = false;
+    void loadStory(state.story.id, { preserveScene: true });
+  }
+});
+refs["copy-story"].addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(window.location.href); announce("Story link copied."); }
+  catch { window.prompt("Copy this story link",window.location.href); }
 });
 refs["preview-tab"].addEventListener("click", () => switchStoryView(false));
 refs["source-tab"].addEventListener("click", () => switchStoryView(true));
@@ -658,7 +786,11 @@ refs.history.addEventListener("click", openHistory);
 refs["history-form"].addEventListener("submit", async (event) => {
   event.preventDefault();
   if (event.submitter?.value !== "restore" || state.historySource === null) { refs["history-dialog"].close(); return; }
-  await saveStory(state.story.title, state.historySource);
+  if (draft) {
+    if (!draft.ready || !window.confirm("Replace the shared draft with this earlier source? Review it before saving a revision.")) return;
+    draft.replace(state.historySource);
+    switchStoryView(true);
+  } else await saveStory(state.story.title, state.historySource);
   refs["history-dialog"].close();
 });
 

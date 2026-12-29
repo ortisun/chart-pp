@@ -2,7 +2,7 @@
 title: "Run a team server"
 type: guide
 area: operations
-date: 2026-12-27
+date: 2026-12-28
 summary: "Start a local team workspace, connect a trusted sign-in proxy, and back up the database."
 ---
 
@@ -71,6 +71,14 @@ docker run --rm --read-only -p 127.0.0.1:4781:4781 \
 The named volume persists after the container stops. To use PostgreSQL, pass
 `-e LC_DATABASE_URL` from the environment instead of mounting the SQLite volume.
 
+## Run shared editing
+
+Keep everyone editing the same story on one service process for live pointers. The process
+holds positions in memory. A restart clears positions and clients report them again.
+Allow repeated authenticated requests to the draft and live endpoints through the proxy.
+The service bundles Yjs on the first editor request. Install the locked production
+dependencies, including Yjs and Rolldown (both MIT), on the target platform.
+
 ## Back up and restore
 
 SQLite defaults to `teams.sqlite` in the service directory. Stop writes and the service
@@ -78,6 +86,10 @@ before copying the database and any companion files together. For PostgreSQL set
 `LC_DATABASE_URL` to a connection URL for a dedicated database with table creation
 rights. It takes precedence over the file. Use encrypted transport for remote connections.
 Back up with `pg_dump -Fc` and restore with `pg_restore` into a new database.
+
+Include the `story_drafts` table in backups. It can contain unpublished source. To check
+recovery, open a story with a known draft as an editor and verify the last synced edit.
+A viewer should see only the last saved revision.
 
 Protect backups as carefully as the originals. Start an isolated instance with the restored
 data, open a known revision, read a comment and check a viewer's permissions before
@@ -98,4 +110,5 @@ on 503. See the
 
 | Date | What changed |
 |---|---|
+| 2026-12-28 | Cover pointer lifetime, service dependencies and recovery of drafts. |
 | 2026-12-27 | Describe local operation, single sign-on, backup and recovery. |

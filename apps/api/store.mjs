@@ -16,6 +16,9 @@ const schema = [
     scenes TEXT NOT NULL, author TEXT NOT NULL, created TEXT NOT NULL,
     PRIMARY KEY (story, revision)
   )`,
+  `CREATE TABLE IF NOT EXISTS story_drafts (
+    story TEXT PRIMARY KEY, version INTEGER NOT NULL, checkpoint TEXT NOT NULL
+  )`,
   `CREATE TABLE IF NOT EXISTS comments (
     id TEXT PRIMARY KEY, workspace TEXT NOT NULL, story TEXT NOT NULL, scene TEXT NOT NULL,
     author TEXT NOT NULL, text TEXT NOT NULL, created TEXT NOT NULL, resolved INTEGER NOT NULL
