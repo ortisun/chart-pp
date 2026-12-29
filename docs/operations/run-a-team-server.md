@@ -101,6 +101,10 @@ switching traffic. The two stores have separate data. Changing the setting does 
 
 ## Upgrade the team database
 
+For **0.1.0 to 0.2.0**, the team database starts without a ledger. Keep the 0.1.0
+image and its backup together. Expect rows 1 and 2 in `chart_migrations` after
+the first 0.2.0 startup. Standalone offline presentations need no migration.
+
 The operator owns the maintenance window and the decision to reopen traffic. The
 service upgrades its own database before listening. The wiki has a separate database,
 migration history and release. Neither upgrade replaces the other. Keep the same

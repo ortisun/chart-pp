@@ -17,7 +17,7 @@ read, such as `next` and `notes`, and never creates the branch, the merge or the
 
 ## Release artifacts
 
-The [0.1.0 release](https://github.com/ortisun/chart-pp/releases/tag/v0.1.0) provides the source archive and the [Kubernetes chart](kubernetes.md). For each release, set the application and chart versions in `deploy/helm/chart-pp/Chart.yaml`, refresh workspace packages, regenerate the embedded compiler with `pnpm studio` and run the checks. Package the chart with `helm package deploy/helm/chart-pp` from the tagged tree and attach the archive and its SHA-256 checksum to the GitHub release. Build the container in the destination registry's environment.
+The [0.2.0 release](https://github.com/ortisun/chart-pp/releases/tag/v0.2.0) provides the source archive and the [Kubernetes chart](kubernetes.md). For each release, set the application and chart versions in `deploy/helm/chart-pp/Chart.yaml`, refresh workspace package versions and follow step 4 below. Package the chart with `helm package deploy/helm/chart-pp` from the tagged tree and attach the archive and its SHA-256 checksum to the GitHub release. Build the container in the destination registry's environment.
 
 ## How the version is computed
 
@@ -89,10 +89,14 @@ Text written by hand under `## [Unreleased]` before the release replaces the dra
     Next: edit the section for a reader, run `make check`, and commit it as `build: release <version>`.
     ```
 
-4.  Rewrite the section for a reader, run the checks, which also update `Cargo.lock`, and
-    commit.
+4.  Rewrite the section for a reader and update the package and Helm versions.
+    Refresh `Cargo.lock` before rebuilding the embedded compiler. Studio reads the
+    lockfile when it computes the source fingerprint, before it starts Cargo.
 
     ```bash
+    pnpm install --frozen-lockfile
+    cargo check --workspace
+    pnpm studio
     make check
     git commit -am "build: release <version>"
     ```
@@ -169,5 +173,6 @@ A hotfix corrects a released version that cannot wait for the next release.
 
 | Date | What changed |
 |---|---|
+| 2026-12-29 | Describe the 0.2.0 artifacts and refresh the lockfile before building Studio. |
 | 2026-12-28 | Validate the changelog before writing and return the tagged commit to develop. |
 | 2026-12-11 | First written, with `tools/release.py`, `CHANGELOG.md`, the job `release` and the workflow `release.yml`. |
