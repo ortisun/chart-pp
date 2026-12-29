@@ -28,6 +28,7 @@ export async function compile(source, canvas = null) {
             worker.once("error", failed);
             worker.once("exit", failed);
         });
+        if (result.conflict) throw refuse(409, "The annotation changed. Review the drawing before trying again.");
         if (result.error) throw refuse(422, result.error.slice(0, 1500));
         const plan = JSON.parse(result.json);
         if (canvas) return { plan, splices: result.splices };

@@ -181,3 +181,19 @@
 #drawing:active [data-key] { cursor: grabbing; }
 #canvas-hint { margin: 0; }
 #canvas-zoom { width: auto; min-height: 34px; padding: var(--lc-space-1) var(--lc-space-2); }
+
+.team-drawing-tools [aria-pressed=true] { color: var(--lc-color-accent); background: var(--lc-color-faint-blue); border-color: var(--lc-color-accent); }
+#drawing.placing, #drawing.placing [data-key] { cursor: crosshair; }
+#caption-form { position: absolute; z-index: 4; padding: var(--lc-space-3); width: min(360px, calc(100% - 12px)); background: var(--lc-color-panel); border: var(--lc-stroke-divider) solid var(--lc-color-accent); border-radius: var(--lc-radius-node); box-shadow: var(--lc-shadow-floating); }
+#caption-form input { color: var(--lc-color-text-default); font-size: var(--lc-font-size-md); }
+#caption-form .team-form-actions { margin-top: var(--lc-space-2); align-items: center; flex-wrap: wrap; }
+#caption-form button { min-height: 34px; padding: var(--lc-space-1) var(--lc-space-2); }
+#caption-help { margin-right: auto; color: var(--lc-color-text-muted); font-size: var(--lc-font-size-sm); }
+.team-writing { position: absolute; z-index: 2; pointer-events: none; transform: translate(-50%,-50%); display: grid; align-items: center; text-align: center; padding: var(--lc-space-1); max-width: 100%; border: var(--lc-stroke-ring) dashed var(--lc-color-accent); border-radius: var(--lc-radius-control); background: var(--lc-color-panel); }
+.team-writing span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-size: var(--lc-font-size-sm); }
+.team-writing b { position: absolute; left: 0; bottom: 100%; padding: var(--lc-space-1) var(--lc-space-2); font-size: var(--lc-font-size-sm); background: var(--lc-color-accent); color: var(--lc-color-text-on-accent); border-radius: var(--lc-radius-control); }
+
+#caption-form button.team-primary { border-color: var(--lc-color-accent); background: var(--lc-color-accent); color: var(--lc-color-text-on-accent); }
+#caption-form button.team-primary:hover { background: var(--lc-color-accent-hover); }
+#caption-form .team-form-actions { gap: var(--lc-space-2); }
+#caption-value { min-width: 0; }

@@ -71,6 +71,9 @@
           </div>
           <div class="team-drawing" id="canvas-panel" role="tabpanel" aria-labelledby="canvas-tab" hidden>
             <div class="team-drawing-tools">
+              <button type="button" id="canvas-box" data-shape="rectangle" aria-pressed="false" disabled>Box</button>
+              <button type="button" id="canvas-text" data-shape="text" aria-pressed="false" disabled>Text</button>
+              <button type="button" id="canvas-label" disabled>Edit label</button>
               <button type="button" id="canvas-undo" title="Undo your last edit" disabled>Undo</button>
               <button type="button" id="canvas-redo" title="Redo your last edit" disabled>Redo</button>
               <select id="canvas-zoom" aria-label="Canvas zoom">
@@ -82,8 +85,18 @@
             </div>
             <div class="team-artboard">
               <svg id="drawing" tabindex="0" role="group" aria-label="Editable scene" aria-describedby="canvas-hint"></svg>
+              <form id="caption-form" hidden>
+                <label><span id="caption-scope"></span>
+                  <input id="caption-value" maxlength="1024" required autocomplete="off" aria-describedby="caption-help">
+                </label>
+                <div class="team-form-actions">
+                  <span id="caption-help">Esc cancels</span>
+                  <button type="button" id="caption-cancel">Cancel</button>
+                  <button class="team-primary" type="submit">Apply</button>
+                </div>
+              </form>
             </div>
-            <p id="canvas-hint" class="team-help">Drag to move. Square handles resize, the round handle rotates. Drag the background to pan when zoomed. Esc cancels.</p>
+            <p id="canvas-hint" class="team-help">Double-click to edit a label. Drag to move. Square handles resize and the round handle rotates. Esc cancels.</p>
           </div>
           <div class="team-preview" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab">
             <iframe id="story-frame" title="Shared story preview" sandbox="allow-scripts"></iframe>

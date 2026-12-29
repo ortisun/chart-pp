@@ -281,9 +281,23 @@ async function liveStory(store, workspace, story, user, action, data) {
   });
 }
 
-function canvasOperation(change) {
+const pair = (value, min) => Array.isArray(value) && value.length === 2 &&
+  value.every(n => Number.isSafeInteger(n) && n >= min && n <= 1_000_000);
+const caption = value => typeof value === "string" && value.length <= 1024 && !/[\u0000-\u001f]/.test(value);
+
+function canvasOperation(change, index, operations) {
+  if (change?.op === "place" || change?.op === "unplace") {
+    const { name, view, scene, at, size, shape, text } = change;
+    return operations.length === 1 && typeof name === "string" && /^(box|text)-[a-f0-9]{8,32}$/.test(name) &&
+      typeof view === "string" && PATH_NAME.test(view) && typeof scene === "string" && PATH_NAME.test(scene) &&
+      pair(at, -1_000_000) && pair(size, 10) && ["rectangle", "text"].includes(shape) && caption(text) && !!text.trim();
+  }
   if (typeof change?.path !== "string" || change.path.length > 1024) return false;
   const { op, path, value } = change;
+  if (/^(views\/[^/]+\/appearances\/[^/]+\/text|model\/relations\/[^/]+\/label|model\/entities\/[^/]+\/title)$/.test(path)) {
+    if (op === "remove") return !path.endsWith("/title");
+    return op === "set" && value && Object.keys(value).length === 1 && caption(value.text);
+  }
   if (op === "remove") return /^views\/[^/]+\/appearances\/[^/]+\/(at|size|rotate)$/.test(path);
   if (/^views\/[^/]+\/appearances\/[^/]+\/rotate$/.test(path)) {
     return op === "set" && typeof value?.source === "string" && /^-?\d{1,3}deg$/.test(value.source);
@@ -305,7 +319,7 @@ async function canvasStory(store, workspace, story, user, data, compile) {
   }
   const source = await store.read(current);
   if (operations !== undefined && (!Array.isArray(operations) || !operations.length || operations.length > 512 ||
-      !operations.every(canvasOperation))) failure(400, "Use canvas positions, sizes and angles only.");
+      !operations.every(canvasOperation))) failure(400, "Invalid canvas edit.");
   const result = await compile(source, { operations });
   if (!operations) {
     await store.read(current);

@@ -17,6 +17,7 @@ and the usability sessions.
 
 | Day | Note | Result |
 |---|---|---|
+| 2026-12-29 | [Live labels on the shared canvas](2026-12-29-live-labels.md) | Editors preview words while typing, undo an annotation and keep unfinished text across a save |
 | 2026-12-29 | [Three accounts on one shared canvas](2026-12-29-shared-canvas.md) | Editors see a drag before release, undo protects a newer position and readers see the saved revision |
 | 2026-12-28 | [Two editors and a reader open the same story](2026-12-28-shared-story.md) | Concurrent XML edits converge, undo affects one editor and the reader receives the saved revision |
 | 2026-12-27 | [High powers in the compiler and the offline player](2026-12-27-high-powers.md) | A 64th power and a millionth power, checked, bundled and played in Chrome |

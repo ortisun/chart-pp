@@ -91,17 +91,36 @@ a request to `POST /canvas` with this body.
 }
 ```
 
-A drop contains 1 to 512 operations on appearance position, size or rotation or a
-movement destination. The compiler applies the operations and checks the resulting XML
+An edit contains 1 to 512 operations on position, size, rotation, movement destination,
+appearance text, entity title or relation label. Text uses a literal `value.text` of up to
+1,024 UTF-16 units on one line. The compiler applies the operations and checks the resulting XML
 outside the write lock. Under the workspace lock the server rechecks membership,
 revision and draft version before applying the compiler's text changes together.
 A stale version returns `409`. The client retries only when the affected properties
 still match. Saving a revision remains a separate operation.
 
-A canvas gesture contains an object `key`, integer `dx` and `dy`, a `handle` and a
+An annotation uses one `place` operation. The server creates an appearance and a reveal
+in the chosen scene in the same transaction. For example, in the OSI Model the operation
+below adds a rectangle with a caption.
+
+```json
+{
+  "op": "place", "name": "box-abcd1234", "view": "hosts", "scene": "two-hosts",
+  "shape": "rectangle", "at": [720, 240], "size": [320, 140], "text": "Client & server"
+}
+```
+
+The shape is `rectangle` or `text`. The name has a `box-` or `text-` prefix followed by
+8 to 32 lowercase hexadecimal digits. Coordinates and sizes are integer scene units.
+Each side is at least ten units. Undo sends `unplace` with the same fields. A changed
+annotation or replaced reveal prevents removal. The service resolves the current
+action by name so a concurrent insert cannot shift undo onto a different action.
+
+A movement gesture contains an object `key`, integer `dx` and `dy`, a `handle` and a
 Boolean `ratio` for the Shift modifier. An empty handle moves the object. A compass
 point resizes it. With `rotate`, `dx` is the angle change in degrees and `dy` is zero.
-The gesture expires with the pointer. Viewers cannot send or receive canvas gestures.
+A `writing` gesture carries `text`, `shape` and a rectangle in drawing coordinates
+(`x`, `y`, `width`, `height`). The gesture expires with the pointer. Viewers cannot send or receive canvas gestures.
 
 ## Review and presence
 
@@ -158,6 +177,6 @@ the adapters.
 
 | Date | What changed |
 |---|---|
-| 2026-12-29 | Specify the canvas transaction, transient gestures and draft version checks. |
+| 2026-12-29 | Specify canvas transactions, visual annotations, transient captions and version checks. |
 | 2026-12-28 | Describe draft updates, preview checks, publication and live pointers. |
 | 2026-12-27 | First written for shared team workspaces. |

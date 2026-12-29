@@ -22,7 +22,7 @@ box** and **Add a scene** draw a story on a blank canvas.
 
 | Page | What you learn |
 |---|---|
-| [Work with a team](work-with-a-team.md) | Arrange a scene together, edit the same XML draft, review a scene together, follow a presenter, restore a revision and keep members, repositories, libraries and traces in one workspace |
+| [Work with a team](work-with-a-team.md) | Arrange a scene, add boxes and labels together, edit the same XML draft, review a scene together, follow a presenter, restore a revision and keep members, repositories, libraries and traces in one workspace |
 | [Start a story from the home page](start-a-story-from-the-home-page.md) | Open the home page, start a story from a template or a blank canvas with a title of your own, draw on a blank canvas with the tools Box, Arrow and Text and Add a scene, and find it again among your documents |
 | [Open a document in the studio](open-a-document-in-the-studio.md) | Start `serve`, open a document in the studio, see it follow the file as another editor saves it, read its problems, move between its regions with F6, and know each of its states |
 | [Edit a document in code](edit-a-document-in-code.md) | Type in the code beside the canvas, read each problem where it is, undo with the keys, let the studio save through `serve`, and choose when the file changed on disk |

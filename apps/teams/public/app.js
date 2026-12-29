@@ -10,6 +10,7 @@ const refs = Object.fromEntries([
   "main", "workspace-select", "new-workspace", "connection-state", "identity", "workspace-grid", "workspace-role", "workspace-title",
   "new-story", "stories", "stories-empty", "presence", "presence-count", "story-revision", "story-title", "scene-select",
   "follow-presenter", "present", "history", "preview-tab", "source-tab", "preview-panel", "source-panel", "story-frame", "stage-empty",
+  "canvas-box", "canvas-text", "canvas-label", "caption-form", "caption-scope", "caption-value", "caption-cancel", "canvas-hint",
   "canvas-tab", "canvas-panel", "canvas-undo", "canvas-redo", "canvas-save", "canvas-state", "canvas-zoom", "drawing",
   "source-form", "source-title", "source-text", "source-help", "save-state", "download-source", "comment-count", "comment-form",
   "comment-text", "comments", "members", "member-form", "member-user", "member-role", "audit-section", "audit", "repositories",
@@ -25,6 +26,10 @@ let linkedStory = link.get("story");
 let canvas, draft, pointers, renderTimer, saving = false, shownVersion = 0;
 let activePeers = [];
 function switching() {
+  if (canvas?.editing) {
+    announce("Apply or cancel the label before leaving the drawing.", "error");
+    return false;
+  }
   if (!draft || (!saving && !state.dirty)) return true;
   announce("Wait for the draft to sync before leaving, or download your changes first.", "error");
   return false;
@@ -367,7 +372,7 @@ function applyPermissions() {
   formEnabled(refs["library-form"], edit);
   formEnabled(refs["trace-form"], edit);
   refs.present.disabled = !state.story || state.workspace.role === "viewer";
-  refs.history.disabled = !state.story;
+  refs.history.disabled = !state.story || !!canvas?.editing;
   refs["restore-version"].disabled = !edit || state.historySource === null;
 }
 
@@ -497,6 +502,7 @@ async function loadStory(id, options = {}) {
   if (request !== state.storyRequest || state.workspace?.id !== workspace) return;
   // A keystroke may have landed while we were fetching the newer revision.
   if (draft && state.dirty) return;
+  const unfinished = options.preserveScene && state.story?.id === id ? canvas?.unfinished() : null;
   disconnect();
   refs["source-title"].readOnly = refs["source-text"].readOnly = false;
   state.story = story;
@@ -517,6 +523,7 @@ async function loadStory(id, options = {}) {
   renderStories();
   renderComments();
   if (story.live) connectStory(workspace,story);
+  if (unfinished && canvas) canvas.resume(unfinished);
   applyPermissions();
   if (options.canvas && canvas) switchStoryView(false, true);
   await loadPreview();
@@ -575,7 +582,7 @@ async function sendPresence() {
 }
 
 async function followIfNeeded() {
-  if (!refs["follow-presenter"].checked || !state.workspace) return;
+  if (canvas?.editing || !refs["follow-presenter"].checked || !state.workspace) return;
   const presenter = activePresenter(state.workspace.presence ?? [], state.session.user);
   if (!presenter?.story) return;
   if (state.story?.id !== presenter.story) await loadStory(presenter.story);
@@ -593,7 +600,7 @@ async function saveStory(title = refs["source-title"].value, source = refs["sour
   const workspace = state.workspace.id;
   const story = state.story.id;
   const revision = state.story.revision;
-  if (draft && (!draft.ready || saving)) return;
+  if (canvas?.editing || (draft && (!draft.ready || saving))) return;
   const version = draft?.version;
   saving = true;
   applyPermissions();
@@ -646,6 +653,7 @@ async function inspectLibrary(library) {
 }
 
 function switchStoryView(source, drawing = false) {
+  if (canvas?.editing && !drawing && !switching()) return;
   const selectedTab = drawing ? "canvas-tab" : source ? "source-tab" : "preview-tab";
   [refs["preview-tab"], refs["canvas-tab"], refs["source-tab"]].forEach((tab) => {
     const selected = tab.id === selectedTab;
@@ -881,7 +889,7 @@ document.querySelectorAll("[data-mobile-panel]").forEach((button) => button.addE
   document.querySelectorAll(".team-mobile-nav button").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
 }));
 
-window.addEventListener("beforeunload", (event) => { if (state.dirty) event.preventDefault(); });
+window.addEventListener("beforeunload", (event) => { if (state.dirty || canvas?.editing) event.preventDefault(); });
 window.setInterval(() => { if (state.workspace) loadWorkspace(state.workspace.id, true).catch(() => {}); }, 5000);
 window.setInterval(sendPresence, 10_000);
 window.addEventListener("pagehide", () => {
